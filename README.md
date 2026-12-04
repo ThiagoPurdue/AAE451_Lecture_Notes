@@ -7,7 +7,7 @@ book carries no dates, no assignments and no design answers: a number on a page 
 of the request for proposal, published data with its source, or an invented example value.
 
 Status: Chapter 1, Introduction to aircraft design (three pages, eight figures, one quiz),
-is written. The site is published at
+and Chapter 2, Constraint analysis (three pages, ten figures, one quiz), are written. The site is published at
 https://thiagopurdue.github.io/AAE451_Lecture_Notes/.
 
 ## Layout

@@ -8,11 +8,12 @@ These notes are written to meet the Web Content Accessibility Guidelines (WCAG) 
 
 - Every figure has alt text that describes what it shows, and a visible caption. The words inside a figure are part of the picture, so the alt text and the caption repeat what the figure says.
 - Tables are HTML tables with header rows and captions. Every column header names its column in words.
-- Color is never the only way information is given. In a diagram, each box is named in words, and a filled box is also outlined.
+- Color is never the only way information is given. In a diagram, each box is named in words, and a filled box is also outlined. In a plot, each line has its own line style and is labeled in words.
+- Equations are written in MathML, which a screen reader can read. Powers, degree values, and word subscripts are marked up so that they are read as written.
 - Text meets a contrast ratio of at least 4.5:1 against its background. Lines and marks in figures that carry information meet at least 3:1 against white.
 - Pages use headings in order, so a screen reader can move through them by section.
 - The site and its quizzes can be used with a keyboard alone. In a quiz, the arrow keys choose an answer and Enter checks it; the verdict and the explanation are placed in a live region, which screen readers read out. On the score screen, each link opens the section it names.
-- The site follows the reader's light or dark mode setting. Text can be enlarged to 400%, and pages can be read on a screen 320 pixels wide, without scrolling sideways; wide tables scroll inside their own box. On a small screen, figures take the full width of the text.
+- The site follows the reader's light or dark mode setting. Text can be enlarged to 400%, and pages can be read on a screen 320 pixels wide, without scrolling sideways; wide tables and long equations scroll inside their own box. On a small screen, figures take the full width of the text.
 
 ## How the site is checked
 

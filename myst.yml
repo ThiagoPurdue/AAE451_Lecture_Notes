@@ -36,6 +36,11 @@ project:
         - file: notes/chapter-1/design-process.md
         - file: notes/chapter-1/needs-and-conops.md
         - file: notes/chapter-1/requirements.md
+    - title: "Chapter 2: Constraint analysis"
+      children:
+        - file: notes/chapter-2/constraint-diagram.md
+        - file: notes/chapter-2/five-constraints.md
+        - file: notes/chapter-2/design-point.md
     - file: notes/glossary.md
     - file: notes/accessibility.md
 site:

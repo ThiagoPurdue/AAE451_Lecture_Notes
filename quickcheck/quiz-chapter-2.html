@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Chapter 2, Constraint analysis</title>
+<style>
+  /* The color variables match the quick checks (quickcheck/*.html). Change them together. */
+  :root {
+    --bg: #ffffff; --fg: #1f2937; --muted: #4b5563; --card: #ffffff; --border: #d9d6ce;
+    --head-bg: #f7f5f0; --head-fg: #111827; --accent: #6f5630; --accent-border: #cfb991;
+    --input-bg: #ffffff; --input-border: #6b7280; --ok: #0a6b3d; --bad: #b42318;
+    --button: #111827; --button-fg: #ffffff; --sol-bg: #f7f5f0;
+    --link: #1d4ed8; --focus: #1d4ed8;
+  }
+  html.dark {
+    --bg: #1c1917; --fg: #e5e7eb; --muted: #b7bcc6; --card: #292524; --border: #44403c;
+    --head-bg: #363231; --head-fg: #ffffff; --accent: #cfb991; --accent-border: #cfb991;
+    --input-bg: #1c1917; --input-border: #9ca3af; --ok: #6ee7b7; --bad: #fca5a5;
+    --button: #cfb991; --button-fg: #000000; --sol-bg: #363231;
+    --link: #93c5fd; --focus: #93c5fd;
+  }
+  html.dark { color-scheme: dark; }   /* native radio buttons drawn for a dark page */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .card { border: 1px solid var(--border); border-left: 5px solid var(--accent-border); border-radius: 8px;
+          background: var(--card); overflow: hidden; }
+  .head { background: var(--head-bg); color: var(--head-fg); padding: 10px 16px; font-weight: 700; font-size: 1.15em;
+          display: flex; align-items: center; gap: 10px; }
+  .head svg { width: 22px; height: 22px; flex: none; }
+  .body { padding: 16px; }
+  i { font-style: italic; }
+  sub, sup { font-size: 0.75em; }
+  .ov { text-decoration: overline; }
+  .progress { margin: 0 0 6px; color: var(--muted); font-size: 0.95em; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  legend:focus { outline: none; }
+  .progress:focus { outline: none; }
+  .bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; margin: 0 0 14px; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent-border); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; margin: 0 0 4px; font-size: 1.08em; font-weight: 600; color: var(--head-fg); }
+  .opt { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 10px; padding: 10px 12px; margin: 8px 0 0;
+         border: 1px solid var(--input-border); border-radius: 6px; background: var(--input-bg); cursor: pointer; }
+  .opt input { flex: none; width: 1.05em; height: 1.05em; margin: 0.25em 0 0; accent-color: var(--button); }
+  .opt .text { flex: 1 1 12em; }
+  .opt .tag { flex: none; font-weight: 600; font-size: 0.92em; }
+  .opt:hover { border-color: var(--fg); }
+  .opt:has(input:checked) { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .locked .opt { cursor: default; }
+  .locked .opt:hover { border-color: var(--input-border); }
+  .locked .opt.right, .locked .opt.right:hover { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+  .locked .opt.wrong, .locked .opt.wrong:hover { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+  .opt.right .tag { color: var(--ok); }
+  .opt.wrong .tag { color: var(--bad); }
+  .feedback { margin: 14px 0 0; }
+  .feedback.show { border: 1px solid var(--border); border-left: 4px solid var(--accent-border); border-radius: 6px;
+                   background: var(--sol-bg); padding: 10px 14px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--ok); }
+  .verdict.bad { color: var(--bad); }
+  .buttons { display: flex; gap: 12px; margin: 16px 0 0; }
+  button { font: inherit; font-weight: 600; padding: 9px 20px; border-radius: 6px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .primary { background: var(--button); color: var(--button-fg); border: 1px solid var(--button); }
+  .score { margin: 0 0 8px; font-size: 1.15em; font-weight: 700; color: var(--head-fg); }
+  .score:focus { outline: none; }
+  .result p { margin: 8px 0; }
+  .result ul { margin: 8px 0 0; padding-left: 1.3em; }
+  .result li { margin: 4px 0; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10l1.5 1.5L13.5 8.5M9 16h6"/></svg>
+    Quiz: Chapter 2, Constraint analysis
+  </div>
+  <div class="body">
+    <noscript><p>The quiz needs JavaScript.</p></noscript>
+    <p class="progress" id="progress" aria-hidden="true"></p>
+    <div class="bar" aria-hidden="true"><span id="fill"></span></div>
+    <form id="quiz" novalidate>
+      <fieldset>
+        <legend id="legend" tabindex="-1"></legend>
+        <div id="opts"></div>
+      </fieldset>
+      <div class="feedback" id="feedback" role="status"></div>
+      <div class="buttons">
+        <button type="submit" class="primary" id="go">Check answer</button>
+      </div>
+    </form>
+    <div class="result" id="result" hidden>
+      <p class="score" id="score" tabindex="-1"></p>
+      <p id="reviewIntro">Review these sections, then start over:</p>
+      <ul id="review"></ul>
+      <div class="buttons">
+        <button type="button" class="primary" id="again">Start over</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="data">{"questions": [{"page": "constraint-diagram", "pageTitle": "2.1 Constraint diagram", "section": "What the axes mean", "anchor": "what-the-axes-mean", "question": "On a diagram of power loading <i>W/P<\/i> against wing loading <i>W/S<\/i>, a design point moves up and to the right. The weight stays the same. How does the aircraft change?", "options": ["Its wing and its motor are both smaller", "Its wing and its motor are both larger", "Its wing is larger and its motor is smaller", "Its wing is smaller and its motor is larger"], "explanation": "The weight is on top of both ratios. A higher wing loading means less wing area for the same weight, and a higher power loading means less power for the same weight. On a plot of power-to-weight ratio the vertical direction is reversed, so read the axis label first."}, {"page": "constraint-diagram", "pageTitle": "2.1 Constraint diagram", "section": "Which power", "anchor": "which-power", "question": "A motor delivers 400 W of shaft power to a propeller whose efficiency at that flight speed is 0.70. What is the thrust power?", "options": ["280 W", "571 W", "400 W", "120 W"], "explanation": "The thrust power is the propeller efficiency times the shaft power: 0.70 times 400 W is 280 W. Dividing by the efficiency gives 571 W, more than the motor delivers, which cannot be. The 400 W is the shaft power itself, and 120 W is the power the propeller loses."}, {"page": "five-constraints", "pageTitle": "2.2 Five constraints", "section": "Stall speed", "anchor": "stall-speed", "question": "A team sets a stall speed target of 13 m/s. The air density is 1.225 kg/m<sup><span class=\"sr-only\">&nbsp;to the power&nbsp;<\/span>3<\/sup> and the maximum lift coefficient of the aircraft is 1.3. What is the highest wing loading the stall speed allows?", "options": ["134.6 N/m<sup><span class=\"sr-only\">&nbsp;to the power&nbsp;<\/span>2<\/sup>", "10.4 N/m<sup><span class=\"sr-only\">&nbsp;to the power&nbsp;<\/span>2<\/sup>", "269.1 N/m<sup><span class=\"sr-only\">&nbsp;to the power&nbsp;<\/span>2<\/sup>", "103.5 N/m<sup><span class=\"sr-only\">&nbsp;to the power&nbsp;<\/span>2<\/sup>"], "explanation": "The wing loading is half the density times the stall speed squared times the maximum lift coefficient: 0.5 times 1.225 times 169 times 1.3 is 134.6 N/m<sup><span class=\"sr-only\">&nbsp;to the power&nbsp;<\/span>2<\/sup>. The value 10.4 uses the speed without squaring it, 269.1 leaves out the one half, and 103.5 leaves out the maximum lift coefficient."}, {"page": "five-constraints", "pageTitle": "2.2 Five constraints", "section": "The five shapes", "anchor": "the-five-shapes", "question": "One of the five constraints falls as the wing loading rises, over the whole diagram. Which one, and why?", "options": ["Takeoff: a smaller wing needs a higher liftoff speed", "Cruise: a smaller wing has more parasite drag", "Climb: a smaller wing climbs at a lower speed", "Stall speed: a smaller wing needs more power to fly slowly"], "explanation": "With less wing the aircraft lifts off at a higher speed and has to reach it in the same distance, so it needs more thrust. The cruise line rises with the wing loading, because a smaller wing has less parasite drag. The climb constraint is drawn as a horizontal line. The stall speed limits the wing loading and involves no power."}, {"page": "five-constraints", "pageTitle": "2.2 Five constraints", "section": "Sustained turn", "anchor": "sustained-turn", "question": "An aircraft flies a level turn at a bank angle of 60 degrees. What is its load factor?", "options": ["2.0", "0.5", "1.15", "1.73"], "explanation": "The vertical part of the lift carries the weight, so the load factor is 1 divided by the cosine of the bank angle. The value 0.5 is the cosine of 60 degrees itself. A load factor below 1 would mean a lift smaller than the weight. The value 1.15 belongs to a bank angle of 30 degrees, and 1.73 is the tangent of 60 degrees."}, {"page": "five-constraints", "pageTitle": "2.2 Five constraints", "section": "Takeoff", "anchor": "takeoff", "question": "In its takeoff constraint, a team uses a propeller efficiency that is higher than its propeller delivers during the ground roll. What is the effect on the design?", "options": ["The takeoff curve is too high, and the motor it allows is too small", "The takeoff curve is too low, and the motor it gives is larger than needed", "Nothing changes, because the propeller efficiency cancels in the takeoff constraint", "The stall limit moves to the right"], "explanation": "A value that is too high overstates the thrust of the ground roll, so the constraint allows a higher power loading than the takeoff needs. The efficiency multiplies the power loading directly and does not cancel. The stall limit contains no power and no propeller efficiency."}, {"page": "design-point", "pageTitle": "2.3 Design point", "section": "Two corners", "anchor": "two-corners", "question": "A constraint diagram has two corners. One has a small motor and a large wing, and the other has a small wing and a large motor. How is the design point chosen?", "options": ["The team chooses one and gives its reasons", "The corner with the higher power loading is always the design point", "The corner with the higher wing loading is always the design point", "The point halfway between the two corners is the design point"], "explanation": "Both corners meet every requirement, and the diagram alone does not rank a smaller wing against a smaller motor. The team compares what each one costs in weight, drag, transport, and battery, and states the reason. A fixed rule for either corner ignores that trade. A point halfway along a straight line between two corners can lie above a curved constraint, outside the design space."}, {"page": "design-point", "pageTitle": "2.3 Design point", "section": "Three checks", "anchor": "three-checks", "question": "A cruise constraint assumes that the induced drag is 0.1 of the parasite drag. At the design point, the lift coefficient in cruise gives a ratio of 0.3. What does the team do?", "options": ["Compute the cruise constraint again with the full drag polar", "Nothing, because the induced drag does not depend on the wing loading", "Lower the cruise speed requirement until the ratio is 0.1", "Move the stall limit to a higher wing loading"], "explanation": "The total drag in cruise is 1.3 times the parasite drag where the constraint assumed 1.1, so the cruise needs more power than the line shows. The induced drag grows with the square of the lift coefficient, which grows with the wing loading. A requirement is not changed to fit an assumption, and the stall limit does not contain the cruise drag."}]}</script>
+<script>
+(function () {
+  // In a page, follow the page's theme; opened on its own, follow the reader's setting.
+  function syncTheme() {
+    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (window.parent !== window) {
+      try { dark = window.parent.document.documentElement.classList.contains("dark"); } catch (e) {}
+    }
+    document.documentElement.classList.toggle("dark", dark);
+  }
+  syncTheme();
+  try { new MutationObserver(syncTheme).observe(window.parent.document.documentElement, { attributes: true }); } catch (e) {}
+  function fit() {
+    try {
+      var fe = window.frameElement;
+      if (fe && fe.parentElement) fe.parentElement.style.height = (Math.ceil(document.body.getBoundingClientRect().height) + 2) + "px";
+    } catch (e) {}
+  }
+  try { new ResizeObserver(fit).observe(document.body); } catch (e) {}
+  window.addEventListener("load", fit);
+
+  var Q = JSON.parse(document.getElementById("data").textContent).questions;
+  var n = Q.length, i = 0, answered = false, right = [];
+  var el = {};
+  ["progress", "fill", "quiz", "legend", "opts", "feedback", "go", "result", "score", "reviewIntro", "review", "again"]
+    .forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function shuffle(a) {
+    for (var j = a.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1)), t = a[j]; a[j] = a[k]; a[k] = t;
+    }
+    return a;
+  }
+
+  // Show question i. The options are drawn in a new order each time; option 0 is the correct one.
+  function show(moveFocus) {
+    var q = Q[i];
+    answered = false;
+    el.progress.textContent = "Question " + (i + 1) + " of " + n;
+    el.fill.style.width = (100 * i / n) + "%";
+    el.legend.innerHTML = '<span class="sr-only">Question ' + (i + 1) + " of " + n + ": </span>" + q.question;
+    el.opts.innerHTML = "";
+    el.opts.className = "";
+    shuffle([0, 1, 2, 3]).forEach(function (k) {
+      var label = document.createElement("label"), input = document.createElement("input"),
+          text = document.createElement("span"), tag = document.createElement("span");
+      label.className = "opt";
+      input.type = "radio"; input.name = "answer"; input.value = String(k);
+      text.className = "text"; text.innerHTML = q.options[k];
+      tag.className = "tag";
+      label.appendChild(input); label.appendChild(text); label.appendChild(tag);
+      el.opts.appendChild(label);
+    });
+    el.feedback.className = "feedback";
+    el.feedback.textContent = "";
+    el.go.textContent = "Check answer";
+    el.result.hidden = true;
+    el.quiz.hidden = false;
+    el.progress.setAttribute("aria-hidden", "true");
+    if (moveFocus) el.legend.focus();
+  }
+
+  function check() {
+    var chosen = el.quiz.querySelector("input[name=answer]:checked");
+    if (!chosen) {
+      el.feedback.className = "feedback show";
+      el.feedback.textContent = "Choose an answer first.";
+      return;
+    }
+    answered = true;
+    right[i] = chosen.value === "0";
+    Array.prototype.forEach.call(el.opts.querySelectorAll("label"), function (label) {
+      var input = label.querySelector("input"), tag = label.querySelector(".tag");
+      if (input.value === "0") { label.classList.add("right"); tag.textContent = "✓ correct answer"; }
+      else if (input.checked) { label.classList.add("wrong"); tag.textContent = "✗ your answer"; }
+      input.disabled = true;
+    });
+    el.opts.className = "locked";
+    el.feedback.className = "feedback show";
+    el.feedback.innerHTML = '<span class="verdict ' + (right[i] ? "ok" : "bad") + '">' +
+      (right[i] ? "Correct." : "Not correct.") + "</span> " + Q[i].explanation;
+    el.go.textContent = i + 1 < n ? "Next question" : "See your score";
+    el.go.focus();
+  }
+
+  function finish() {
+    var count = right.filter(Boolean).length;
+    el.progress.textContent = "Result";
+    el.progress.removeAttribute("aria-hidden");
+    el.fill.style.width = "100%";
+    el.score.textContent = count === n ? "All " + n + " correct." : count + " of " + n + " correct.";
+    el.review.innerHTML = "";
+    el.reviewIntro.hidden = count === n;
+    el.review.hidden = count === n;
+    // Each link opens its section; the page name follows in parentheses.
+    Q.forEach(function (q, j) {
+      if (right[j]) return;
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "../" + q.page + "#" + q.anchor; a.target = "_top"; a.textContent = q.section;
+      // On the quiz's own page, scroll to the section and move focus there, without
+      // reloading the page (which would also reset the quiz).
+      a.addEventListener("click", function (e) {
+        try {
+          var top = window.top, here = top.location.pathname.replace(/\/$/, ""),
+              there = new URL(a.href).pathname.replace(/\/$/, "");
+          if (here !== there) return;
+          var target = top.document.getElementById(q.anchor);
+          if (!target) return;
+          e.preventDefault();
+          top.history.pushState(null, "", "#" + q.anchor);
+          target.scrollIntoView();
+          // Focus the heading's text, not the heading: the heading also holds the
+          // pilcrow link, whose label a screen reader would read with it.
+          var spot = target.querySelector(".heading-text") || target;
+          if (!spot.hasAttribute("tabindex")) spot.setAttribute("tabindex", "-1");
+          spot.focus({ preventScroll: true });
+        } catch (err) {}
+      });
+      li.appendChild(document.createTextNode("Question " + (j + 1) + ": "));
+      li.appendChild(a);
+      li.appendChild(document.createTextNode(" (" + q.pageTitle + ")"));
+      el.review.appendChild(li);
+    });
+    el.quiz.hidden = true;
+    el.result.hidden = false;
+    el.score.focus();
+  }
+
+  el.quiz.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!answered) { check(); return; }
+    i++;
+    if (i < n) show(true); else finish();
+  });
+  el.again.addEventListener("click", function () { i = 0; right = []; show(true); });
+  show(false);
+})();
+</script>
+</body>
+</html>

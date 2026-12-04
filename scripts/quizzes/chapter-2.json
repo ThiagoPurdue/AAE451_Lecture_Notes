@@ -1,0 +1,109 @@
+{
+ "chapter": 2,
+ "questions": [
+  {
+   "id": "C2-q1",
+   "page": "constraint-diagram",
+   "section": "What the axes mean",
+   "question": "On a diagram of power loading <i>W/P</i> against wing loading <i>W/S</i>, a design point moves up and to the right. The weight stays the same. How does the aircraft change?",
+   "options": [
+    "Its wing and its motor are both smaller",
+    "Its wing and its motor are both larger",
+    "Its wing is larger and its motor is smaller",
+    "Its wing is smaller and its motor is larger"
+   ],
+   "explanation": "The weight is on top of both ratios. A higher wing loading means less wing area for the same weight, and a higher power loading means less power for the same weight. On a plot of power-to-weight ratio the vertical direction is reversed, so read the axis label first."
+  },
+  {
+   "id": "C2-q2",
+   "page": "constraint-diagram",
+   "section": "Which power",
+   "question": "A motor delivers 400 W of shaft power to a propeller whose efficiency at that flight speed is 0.70. What is the thrust power?",
+   "options": [
+    "280 W",
+    "571 W",
+    "400 W",
+    "120 W"
+   ],
+   "explanation": "The thrust power is the propeller efficiency times the shaft power: 0.70 times 400 W is 280 W. Dividing by the efficiency gives 571 W, more than the motor delivers, which cannot be. The 400 W is the shaft power itself, and 120 W is the power the propeller loses."
+  },
+  {
+   "id": "C2-q3",
+   "page": "five-constraints",
+   "section": "Stall speed",
+   "question": "A team sets a stall speed target of 13 m/s. The air density is 1.225 kg/m<sup>3</sup> and the maximum lift coefficient of the aircraft is 1.3. What is the highest wing loading the stall speed allows?",
+   "options": [
+    "134.6 N/m<sup>2</sup>",
+    "10.4 N/m<sup>2</sup>",
+    "269.1 N/m<sup>2</sup>",
+    "103.5 N/m<sup>2</sup>"
+   ],
+   "explanation": "The wing loading is half the density times the stall speed squared times the maximum lift coefficient: 0.5 times 1.225 times 169 times 1.3 is 134.6 N/m<sup>2</sup>. The value 10.4 uses the speed without squaring it, 269.1 leaves out the one half, and 103.5 leaves out the maximum lift coefficient."
+  },
+  {
+   "id": "C2-q4",
+   "page": "five-constraints",
+   "section": "The five shapes",
+   "question": "One of the five constraints falls as the wing loading rises, over the whole diagram. Which one, and why?",
+   "options": [
+    "Takeoff: a smaller wing needs a higher liftoff speed",
+    "Cruise: a smaller wing has more parasite drag",
+    "Climb: a smaller wing climbs at a lower speed",
+    "Stall speed: a smaller wing needs more power to fly slowly"
+   ],
+   "explanation": "With less wing the aircraft lifts off at a higher speed and has to reach it in the same distance, so it needs more thrust. The cruise line rises with the wing loading, because a smaller wing has less parasite drag. The climb constraint is drawn as a horizontal line. The stall speed limits the wing loading and involves no power."
+  },
+  {
+   "id": "C2-q5",
+   "page": "five-constraints",
+   "section": "Sustained turn",
+   "question": "An aircraft flies a level turn at a bank angle of 60 degrees. What is its load factor?",
+   "options": [
+    "2.0",
+    "0.5",
+    "1.15",
+    "1.73"
+   ],
+   "explanation": "The vertical part of the lift carries the weight, so the load factor is 1 divided by the cosine of the bank angle. The value 0.5 is the cosine of 60 degrees itself. A load factor below 1 would mean a lift smaller than the weight. The value 1.15 belongs to a bank angle of 30 degrees, and 1.73 is the tangent of 60 degrees."
+  },
+  {
+   "id": "C2-q6",
+   "page": "five-constraints",
+   "section": "Takeoff",
+   "question": "In its takeoff constraint, a team uses a propeller efficiency that is higher than its propeller delivers during the ground roll. What is the effect on the design?",
+   "options": [
+    "The takeoff curve is too high, and the motor it allows is too small",
+    "The takeoff curve is too low, and the motor it gives is larger than needed",
+    "Nothing changes, because the propeller efficiency cancels in the takeoff constraint",
+    "The stall limit moves to the right"
+   ],
+   "explanation": "A value that is too high overstates the thrust of the ground roll, so the constraint allows a higher power loading than the takeoff needs. The efficiency multiplies the power loading directly and does not cancel. The stall limit contains no power and no propeller efficiency."
+  },
+  {
+   "id": "C2-q7",
+   "page": "design-point",
+   "section": "Two corners",
+   "question": "A constraint diagram has two corners. One has a small motor and a large wing, and the other has a small wing and a large motor. How is the design point chosen?",
+   "options": [
+    "The team chooses one and gives its reasons",
+    "The corner with the higher power loading is always the design point",
+    "The corner with the higher wing loading is always the design point",
+    "The point halfway between the two corners is the design point"
+   ],
+   "explanation": "Both corners meet every requirement, and the diagram alone does not rank a smaller wing against a smaller motor. The team compares what each one costs in weight, drag, transport, and battery, and states the reason. A fixed rule for either corner ignores that trade. A point halfway along a straight line between two corners can lie above a curved constraint, outside the design space."
+  },
+  {
+   "id": "C2-q8",
+   "page": "design-point",
+   "section": "Three checks",
+   "question": "A cruise constraint assumes that the induced drag is 0.1 of the parasite drag. At the design point, the lift coefficient in cruise gives a ratio of 0.3. What does the team do?",
+   "options": [
+    "Compute the cruise constraint again with the full drag polar",
+    "Nothing, because the induced drag does not depend on the wing loading",
+    "Lower the cruise speed requirement until the ratio is 0.1",
+    "Move the stall limit to a higher wing loading"
+   ],
+   "explanation": "The total drag in cruise is 1.3 times the parasite drag where the constraint assumed 1.1, so the cruise needs more power than the line shows. The induced drag grows with the square of the lift coefficient, which grows with the wing loading. A requirement is not changed to fit an assumption, and the stall limit does not contain the cruise drag."
+  }
+ ]
+}
