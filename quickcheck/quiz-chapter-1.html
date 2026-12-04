@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Chapter 1, Introduction to aircraft design</title>
+<style>
+  /* The color variables match the quick checks (quickcheck/*.html). Change them together. */
+  :root {
+    --bg: #ffffff; --fg: #1f2937; --muted: #4b5563; --card: #ffffff; --border: #d9d6ce;
+    --head-bg: #f7f5f0; --head-fg: #111827; --accent: #6f5630; --accent-border: #cfb991;
+    --input-bg: #ffffff; --input-border: #6b7280; --ok: #0a6b3d; --bad: #b42318;
+    --button: #111827; --button-fg: #ffffff; --sol-bg: #f7f5f0;
+    --link: #1d4ed8; --focus: #1d4ed8;
+  }
+  html.dark {
+    --bg: #1c1917; --fg: #e5e7eb; --muted: #b7bcc6; --card: #292524; --border: #44403c;
+    --head-bg: #363231; --head-fg: #ffffff; --accent: #cfb991; --accent-border: #cfb991;
+    --input-bg: #1c1917; --input-border: #9ca3af; --ok: #6ee7b7; --bad: #fca5a5;
+    --button: #cfb991; --button-fg: #000000; --sol-bg: #363231;
+    --link: #93c5fd; --focus: #93c5fd;
+  }
+  html.dark { color-scheme: dark; }   /* native radio buttons drawn for a dark page */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .card { border: 1px solid var(--border); border-left: 5px solid var(--accent-border); border-radius: 8px;
+          background: var(--card); overflow: hidden; }
+  .head { background: var(--head-bg); color: var(--head-fg); padding: 10px 16px; font-weight: 700; font-size: 1.15em;
+          display: flex; align-items: center; gap: 10px; }
+  .head svg { width: 22px; height: 22px; flex: none; }
+  .body { padding: 16px; }
+  i { font-style: italic; }
+  sub, sup { font-size: 0.75em; }
+  .ov { text-decoration: overline; }
+  .progress { margin: 0 0 6px; color: var(--muted); font-size: 0.95em; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  legend:focus { outline: none; }
+  .progress:focus { outline: none; }
+  .bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; margin: 0 0 14px; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent-border); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; margin: 0 0 4px; font-size: 1.08em; font-weight: 600; color: var(--head-fg); }
+  .opt { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 10px; padding: 10px 12px; margin: 8px 0 0;
+         border: 1px solid var(--input-border); border-radius: 6px; background: var(--input-bg); cursor: pointer; }
+  .opt input { flex: none; width: 1.05em; height: 1.05em; margin: 0.25em 0 0; accent-color: var(--button); }
+  .opt .text { flex: 1 1 12em; }
+  .opt .tag { flex: none; font-weight: 600; font-size: 0.92em; }
+  .opt:hover { border-color: var(--fg); }
+  .opt:has(input:checked) { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .locked .opt { cursor: default; }
+  .locked .opt:hover { border-color: var(--input-border); }
+  .locked .opt.right, .locked .opt.right:hover { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+  .locked .opt.wrong, .locked .opt.wrong:hover { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+  .opt.right .tag { color: var(--ok); }
+  .opt.wrong .tag { color: var(--bad); }
+  .feedback { margin: 14px 0 0; }
+  .feedback.show { border: 1px solid var(--border); border-left: 4px solid var(--accent-border); border-radius: 6px;
+                   background: var(--sol-bg); padding: 10px 14px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--ok); }
+  .verdict.bad { color: var(--bad); }
+  .buttons { display: flex; gap: 12px; margin: 16px 0 0; }
+  button { font: inherit; font-weight: 600; padding: 9px 20px; border-radius: 6px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .primary { background: var(--button); color: var(--button-fg); border: 1px solid var(--button); }
+  .score { margin: 0 0 8px; font-size: 1.15em; font-weight: 700; color: var(--head-fg); }
+  .score:focus { outline: none; }
+  .result p { margin: 8px 0; }
+  .result ul { margin: 8px 0 0; padding-left: 1.3em; }
+  .result li { margin: 4px 0; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10l1.5 1.5L13.5 8.5M9 16h6"/></svg>
+    Quiz: Chapter 1, Introduction to aircraft design
+  </div>
+  <div class="body">
+    <noscript><p>The quiz needs JavaScript.</p></noscript>
+    <p class="progress" id="progress" aria-hidden="true"></p>
+    <div class="bar" aria-hidden="true"><span id="fill"></span></div>
+    <form id="quiz" novalidate>
+      <fieldset>
+        <legend id="legend" tabindex="-1"></legend>
+        <div id="opts"></div>
+      </fieldset>
+      <div class="feedback" id="feedback" role="status"></div>
+      <div class="buttons">
+        <button type="submit" class="primary" id="go">Check answer</button>
+      </div>
+    </form>
+    <div class="result" id="result" hidden>
+      <p class="score" id="score" tabindex="-1"></p>
+      <p id="reviewIntro">Review these sections, then start over:</p>
+      <ul id="review"></ul>
+      <div class="buttons">
+        <button type="button" class="primary" id="again">Start over</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="data">{"questions": [{"page": "design-process", "pageTitle": "1.1 Design process", "section": "From a request to an aircraft that flies", "anchor": "from-a-request-to-an-aircraft-that-flies", "question": "In which phase does the team choose the layout of the aircraft and find the first values of its weight, its wing area, and its power?", "options": ["Conceptual design", "Preliminary design", "Detail design", "Flight test"], "explanation": "Conceptual design starts from the requirements and ends with a layout and its first sizing. Preliminary design analyzes a layout that is already chosen. Detail design defines each part to be built. The flight test measures an aircraft that already exists."}, {"page": "design-process", "pageTitle": "1.1 Design process", "section": "The uncrewed aircraft system", "anchor": "the-uncrewed-aircraft-system", "question": "Which of these is an element of an uncrewed aircraft system that is not on the aircraft?", "options": ["The ground control station", "The flight controller", "The weather at the flying site", "The rules of the airspace"], "explanation": "The ground control station is inside the system and stays on the ground. The flight controller is inside the system too, but it is on board the aircraft. The weather and the rules of the airspace are outside the system: the team has to account for them and cannot change them."}, {"page": "design-process", "pageTitle": "1.1 Design process", "section": "The conceptual design loop", "anchor": "the-conceptual-design-loop", "question": "A team sizes the wing with an estimated weight. The analysis that follows gives a weight that is higher than the estimate. What does the team do next?", "options": ["Repeat the sizing with the computed weight, then analyze the new design", "Keep the wing area, because it met the requirements with the estimated weight", "Move on to detail design and remove the extra weight during the build", "Relax the requirements until the first design meets them"], "explanation": "Conceptual design is a loop: each computed value replaces its estimate, and the sizing is repeated until the two agree. Keeping the wing area leaves a wing sized for a lighter aircraft. A weight problem costs more to fix in each later phase. The requirements come from the stakeholders, so the design is what changes."}, {"page": "needs-and-conops", "pageTitle": "1.2 Needs and CONOPS", "section": "Needs", "anchor": "needs", "question": "Which sentence is a need, and not a requirement or a design choice?", "options": ["The pilot needs to get the aircraft ready alone at the edge of a field", "The aircraft shall be ready for flight within 12 min of leaving its case", "The wing is in two halves joined by a carbon tube", "The aircraft shall have a wing that comes off without tools"], "explanation": "A need says what a stakeholder wants to be able to do and names no solution. The 12 min sentence is a requirement: a \"shall\" statement with a value. The carbon tube sentence describes a design. The wing that comes off is a solution written as a requirement."}, {"page": "needs-and-conops", "pageTitle": "1.2 Needs and CONOPS", "section": "Concept of operations", "anchor": "concept-of-operations", "question": "A team writes requirements for the takeoff, the climb, the cruise, and the landing, and for nothing else. What has it most likely missed?", "options": ["What the ground steps ask of the aircraft: transport, assembly, battery changes", "The numbering of the points of the mission profile", "The verification of the takeoff distance by flight test", "The choice between a fixed wing and rotors"], "explanation": "The concept of operations covers the ground and the air. The ground steps set requirements such as the size of the largest part and the time to get ready. The numbering of the profile is a drawing convention. A verification method is chosen for a requirement that is already written. The layout is a design choice, and requirements do not make it."}, {"page": "requirements", "pageTitle": "1.3 Requirements", "section": "Writing a requirement", "anchor": "writing-a-requirement", "question": "Which of these is a well-written requirement?", "options": ["The aircraft shall stop within 40 m of touchdown on dry, short grass in no wind", "The aircraft shall land in a short distance", "The aircraft shall stop within 40 m of touchdown and taxi back without help", "The aircraft shall have wheel brakes strong enough to stop within 40 m"], "explanation": "The answer has one obligation, a value, a unit, and the condition in which it applies. \"A short distance\" cannot be measured. The taxi sentence holds two obligations, so it can be half met. The brake sentence names a solution and leaves out the condition."}, {"page": "requirements", "pageTitle": "1.3 Requirements", "section": "Verification", "anchor": "verification", "question": "A requirement limits the wingspan of an aircraft. The aircraft is built. Which method verifies the requirement with the least work?", "options": ["Inspection: measure the span with a tape measure", "Analysis: compute the span from the wing area and the aspect ratio", "Demonstration: assemble the aircraft in front of the customer", "Test: fly the aircraft and record the flight data"], "explanation": "Inspection measures the finished aircraft without operating it, and a length needs nothing more. The analysis gives the span that was designed, which may differ from the span that was built. A demonstration shows a function and takes no measurement. A flight test adds cost and tells us nothing about a length."}, {"page": "requirements", "pageTitle": "1.3 Requirements", "section": "The compliance matrix", "anchor": "the-compliance-matrix", "question": "A takeoff distance has a threshold of 30 m and a target of 20 m. The analysis of the current design gives 26 m. What does the compliance matrix say for this row?", "options": ["It meets the threshold and does not meet the target", "It meets the target", "It does not meet the threshold", "Nothing can be said before the flight test"], "explanation": "For a takeoff distance, smaller is better. The 26 m is below the 30 m threshold and above the 20 m target, so only the threshold is met. \"Meets the target\" reads the row as if larger were better. \"Does not meet the threshold\" compares 26 m with the target. The matrix records the current value from analysis until a measurement replaces it."}]}</script>
+<script>
+(function () {
+  // In a page, follow the page's theme; opened on its own, follow the reader's setting.
+  function syncTheme() {
+    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (window.parent !== window) {
+      try { dark = window.parent.document.documentElement.classList.contains("dark"); } catch (e) {}
+    }
+    document.documentElement.classList.toggle("dark", dark);
+  }
+  syncTheme();
+  try { new MutationObserver(syncTheme).observe(window.parent.document.documentElement, { attributes: true }); } catch (e) {}
+  function fit() {
+    try {
+      var fe = window.frameElement;
+      if (fe && fe.parentElement) fe.parentElement.style.height = (Math.ceil(document.body.getBoundingClientRect().height) + 2) + "px";
+    } catch (e) {}
+  }
+  try { new ResizeObserver(fit).observe(document.body); } catch (e) {}
+  window.addEventListener("load", fit);
+
+  var Q = JSON.parse(document.getElementById("data").textContent).questions;
+  var n = Q.length, i = 0, answered = false, right = [];
+  var el = {};
+  ["progress", "fill", "quiz", "legend", "opts", "feedback", "go", "result", "score", "reviewIntro", "review", "again"]
+    .forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function shuffle(a) {
+    for (var j = a.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1)), t = a[j]; a[j] = a[k]; a[k] = t;
+    }
+    return a;
+  }
+
+  // Show question i. The options are drawn in a new order each time; option 0 is the correct one.
+  function show(moveFocus) {
+    var q = Q[i];
+    answered = false;
+    el.progress.textContent = "Question " + (i + 1) + " of " + n;
+    el.fill.style.width = (100 * i / n) + "%";
+    el.legend.innerHTML = '<span class="sr-only">Question ' + (i + 1) + " of " + n + ": </span>" + q.question;
+    el.opts.innerHTML = "";
+    el.opts.className = "";
+    shuffle([0, 1, 2, 3]).forEach(function (k) {
+      var label = document.createElement("label"), input = document.createElement("input"),
+          text = document.createElement("span"), tag = document.createElement("span");
+      label.className = "opt";
+      input.type = "radio"; input.name = "answer"; input.value = String(k);
+      text.className = "text"; text.innerHTML = q.options[k];
+      tag.className = "tag";
+      label.appendChild(input); label.appendChild(text); label.appendChild(tag);
+      el.opts.appendChild(label);
+    });
+    el.feedback.className = "feedback";
+    el.feedback.textContent = "";
+    el.go.textContent = "Check answer";
+    el.result.hidden = true;
+    el.quiz.hidden = false;
+    el.progress.setAttribute("aria-hidden", "true");
+    if (moveFocus) el.legend.focus();
+  }
+
+  function check() {
+    var chosen = el.quiz.querySelector("input[name=answer]:checked");
+    if (!chosen) {
+      el.feedback.className = "feedback show";
+      el.feedback.textContent = "Choose an answer first.";
+      return;
+    }
+    answered = true;
+    right[i] = chosen.value === "0";
+    Array.prototype.forEach.call(el.opts.querySelectorAll("label"), function (label) {
+      var input = label.querySelector("input"), tag = label.querySelector(".tag");
+      if (input.value === "0") { label.classList.add("right"); tag.textContent = "✓ correct answer"; }
+      else if (input.checked) { label.classList.add("wrong"); tag.textContent = "✗ your answer"; }
+      input.disabled = true;
+    });
+    el.opts.className = "locked";
+    el.feedback.className = "feedback show";
+    el.feedback.innerHTML = '<span class="verdict ' + (right[i] ? "ok" : "bad") + '">' +
+      (right[i] ? "Correct." : "Not correct.") + "</span> " + Q[i].explanation;
+    el.go.textContent = i + 1 < n ? "Next question" : "See your score";
+    el.go.focus();
+  }
+
+  function finish() {
+    var count = right.filter(Boolean).length;
+    el.progress.textContent = "Result";
+    el.progress.removeAttribute("aria-hidden");
+    el.fill.style.width = "100%";
+    el.score.textContent = count === n ? "All " + n + " correct." : count + " of " + n + " correct.";
+    el.review.innerHTML = "";
+    el.reviewIntro.hidden = count === n;
+    el.review.hidden = count === n;
+    // Each link opens its section; the page name follows in parentheses.
+    Q.forEach(function (q, j) {
+      if (right[j]) return;
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "../" + q.page + "#" + q.anchor; a.target = "_top"; a.textContent = q.section;
+      // On the quiz's own page, scroll to the section and move focus there, without
+      // reloading the page (which would also reset the quiz).
+      a.addEventListener("click", function (e) {
+        try {
+          var top = window.top, here = top.location.pathname.replace(/\/$/, ""),
+              there = new URL(a.href).pathname.replace(/\/$/, "");
+          if (here !== there) return;
+          var target = top.document.getElementById(q.anchor);
+          if (!target) return;
+          e.preventDefault();
+          top.history.pushState(null, "", "#" + q.anchor);
+          target.scrollIntoView();
+          // Focus the heading's text, not the heading: the heading also holds the
+          // pilcrow link, whose label a screen reader would read with it.
+          var spot = target.querySelector(".heading-text") || target;
+          if (!spot.hasAttribute("tabindex")) spot.setAttribute("tabindex", "-1");
+          spot.focus({ preventScroll: true });
+        } catch (err) {}
+      });
+      li.appendChild(document.createTextNode("Question " + (j + 1) + ": "));
+      li.appendChild(a);
+      li.appendChild(document.createTextNode(" (" + q.pageTitle + ")"));
+      el.review.appendChild(li);
+    });
+    el.quiz.hidden = true;
+    el.result.hidden = false;
+    el.score.focus();
+  }
+
+  el.quiz.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!answered) { check(); return; }
+    i++;
+    if (i < n) show(true); else finish();
+  });
+  el.again.addEventListener("click", function () { i = 0; right = []; show(true); });
+  show(false);
+})();
+</script>
+</body>
+</html>

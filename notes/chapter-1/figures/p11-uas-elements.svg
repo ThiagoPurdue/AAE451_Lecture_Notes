@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="490.08pt" height="276.493156pt" viewBox="0 0 490.08 276.493156" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 276.493156 
+L 490.08 276.493156 
+L 490.08 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.2 247.213156 
+L 470.88 247.213156 
+Q 476.88 247.213156 476.88 241.213156 
+L 476.88 19.2 
+Q 476.88 13.2 470.88 13.2 
+L 19.2 13.2 
+Q 13.2 13.2 13.2 19.2 
+L 13.2 241.213156 
+Q 13.2 247.213156 19.2 247.213156 
+L 19.2 247.213156 
+z
+" clip-path="url(#p9cf8042b0b)" style="fill: none; stroke-dasharray: 7,4.2; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 201.84 182.019875 
+L 201.84 86.256688 
+" clip-path="url(#p9cf8042b0b)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 288.24 86.256688 
+L 288.24 182.019875 
+" clip-path="url(#p9cf8042b0b)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 201.84 96.256688 
+Q 201.84 91.256688 201.84 88.406123 
+" clip-path="url(#p9cf8042b0b)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+    <path d="M 198.74 97.406123 
+L 201.84 88.406123 
+L 204.94 97.406123 
+z
+" clip-path="url(#p9cf8042b0b)" style="fill: #3a3a3a; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 288.24 172.019875 
+Q 288.24 177.019875 288.24 179.87044 
+" clip-path="url(#p9cf8042b0b)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+    <path d="M 291.34 170.87044 
+L 288.24 179.87044 
+L 285.14 170.87044 
+z
+" clip-path="url(#p9cf8042b0b)" style="fill: #3a3a3a; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 141.04 86.256688 
+L 349.04 86.256688 
+Q 353.04 86.256688 353.04 82.256688 
+L 353.04 43.2 
+Q 353.04 39.2 349.04 39.2 
+L 141.04 39.2 
+Q 137.04 39.2 137.04 43.2 
+L 137.04 82.256688 
+Q 137.04 86.256688 141.04 86.256688 
+z
+" clip-path="url(#p9cf8042b0b)" style="fill: #f5efdc; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 357.04 86.256688 
+L 421.04 86.256688 
+Q 425.04 86.256688 425.04 82.256688 
+L 425.04 43.2 
+Q 425.04 39.2 421.04 39.2 
+L 357.04 39.2 
+Q 353.04 39.2 353.04 43.2 
+L 353.04 82.256688 
+Q 353.04 86.256688 357.04 86.256688 
+z
+" clip-path="url(#p9cf8042b0b)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 141.04 217.036813 
+L 349.04 217.036813 
+Q 353.04 217.036813 353.04 213.036813 
+L 353.04 186.019875 
+Q 353.04 182.019875 349.04 182.019875 
+L 141.04 182.019875 
+Q 137.04 182.019875 137.04 186.019875 
+L 137.04 213.036813 
+Q 137.04 217.036813 141.04 217.036813 
+z
+" clip-path="url(#p9cf8042b0b)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 27.64 235.152688 
+L 124.04 235.152688 
+Q 128.04 235.152688 128.04 231.152688 
+L 128.04 167.904 
+Q 128.04 163.904 124.04 163.904 
+L 27.64 163.904 
+Q 23.64 163.904 23.64 167.904 
+L 23.64 231.152688 
+Q 23.64 235.152688 27.64 235.152688 
+z
+" clip-path="url(#p9cf8042b0b)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 364.96 235.213156 
+L 464.96 235.213156 
+Q 468.96 235.213156 468.96 231.213156 
+L 468.96 167.843531 
+Q 468.96 163.843531 464.96 163.843531 
+L 364.96 163.843531 
+Q 360.96 163.843531 360.96 167.843531 
+L 360.96 231.213156 
+Q 360.96 235.213156 364.96 235.213156 
+z
+" clip-path="url(#p9cf8042b0b)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(171.023438 53.413344)">Uncrewed aircraft: airframe,</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(170.1075 65.844313)">propulsion and battery, flight</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(196.35375 78.247719)">controller, sensors</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle" x="389.04" y="65.760219" transform="rotate(-0 389.04 65.760219)">Payload</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(170.004375 196.572266)">Ground control station: pilot,</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(188.690625 208.835047)">transmitter, computer</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(44.480625 178.034656)">Launch and</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(52.834688 190.297438)">recovery</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(46.155938 202.700844)">equipment:</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(34.15125 214.963625)">launcher or net,</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(51.15375 227.226406)">if needed</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(393.946875 178.107781)">Support</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(385.275938 190.370563)">equipment:</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(376.606875 202.633344)">charger, spare</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(374.275313 215.03675)">batteries, tools,</text>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(376.944375 227.299531)">transport case</text>
+   </g>
+   <g id="text_6">
+    <g id="patch_10">
+     <path d="M 142.726562 140.488203 
+L 199.16 140.488203 
+L 199.16 127.788359 
+L 142.726562 127.788359 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11px; font-family: Arial, Helvetica, sans-serif; text-anchor: end" x="197.84" y="136.981953" transform="rotate(-0 197.84 136.981953)">commands</text>
+   </g>
+   <g id="text_7">
+    <g id="patch_11">
+     <path d="M 290.92 140.552656 
+L 338.792344 140.552656 
+L 338.792344 127.723906 
+L 290.92 127.723906 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11px; font-family: Arial, Helvetica, sans-serif; text-anchor: start" x="292.24" y="136.9175" transform="rotate(-0 292.24 136.9175)">telemetry</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: start" x="21.2" y="27.305" transform="rotate(-0 21.2 27.305)">Uncrewed aircraft system (UAS)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-style: italic; font-size: 11px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle" x="245.04" y="261.220813" transform="rotate(-0 245.04 261.220813)">Outside the system: the flying site, the airspace and its rules, the weather, other aircraft</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9cf8042b0b">
+   <rect x="7.2" y="7.2" width="475.68" height="262.093156"/>
+  </clipPath>
+ </defs>
+</svg>

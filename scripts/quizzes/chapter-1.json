@@ -1,0 +1,109 @@
+{
+ "chapter": 1,
+ "questions": [
+  {
+   "id": "C1-q1",
+   "page": "design-process",
+   "section": "From a request to an aircraft that flies",
+   "question": "In which phase does the team choose the layout of the aircraft and find the first values of its weight, its wing area, and its power?",
+   "options": [
+    "Conceptual design",
+    "Preliminary design",
+    "Detail design",
+    "Flight test"
+   ],
+   "explanation": "Conceptual design starts from the requirements and ends with a layout and its first sizing. Preliminary design analyzes a layout that is already chosen. Detail design defines each part to be built. The flight test measures an aircraft that already exists."
+  },
+  {
+   "id": "C1-q2",
+   "page": "design-process",
+   "section": "The uncrewed aircraft system",
+   "question": "Which of these is an element of an uncrewed aircraft system that is not on the aircraft?",
+   "options": [
+    "The ground control station",
+    "The flight controller",
+    "The weather at the flying site",
+    "The rules of the airspace"
+   ],
+   "explanation": "The ground control station is inside the system and stays on the ground. The flight controller is inside the system too, but it is on board the aircraft. The weather and the rules of the airspace are outside the system: the team has to account for them and cannot change them."
+  },
+  {
+   "id": "C1-q3",
+   "page": "design-process",
+   "section": "The conceptual design loop",
+   "question": "A team sizes the wing with an estimated weight. The analysis that follows gives a weight that is higher than the estimate. What does the team do next?",
+   "options": [
+    "Repeat the sizing with the computed weight, then analyze the new design",
+    "Keep the wing area, because it met the requirements with the estimated weight",
+    "Move on to detail design and remove the extra weight during the build",
+    "Relax the requirements until the first design meets them"
+   ],
+   "explanation": "Conceptual design is a loop: each computed value replaces its estimate, and the sizing is repeated until the two agree. Keeping the wing area leaves a wing sized for a lighter aircraft. A weight problem costs more to fix in each later phase. The requirements come from the stakeholders, so the design is what changes."
+  },
+  {
+   "id": "C1-q4",
+   "page": "needs-and-conops",
+   "section": "Needs",
+   "question": "Which sentence is a need, and not a requirement or a design choice?",
+   "options": [
+    "The pilot needs to get the aircraft ready alone at the edge of a field",
+    "The aircraft shall be ready for flight within 12 min of leaving its case",
+    "The wing is in two halves joined by a carbon tube",
+    "The aircraft shall have a wing that comes off without tools"
+   ],
+   "explanation": "A need says what a stakeholder wants to be able to do and names no solution. The 12 min sentence is a requirement: a \"shall\" statement with a value. The carbon tube sentence describes a design. The wing that comes off is a solution written as a requirement."
+  },
+  {
+   "id": "C1-q5",
+   "page": "needs-and-conops",
+   "section": "Concept of operations",
+   "question": "A team writes requirements for the takeoff, the climb, the cruise, and the landing, and for nothing else. What has it most likely missed?",
+   "options": [
+    "What the ground steps ask of the aircraft: transport, assembly, battery changes",
+    "The numbering of the points of the mission profile",
+    "The verification of the takeoff distance by flight test",
+    "The choice between a fixed wing and rotors"
+   ],
+   "explanation": "The concept of operations covers the ground and the air. The ground steps set requirements such as the size of the largest part and the time to get ready. The numbering of the profile is a drawing convention. A verification method is chosen for a requirement that is already written. The layout is a design choice, and requirements do not make it."
+  },
+  {
+   "id": "C1-q6",
+   "page": "requirements",
+   "section": "Writing a requirement",
+   "question": "Which of these is a well-written requirement?",
+   "options": [
+    "The aircraft shall stop within 40 m of touchdown on dry, short grass in no wind",
+    "The aircraft shall land in a short distance",
+    "The aircraft shall stop within 40 m of touchdown and taxi back without help",
+    "The aircraft shall have wheel brakes strong enough to stop within 40 m"
+   ],
+   "explanation": "The answer has one obligation, a value, a unit, and the condition in which it applies. \"A short distance\" cannot be measured. The taxi sentence holds two obligations, so it can be half met. The brake sentence names a solution and leaves out the condition."
+  },
+  {
+   "id": "C1-q7",
+   "page": "requirements",
+   "section": "Verification",
+   "question": "A requirement limits the wingspan of an aircraft. The aircraft is built. Which method verifies the requirement with the least work?",
+   "options": [
+    "Inspection: measure the span with a tape measure",
+    "Analysis: compute the span from the wing area and the aspect ratio",
+    "Demonstration: assemble the aircraft in front of the customer",
+    "Test: fly the aircraft and record the flight data"
+   ],
+   "explanation": "Inspection measures the finished aircraft without operating it, and a length needs nothing more. The analysis gives the span that was designed, which may differ from the span that was built. A demonstration shows a function and takes no measurement. A flight test adds cost and tells us nothing about a length."
+  },
+  {
+   "id": "C1-q8",
+   "page": "requirements",
+   "section": "The compliance matrix",
+   "question": "A takeoff distance has a threshold of 30 m and a target of 20 m. The analysis of the current design gives 26 m. What does the compliance matrix say for this row?",
+   "options": [
+    "It meets the threshold and does not meet the target",
+    "It meets the target",
+    "It does not meet the threshold",
+    "Nothing can be said before the flight test"
+   ],
+   "explanation": "For a takeoff distance, smaller is better. The 26 m is below the 30 m threshold and above the 20 m target, so only the threshold is met. \"Meets the target\" reads the row as if larger were better. \"Does not meet the threshold\" compares 26 m with the target. The matrix records the current value from analysis until a measurement replaces it."
+  }
+ ]
+}

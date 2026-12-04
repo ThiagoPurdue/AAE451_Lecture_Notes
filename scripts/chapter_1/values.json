@@ -1,0 +1,44 @@
+{
+  "design-process": {
+    "dod_group1_lb": "20",
+    "dod_group2_lb": "55",
+    "dod_group2_min_lb": "21",
+    "dod_group3_lb": "1,320",
+    "faa_small_kg": "25",
+    "faa_small_lb": "55",
+    "mtow_N": "58.84",
+    "mtow_kg": "6",
+    "mtow_lb": "13.2"
+  },
+  "needs-and-conops": {
+    "climb_altitude_m": "30",
+    "day_steps": "6",
+    "grass_max_cm": "10",
+    "laps": "3",
+    "profile_segments": "7",
+    "takeoff_max_m": "25"
+  },
+  "requirements": {
+    "n_fails": "1",
+    "n_meets_target": "0",
+    "n_meets_threshold_or_better": "4",
+    "n_with_room": "3",
+    "row1_current": "46",
+    "row1_target": "60",
+    "row1_threshold": "40",
+    "row2_current": "34",
+    "row2_target": "20",
+    "row2_threshold": "30",
+    "row3_current": "10",
+    "row3_target": "8",
+    "row3_threshold": "12",
+    "row4_current": "3.8",
+    "row4_target": "3.5",
+    "row4_threshold": "4.0",
+    "row5_current": "8",
+    "row5_target": "10",
+    "row5_threshold": "8",
+    "rows": "5",
+    "takeoff_excess_m": "4"
+  }
+}

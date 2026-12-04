@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="480pt" height="210.969188pt" viewBox="0 0 480 210.969188" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 210.969188 
+L 480 210.969188 
+L 480 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 76.2 48.216938 
+L 76.2 68.216938 
+" clip-path="url(#p92aa92d83a)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 76.2 91.073188 
+L 76.2 111.073188 
+" clip-path="url(#p92aa92d83a)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 76.2 144.421188 
+L 76.2 164.421188 
+" clip-path="url(#p92aa92d83a)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 76.2 58.216938 
+Q 76.2 63.216938 76.2 66.067502 
+" clip-path="url(#p92aa92d83a)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+    <path d="M 79.3 57.067502 
+L 76.2 66.067502 
+L 73.1 57.067502 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #3a3a3a; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 76.2 101.073188 
+Q 76.2 106.073188 76.2 108.923752 
+" clip-path="url(#p92aa92d83a)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+    <path d="M 79.3 99.923752 
+L 76.2 108.923752 
+L 73.1 99.923752 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #3a3a3a; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 76.2 154.421188 
+Q 76.2 159.421188 76.2 162.271752 
+" clip-path="url(#p92aa92d83a)" style="fill: none; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+    <path d="M 79.3 153.271752 
+L 76.2 162.271752 
+L 73.1 153.271752 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #3a3a3a; stroke: #3a3a3a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 17.2 48.216938 
+L 135.2 48.216938 
+Q 139.2 48.216938 139.2 44.216938 
+L 139.2 17.2 
+Q 139.2 13.2 135.2 13.2 
+L 17.2 13.2 
+Q 13.2 13.2 13.2 17.2 
+L 13.2 44.216938 
+Q 13.2 48.216938 17.2 48.216938 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #f5efdc; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 143.2 48.216938 
+L 462.8 48.216938 
+Q 466.8 48.216938 466.8 44.216938 
+L 466.8 17.2 
+Q 466.8 13.2 462.8 13.2 
+L 143.2 13.2 
+Q 139.2 13.2 139.2 17.2 
+L 139.2 44.216938 
+Q 139.2 48.216938 143.2 48.216938 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 17.2 91.073188 
+L 135.2 91.073188 
+Q 139.2 91.073188 139.2 87.073188 
+L 139.2 72.216938 
+Q 139.2 68.216938 135.2 68.216938 
+L 17.2 68.216938 
+Q 13.2 68.216938 13.2 72.216938 
+L 13.2 87.073188 
+Q 13.2 91.073188 17.2 91.073188 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #f5efdc; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 143.2 91.073188 
+L 462.8 91.073188 
+Q 466.8 91.073188 466.8 87.073188 
+L 466.8 72.216938 
+Q 466.8 68.216938 462.8 68.216938 
+L 143.2 68.216938 
+Q 139.2 68.216938 139.2 72.216938 
+L 139.2 87.073188 
+Q 139.2 91.073188 143.2 91.073188 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 17.2 144.421188 
+L 135.2 144.421188 
+Q 139.2 144.421188 139.2 140.421188 
+L 139.2 115.073188 
+Q 139.2 111.073188 135.2 111.073188 
+L 17.2 111.073188 
+Q 13.2 111.073188 13.2 115.073188 
+L 13.2 140.421188 
+Q 13.2 144.421188 17.2 144.421188 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #f5efdc; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 143.2 144.421188 
+L 462.8 144.421188 
+Q 466.8 144.421188 466.8 140.421188 
+L 466.8 115.073188 
+Q 466.8 111.073188 462.8 111.073188 
+L 143.2 111.073188 
+Q 139.2 111.073188 139.2 115.073188 
+L 139.2 140.421188 
+Q 139.2 144.421188 143.2 144.421188 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 17.2 197.769188 
+L 135.2 197.769188 
+Q 139.2 197.769188 139.2 193.769188 
+L 139.2 168.421188 
+Q 139.2 164.421188 135.2 164.421188 
+L 17.2 164.421188 
+Q 13.2 164.421188 13.2 168.421188 
+L 13.2 193.769188 
+Q 13.2 197.769188 17.2 197.769188 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #f5efdc; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 143.2 197.769188 
+L 462.8 197.769188 
+Q 466.8 197.769188 466.8 193.769188 
+L 466.8 168.421188 
+Q 466.8 164.421188 462.8 164.421188 
+L 143.2 164.421188 
+Q 139.2 164.421188 139.2 168.421188 
+L 139.2 193.769188 
+Q 139.2 197.769188 143.2 197.769188 
+z
+" clip-path="url(#p92aa92d83a)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(31.51125 27.472359)">Level 1: system</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: Arial, Helvetica, sans-serif" transform="translate(44.854687 40.043953)">of systems</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: Arial, Helvetica, sans-serif" transform="translate(153.228984 27.934277)">The uncrewed aircraft system at its flying site: aircraft, ground</text>
+    <text style="font-size: 11px; font-family: Arial, Helvetica, sans-serif" transform="translate(192.336562 39.304066)">control station, radio links, support equipment</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle" x="76.2" y="82.69475" transform="rotate(-0 76.2 82.69475)">Level 2: system</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle" x="303" y="82.488734" transform="rotate(-0 303 82.488734)">The uncrewed aircraft</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle" x="76.2" y="130.796875" transform="rotate(-0 76.2 130.796875)">Level 3: subsystem</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: Arial, Helvetica, sans-serif" transform="translate(146.489766 124.908543)">Airframe, propulsion, electrical power, flight control and avionics,</text>
+    <text style="font-size: 11px; font-family: Arial, Helvetica, sans-serif" transform="translate(240.418594 136.278332)">payload bay, landing gear</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle" x="76.2" y="184.223625" transform="rotate(-0 76.2 184.223625)">Level 4: component</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: Arial, Helvetica, sans-serif" transform="translate(152.695312 178.179457)">Wing, tail, fuselage, motor, propeller, battery, speed controller,</text>
+    <text style="font-size: 11px; font-family: Arial, Helvetica, sans-serif" transform="translate(228.108906 189.703418)">servos, flight controller, wheels</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p92aa92d83a">
+   <rect x="7.2" y="7.2" width="465.6" height="196.569188"/>
+  </clipPath>
+ </defs>
+</svg>

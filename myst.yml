@@ -1,0 +1,53 @@
+# Jupyter Book 2 (MyST) configuration for the AAE 451 lecture notes.
+# Build locally:   jupyter-book start        (live preview)
+#                  jupyter-book build --html (static site in _build/html)
+# Build in a copy outside OneDrive: see README.md.
+version: 1
+project:
+  id: aae451-lecture-notes
+  title: AAE 451 Lecture Notes
+  subtitle: Design, Build, Fly
+  description: Lecture notes for AAE 451 Design, Build, Fly at Purdue University. One chapter per lecture, written for a small electric uncrewed aircraft that a student team designs, builds, and flight tests.
+  keywords:
+    - aircraft design
+    - uncrewed aircraft systems
+    - small UAS
+    - electric propulsion
+    - systems engineering
+    - flight test
+  authors:
+    - name: Thiago Guimarães
+      affiliations:
+        - Purdue University, School of Aeronautics and Astronautics
+  github: https://github.com/ThiagoPurdue/AAE451_Lecture_Notes
+  exclude:
+    - README.md
+    - quickcheck/**
+    - scripts/**
+    - notes/_parts/**
+    - notes/_static/**
+  # One entry per chapter (one chapter per lecture). Add a chapter block when its first page
+  # is written, then run `python3 -B scripts/make_chapters.py`: the About page lists the
+  # chapters and pages named here.
+  toc:
+    - file: notes/index.md
+    - title: "Chapter 1: Introduction to aircraft design"
+      children:
+        - file: notes/chapter-1/design-process.md
+        - file: notes/chapter-1/needs-and-conops.md
+        - file: notes/chapter-1/requirements.md
+    - file: notes/glossary.md
+    - file: notes/accessibility.md
+site:
+  template: book-theme
+  options:
+    logo: notes/_static/logo.svg
+    logo_dark: notes/_static/logo.svg
+    # The mark is decorative: the link already reads the book title.
+    logo_alt: ""
+    logo_text: AAE 451 Lecture Notes
+    favicon: notes/_static/favicon.ico
+    hide_authors: true
+    style: notes/_static/site.css
+  parts:
+    primary_sidebar_footer: notes/_parts/sidebar-footer.md
