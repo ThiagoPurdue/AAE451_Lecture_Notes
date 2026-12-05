@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the pages of the book against its standing rules. Needs only the book folder.
+r"""Check the pages of the book against its standing rules. Needs only the book folder.
 
   python3 scripts/check_pages.py
 
@@ -12,6 +12,8 @@ Stops with status 1 when a page under notes/ has
     for ("Assignment A1 asks for ..."); they never hold one or announce its date.
   - an em-dash or en-dash in prose (a page range in the References section is fine).
   - a figure with no alt text, or a figure or table with no caption.
+  - a middle dot inside \text{} in math ("\text{N·m}"): the math renderer cannot set it and
+    shows the equation as an error box. Write \text{N}{\cdot}\text{m}.
 
 Code blocks and math are skipped.
 """
@@ -63,6 +65,9 @@ def check(path):
             errors.append(f"{path.relative_to(BOOK)}:{n}: figure with no :alt: text")
         if not [x for x in body.split("\n") if x.strip() and not x.startswith(":")]:
             errors.append(f"{path.relative_to(BOOK)}:{n}: figure with no caption")
+    for m in re.finditer(r"\\text\{[^}]*·[^}]*\}", raw):
+        errors.append(f"{path.relative_to(BOOK)}:{raw[:m.start()].count(chr(10)) + 1}: middle dot in math text: "
+                      f"\"{m.group(0)}\"; write \\text{{N}}{{\\cdot}}\\text{{m}}")
     for m in re.finditer(r"^:::+\{table\}([^\n]*)$", raw, re.M):
         if not m.group(1).strip():
             errors.append(f"{path.relative_to(BOOK)}:{raw[:m.start()].count(chr(10)) + 1}: table with no caption")

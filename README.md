@@ -8,8 +8,12 @@ of the request for proposal, published data with its source, or an invented exam
 
 Status: Chapter 1, Introduction to aircraft design (three pages, eight figures, one quiz),
 Chapter 2, Constraint analysis (three pages, ten figures, one quiz), Chapter 3, Weight
-estimation (three pages, ten figures, one quiz), and Chapter 4, Concept generation and
-selection (three pages, 22 figures, one quiz), are written. Chapters follow the order of the
+estimation (three pages, ten figures, one quiz), Chapter 4, Concept generation and
+selection (three pages, 22 figures, one quiz), Chapter 5, Wing and tail design, stability
+and control (five pages, 27 figures, one quiz), Chapter 6, Propulsion sizing (three pages,
+22 figures, one quiz), and Chapter 7, Avionics and electronics (three pages, 16 figures, one
+quiz), are written. Chapters 5 to 7 are not yet published.
+Chapters follow the order of the
 course, so Chapter 3 comes from Lecture 04 and Chapter 4 from Lecture 03. The site is published at
 https://thiagopurdue.github.io/AAE451_Lecture_Notes/.
 

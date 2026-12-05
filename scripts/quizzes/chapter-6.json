@@ -1,0 +1,109 @@
+{
+ "chapter": 6,
+ "questions": [
+  {
+   "id": "C6-q1",
+   "page": "propellers",
+   "section": "Four numbers for any propeller",
+   "question": "A propeller with a diameter of 0.25 m turns at 6,000 rpm on an aircraft that flies at 15 m/s. What is its advance ratio?",
+   "options": [
+    "0.6",
+    "0.01",
+    "1.7",
+    "3.75"
+   ],
+   "explanation": "6,000 rpm is 100 revolutions per second. The advance ratio is 15 divided by the product of 100 and 0.25, which is 0.6. With 6,000 in place of 100 it comes out 0.01."
+  },
+  {
+   "id": "C6-q2",
+   "page": "propellers",
+   "section": "A propeller is a rotating wing",
+   "question": "A fixed-pitch propeller turns at a constant rotation speed while the aircraft speeds up. Why does its thrust fall?",
+   "options": [
+    "The blade sections meet the air at a smaller angle of attack",
+    "The pitch angle of the blade gets smaller as the flight speed rises",
+    "The air density at the blade falls as the flight speed rises",
+    "The motor gives less torque as the flight speed rises"
+   ],
+   "explanation": "The pitch angle is built into the blade and does not change. A higher flight speed raises the angle of the air at each section, so the angle of attack, which is the difference between the two, falls. A section is a wing, and its lift falls with its angle of attack."
+  },
+  {
+   "id": "C6-q3",
+   "page": "motor-and-battery",
+   "section": "From the design point to a current",
+   "question": "A design point gives 400 W at the shaft. The team assumes an efficiency of 0.80 for the motor and speed controller and uses a pack of 14.8 V. What current does the first estimate give?",
+   "options": [
+    "About 34 A",
+    "About 27 A",
+    "About 22 A",
+    "About 42 A"
+   ],
+   "explanation": "The battery power is the shaft power divided by the efficiency, 400 divided by 0.80, which is 500 W. The current is the battery power divided by the pack voltage, 500 divided by 14.8, about 34 A. Dividing the shaft power by the voltage gives 27 A and leaves out the losses. Multiplying the shaft power by 0.80, where it has to be divided, gives 22 A."
+  },
+  {
+   "id": "C6-q4",
+   "page": "motor-and-battery",
+   "section": "Fitting the motor to the bench table",
+   "question": "A team fits the resistance of its motor model to bench data. The voltage and the current of the data were measured at the input of the speed controller. How should the team treat the losses of the speed controller?",
+   "options": [
+    "Add nothing, because the fitted resistance already contains them",
+    "Multiply the battery power by an efficiency of the speed controller as well",
+    "Add the winding resistance of the specification sheet to the fitted resistance",
+    "Replace the fitted resistance with the winding resistance of the specification sheet"
+   ],
+   "explanation": "Everything between the point of measurement and the shaft is in the fitted resistance: the speed controller, the wires, the connectors, and the windings. An extra efficiency for the speed controller would count its losses twice."
+  },
+  {
+   "id": "C6-q5",
+   "page": "motor-and-battery",
+   "section": "The first check: the rotation speed of the propeller",
+   "question": "Under which condition do you compare the rotation speed of the motor with the rotation speed limit of the propeller?",
+   "options": [
+    "With no load, on a fully charged pack",
+    "With no load, at the nominal voltage of the pack",
+    "With the propeller on, at the nominal voltage of the pack",
+    "With the propeller on, at the end of the flight"
+   ],
+   "explanation": "A loaded motor always turns slower than a motor with no load, so the check with no load is on the safe side. A fully charged pack has the highest voltage of the flight, well above the nominal voltage, and a flight starts with it."
+  },
+  {
+   "id": "C6-q6",
+   "page": "matching",
+   "section": "The cost of assuming the rotation speed",
+   "question": "A team takes the rotation speed of its propeller at rest as the speed constant of the motor times the pack voltage. Under load the real rotation speed is lower. How do the team's static thrust and shaft power at rest compare with the real ones?",
+   "options": [
+    "Both are too high, and the shaft power by more than the thrust",
+    "Both are too high, by the same ratio as the rotation speed",
+    "The thrust is too high, and the shaft power is correct",
+    "Both are too low, and the thrust by more than the shaft power"
+   ],
+   "explanation": "At rest the advance ratio is zero at any rotation speed, so the thrust goes with the square of the rotation speed and the shaft power with the cube. A rotation speed that is 20% too high gives 1.44 times the thrust and 1.73 times the shaft power."
+  },
+  {
+   "id": "C6-q7",
+   "page": "matching",
+   "section": "Assumed and computed efficiencies",
+   "question": "The operating points of a team give a propeller efficiency in cruise that differs from the value assumed in its weight estimate. What should the team do?",
+   "options": [
+    "Put the computed value in the energy of the mission and repeat the weight estimate",
+    "Keep the assumed value, because the two differ by less than 0.05",
+    "Change the propeller until the computed value equals the assumed value",
+    "Use the mean of the assumed value and the computed value from now on"
+   ],
+   "explanation": "The assumed efficiencies were first guesses for a system that did not exist yet. Once the motor and the propeller give their own values, these replace the assumptions, and the battery and the takeoff weight are computed again with them."
+  },
+  {
+   "id": "C6-q8",
+   "page": "matching",
+   "section": "The installation",
+   "question": "The thrust line of an aircraft passes 0.05 m above its center of gravity. The pilot adds throttle and the thrust rises by 10 N. What happens to the pitching moment?",
+   "options": [
+    "It changes by 0.5 N·m, nose down",
+    "It changes by 0.5 N·m, nose up",
+    "It changes by 200 N·m, nose down",
+    "It does not change, because thrust acts along the flight path"
+   ],
+   "explanation": "The moment of the thrust about the center of gravity is the thrust times the offset of the thrust line, 10 times 0.05, which is 0.5 N·m. A thrust line above the center of gravity pushes the nose down. The moment changes with the throttle setting, so it belongs in the trim."
+  }
+ ]
+}

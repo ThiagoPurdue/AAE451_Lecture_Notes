@@ -51,6 +51,23 @@ project:
         - file: notes/chapter-4/generating-concepts.md
         - file: notes/chapter-4/configuration-options.md
         - file: notes/chapter-4/selecting-a-concept.md
+    - title: "Chapter 5: Wing and tail design, stability and control"
+      children:
+        - file: notes/chapter-5/wing-design.md
+        - file: notes/chapter-5/drag-buildup.md
+        - file: notes/chapter-5/static-stability.md
+        - file: notes/chapter-5/trim.md
+        - file: notes/chapter-5/control-surfaces.md
+    - title: "Chapter 6: Propulsion sizing"
+      children:
+        - file: notes/chapter-6/propellers.md
+        - file: notes/chapter-6/motor-and-battery.md
+        - file: notes/chapter-6/matching.md
+    - title: "Chapter 7: Avionics and electronics"
+      children:
+        - file: notes/chapter-7/avionics-and-placement.md
+        - file: notes/chapter-7/servos-and-linkages.md
+        - file: notes/chapter-7/power-and-wiring.md
     - file: notes/glossary.md
     - file: notes/accessibility.md
 site:

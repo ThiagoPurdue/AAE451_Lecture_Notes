@@ -48,7 +48,8 @@ def plain(tex):
     s = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", s)                          # 6,778 -> 6778
     s = re.sub(r"\\(?:,|;|:|!|quad|qquad)", " ", s)
     s = re.sub(r"\\ ", " ", s)
-    s = re.sub(r"\\text\{\s*[A-Za-z][^}]*\}", " ", s)                   # units: \text{km/s}
+    s = re.sub(r"\\text\{\s*[A-Za-z][^}]*\}(?:\{\\cdot\}\\text\{[^}]*\})+", " ", s)   # units: \text{N}{\cdot}\text{m}
+    s = re.sub(r"\\text\{\s*[A-Za-z][^}]*\}(?:\^\{?\d\}?)?", " ", s)    # units: \text{km/s}, \text{m}^2
     s = re.sub(r"\\(?:left|right|big|Big|bigl|bigr)", "", s)
     s = s.replace("\\times", "*").replace("\\cdot", "*").replace("−", "-")
     s = s.replace("^\\circ", "").replace("°", "").replace("\\%", "")
@@ -90,7 +91,8 @@ def number(tex):
     """A printed single number (with its last-digit unit), or None."""
     s = re.sub(r"\\text\{([\d,.]+)\}", r"\1", tex).replace("{,}", "").replace(",", "")
     s = re.sub(r"\\(?:,|;|:|!|quad|qquad)|\\ ", " ", s)
-    s = re.sub(r"\\text\{\s*[A-Za-z][^}]*\}", " ", s)
+    s = re.sub(r"\\text\{\s*[A-Za-z][^}]*\}(?:\{\\cdot\}\\text\{[^}]*\})+", " ", s)   # units: \text{N}{\cdot}\text{m}
+    s = re.sub(r"\\text\{\s*[A-Za-z][^}]*\}(?:\^\{?\d\}?)?", " ", s)
     s = s.replace("^\\circ", "").replace("°", "").replace("−", "-").replace("{", "").replace("}", "")
     s = re.sub(rf"\s+(?:{UNITS})\.?$", "", s.strip()).strip().rstrip(".,")
     if not NUMBER.match(s):

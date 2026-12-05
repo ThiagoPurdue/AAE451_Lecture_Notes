@@ -21,3 +21,23 @@
 - [4.1 Generating concepts](chapter-4/generating-concepts.md)
 - [4.2 Configuration options](chapter-4/configuration-options.md)
 - [4.3 Selecting a concept](chapter-4/selecting-a-concept.md)
+
+**Chapter 5: Wing and tail design, stability and control**
+
+- [5.1 Wing design](chapter-5/wing-design.md)
+- [5.2 The drag build-up and the clean polar](chapter-5/drag-buildup.md)
+- [5.3 The tail and static stability](chapter-5/static-stability.md)
+- [5.4 Trim and trim drag](chapter-5/trim.md)
+- [5.5 The vertical tail, the rudder, and the ailerons](chapter-5/control-surfaces.md)
+
+**Chapter 6: Propulsion sizing**
+
+- [6.1 Propellers](chapter-6/propellers.md)
+- [6.2 The motor, the battery, and the speed controller](chapter-6/motor-and-battery.md)
+- [6.3 Matching the motor and the propeller](chapter-6/matching.md)
+
+**Chapter 7: Avionics and electronics**
+
+- [7.1 The avionics and where they go](chapter-7/avionics-and-placement.md)
+- [7.2 Servos and linkages](chapter-7/servos-and-linkages.md)
+- [7.3 Power and wiring](chapter-7/power-and-wiring.md)

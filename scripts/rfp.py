@@ -34,4 +34,7 @@ RFP = {
     "cube_mass_tol_g": 10,
     # budget
     "budget_usd": 400,
+    # provided equipment: the control, avionic and sensor components each team receives
+    "provided": ("2.4 GHz transmitter", "2.4 GHz receiver", "Pixhawk 6C flight controller and included cables",
+                 "Power module for Pixhawk", "GPS antenna", "Digital airspeed sensor"),
 }

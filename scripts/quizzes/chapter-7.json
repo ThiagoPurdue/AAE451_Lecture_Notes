@@ -1,0 +1,109 @@
+{
+  "chapter": 7,
+  "questions": [
+    {
+      "id": "C7-q1",
+      "page": "avionics-and-placement",
+      "section": "What limits a position",
+      "question": "A team mounts its pitot probe on the nose, directly behind the propeller. What does the airspeed sensor show in flight?",
+      "options": [
+        "A speed that is too high, because the air behind the propeller is faster",
+        "A speed that is too low, because the propeller blades block the air",
+        "The correct speed, because the probe points into the flow",
+        "The correct speed, because the flight controller removes the effect of the propeller"
+      ],
+      "explanation": "Behind the propeller the air moves faster than the aircraft flies, inside a tube about as wide as the propeller disk. This is the propeller wash, and a probe in it reads too high. The probe goes outside the propeller wash, ahead of the wing, and away from the wing tip."
+    },
+    {
+      "id": "C7-q2",
+      "page": "avionics-and-placement",
+      "section": "Pairs of boxes in three dimensions",
+      "question": "Two boxes overlap by 20 mm along the fuselage and by 5 mm across it. In height they are 8 mm apart. Do they share space?",
+      "options": [
+        "No. One axis with a gap is enough, and the clearance of the pair is 8 mm",
+        "Yes. They overlap along two of the three axes",
+        "Yes. The overlaps add up to more than the gap",
+        "No. The clearance of the pair is 20 mm, the largest of the three numbers"
+      ],
+      "explanation": "Two boxes share space only when they overlap along all three axes. The clearance of the pair is the largest of the three gaps. Here two gaps are negative and the third is 8 mm, so the boxes are 8 mm clear of each other."
+    },
+    {
+      "id": "C7-q3",
+      "page": "avionics-and-placement",
+      "section": "Attachment and load path",
+      "question": "The load on a mount, with the load factor and the factor of safety included, is 20 N. The mount can carry 30 N. What is its margin of safety?",
+      "options": [
+        "0.5",
+        "1.5",
+        "0.67",
+        "10"
+      ],
+      "explanation": "The margin of safety is the load the mount can carry divided by the load it has to carry, minus 1. Here 30 / 20 gives 1.5, and the margin is 0.5. A margin of zero means the mount carries the load and nothing more."
+    },
+    {
+      "id": "C7-q4",
+      "page": "servos-and-linkages",
+      "section": "The hinge moment",
+      "question": "An aircraft flies at 1.5 times the speed with the same elevator angle and the same angle of attack. What happens to the hinge moment?",
+      "options": [
+        "It grows by a factor of 2.25",
+        "It grows by a factor of 1.5",
+        "It grows by a factor of 3",
+        "It stays the same, because the elevator angle is the same"
+      ],
+      "explanation": "The hinge moment is a coefficient times the dynamic pressure, the span of the surface, and the square of its chord. The dynamic pressure contains the speed squared, and 1.5 squared is 2.25. This is why the servo is checked at the maximum level speed."
+    },
+    {
+      "id": "C7-q5",
+      "page": "servos-and-linkages",
+      "section": "The linkage",
+      "question": "A team fits a longer control horn on its elevator and keeps the same servo arm. What changes?",
+      "options": [
+        "The servo needs less torque and turns through a larger angle for the same elevator angle",
+        "The servo needs more torque and turns through a smaller angle for the same elevator angle",
+        "The servo needs less torque, and its travel is not affected",
+        "The hinge moment of the elevator becomes smaller"
+      ],
+      "explanation": "The linkage ratio is the radius of the control horn divided by the radius of the servo arm. At neutral, the servo torque is the hinge moment divided by this ratio, so a longer horn lowers it. The servo then turns through a larger angle than the surface, and its travel limits the ratio. The hinge moment itself comes from the air and does not change."
+    },
+    {
+      "id": "C7-q6",
+      "page": "servos-and-linkages",
+      "section": "The torque a servo has",
+      "question": "A servo datasheet gives the stall torque at 4.8 V and at 6.0 V. The servo rail of the aircraft is at 5.0 V. Which torque goes into the servo check?",
+      "options": [
+        "The torque on a straight line between the two values, at 5.0 V",
+        "The torque at 6.0 V, because it is the rated value of the servo",
+        "The average of the two datasheet values",
+        "The torque at 6.0 V divided by the linkage ratio"
+      ],
+      "explanation": "The torque of a servo rises with its supply voltage. The check uses the torque at the voltage of the servo rail, read on a straight line between the two datasheet values. At 5.0 V this is close to the lower value. A servo that passes with the 6.0 V value can fail at the voltage of the rail."
+    },
+    {
+      "id": "C7-q7",
+      "page": "power-and-wiring",
+      "section": "The worst case of each supply",
+      "question": "Four servos stall at 0.8 A each. In cruise each one takes about 0.2 A. The battery eliminator circuit (BEC) that supplies them is rated for 3 A. Is the BEC large enough?",
+      "options": [
+        "No. The worst case is every servo stalled, 3.2 A, which is more than the rating",
+        "Yes. The servos take 0.8 A together in cruise, far below the rating",
+        "Yes. Only one servo can stall at a time, and 0.8 A is below the rating",
+        "No. The rating has to be at least twice the sum of the cruise currents"
+      ],
+      "explanation": "A supply is sized for the largest current its items can draw. For the servo rail this is every servo at its stall torque at the same moment: 4 times 0.8 A is 3.2 A, above the 3 A of the BEC. The cruise current is used for the energy of the flight."
+    },
+    {
+      "id": "C7-q8",
+      "page": "power-and-wiring",
+      "section": "The wiring in the weight build-up",
+      "question": "A weight build-up carries the wiring as one allowance at the position of the flight controller. A wiring schedule gives nearly the same mass. What does the schedule add?",
+      "options": [
+        "The position of the mass, because each run has its own route",
+        "Nothing, because only the total mass enters the weight build-up",
+        "A lower mass, because the schedule leaves out the connectors",
+        "The current of each run, which the weight build-up needs"
+      ],
+      "explanation": "The wiring has a mass and a center of gravity. A single allowance can have the right mass at the wrong position. The schedule gives each run a length, a mass, and a route, so the wiring enters the weight build-up at its own position. In the example the heavy battery leads are in the nose."
+    }
+  ]
+}
