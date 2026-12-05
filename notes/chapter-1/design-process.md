@@ -3,78 +3,78 @@ title: "1.1 The aircraft design process"
 short_title: 1.1 Design process
 ---
 
-An aircraft starts as a request from someone who needs it and ends as a machine that flies. This page describes the steps between the two for a small electric uncrewed aircraft, the kind your team designs, builds, and flight tests in this course. It also defines the uncrewed aircraft system, because the aircraft is only one part of what your team delivers.
+An aircraft begins as a customer need and ends as a flying vehicle. This page outlines the stages between the two for a small electric uncrewed aircraft like the one your team designs, builds, and flight tests in this course. It also introduces the broader uncrewed aircraft system, because the airframe is only one part of what your team delivers.
 
-:::{note} What to take from this page
-- The work goes through five phases: conceptual design, preliminary design, detail design, build, and flight test. Each phase decides more of the aircraft, and changes cost more in each later one.
-- An uncrewed aircraft system is the aircraft together with its ground control station, its radio links, its launch and recovery equipment, and its support equipment.
-- Conceptual design is a loop. We sketch, size, analyze, compare with the requirements, and repeat until the design meets them.
-- A system is made of subsystems and components. Requirements are passed down from the system to its parts, and tests start at the parts and work up.
+:::{note} Key takeaways
+- Development moves through five phases: conceptual design, preliminary design, detail design, build, and flight test. Each phase locks in more of the design, and late changes are progressively more expensive.
+- An uncrewed aircraft system includes the aircraft plus its ground control station, radio links, launch and recovery equipment, and support equipment.
+- Conceptual design is iterative: sketch concepts, size the aircraft, analyze performance, check requirements, and repeat until estimates converge and all requirements are met.
+- A system is organized into subsystems and components. Requirements flow down from the system to its parts, while testing builds upward from components to flight test.
 :::
 
 ## From a request to an aircraft that flies
 
-A customer states what they need in a request for proposal ({term}`RFP <Request for proposal>`). The design team answers with an aircraft. Between the two, the work goes through the five phases of {numref}`fig-design-phases`.
+A customer defines its goals and constraints in a request for proposal ({term}`RFP <Request for proposal>`), and the design team responds with an aircraft. Between the RFP and flight, development progresses through the five phases in {numref}`fig-design-phases`.
 
 :::{figure} figures/p11-design-phases.svg
 :label: fig-design-phases
 :alt: Five boxes in a row joined by arrows, from left to right. Conceptual design: choose the layout; find the weight, the wing area, and the power. Preliminary design: analyze the chosen layout in each discipline. Detail design: design every part that will be built. Build: make the parts; assemble, weigh, and balance. Flight test: measure; compare with the predictions.
 :width: 100%
 
-Schematic. Each phase decides more of the aircraft than the one before it. The choices with the largest effect are made at the left. The three design phases follow Raymer (2018).
+Schematic of the five aircraft development phases. Each phase fixes more of the design than the previous one, with the highest-impact decisions made earliest (design phases follow Raymer, 2018).
 :::
 
-- **{term}`Conceptual design`.** We start with the requirements and a blank sheet. We choose the layout of the aircraft: where the wing goes, what tail it has, and where the motor and the battery sit. We also find the first values of its weight, its wing area, and its power. Several concepts are compared, and most are dropped.
-- **{term}`Preliminary design`.** The layout no longer changes. Each discipline (aerodynamics, stability and control, propulsion, structures, and performance) analyzes the same aircraft in more depth. Better numbers replace the estimates of conceptual design, and the design is corrected where the two disagree.
-- **{term}`Detail design`.** Every part that will be built is designed, down to each rib, spar, joint, and wire. The result is a set of drawings or CAD models that someone can build from.
-- **Build.** The team makes the parts, assembles the aircraft, weighs it, and finds its center of gravity. The measured weight and balance are the first test of the design, because we can compare them with the predicted values.
-- **Flight test.** The aircraft flies, and the team measures the takeoff distance, the speeds, the climb, and the flight time. Each measurement is compared with the prediction and with the requirement.
+- **{term}`Conceptual design`.** Starting from the requirements and a blank sheet, the team selects the overall layout (wing placement, tail configuration, and motor and battery locations) and establishes initial estimates of weight, wing area, and power. Multiple candidate concepts are evaluated and narrowed down.
+- **{term}`Preliminary design`.** The overall layout is frozen, and each discipline (aerodynamics, stability and control, propulsion, structures, and performance) analyzes the same configuration in greater depth. Refined calculations replace early conceptual estimates, and the design is adjusted wherever discrepancies appear.
+- **{term}`Detail design`.** Every physical part is fully defined, down to individual ribs, spars, joints, and wiring harnesses, producing drawings or CAD models ready for fabrication.
+- **Build.** The team fabricates components, assembles the aircraft, and measures its actual weight and center of gravity. This weigh-in provides the first physical check against design predictions.
+- **Flight test.** The aircraft flies, and the team measures takeoff distance, airspeeds, climb performance, and flight duration, comparing each result against predictions and requirements.
 
-For a transport aircraft these phases take many years, and a separate group of engineers works on each one. For an aircraft of a few kilograms, one team goes through all five in this course.
+For a commercial transport aircraft, these phases span many years across dedicated engineering teams. For a small aircraft weighing a few kilograms, a single team completes all five phases in this course.
 
-Notice two things about the order. First, the choices with the largest effect on the aircraft come earliest, when we know the least about it. The layout and the wing area are chosen in conceptual design, before any part is drawn. Second, changes cost more in each later phase. Moving the wing on a sketch takes a minute. Moving it after the fuselage is built means building a new fuselage. This is why we spend time on the requirements and on conceptual design before we cut any material.
+Two practical lessons follow from this sequence. First, the highest-impact decisions happen earliest, when design knowledge is lowest; layout and wing area are chosen in conceptual design before a single part is drawn. Second, changes become more expensive in each subsequent phase. Shifting the wing on a sketch takes a minute, whereas moving it after fabrication requires rebuilding the fuselage. Careful work on requirements and conceptual design prevents costly rework later.
 
 ## The uncrewed aircraft system
 
-We need a name for what your team delivers, because it is more than an airframe. An aircraft with no pilot on board cannot do its mission alone. Someone on the ground commands it through a radio link, and it needs equipment on the ground before and after each flight.
+What your team delivers is more than an airframe. Without an onboard pilot, the aircraft relies on an operator at a ground station, radio links for command and telemetry, and ground support equipment before and after every flight.
 
 :::{prf:definition} Uncrewed aircraft system
 :label: def-uas
 
-An {term}`uncrewed aircraft system` (UAS) is an uncrewed aircraft and everything it needs to fly its mission. That is the ground control station, the radio links, the launch and recovery equipment, and the support equipment.
+An {term}`uncrewed aircraft system` (UAS) consists of an uncrewed aircraft together with everything required to fly its mission: ground control station, radio links, launch and recovery equipment, and support equipment.
 :::
 
-The regulations of the United States use the word "unmanned" for the same thing. These notes use "uncrewed," and keep "unmanned" where a regulation is quoted.
+U.S. aviation regulations use the term "unmanned" for the same concept. These notes use "uncrewed," retaining "unmanned" only when quoting regulations directly.
 
 :::{figure} figures/p11-uas-elements.svg
 :label: fig-uas-elements
 :alt: A dashed boundary labeled uncrewed aircraft system (UAS) holds five boxes. At the top, the uncrewed aircraft (airframe, propulsion and battery, flight controller, sensors) with the payload box attached to its right side. Below it, the ground control station (pilot, transmitter, computer). An arrow labeled commands goes up from the ground control station to the aircraft, and an arrow labeled telemetry comes down. At the bottom left, launch and recovery equipment (launcher or net, if needed). At the bottom right, support equipment (charger, spare batteries, tools, transport case). A line under the boundary reads: outside the system, the flying site, the airspace and its rules, the weather, other aircraft.
 :width: 90%
 
-Schematic. The aircraft is one of the elements inside the boundary, and each of the others sets limits on it. What lies outside the boundary cannot be changed by the team.
+Schematic of the elements inside a small UAS boundary. Every element constrains the aircraft design, while external factors outside the boundary are fixed.
 :::
 
 {numref}`fig-uas-elements` shows the elements of a small UAS:
 
-- **The uncrewed aircraft**: the airframe, the motor, the propeller, the battery, the flight controller, and the sensors. It carries the payload.
-- **The {term}`ground control station`**: the pilot, the transmitter, and often a computer that shows where the aircraft is and how it is doing.
-- **The radio links**: commands go up to the aircraft, and telemetry (position, speed, battery voltage) comes down.
-- **Launch and recovery equipment**: a launcher, a net, or a parachute, for an aircraft with no landing gear. The aircraft of this course takes off and lands on its own landing gear, so it needs none.
-- **Support equipment**: the charger, the spare batteries, the tools, and the case the aircraft travels in.
+- **Uncrewed aircraft**: airframe, motor, propeller, battery, flight controller, sensors, and payload.
+- **{term}`Ground control station`**: pilot, radio transmitter, and often a ground computer displaying aircraft position and telemetry.
+- **Radio links**: uplink for control commands and downlink for telemetry (position, airspeed, battery voltage).
+- **Launch and recovery equipment**: a catapult, net, or parachute for aircraft without landing gear. Because the course aircraft takes off and lands on its own gear, no external launch or recovery equipment is required.
+- **Support equipment**: charger, spare batteries, field tools, and transport case.
 
-Each element sets limits on the aircraft. The transport case sets the length of the largest part. The radio link and the pilot's line of sight set how far the aircraft can go. If you design the airframe alone, you find these limits after the aircraft is built.
+Every system element constrains the airframe. The transport case limits maximum component length, and the radio link and visual line of sight limit operating range. Teams that design the airframe in isolation often discover these constraints too late.
 
-Outside the boundary are the things the system has to accept: the flying site, the airspace and its rules, the weather, and other aircraft. The team cannot change them, and the requirements have to account for them. The field, for example, sets the takeoff and landing distances.
+External factors outside the system boundary, including the flying site, airspace rules, weather, and nearby traffic, cannot be altered by the team and must be captured in the requirements. For example, runway length and surface conditions directly constrain takeoff and landing distances.
 
-Austin (2010) and Gundlach (2012) cover the design of the whole system in depth.
+Austin (2010) and Gundlach (2012) cover full UAS design in detail.
 
 ## What small means
 
-The word "small" has a legal meaning, and it tells us which rules apply. In the United States, the Federal Aviation Administration (FAA) calls an unmanned aircraft small when it weighs less than 55 lb on takeoff, about 25 kg (14 CFR 107.3). The weight includes everything on board or attached to it. The definition is in Part 107, the part of the regulations on small unmanned aircraft systems.
+In aviation regulation, "small" has a specific legal definition that determines which rules govern flight operations. In the United States, the Federal Aviation Administration (FAA) defines a small unmanned aircraft as one weighing less than 55 lb (about 25 kg) at takeoff, including all onboard and attached equipment (14 CFR 107.3, Part 107).
 
-The U.S. Department of Defense sorts uncrewed aircraft into five groups. {numref}`tbl-uas-groups` gives the weight limits of the groups.
+The U.S. Department of Defense classifies uncrewed aircraft into five groups based on gross takeoff weight ({numref}`tbl-uas-groups`).
 
-:::{table} Weight limits of the uncrewed aircraft groups of the U.S. Department of Defense. Values from U.S. Department of Defense (2011), Figure 1. The groups also have limits on operating altitude and speed, which are not shown.
+:::{table} Weight limits of U.S. Department of Defense uncrewed aircraft groups (U.S. Department of Defense, 2011, Figure 1). Operating altitude and airspeed limits also apply but are not shown.
 :label: tbl-uas-groups
 
 | Group | Maximum gross takeoff weight |
@@ -86,61 +86,61 @@ The U.S. Department of Defense sorts uncrewed aircraft into five groups. {numref
 
 :::
 
-The RFP of this course limits the {term}`maximum takeoff weight` to 58.84 N, a mass of 6 kg (13.2 lb). An aircraft at that limit is a "small unmanned aircraft" for the FAA, and it falls in Group 1 by weight.
+The course RFP limits {term}`maximum takeoff weight` to 58.84 N, or 6 kg (13.2 lb), placing the aircraft in the FAA small unmanned aircraft category and DoD Group 1 by weight.
 
 ## What changes when the aircraft is small and electric
 
-Most aircraft design textbooks are written for aircraft that carry people and burn fuel. The method still applies to a small electric aircraft, but several things change, and they change the numbers.
+Most aircraft design textbooks focus on crewed, fuel-burning aircraft. The overall design process still applies to small electric aircraft, but several physical differences alter the equations and sizing trades:
 
-- **The weight does not change in flight.** A battery weighs the same full and empty. An aircraft that burns fuel gets lighter as it flies, and the classic sizing and range equations are built on that. For an electric aircraft we use the forms written for a constant weight.
-- **The energy on board is small.** A battery stores far less energy per kilogram than fuel. The flight lasts minutes, and the battery is a large share of the weight.
-- **The wing works at a low Reynolds number.** The wing is small and slow, so its Reynolds number is far below that of a crewed aircraft. Airfoil data measured for crewed aircraft do not apply. We use data taken at the Reynolds number of our wing.
-- **There is no crew on board.** The aircraft has no cockpit and no seats. In their place it carries a flight controller, a receiver, sensors, and wiring. They need space and power, and their position moves the center of gravity.
-- **The structure is light and built by hand.** The parts are foam, balsa, plywood, carbon tubes, and printed plastic. The loads are small, so the thickness of many parts is set by what you can cut, handle, and glue.
-- **A prototype is cheap and quick to build.** The team can build, fly, measure, and correct within the course. This is why the course ends with a flight test. You compare your predictions with measurements of your own aircraft.
+- **Constant weight in flight.** A battery weighs the same whether charged or depleted. Unlike fuel-burning aircraft that grow lighter as fuel is consumed, electric aircraft require constant-weight sizing and range formulations.
+- **Limited onboard energy.** Batteries have much lower specific energy than liquid fuel, so flights last minutes and the battery makes up a significant fraction of total weight.
+- **Low Reynolds number aerodynamics.** Small chord lengths and low flight speeds place the wing well below crewed-aircraft Reynolds numbers. Airfoil data measured for full-scale aircraft do not apply; use data collected at the Reynolds number of your wing.
+- **No onboard crew.** Instead of a cockpit and seats, the fuselage houses a flight controller, receiver, sensors, and wiring, all of which require volume, power, and careful placement to control the center of gravity.
+- **Lightweight hand-built construction.** Airframes are fabricated from foam, balsa, plywood, carbon tubes, and 3D-printed plastic. Because flight loads are small, minimum part thicknesses are often governed by handling, cutting, and bonding rather than structural stress.
+- **Rapid prototyping.** Low material cost and short build times allow your team to build, fly, measure, and refine an aircraft within the course, comparing analytical predictions directly against flight-test data.
 
 ## The conceptual design loop
 
-Most of the lectures of this course apply to conceptual design, and conceptual design is a loop. {numref}`fig-design-loop` shows it.
+Most lectures in this course cover conceptual design, which is inherently iterative ({numref}`fig-design-loop`).
 
 :::{figure} figures/p11-design-loop.svg
 :label: fig-design-loop
 :alt: Flow chart from top to bottom. A start box, requirements and concept of operations, leads to step 1, sketch concepts and select one, then step 2, size it (weight, wing area, power), then step 3, analyze it (aerodynamics, propulsion, weights, stability, performance), then a decision diamond that asks whether it meets the requirements. The answer yes leads down to the end box, starting point of preliminary design. The answer no, change the design, leads back around the right side to step 2.
 :width: 75%
 
-Schematic. The sizing of step 2 uses estimates that the analysis of step 3 replaces. The loop is repeated until the two agree and the requirements are met.
+Schematic of the conceptual design loop. Step 2 relies on initial estimates that Step 3 replaces with calculated values, iterating until predictions converge and requirements are satisfied.
 :::
 
-The loop starts from the requirements and the concept of operations, which are the subject of the next two pages. Then:
+Starting from the requirements and concept of operations (covered on the next two pages), the loop proceeds through three steps:
 
-1. **Sketch concepts and select one.** The team draws several layouts that could do the mission and compares them against the requirements.
-2. **Size it.** We find the weight, the wing area, and the power the aircraft needs to meet the requirements.
-3. **Analyze it.** We compute the aerodynamics, the propulsion, the weights, the stability, and the performance of the sized aircraft.
+1. **Sketch concepts and select one.** Develop several candidate layouts capable of flying the mission and compare them against the requirements.
+2. **Size the aircraft.** Determine the weight, wing area, and power required to meet performance constraints.
+3. **Analyze the design.** Compute aerodynamics, propulsion, component weights, stability, and mission performance for the sized aircraft.
 
-The result of step 3 is compared with the requirements. If the aircraft does not meet them, we change the design and return to step 2. If it does, the design becomes the starting point of preliminary design. When no sizing meets the requirements, the team goes back to step 1 for another concept, or to the customer to discuss the requirement.
+Results from Step 3 are checked against every requirement. If any requirement is missed, the team modifies the design and returns to Step 2; once all requirements are met, the design moves into preliminary design. If no sizing satisfies the requirements, the team returns to Step 1 to explore a different concept or consults the customer about the limiting requirement.
 
-The first pass through step 2 uses estimates. They are an empty weight fraction from similar aircraft, a drag coefficient from a simple model, and an efficiency for the motor and the propeller. Step 3 replaces each estimate with a computed value. When a computed value differs from its estimate, the sizing is repeated with the new value. The loop ends when the numbers stop changing and the aircraft meets the requirements.
+The first pass through Step 2 depends on estimates: an empty weight fraction from historical data, a preliminary drag coefficient, and assumed motor and propeller efficiencies. Step 3 replaces each estimate with a calculated value. Whenever computed values diverge from earlier assumptions, sizing must be repeated until the numbers converge and all requirements are satisfied.
 
-If you size the aircraft once and never go back, the weight in your sizing and the weight in your mass table will not agree. Neither one will describe the aircraft you build.
+Sizing an aircraft only once leaves the sizing weight inconsistent with the component weight buildup, so neither model accurately reflects the aircraft you will build.
 
 ## Before the design starts
 
-A company does three studies before it starts a design. They apply to a small UAS as much as to a transport aircraft.
+In industry, three studies precede conceptual design, and the same logic applies to a small UAS:
 
-- **The market.** Who would use the aircraft, how many they would buy, and what they use today. A small UAS that takes pictures competes with other small UAS, with crewed aircraft, with satellites, and with a person walking the field.
-- **The business case.** What the development and each aircraft cost, compared with what the customer will pay.
-- **Feasibility.** Whether the requirements can be met with the technology, the budget, and the time available. For an electric aircraft, the first check is often whether an aircraft of the allowed weight can carry the payload for the time the mission takes.
+- **Market analysis.** Identify target users, expected demand, and competing solutions. A small imaging UAS competes not only with other drones, but also with crewed aircraft, satellites, and ground inspections.
+- **Business case.** Compare development and recurring production costs against what customers are willing to pay.
+- **Feasibility.** Verify that requirements are achievable within available technology, budget, and schedule. For an electric aircraft, the first feasibility check is whether a vehicle within the weight limit can carry the payload for the required mission duration.
 
-In this course the RFP does part of this work for you. It names the customer and the mission, and it sets the limits on weight, size, power, and cost. Feasibility stays with the team. Early in conceptual design you find out whether one aircraft can meet all of the limits at once.
+In this course, the RFP handles much of the market and business framing by defining the customer, mission, and weight, size, power, and cost limits. Feasibility remains the team's responsibility: early in conceptual design, you must verify that a single aircraft can satisfy all constraints simultaneously.
 
 ## A system and its levels
 
-The UAS of {numref}`fig-uas-elements` is a system, and so is the aircraft inside it. We need the idea of levels to say where a requirement applies and who on the team is responsible.
+Both the complete UAS ({numref}`fig-uas-elements`) and the aircraft inside it are engineering systems. Organizing them into levels clarifies where each requirement applies and who on the team owns each interface.
 
 :::{prf:definition} System
 :label: def-system
 
-A {term}`system` is a set of parts that work together to do something that none of them does alone.
+A {term}`system` is a collection of interacting parts that together perform a function none of the parts can accomplish alone.
 :::
 
 :::{figure} figures/p11-system-levels.svg
@@ -148,40 +148,40 @@ A {term}`system` is a set of parts that work together to do something that none 
 :alt: Four rows joined by arrows pointing down, each with a level name and its examples. Level 1, system of systems: the uncrewed aircraft system at its flying site, with the aircraft, the ground control station, the radio links, and the support equipment. Level 2, system: the uncrewed aircraft. Level 3, subsystem: airframe, propulsion, electrical power, flight control and avionics, payload bay, landing gear. Level 4, component: wing, tail, fuselage, motor, propeller, battery, speed controller, servos, flight controller, wheels.
 :width: 85%
 
-Schematic. Each level is made of the parts of the level below it, so a requirement written at one level becomes several requirements one level down.
+Schematic of system hierarchy levels. Each level consists of parts from the level below, so a top-level requirement decomposes into multiple lower-level requirements.
 :::
 
-{numref}`fig-system-levels` shows four levels for a small UAS. Level 1 is the whole UAS at its flying site, where it operates next to other systems that you do not control. The aircraft is the system of level 2. Your team designs levels 2 to 4 and brings the ground elements of level 1.
+{numref}`fig-system-levels` divides a small UAS into four levels. Level 1 is the full UAS operating at its flying site alongside external systems outside the team's control. The aircraft sits at Level 2 (the system level). Your team designs Levels 2 through 4 and supplies the ground elements at Level 1.
 
-Requirements go down the levels. A requirement on the system, such as a takeoff distance, becomes requirements on the subsystems: thrust from the propulsion, lift from the airframe, low rolling resistance from the landing gear. Tests go up. Components are tested first, then subsystems, then the whole system in flight.
+Requirements flow downward through these levels. A system-level takeoff distance requirement decomposes into subsystem requirements: thrust from propulsion, lift from the airframe, and low rolling resistance from landing gear. Testing flows upward, beginning with component bench tests, moving to subsystem integration, and ending with full-system flight testing.
 
-The levels also show where the interfaces are. Where two subsystems meet, something has to match: the motor mount and the firewall, the battery connector and the speed controller, the servo and the control horn. Give each interface to one person on the team, so that both sides are designed to the same dimensions.
+The hierarchy also highlights subsystem interfaces. Wherever two subsystems meet, their mechanical or electrical interfaces must match: motor mount to firewall, battery connector to speed controller, and servo arm to control horn. Assigning a single owner to each interface ensures both sides are designed to matching dimensions.
 
-Sadraey (2013) builds an aircraft design method on this view of the aircraft as a system.
+Sadraey (2013) presents an aircraft design methodology built around this systems perspective.
 
 :::{admonition} Your RFP
 :class: rfp
 
-Read the RFP from start to end before you sketch anything. Then answer these questions as a team.
+Read the entire RFP carefully before sketching any concepts, then answer these questions as a team:
 
-- Who is the customer, and what do they want to do with the aircraft?
-- Which elements of {numref}`fig-uas-elements` does the RFP provide, and which does your team have to design or bring?
-- The RFP limits the maximum takeoff weight to 58.84 N, a mass of 6 kg. Which other limits does it set? Which of them can you check with a tape measure or a scale before the first flight?
-- What does the RFP say about how the aircraft is stored, carried, and made ready to fly?
+- Who is the customer, and what mission must the aircraft perform?
+- Which elements of {numref}`fig-uas-elements` are supplied under the RFP, and which must your team design or provide?
+- The RFP caps maximum takeoff weight at 58.84 N (6 kg). What other limits does it impose, and which can be verified with a tape measure or scale before first flight?
+- What requirements govern how the aircraft is stored, transported, and assembled for flight?
 :::
 
 :::{important} Summary
-- Five phases take the aircraft from the requirements to the flight test. The choices with the largest effect are made in conceptual design, and a change costs more in each later phase.
-- Your team delivers an uncrewed aircraft system. The ground control station, the radio links, and the support equipment each set limits on the aircraft, and so does the flying site.
-- Conceptual design repeats the sizing and the analysis until the estimates agree with the computed values and the aircraft meets the requirements.
+- Five development phases take an aircraft from requirements to flight test. Early conceptual decisions carry the largest impact, and changes grow more costly in every later phase.
+- Your team delivers a complete UAS: ground control station, radio links, support equipment, and flying-site conditions all constrain the airframe.
+- Conceptual design iterates between sizing and analysis until assumed values match computed results and every requirement is met.
 :::
 
 :::{exercise} For discussion
 :label: ex-design-process
 
-1. Pick a small uncrewed aircraft that is sold today. List the elements of its system. Which of them are not on the aircraft?
-2. A team finds during the build that the battery does not fit in the fuselage. In which phase could this have been found, and what work would have found it?
-3. Name one choice made in conceptual design that is expensive to change after the build, and one that is cheap to change.
+1. Choose a commercially available small uncrewed aircraft and list all elements of its UAS. Which elements are not onboard the aircraft?
+2. During fabrication, a team discovers that the battery does not fit inside the fuselage. In which phase should this issue have been caught, and what check would have prevented it?
+3. Give an example of a conceptual design decision that is expensive to change after fabrication and one that is inexpensive to change.
 :::
 
 ## References
