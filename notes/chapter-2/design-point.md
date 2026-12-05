@@ -197,7 +197,7 @@ Computed for the invented survey aircraft, with the hash marks left out. Corner 
 
 Corner A needs 44% less power than corner B, and 58% more wing. A is further up and B is further right, so the team has to choose. A large wing adds weight and drag, takes more room in transport, and is disturbed more by gusts. A large motor is heavier, and it needs a speed controller and a battery that can deliver its current. For this example we take corner B, the smaller wing, and accept the larger motor.
 
-Chapter 4 estimates the weight, and the comparison can be repeated then with a weight for each option.
+Chapter 3 estimates the weight, and the comparison can be repeated then with a weight for each option.
 
 ## The margin
 

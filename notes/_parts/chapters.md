@@ -9,3 +9,9 @@
 - [2.1 The constraint diagram](chapter-2/constraint-diagram.md)
 - [2.2 The five constraints](chapter-2/five-constraints.md)
 - [2.3 The design point](chapter-2/design-point.md)
+
+**Chapter 4: Concept generation and selection**
+
+- [4.1 Generating concepts](chapter-4/generating-concepts.md)
+- [4.2 Configuration options](chapter-4/configuration-options.md)
+- [4.3 Selecting a concept](chapter-4/selecting-a-concept.md)

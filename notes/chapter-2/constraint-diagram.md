@@ -36,7 +36,7 @@ The {term}`wing loading` $W/S$ is the weight of the aircraft divided by the refe
 The {term}`power loading` $W/P$ is the weight of the aircraft divided by the shaft power of its motor at full throttle, in N/W.
 :::
 
-So we work with the two ratios first, and we leave the weight for Chapter 4. The weight $W$ is the takeoff weight. An electric aircraft burns no fuel, so its weight is the same from takeoff to landing, and one $W$ serves every requirement.
+So we work with the two ratios first, and we leave the weight for Chapter 3. The weight $W$ is the takeoff weight. An electric aircraft burns no fuel, so its weight is the same from takeoff to landing, and one $W$ serves every requirement.
 
 :::{warning} State the units
 Write the units on both axes. These notes use N/m² for $W/S$ and N/W for $W/P$. Older books give the power loading in pounds per horsepower, and one horsepower is 745.7 W.

@@ -189,7 +189,7 @@ A profile leaves out what the aircraft does on the ground, so it does not replac
 :::{admonition} Your RFP
 :class: rfp
 
-The RFP states its mission in words: a takeoff within 25 m, a climb to 30 m, 3 full laps, a stabilized approach, and a landing. The field is soft, with grass up to 10 cm tall. Assignment A1 asks for the stakeholder needs and for the requirements that address them.
+The RFP states its mission in words: a takeoff from the paved runway within 25 m, a climb to 30 m, 3 full laps, a stabilized approach, and a landing. The landing is on a soft field: packed dirt, possibly wet, with grass up to 10 cm tall. Assignment A1 asks for the stakeholder needs and for the requirements that address them.
 
 - The RFP is written by one customer. Who else has an interest in the aircraft? Go through the definition of a stakeholder: who pays for it, uses it, works on it, approves it, or is affected by it.
 - For each sentence of the RFP, does it state something the customer wants to be able to do, or a limit on the aircraft?

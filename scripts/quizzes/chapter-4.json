@@ -1,0 +1,109 @@
+{
+ "chapter": 4,
+ "questions": [
+  {
+   "id": "C4-q1",
+   "page": "generating-concepts",
+   "section": "Brainstorming",
+   "question": "During a brainstorming session, one member answers an idea with \"that concept will be too heavy.\" What is wrong with this?",
+   "options": [
+    "It is criticism, and members who expect criticism stop offering ideas",
+    "The comment is too short to help the team improve the idea",
+    "Weight is not a valid reason to reject a concept at this early stage",
+    "Only the moderator is allowed to judge ideas during the session"
+   ],
+   "explanation": "The first rule of brainstorming is no criticism during the session. The rule protects the goal of the session, a large number of ideas. Judging comes later, at the gate and in the comparison, and nobody judges ideas during the session, the moderator included."
+  },
+  {
+   "id": "C4-q2",
+   "page": "generating-concepts",
+   "section": "The morphological chart",
+   "question": "A morphological chart has four rows with 3, 4, 2, and 3 options. How many combinations of one option per row does it allow?",
+   "options": [
+    "72",
+    "12",
+    "4",
+    "81"
+   ],
+   "explanation": "The number of combinations is the product of the number of options in each row: 3 times 4 times 2 times 3 is 72. Adding the options gives 12, which counts the options and not the combinations. Many of the 72 will make no sense, and the team picks the ones that could work."
+  },
+  {
+   "id": "C4-q3",
+   "page": "generating-concepts",
+   "section": "From the chart to concepts",
+   "question": "A team presents three concepts. All three have a high wing and a propeller on the nose of a single fuselage, with a conventional tail. They differ in the shape of the wing tips and in the color scheme. What is the problem?",
+   "options": [
+    "The concepts are not distinct, because nothing in the engineering changes from one to the next",
+    "Three concepts are too many to compare at this stage",
+    "A propeller on the nose cannot be combined with a high wing",
+    "The concepts should have been drawn at different scales to show their differences"
+   ],
+   "explanation": "Concepts are distinct when they differ in a way that changes the engineering: the structure, the position of the masses, the assembly, or the takeoff. These three are one concept drawn three times. Every concept is drawn at the same scale so that the comparison is fair."
+  },
+  {
+   "id": "C4-q4",
+   "page": "configuration-options",
+   "section": "Landing gear",
+   "question": "Which landing gear has the center of gravity behind the main wheels, and what follows from that on the ground?",
+   "options": [
+    "The tail-dragger, and a swerve during the ground roll tends to grow",
+    "The tricycle, and a swerve during the ground roll tends to grow",
+    "The tail-dragger, and the aircraft tends to roll straight",
+    "The tricycle, and the aircraft stands with its nose high"
+   ],
+   "explanation": "A tail-dragger has its two main wheels ahead of the center of gravity. When it starts to swerve, the center of gravity behind the wheels pushes the tail farther out, so the swerve grows. A tricycle gear has the center of gravity ahead of the main wheels and tends to roll straight."
+  },
+  {
+   "id": "C4-q5",
+   "page": "configuration-options",
+   "section": "Propeller position",
+   "question": "A team moves the propeller from the nose to a position behind the wing so that a camera can look forward from the nose. Which cost comes with this change?",
+   "options": [
+    "The propeller works in disturbed air, so it is louder and a little less efficient",
+    "The whole fuselage is now in the propeller wash, which adds drag",
+    "The center of gravity moves forward, so the tail has to be made larger",
+    "The aircraft now needs a second motor to keep the thrust balanced"
+   ],
+   "explanation": "A pusher propeller meets air that the wing and the fuselage have already disturbed. That makes it louder and costs some efficiency. The fuselage ahead of it is in undisturbed air, and the motor behind the wing moves the center of gravity aft."
+  },
+  {
+   "id": "C4-q6",
+   "page": "selecting-a-concept",
+   "section": "The gate comes first",
+   "question": "One concept exceeds the span limit of the requirements. The team expects it to get the best scores on every criterion. What does the team do with it?",
+   "options": [
+    "Remove it before scoring, and record what would have to change for it to pass",
+    "Score it with the others, with the span limit as one more criterion",
+    "Score it with the others, and subtract one point for the span limit",
+    "Make it the datum, because it is expected to be the strongest concept"
+   ],
+   "explanation": "A hard limit is met or not met, and a concept that breaks one leaves the set at the gate. If the limit were one criterion among others, the high scores of the concept on the other criteria could hide the failure. The record of what would have to change can lead to a new concept that passes."
+  },
+  {
+   "id": "C4-q7",
+   "page": "selecting-a-concept",
+   "section": "Pugh's method",
+   "question": "In a Pugh matrix with six criteria, concept X is better than the datum on three criteria and worse on three. Concept Y is the same as the datum on all six. Why does the method keep the three counts separate and give no single total?",
+   "options": [
+    "One total would give X and Y the same value, although they are different aircraft",
+    "A single total can be computed only when the criteria carry weights",
+    "Better and worse marks always cancel, so a total would say nothing about any concept",
+    "A single total would always come out in favor of the datum concept"
+   ],
+   "explanation": "With one point for each better mark and one point taken away for each worse mark, both concepts total zero. The separate counts keep that difference, and the three worse marks of X are the places to attack in the next step."
+  },
+  {
+   "id": "C4-q8",
+   "page": "selecting-a-concept",
+   "section": "The weighted decision matrix",
+   "question": "A matrix has two criteria with importance 6 and 4. A concept scores 5 on the first and 2 on the second, on a scale from 1 to 5. What is its weighted score, with weights that add up to 1?",
+   "options": [
+    "3.8",
+    "38",
+    "3.5",
+    "7"
+   ],
+   "explanation": "The weights are the shares of the total importance: 6/10 and 4/10. The weighted score is 0.6 times 5 plus 0.4 times 2, which is 3.8. The value 38 is the sum of importance times score, before the division by the total importance of 10. The value 3.5 is the plain average of the two scores."
+  }
+ ]
+}
