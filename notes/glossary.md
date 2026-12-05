@@ -8,6 +8,9 @@ Each term below has one meaning throughout the notes. In the text, a term with a
 Aspect ratio
 : The square of the wingspan divided by the wing area. A long, narrow wing has a high aspect ratio.
 
+Battery weight fraction
+: The weight of the battery divided by the takeoff weight. It is computed from the energy of each segment of the mission.
+
 Compliance matrix
 : A table with one row per requirement that shows its threshold, its target, the current value of the design, and whether the requirement is met. The team keeps it from the first estimate to the flight test.
 
@@ -49,6 +52,15 @@ Drag polar
 
 Elevon
 : A control surface on the trailing edge of a wing without a tail. The two elevons move together as an elevator and in opposite directions as ailerons.
+
+Empty weight
+: The weight of everything on the aircraft that is not the battery or the payload: the structure, the landing gear, the motor, the propeller, and the electronics.
+
+Empty weight fraction
+: The empty weight divided by the takeoff weight. For a first estimate it is taken from aircraft that were built.
+
+Energy margin
+: The energy stored in the battery divided by the energy the mission needs. It has to be larger than 1.
 
 Gate
 : The check of every concept against the hard limits of the requirements, made before the concepts are compared. A concept that breaks a limit leaves the set.
@@ -107,6 +119,9 @@ Requirement
 Shaft power
 : The power the motor delivers to the propeller: the torque of the shaft times its rotation speed.
 
+Specific energy
+: The energy a battery stores divided by its mass, usually in watt hours per kilogram.
+
 Speed controller
 : The electronic unit between the battery and the motor. It sets the power the motor draws, from the throttle command. Also called an electronic speed controller, or ESC.
 
@@ -121,6 +136,9 @@ System
 
 Tail-dragger
 : A landing gear with two main wheels ahead of the center of gravity and a small wheel or a skid under the tail.
+
+Takeoff weight
+: The weight of the aircraft ready for flight, with its battery and its payload on board. An electric aircraft keeps this weight through the whole flight.
 
 Target
 : The value of a requirement that the customer would like. It is better than the threshold.
@@ -148,6 +166,12 @@ Validation
 
 Verification
 : Showing that the system meets each of its requirements, by inspection, analysis, demonstration, or test.
+
+Weight budget
+: A table that divides the takeoff weight into its groups, with the weight and the share of each one.
+
+Weight estimating relationship
+: A curve fitted to data of built aircraft that gives the empty weight fraction from the takeoff weight.
 
 Weighted decision matrix
 : A table that gives each concept a score on every criterion and each criterion a weight. The weighted score of a concept is the sum of weight times score.

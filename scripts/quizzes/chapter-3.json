@@ -1,0 +1,109 @@
+{
+  "chapter": 3,
+  "questions": [
+    {
+      "id": "C3-q1",
+      "page": "empty-weight",
+      "section": "Why the weight is solved for",
+      "question": "Why is the takeoff weight found by solving an equation, and not by adding up weights?",
+      "options": [
+        "The empty weight and the battery weight depend on the takeoff weight",
+        "The payload weight is not known until the aircraft is built and weighed",
+        "The weight of an electric aircraft changes during the flight",
+        "The wing loading and the power loading already fix the weight of the aircraft"
+      ],
+      "explanation": "The structure carries the whole aircraft and the battery flies the whole aircraft through the mission, so both grow with the takeoff weight. The payload is set by the mission and is known from the start. An electric aircraft keeps its weight in flight. The two ratios of Chapter 2 do not give a weight."
+    },
+    {
+      "id": "C3-q2",
+      "page": "empty-weight",
+      "section": "Three weight groups",
+      "question": "An aircraft has an empty weight fraction of 0.70, a battery weight fraction of 0.10, and a payload of 8 N. What is its takeoff weight?",
+      "options": [
+        "40 N",
+        "10 N",
+        "14.4 N",
+        "27 N"
+      ],
+      "explanation": "The share left for the payload is 1 − 0.70 − 0.10 = 0.20, and 8 / 0.20 = 40 N. Dividing by 0.80 gives 10 N: it uses the sum of the two fractions where the share left for the payload belongs. Multiplying the payload by 1.8 gives 14.4 N: the fractions are fractions of the takeoff weight, not of the payload. 27 N leaves out the battery."
+    },
+    {
+      "id": "C3-q3",
+      "page": "empty-weight",
+      "section": "The empty weight fraction of built aircraft",
+      "question": "What do the 31 aircraft of earlier classes show about the empty weight fraction?",
+      "options": [
+        "Each class forms its own group, and the weight does not predict the fraction",
+        "The fraction falls steadily as the weight rises, in every class",
+        "The fraction rises steadily as the weight rises, in every class",
+        "All the aircraft lie within 0.05 of the same value, whatever their class"
+      ],
+      "explanation": "A line through all the points explains less than 1% of the variation, and the class means differ by up to 0.28. The fractions go from 0.42 to 0.86."
+    },
+    {
+      "id": "C3-q4",
+      "page": "mission-energy",
+      "section": "What a battery stores",
+      "question": "A team uses the specific energy of its battery in J/kg together with weights in newtons. What happens to its battery weight fraction?",
+      "options": [
+        "It comes out about ten times too small",
+        "It comes out about ten times too large",
+        "Nothing, because the factor cancels in a weight fraction",
+        "It comes out 3,600 times too small"
+      ],
+      "explanation": "A weight in newtons needs the energy per unit weight, which is the energy per kilogram divided by g = 9.81 m/s². Without that step each newton of battery is credited with 9.81 times its energy, so the fraction is 9.81 times too small. The factor does not cancel, because the energy of the mission is computed from forces in newtons. The factor 3,600 converts watt hours to joules."
+    },
+    {
+      "id": "C3-q5",
+      "page": "mission-energy",
+      "section": "The fraction of one segment",
+      "question": "A level segment covers 5,000 m with a lift-to-drag ratio of 10, a propeller efficiency of 0.6, and a motor and speed controller efficiency of 0.8. The battery stores 50,000 J/N. What is the segment fraction?",
+      "options": [
+        "0.021",
+        "0.0048",
+        "0.21",
+        "0.010"
+      ],
+      "explanation": "The segment fraction is the distance over the product of the lift-to-drag ratio, the two efficiencies, and the energy per unit weight: 5,000 / (10 × 0.6 × 0.8 × 50,000) = 0.021. Multiplying by the efficiencies gives 0.0048, leaving out the lift-to-drag ratio gives 0.21, and leaving out the efficiencies gives 0.010."
+    },
+    {
+      "id": "C3-q6",
+      "page": "mission-energy",
+      "section": "The lift-to-drag ratio of each segment",
+      "question": "A team uses the maximum lift-to-drag ratio of its aircraft for every segment of the mission. How does its battery weight fraction compare with the one the mission needs?",
+      "options": [
+        "Too low: a segment flown at another speed has a lower ratio",
+        "Too high: the maximum ratio needs the most thrust",
+        "The same: the ratio cancels over the whole mission",
+        "Too low in the climb and too high in the cruise"
+      ],
+      "explanation": "The maximum ratio belongs to one speed. A segment flown faster or slower needs more thrust for the same weight, so it takes more energy. The maximum ratio needs the least thrust, not the most. Nothing cancels, because every segment fraction has the ratio in its denominator. No segment can have a ratio above the maximum, so no segment comes out too high."
+    },
+    {
+      "id": "C3-q7",
+      "page": "takeoff-weight",
+      "section": "What a newton of payload costs",
+      "question": "An aircraft has an empty weight fraction of 0.70 and a battery weight fraction of 0.10. The payload grows by 1 N and the fractions stay the same. By how much does the takeoff weight grow?",
+      "options": [
+        "5 N",
+        "1 N",
+        "1.8 N",
+        "1.25 N"
+      ],
+      "explanation": "The share left for the payload is 0.20, so each newton of payload needs 1 / 0.20 = 5 N of takeoff weight. The added payload needs more battery and more empty weight, and these need more of both in turn. 1 N counts the payload alone. 1.8 N adds the two fractions of the payload itself and stops there. 1.25 N divides by 0.80, the sum of the fractions."
+    },
+    {
+      "id": "C3-q8",
+      "page": "takeoff-weight",
+      "section": "When an assumption changes",
+      "question": "In the example, raising the empty weight fraction by 0.04 adds more takeoff weight than lowering it by 0.04 removes. Why?",
+      "options": [
+        "The share left for the payload shrinks, and the payload weight is divided by it",
+        "A heavier structure has more drag, so the battery weight fraction rises as well",
+        "The data of built aircraft have more points at high fractions than at low ones",
+        "The payload weight rises together with the empty weight of the aircraft"
+      ],
+      "explanation": "The takeoff weight is the payload weight divided by one minus the two fractions. As the fractions approach 1 the divisor approaches zero and the weight rises faster and faster. The battery weight fraction and the payload weight did not change in that row of the table."
+    }
+  ]
+}

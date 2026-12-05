@@ -41,6 +41,11 @@ project:
         - file: notes/chapter-2/constraint-diagram.md
         - file: notes/chapter-2/five-constraints.md
         - file: notes/chapter-2/design-point.md
+    - title: "Chapter 3: Weight estimation"
+      children:
+        - file: notes/chapter-3/empty-weight.md
+        - file: notes/chapter-3/mission-energy.md
+        - file: notes/chapter-3/takeoff-weight.md
     - title: "Chapter 4: Concept generation and selection"
       children:
         - file: notes/chapter-4/generating-concepts.md
