@@ -3,23 +3,23 @@ title: "7.2 Servos and linkages"
 short_title: 7.2 Servos and linkages
 ---
 
-[Page 7.1](avionics-and-placement.md) established where each servo sits in the airframe. Next, we verify that each servo provides sufficient torque. Aerodynamic pressure opposes any deflected control surface, generating a restoring hinge moment that the servo must overcome at maximum level airspeed. Below, we compute that aerodynamic moment, transfer it through the control linkage, and compare the required torque against the servo's available torque at actual supply voltage.
+[Page 7.1](avionics-and-placement.md) gave every servo a place in the airframe. This page checks whether each servo is strong enough. The air pushes a deflected control surface back toward neutral, and the servo has to hold the surface against that push at the maximum level speed. We compute the push, pass it through the linkage, and compare it with the torque the servo has at the voltage it is fed.
 
-:::{note} Key takeaways
-- Deflecting a control surface produces an aerodynamic hinge moment that scales with airspeed squared and control-surface chord squared.
-- Thin airfoil theory predicts the hinge-moment coefficient from airfoil camber, surface deflection, and local angle of attack.
-- Mechanical linkage ratio reduces required servo torque at the expense of greater servo rotation angle, making servo travel the binding limit on ratio.
-- Servo torque varies directly with supply voltage; always evaluate torque margin at the servo-rail voltage and maximum level airspeed.
+:::{note} What to take from this page
+- The air load on a deflected surface makes a hinge moment. It grows with the square of the speed and with the square of the chord of the surface.
+- Thin airfoil theory gives the hinge moment coefficient from the camber of the airfoil, the angle of the surface, and the angle of attack.
+- The linkage divides the hinge moment by its ratio. A larger ratio uses more servo travel, and the travel sets its limit.
+- The torque of a servo depends on its supply voltage. The check compares the torque required with the torque available at the voltage of the servo rail, at the maximum level speed.
 :::
 
 ## The hinge moment
 
-When a control surface deflects into the airstream, the pressure distribution shifts so that the resultant aerodynamic force acts aft of the hinge line, tending to push the surface back toward neutral ({numref}`fig-sv-hinge`).
+We start with the load that the servo works against. When a control surface is deflected, the pressure on it changes, and the new load acts behind the hinge line. It turns the surface back toward neutral ({numref}`fig-sv-hinge`).
 
 :::{prf:definition} Hinge moment
 :label: def-hinge-moment
 
-The {term}`hinge moment` $H$ is the aerodynamic moment acting on a control surface about its hinge axis. By convention, $H$ is positive when it tends to deflect the trailing edge in the positive deflection direction.
+The {term}`hinge moment` $H$ is the moment of the air load on a control surface about its hinge line. It is positive when it turns the trailing edge the same way as a positive angle of the surface.
 :::
 
 :::{figure} figures/p72-hinge-geometry.svg
@@ -27,40 +27,40 @@ The {term}`hinge moment` $H$ is the aerodynamic moment acting on a control surfa
 :alt: A symmetric airfoil section with its nose to the left and an open arrow for the air arriving from the left at the speed V. The rear part of the section is a hatched control surface, turned trailing edge down by the angle delta about the hinge line at its front, and a dashed outline shows its neutral position. A thin curved arrow at the trailing edge shows the positive sense of delta and of H, trailing edge down. A force arrow on the surface, labeled air load on the surface, points up and aft, and a heavy curved arrow below the hinge shows its moment about the hinge line turning the surface back up toward neutral, so here H is negative. Two dimensions give the chord of the surface, c f, from the hinge line to the trailing edge, and the chord of the section, c.
 :width: 100%
 
-Schematic hinge-moment geometry. Aerodynamic loading on a downward-deflected control surface acts aft of the hinge line, producing a restoring (negative) hinge moment that the servo must hold.
+Schematic. The air load on the deflected surface acts behind the hinge line, so its moment about the hinge turns the surface back toward neutral. With the trailing edge down, a positive angle, the hinge moment is negative. The servo holds the surface against this moment.
 :::
 
-In analogy with lift and drag, we express hinge moment via a dimensionless coefficient referenced to control-surface area $S_f = b_f c_f$ (span times mean chord aft of the hinge line) and reference length $c_f$:
+We write the hinge moment with a coefficient, in the same way as lift and drag. The reference area is the area of the surface, its span $b_f$ times its mean chord $c_f$ aft of the hinge line. The reference length is the same chord $c_f$:
 
 :::{math}
 :label: eq-sv-hinge
 H = C_h\, q\, S_f\, c_f = C_h\, q\, b_f\, c_f^{\,2}
 :::
 
-where $q = \tfrac{1}{2}\rho V^2$ is dynamic pressure and $C_h$ is the hinge-moment coefficient. Even before evaluating $C_h$, two strong scaling laws are clear: doubling airspeed increases hinge moment by a factor of 4 (through $q$), and doubling control-surface chord at constant span likewise increases hinge moment by a factor of 4.
+Here $q = \tfrac{1}{2}\rho V^2$ is the dynamic pressure and $C_h$ is the hinge moment coefficient. Two things follow before we know $C_h$. The dynamic pressure contains the speed squared. Twice the speed gives 4 times the hinge moment. The chord is squared as well, so twice the chord at the same span also gives 4 times the hinge moment.
 
 ## Hinge moment coefficients from thin airfoil theory
 
-For small deflections and angles of attack, $C_h$ expands linearly into contributions from airfoil camber, surface deflection $\delta$, and local section angle of attack $\alpha$ (measured from the chord line):
+Now we need the coefficient. For small angles it is a sum of three terms. One comes from the camber of the airfoil, one from the angle $\delta$ of the surface, and one from the angle of attack $\alpha$ of the wing or the tail that carries it, measured from the chord line of the section:
 
 :::{math}
 :label: eq-sv-ch
 C_h = C_{h_0} + C_{h_\delta}\,\delta + C_{h_\alpha}\,\alpha
 :::
 
-Both angles are expressed in radians, with positive deflection trailing-edge down (consistent with Chapter 5) and trailing-edge left for the rudder.
+Both angles are in radians. The angle of the surface is positive with the trailing edge down, as in Chapter 5, and for the rudder with the trailing edge to the left.
 
-Classical thin airfoil theory provides analytical expressions for the derivatives $C_{h_\delta}$ and $C_{h_\alpha}$ of a plain, sealed-gap control surface as functions solely of the chord ratio $c_f/c$ (Glauert, 1927; Abbott & von Doenhoff, 1959). {numref}`fig-sv-coefficients` plots both derivatives, and {numref}`tbl-sv-coefficients` tabulates them at standard chord ratios.
+Thin airfoil theory gives the two slopes for a plain surface with a sealed gap (Glauert, 1927; Abbott & von Doenhoff, 1959). They depend only on the chord fraction $c_f/c$, the chord of the surface over the chord of the section. {numref}`fig-sv-coefficients` plots them, and {numref}`tbl-sv-coefficients` lists them at round chord fractions.
 
 :::{figure} figures/p72-hinge-coefficients.svg
 :label: fig-sv-coefficients
 :alt: A graph of two hinge moment coefficients per radian, with the sign changed, against the chord of the surface over the chord of the section from 0.10 to 0.50. The solid curve for the angle of the surface rises slowly from 0.88 to 1.07. The dashed curve for the angle of attack rises from 0.34 to 0.86. On both curves a circle marks the aileron at 0.25, a square the elevator at 0.30, and a triangle the rudder at 0.35.
 :width: 85%
 
-Thin-airfoil hinge-moment derivatives (plotted with sign reversed; Glauert, 1927) with the three control surfaces of the example aircraft indicated. Because $C_{h_\delta}$ varies weakly with $c_f/c$, hinge-moment magnitude is governed primarily by $c_f^{\,2}$ in [](#eq-sv-hinge).
+Computed from thin airfoil theory (Glauert, 1927), with the three surfaces of the invented survey aircraft marked: the two slopes of the hinge moment coefficient, with the sign changed. The term of the angle of the surface changes little with the chord fraction, so the size of a hinge moment comes mostly from the chord itself in [](#eq-sv-hinge).
 :::
 
-:::{table} Thin-airfoil hinge-moment derivatives (per radian) for a plain control surface, referenced to control-surface area and chord.
+:::{table} Hinge moment coefficients of a plain control surface from thin airfoil theory, per radian, referred to the area and the chord of the surface.
 :label: tbl-sv-coefficients
 
 | $c_f/c$ | Angle of the surface, $C_{h_\delta}$ | Angle of attack, $C_{h_\alpha}$ |
@@ -74,59 +74,59 @@ Thin-airfoil hinge-moment derivatives (plotted with sign reversed; Glauert, 1927
 
 :::
 
-Both derivatives are negative: deflecting a trailing edge downward produces an upward restoring load, and pitching a wing to positive angle of attack likewise tends to float a neutral control surface upward.
+Both slopes are negative. A surface deflected trailing edge down is pushed up, and a surface on a wing at a positive angle of attack is also pushed up.
 
-The zero-lift term $C_{h_0}$ represents the hinge moment at $\alpha = 0$ and $\delta = 0$. It vanishes for symmetric tail airfoils, whereas a cambered wing section generates positive lift at zero angle of attack, putting an upward trailing-edge load on the aileron and making $C_{h_0}$ negative. Thin airfoil theory evaluates $C_{h_0}$ from the camber line (Glauert, 1927). Our example wing uses the SD7062 airfoil with $C_{l_0}$ = 0.43 ([page 5.1](../chapter-5/wing-design.md)). Approximating it with a NACA four-digit mean line peaking at 40% chord and matching $C_{l_0}$ in thin airfoil theory requires 3.8% camber, yielding $C_{h_0}$ = −0.120 for the 25%-chord aileron.
+The first term, $C_{h_0}$, is the hinge moment of the section at zero angle of attack with the surface at neutral. A symmetric section has none, so it is zero for the tails. A cambered section carries lift at zero angle of attack, and part of that load sits on the surface and pushes its trailing edge up, so $C_{h_0}$ is negative. Thin airfoil theory gives it from the shape of the mean line (Glauert, 1927). The wing of the example uses the SD7062 airfoil, with $C_{l_0}$ = 0.43 ([page 5.1](../chapter-5/wing-design.md)). The example stands in a NACA four-digit mean line with its highest camber at 40% of the chord, and takes the camber, 3.8% of the chord, that gives the same lift at zero angle of attack in thin airfoil theory. For the aileron, with a chord fraction of 0.25, this gives $C_{h_0}$ = −0.120.
 
-Document three modeling limitations of thin airfoil theory in your design report:
+Three limits of this theory belong in your report.
 
-- **Inviscid assumption.** Boundary-layer thickening near the trailing edge alters pressure recovery over the control surface. Whenever wind-tunnel section data or test measurements exist for your airfoil, compare them against theory and report the difference.
-- **Two-dimensional formulation.** Three-dimensional tip relief reduces actual loads near wingtips and tail tips.
-- **Camber-line approximation.** In this example, $C_{h_0}$ uses an equivalent NACA mean line matched to $C_{l_0}$ rather than the exact airfoil camber line; use published section data or a panel code for your own wing airfoil.
+- It has no boundary layer. On a real section the boundary layer thickens over the surface and changes the load there. If you find section data or a test for your airfoil and your surface, compare it with the theory and report the difference.
+- It is for a section. Near the tip of a wing or a tail the load is lower.
+- Its camber term in the example comes from a mean line matched to the lift of the airfoil, not from the mean line of the airfoil itself. Section data or a panel code gives this term for your airfoil.
 
-Finally, {numref}`tbl-sv-coefficients` applies strictly to plain flaps hinged at their leading edge. Aerodynamically balanced surfaces (with setback hinges or nose overhang) experience smaller hinge moments and cannot be sized from this table.
+The surface is also assumed plain. A surface with its hinge line set back from its nose, or with a balance area ahead of the hinge, has a lower hinge moment. The table does not apply to it.
 
 ## The three surfaces of the example
 
-We now evaluate [](#eq-sv-hinge) for the three control surfaces sized in Chapter 5, checking each at its maximum deflection and at maximum level airspeed (the highest steady speed achievable at full throttle). Because level speed peaks on a fully charged battery pack, we use the full-pack value of 34.1 m/s computed on [page 6.3](../chapter-6/matching.md).
+We now apply [](#eq-sv-hinge) to the example. Chapter 5 sized its three control surfaces. The check uses the largest angle of each one at the maximum level speed, the highest speed the aircraft can keep in level flight at full throttle. The speed is highest on a fully charged pack, so we use that value. [Page 6.3](../chapter-6/matching.md) computes it, and for the example it is 34.1 m/s.
 
-Starting with the elevator: it spans the full 0.526 m horizontal tail, with chord fraction 0.30 ($c_f = 0.0393$ m) and deflection limits of 25° up and 15° down.
+We work the elevator first. It runs over the whole span of the horizontal tail, 0.526 m, and its chord is 0.30 of the tail chord, which gives 0.0393 m. It travels 25° up and 15° down.
 
-**Step 1: Dynamic pressure.** At sea-level density (1.225 kg/m³),
+**Step 1, the dynamic pressure.** With the sea level density of 1.225 kg/m³,
 
 :::{math}
 q = \tfrac{1}{2} \times 1.225 \times 34.1^2 = 712.2\ \text{Pa}
 :::
 
-**Step 2: Governing angles.** Maximum deflection is 25° trailing-edge up ($\delta$ = −25° = −0.4363 rad). From the [page 5.4](../chapter-5/trim.md) trim solution with the camera installed, the horizontal tail operates at an angle of attack of −2.71° (−0.0473 rad) in level flight at 34.1 m/s, reflecting the tail download required for pitch trim.
+**Step 2, the angles.** The larger angle is 25° up, so $\delta$ is −25°, which is −0.4363 rad. The second angle is the angle of attack of the tail in level flight at this speed. The trim calculation of [page 5.4](../chapter-5/trim.md), with the camera on board, gives −2.71°, which is −0.0473 rad. The tail flies at a small negative angle because it carries a download.
 
-**Step 3: Hinge-moment coefficient.** Because the tail airfoil is symmetric ($C_{h_0}$ = 0), applying the $c_f/c = 0.30$ derivatives yields
+**Step 3, the coefficient.** The tail has a symmetric section, so $C_{h_0}$ = 0. With the slopes for a chord fraction of 0.30,
 
 :::{math}
 C_h = (-0.965)(-0.4363) + (-0.627)(-0.0473) = 0.4507
 :::
 
-Elevator deflection dominates the coefficient; the positive sign confirms that airflow pushes the trailing edge downward back toward neutral.
+The elevator angle gives most of it. The sign is positive: the air pushes the trailing edge down, back toward neutral.
 
-**Step 4: Hinge moment.**
+**Step 4, the hinge moment.**
 
 :::{math}
 H = 0.4507 \times 712.2 \times 0.526 \times 0.0393^2 = 0.261\ \text{N}{\cdot}\text{m}
 :::
 
-Converting to the N·cm convention used in servo sizing gives 26.1 N·cm.
+Servo datasheets use the centimeter, so we continue in N·cm: the hinge moment of the elevator is 26.1 N·cm.
 
-{numref}`tbl-sv-hinge` summarizes the same procedure for all three surfaces. In straight flight, the vertical tail operates at zero angle of attack. The aileron row evaluates a single surface (each aileron has its own dedicated servo), using the trimmed wing angle of attack at 34.1 m/s from page 5.4: −1.65° (−0.0288 rad), negative because the cambered wing produces lift even at zero angle of attack.
+{numref}`tbl-sv-hinge` repeats the steps for the other two surfaces. The vertical tail flies at zero angle of attack in straight flight. The aileron row is for one aileron, and each aileron has its own servo. Its angle of attack is that of the wing in trimmed level flight at this speed, from the same trim calculation: −1.65°, which is −0.0288 rad. It is negative because the cambered wing needs little lift at 34.1 m/s and gives some at zero angle.
 
-Although the aileron travels ±20°, airfoil camber breaks symmetry: both $C_{h_0}$ and downward deflection push the trailing edge upward, so they reinforce at $\delta = +20^\circ$ (0.3491 rad):
+The aileron travels 20° each way, and the camber term sets which limit to take. It pushes the trailing edge up, and so does an aileron that goes down, so the two add when $\delta$ is +20°, which is 0.3491 rad:
 
 :::{math}
 C_h = -0.120 + (-0.944)(0.3491) + (-0.565)(-0.0288) = -0.4333
 :::
 
-Camber accounts for 28% of this total. Neglecting $C_{h_0}$ would flip the governing limit to trailing-edge up and underpredict hinge moment at 16.2 N·cm; camber thus adds 25% to the governing aileron load.
+The camber term is 28% of this coefficient. Without it the aileron would need the up-going limit and would have 16.2 N·cm, so the camber adds 25% to the hinge moment of the aileron.
 
-:::{table} Control-surface hinge moments for the example aircraft at maximum level speed (34.1 m/s). Deflection $\delta$ is the travel limit producing the largest moment magnitude $H$.
+:::{table} Hinge moments of the three control surfaces of the example at the maximum level speed of 34.1 m/s. The angle $\delta$ is the travel limit that gives the larger moment, and $H$ is the size of the moment.
 :label: tbl-sv-hinge
 
 | Surface | $c_f/c$ | Span $b_f$, m | Chord $c_f$, mm | $C_{h_0}$ | $C_{h_\delta}$ | $C_{h_\alpha}$ | $\delta$, degrees | $\alpha$, degrees | $C_h$ | $H$, N·cm |
@@ -137,53 +137,53 @@ Camber accounts for 28% of this total. Neglecting $C_{h_0}$ would flip the gover
 
 :::
 
-The rudder generates the largest hinge moment by a wide margin. Even though its 0.0200 m² area nearly matches the elevator's 0.0207 m², its chord is 1.74 times larger, making its hinge moment 1.6 times greater. Whenever a single control surface forces an oversized servo, consider redesigning the surface for equal area with a higher aspect ratio (smaller chord), then re-verify control authority using Chapter 5 methods.
+The rudder has the largest hinge moment. Its area, 0.0200 m², is about the same as the 0.0207 m² of the elevator. Its chord is 1.74 times the elevator chord, and its hinge moment is 1.6 times as large. When one surface needs a heavier servo than the others, try a surface of the same area with a smaller chord. Its hinge moment is lower. Check the control power of the new surface with the methods of Chapter 5.
 
-For comparison, hinge moments at the 24 m/s cruise speed drop roughly in half to 10.5, 12.6, and 20.8 N·cm. Always size servos at maximum level speed rather than cruise.
+At the cruise speed of 24 m/s the three hinge moments are 10.5, 12.6, and 20.8 N·cm, about half of the values in the table. The servo is sized at the maximum level speed.
 
 ## The linkage
 
-Rather than driving the hinge directly, each servo connects to a {term}`control horn` on the surface through a {term}`pushrod` ({numref}`fig-sv-linkage`). The ratio of control-horn radius to servo-arm radius governs mechanical advantage.
+The servo does not sit on the hinge line. A {term}`pushrod` connects an arm on the servo to a {term}`control horn` on the surface ({numref}`fig-sv-linkage`). The two radii set how much torque the servo needs.
 
 :::{figure} figures/p72-linkage.svg
 :label: fig-sv-linkage
 :alt: A servo on the left with a short servo arm standing on its output shaft, and on the right a control surface hinged to the rear of a wing or tail, with a longer control horn standing on the surface at the hinge line. A straight pushrod, square to both arms, joins the hole at the tip of the servo arm to the hole at the tip of the control horn, and two opposed arrows on it show the force F that it carries. A curved arrow at the shaft shows the servo torque, and a curved arrow at the hinge shows the hinge moment H. A dimension r s gives the radius of the servo arm, from the shaft to its hole, and a dimension r h gives the radius of the control horn, from the hinge line to its hole.
 :width: 70%
 
-Schematic control linkage. Because the pushrod transmits a single axial force $F$ between both arms, a longer control horn reduces required servo torque while increasing required servo rotation angle.
+Schematic. The pushrod carries the same force at both ends. The control horn has a larger radius than the servo arm, so the servo needs less torque than the hinge moment and turns through a larger angle than the surface.
 :::
 
-At neutral deflection, with the pushrod perpendicular to both arms, force equilibrium requires $F\,r_h = H$ at the control surface and torque $F\,r_s$ at the servo shaft, dividing required servo torque by $r_h/r_s$. Away from neutral, both arms rotate and required servo torque becomes $H \cos\theta / (G \cos\delta)$, where $\theta$ is the servo angle. Because $\theta > \delta$ whenever $G > 1$, the off-neutral factor $\cos\theta/\cos\delta$ is less than unity, making the neutral-position relation conservative.
+The pushrod carries one force $F$. At neutral, with the pushrod square to both arms, it balances the hinge moment at the surface, $F\,r_h = H$, and it needs the torque $F\,r_s$ at the servo. So the servo torque is the hinge moment divided by the ratio of the two radii. Away from neutral both arms lean, and the servo needs $H \cos\theta / (G \cos\delta)$, where $\theta$ is the angle of the servo. The servo turns farther than the surface, so this is less than at neutral, and the relation at neutral is on the safe side.
 
 :::{prf:definition} Linkage ratio
 :label: def-linkage-ratio
 
-The {term}`linkage ratio` $G = r_h/r_s$ is the control-horn radius divided by the servo-arm radius. At neutral, required servo torque equals $H/G$, and for small angles, $G$ approximates the ratio of servo travel to surface deflection.
+The {term}`linkage ratio` is the radius of the control horn divided by the radius of the servo arm, $G = r_h/r_s$. At neutral the servo needs the hinge moment divided by $G$. For small angles $G$ is also the angle the servo turns divided by the angle the surface turns.
 :::
 
-Accounting for hinge friction and pushrod compliance through a linkage efficiency $\eta$, and multiplying by a design factor $K$ to keep the servo operating well below stall and cover aerodynamic uncertainty, gives required servo torque:
+A real linkage loses some torque to friction in the hinges and to bending of the pushrod. We count this with a linkage efficiency $\eta$. We also multiply by a design factor $K$, a factor of safety on the hinge moment, because the hinge moment is an estimate and a servo held at its stall torque does not move:
 
 :::{math}
 :label: eq-sv-torque
 T_\text{req} = \frac{H\,K}{G\,\eta}
 :::
 
-Our example adopts representative values of $\eta$ = 0.90 and $K$ = 1.5.
+The example uses $\eta$ = 0.90 and $K$ = 1.5, both invented for these notes.
 
-Mechanical advantage cannot be increased indefinitely because higher $G$ consumes more servo travel. Equating linear pushrod displacement at both ends gives $r_s \sin\theta = r_h \sin\delta$, or
+The ratio has a limit, because a larger ratio uses more servo travel. The pushrod moves its two holes by the same distance, so $r_s \sin\theta = r_h \sin\delta$, or
 
 :::{math}
 :label: eq-sv-travel
 \sin\theta = G\,\sin\delta
 :::
 
-Our example servos rotate up to 60° in each direction. Because kinematic efficiency degrades as the arm aligns with the pushrod near extreme travel, we reserve 5° and cap servo rotation at 55°. For a 25° up-elevator limit, the maximum allowable linkage ratio is $\sin 55° / \sin 25° = 1.94$ (compared with $\sin 60° / \sin 25° = 2.05$ using full travel, while the naive small-angle estimate $60/25 = 2.4$ would run out of travel before reaching 25°). Always report both $r_s$ and $r_h$ alongside rated servo torque.
+The servos of the example turn 60° each way. Near the end of its travel the arm lies almost along the pushrod and moves it little, so the example keeps 5° in reserve and lets the servo turn at most 55°. An elevator that travels 25° then allows a ratio of at most $\sin 55° / \sin 25° = 1.94$. With the whole 60° it would be $\sin 60° / \sin 25° = 2.05$, and the small-angle rule, $60/25 = 2.4$, would allow a linkage that runs out of travel. State the two radii in your report, next to the rated torque.
 
 ## The torque a servo has
 
-Servo datasheets specify {term}`stall torque` (the torque at which the output shaft stops rotating) at two standard supply voltages. {numref}`tbl-sv-servos` provides representative specifications for the two servo classes used in our example.
+Now we need the other side of the comparison. A datasheet gives the {term}`stall torque` of a servo, the torque at which it stops turning, at two supply voltages. {numref}`tbl-sv-servos` lists the two servos of the example. Both datasheets are invented.
 
-:::{table} Representative datasheet specifications for the two servos used in the example aircraft.
+:::{table} The two servos of the example, with invented data in the form of a datasheet.
 :label: tbl-sv-servos
 
 | Quantity | Small servo | Large servo |
@@ -197,55 +197,54 @@ Servo datasheets specify {term}`stall torque` (the torque at which the output sh
 
 :::
 
-Stall current and transit time are quoted at 6.0 V and retained directly here. At lower supply voltage, actual stall current drops slightly (conservative for power-supply sizing), whereas transit speed slows slightly (non-conservative).
+The stall current and the time hold at 6.0 V, and the example uses them as they are. At a lower voltage the stall current is a little lower, which is on the safe side for the supply, and the servo is a little slower, which is not.
 
-Two common pitfalls arise when reading servo datasheets:
+First, the unit. Datasheets give torque in kgf·cm, the weight of one kilogram on an arm of one centimeter, and 1 kgf·cm is 9.81 N·cm.
 
-- **Units.** Hobby servo datasheets quote torque in kgf·cm (one kilogram-force at a 1 cm moment arm), where $1\ \text{kgf}{\cdot}\text{cm} = 9.81\ \text{N}{\cdot}\text{cm}$.
-- **Supply voltage.** Available torque scales with supply voltage, and packaging typically advertises the 6.0 V rating. In our example, the speed controller's BEC regulates the {term}`servo rail` to 5.0 V ([page 7.3](power-and-wiring.md), which also accounts for lead voltage drop). Interpolating linearly between the 4.8 V and 6.0 V ratings for the small servo gives
+Second, the voltage. The torque of a servo rises with its supply voltage, and the number printed on the package is the one at the higher voltage. The {term}`servo rail` of the example is at 5.0 V where the BEC of the speed controller makes it ([page 7.3](power-and-wiring.md)). The leads lose a little of this voltage on the way to each servo, and page 7.3 checks each servo again at the voltage that reaches it. Here we use the 5.0 V. Between the two voltages of the datasheet we read the torque on a straight line. For the small servo,
 
 :::{math}
 T = 2.6 + (3.1 - 2.6) \times \frac{5.0 - 4.8}{6.0 - 4.8} = 2.68\ \text{kgf}{\cdot}\text{cm}
 :::
 
-or $2.68 \times 9.81 = 26.3$ N·cm, which is 13% below the 30.4 N·cm rating at 6.0 V. The same interpolation yields 5.17 kgf·cm (50.7 N·cm) for the large servo at 5.0 V, versus 58.9 N·cm at 6.0 V ({numref}`fig-sv-voltage`).
+which is $2.68 \times 9.81 = 26.3$ N·cm. At 6.0 V the same servo has 30.4 N·cm, so the rail gives 13% less. The same line gives the large servo 5.17 kgf·cm at the rail, which is 50.7 N·cm, against 58.9 N·cm at 6.0 V ({numref}`fig-sv-voltage`).
 
 :::{figure} figures/p72-servo-voltage.svg
 :label: fig-sv-voltage
 :alt: A graph of stall torque in newton centimeters against supply voltage from 4.5 to 6.3 volts. A dashed gray line with diamonds for the small servo joins its two datasheet points, 25.5 at 4.8 volts and 30.4 at 6.0 volts, and a dash-dot gray line with triangles for the large servo joins 49.1 and 58.9. A vertical dashed line marks the servo rail at 5.0 volts. There an open marker reads 26.3 for the small servo, 13 percent less than at 6.0 volts, and 50.7 for the large servo, 14 percent less.
 :width: 85%
 
-Linearly interpolated stall torque versus supply voltage for both example servos. At the 5.0 V servo rail (open markers), available torque is 13 to 14% below the 6.0 V rating.
+Computed for the invented survey aircraft: stall torque of the two servos against the supply voltage. The filled markers are the datasheet values and the open markers are the values at the 5.0 V of the servo rail, the ones the check uses. At the rail each servo has 13 to 14% less torque than at 6.0 V.
 :::
 
 ## The servo check
 
-Comparing available torque against required torque at maximum level speed defines the {term}`torque margin`:
+We have the torque each servo needs and the torque it has. The check is their ratio at the maximum level speed, written as a torque margin:
 
 :::{math}
 :label: eq-sv-margin
 \text{torque margin} = \frac{T_\text{avail}}{T_\text{req}} - 1
 :::
 
-Expressing this as a percentage gives the direct counterpart to structural {term}`margin of safety` from [page 7.1](avionics-and-placement.md), with design factor $K$ replacing $FS$.
+The {term}`torque margin` is a {term}`margin of safety` as on [page 7.1](avionics-and-placement.md), with the design factor $K$ in the place of the factor of safety, and we write it in percent.
 
-The elevator illustrates why checking at actual rail voltage matters. An initial linkage with $r_s = 10$ mm and $r_h = 15$ mm ($G = 1.5$, requiring 39.3° of servo rotation at full up elevator) demands
+The elevator shows why the voltage matters. Its first linkage had a servo arm of 10 mm and a control horn of 15 mm, a ratio of 1.5, which turns the servo 39.3° for full up elevator. The small servo then needs
 
 :::{math}
 T_\text{req} = \frac{26.1 \times 1.5}{1.5 \times 0.90} = 29.0\ \text{N}{\cdot}\text{cm}
 :::
 
-Against the 6.0 V rating (30.4 N·cm), this appears to pass with a 5% margin. Against the actual 5.0 V capability (26.3 N·cm), however, it fails at −9%. Relying on the headline 6.0 V specification would pass an undersized linkage.
+Against the 30.4 N·cm at 6.0 V this passes, with a torque margin of 5%. Against the 26.3 N·cm that the servo has at the servo rail it fails, with a torque margin of −9%. A team that uses the 6.0 V torque accepts a linkage that fails at 5.0 V.
 
-Increasing the control horn to 19 mm raises the linkage ratio to 1.9 (within the 1.94 travel limit) and lowers required torque to
+The example fixes it with the linkage. A control horn of 19 mm gives a ratio of 1.9, inside the limit of 1.94, and
 
 :::{math}
 T_\text{req} = \frac{26.1 \times 1.5}{1.9 \times 0.90} = 22.9\ \text{N}{\cdot}\text{cm}
 :::
 
-yielding a positive torque margin of $26.3/22.9 - 1 = 0.15$ (15%) while requiring 53.4° of servo travel via [](#eq-sv-travel), still inside our 55° allowance. {numref}`tbl-sv-check` presents the final sizing check for all three surfaces.
+The torque margin is now $26.3/22.9 - 1 = 0.15$, or 15%. From [](#eq-sv-travel) the servo now turns 53.4° for full up elevator, inside the 55° the example allows. {numref}`tbl-sv-check` lists the check of all three surfaces.
 
-:::{table} Servo sizing check for the example aircraft at maximum level speed (34.1 m/s) and 5.0 V rail voltage. Servo angle corresponds to maximum deflection; the final column lists the airspeed at which torque margin reaches zero.
+:::{table} The servo check of the example at the maximum level speed of 34.1 m/s, with the torque available at the 5.0 V of the servo rail. The servo angle is at the largest surface angle, and the last column is the speed at which the torque margin is zero.
 :label: tbl-sv-check
 
 | Surface | Servo | Arm $r_s$, mm | Horn $r_h$, mm | Ratio $G$ | Torque required, N·cm | Torque available, N·cm | Torque margin | Servo angle, degrees | Speed at zero margin, m/s |
@@ -256,60 +255,62 @@ yielding a positive torque margin of $26.3/22.9 - 1 = 0.15$ (15%) while requirin
 
 :::
 
-Because hinge moments grow with airspeed squared, torque margins erode rapidly above maximum level speed ({numref}`fig-sv-torque`). Zero margin is reached at 1.12, 1.07, and 1.17 times maximum level speed for the aileron, elevator, and rudder respectively.
+The hinge moment grows with the square of the speed, so every torque margin shrinks as the aircraft flies faster. {numref}`fig-sv-torque` plots the torque required against the airspeed. The last column of the table is the speed where each curve reaches the torque of its servo. For the three surfaces this is 1.12, 1.07, and 1.17 times the maximum level speed.
 
 :::{figure} figures/p72-torque-speed.svg
 :label: fig-sv-torque
 :alt: A graph of the torque at the servo in newton centimeters against airspeed from 25 to 48 meters per second. Three curves rise roughly with the square of the speed: a dotted curve with triangles for the rudder, the highest, a dashed curve with squares for the elevator, and a solid curve with circles for the aileron. Two horizontal gray lines show the torque available at 5.0 volts: 26.3 for the small servo of the aileron and the elevator, and 50.7 for the large servo of the rudder. A vertical dashed line marks the maximum level speed of 34.1 meters per second, where filled markers read 36.7 for the rudder, 22.9 for the elevator, and 21.1 for the aileron. Open markers show where each curve reaches the line of its servo: the elevator at 36.5, the aileron at 38.3, and the rudder at 40.0 meters per second.
 :width: 85%
 
-Required servo torque (including design factor 1.5) versus airspeed at maximum surface deflection. Filled markers show the 34.1 m/s design check; open markers indicate zero-margin speeds, occurring just 7 to 17% above maximum level speed.
+Computed for the invented survey aircraft: torque required at the largest angle of each surface against the airspeed, with the design factor of 1.5 included. The filled markers are the check at the maximum level speed, and the open markers are the speeds where the torque margin is zero. Every torque margin is gone within 7 to 17% above the maximum level speed.
 :::
 
-Because an aircraft can exceed maximum level speed in a dive, compare the final column of {numref}`tbl-sv-check` against the structural dive speed established in Chapter 8. Beyond its zero-margin speed, a servo still resists blowback until the hinge moment grows by the remaining design factor $K = 1.5$, occurring at roughly $\sqrt{1.5} = 1.22$ times the zero-margin speed (about $1.22 \times 36.5 = 44.5$ m/s for the elevator). Above that stall speed, airloads force the surface back toward neutral. Any surface whose capability falls short of dive speed needs a stronger servo, a higher linkage ratio, or reduced high-speed travel limits (dual rates).
+An aircraft can fly faster than its maximum level speed in a dive, and Chapter 8 sets a dive speed for the structure. When you have it, compare it with the last column. Past its speed of zero margin a servo still holds its surface until the hinge moment has grown by the design factor, which takes about $\sqrt{1.5} = 1.22$ times that speed. For the elevator of the example that is about $1.22 \times 36.5 = 44.5$ m/s. Above it the servo stalls and the surface is pushed back toward neutral. A surface whose speed is below the dive speed needs a stronger servo, a larger linkage ratio, or a smaller angle at high speed.
 
-Notice how the physical conservatism differs between elevator and rudder checks. For the elevator, full 25° up deflection at 34.1 m/s is an upper bound: pulling the wing to $C_{L,\max} = 1.4$ at $q = 712.2$ Pa would generate a load factor of $712.2 \times 0.314 \times 1.4 / 35.26 = 8.9$ (given weight 35.26 N and wing area 0.314 m²), far beyond normal pilot inputs. For the rudder, by contrast, zero sideslip is not the worst case: a 5 m/s lateral gust at 34.1 m/s induces an 8.3° fin angle of attack, raising $C_h$ under opposing full rudder to 0.531 and increasing required rudder torque to 45.3 N·cm. Even under that gust, the large servo retains a positive 12% torque margin.
+The check takes each surface at its largest angle, and for the elevator that is an upper bound. Full up elevator at 34.1 m/s would pull the wing to its maximum lift coefficient of 1.4, a load factor of $712.2 \times 0.314 \times 1.4 / 35.26 = 8.9$, with the weight of 35.26 N and the wing area of 0.314 m². A pilot does not hold full elevator at that speed.
+
+For the rudder the largest angle is not an upper bound. In straight flight the fin is at zero angle of attack, but a side gust of 5 m/s at 34.1 m/s turns the flow at the fin by 8.3°. With full rudder against that gust the coefficient rises to 0.531, and the rudder servo needs 45.3 N·cm. Its torque margin falls to 12%, still positive.
 
 ## Speed and travel
 
-Increasing linkage ratio reduces torque demand but also slows control-surface actuation and consumes servo travel; verify both.
+The ratio that lowers the torque also slows the surface and uses servo travel. We check both.
 
-Datasheets specify unloaded transit time over 60°: 0.12 s ($60/0.12 = 500$ deg/s) for the small servo and 0.14 s ($60/0.14 = 429$ deg/s) for the large servo. Using the servo angles from [](#eq-sv-travel), the elevator servo rotates 53.4° for 25° up and 29.5° for 15° down, giving a full lock-to-lock unloaded transit time of
+The datasheet gives the time for the servo to turn 60° without load. The small servo takes 0.12 s, which is $60/0.12 = 500$ degrees per second, and the large servo turns at $60/0.14 = 429$ degrees per second. The servo turns through its own angles, from [](#eq-sv-travel): for the elevator of the example, 53.4° for 25° up and 29.5° for 15° down. The elevator moves through its whole travel in
 
 :::{math}
 t = \frac{53.4 + 29.5}{500} = 0.17\ \text{s}
 :::
 
-Corresponding unloaded lock-to-lock times are 0.13 s for the ailerons and 0.25 s for the rudder. Bear in mind that actuation slows under aerodynamic load and drops to zero at stall torque.
+The ailerons take 0.13 s and the rudder 0.25 s. These are times without load. Under load a servo turns slower, and at its stall torque it stops.
 
-Finally, verify total travel from {numref}`tbl-sv-check`: both elevator and rudder servos use 53.4° of their 55° allowance. If required servo rotation exceeds physical travel, the control surface cannot achieve its design deflection and fails to deliver the control power assumed in Chapter 5. Measure actual surface throws in both directions with a deflection gauge once linkages are installed.
+The travel is the column of servo angles of {numref}`tbl-sv-check`. The elevator servo and the rudder servo turn 53.4° of the 55° the example allows. If the travel needed is more than the servo has, the surface does not reach its limit, and the control power of Chapter 5 is not reached. Check the angle of each surface on the finished aircraft with an angle gauge, in both directions.
 
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A7 applies the methods on this page.
+Assignment A7 uses the methods of this page.
 
-- What is your aircraft's maximum level airspeed, and which deflection limit produces the governing hinge moment for each surface?
-- Which control surface experiences the largest hinge moment, and is that driven by surface area or chord?
-- What servo-arm and control-horn radii do you specify for each surface, and how much of each servo's available travel is used at full deflection?
-- What is your servo-rail voltage, and what interpolated stall torque does each servo produce at that voltage?
-- What is each servo's torque margin at maximum level airspeed, and at what airspeed does that margin drop to zero?
-- Did you include airfoil camber ($C_{h_0}$) for your wing control surfaces, and how do your thin-airfoil predictions compare with any available section data or tests?
+- What is the maximum level speed of your aircraft, and which angle of each surface gives the larger hinge moment at that speed?
+- Which of your surfaces has the largest hinge moment? Is it the one with the largest area or the one with the largest chord?
+- Which servo arm and which control horn does each of your surfaces use? How much of the travel of the servo does the largest angle take?
+- At which voltage is your servo rail, and what torque does each servo have at that voltage?
+- What is the torque margin of each servo at the maximum level speed, and at which speed is it zero?
+- Does your hinge moment include the camber of your airfoil? How does your method compare with section data or a test, if you have one?
 :::
 
 :::{important} Summary
-- Control-surface hinge moment is $H = C_h\,q\,b_f\,c_f^{\,2}$, with $C_h$ estimated via thin airfoil theory from camber, surface deflection, and local angle of attack.
-- Required servo torque equals $H K / (G \eta)$, where linkage ratio $G = r_h / r_s$ is bounded by servo travel through $\sin\theta = G \sin\delta$ with a travel reserve.
-- Always interpolate available servo torque at actual servo-rail voltage, check torque margins at maximum level airspeed, and record the speed where torque margin vanishes.
+- The hinge moment is $C_h\,q\,b_f\,c_f^{\,2}$. Thin airfoil theory gives the coefficient from the camber of the airfoil, the angle of the surface, and the angle of attack.
+- The servo needs the hinge moment divided by the linkage ratio and the linkage efficiency, times a design factor. The ratio is limited by the travel of the servo, through $\sin\theta = G \sin\delta$ and a reserve of travel.
+- The torque available is read at the voltage of the servo rail. The check gives a torque margin at the maximum level speed and the speed where it is zero.
 :::
 
 :::{exercise} For discussion
 :label: ex-servos-linkages
 
-1. A servo is rated at 2.2 kgf·cm at 6.0 V and 1.8 kgf·cm at 4.8 V. What stall torque (in N·cm) is available on a 5.0 V servo rail?
-2. Suppose you relocate a pushrod to a servo-arm hole twice as far from the output shaft. How do required servo torque and available surface deflection change for a fixed hinge moment?
-3. Suppose the example rudder keeps the same area on a taller vertical tail with chord fraction 0.25 instead of 0.35. Without calculating, does its hinge moment increase or decrease, and which factor in [](#eq-sv-hinge) drives the change?
-4. A team verifies a 40% torque margin at cruise speed and stops there. If maximum level airspeed is 1.5 times cruise speed and angle-of-attack effects are small, what is the actual torque margin at maximum level speed?
+1. A servo is rated 2.2 kgf·cm at 6.0 V and 1.8 kgf·cm at 4.8 V. Your servo rail is at 5.0 V. What torque do you have, in N·cm?
+2. You move the pushrod to a hole twice as far from the servo shaft. What happens to the torque the servo needs for the same hinge moment? What happens to the travel of the surface?
+3. The rudder of the example keeps its area and gets a chord fraction of 0.25 on a taller tail. Without computing, does its hinge moment go up or down, and which term of [](#eq-sv-hinge) sets it?
+4. A team finds a torque margin of 40% at its cruise speed and stops there. Its maximum level speed is 1.5 times its cruise speed. What is the torque margin at the maximum level speed, if the angle of attack term is small?
 :::
 
 ## References

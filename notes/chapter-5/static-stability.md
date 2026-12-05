@@ -3,41 +3,41 @@ title: "5.3 The tail and static stability"
 short_title: 5.3 Static stability
 ---
 
-A wing by itself does not maintain a steady angle of attack; after a gust, it continues pitching away from equilibrium. This page introduces the horizontal tail and establishes how to size it, examining what causes an aircraft to return to its trimmed angle of attack, where the center of gravity must lie, and how much tail area is required across all flight loadings.
+A wing alone does not hold its angle of attack. After a gust it would keep pitching. This page adds the horizontal tail and sizes it. It shows what makes an aircraft return to its angle of attack, where the center of gravity has to be for that, and how large the tail has to be for every loading the aircraft flies with.
 
-:::{note} Key takeaways
-- An aircraft is statically stable in pitch when its pitching moment becomes more nose-down as angle of attack increases, a restoring effect supplied by the horizontal tail.
-- The neutral point is the center-of-gravity station where pitch stability vanishes; static margin is the nondimensional distance from the center of gravity aft to the neutral point.
-- Because center-of-gravity location shifts with payload and battery placement, specify static margin as a target band and verify every loading condition against it.
-- The scissor plot maps required tail area ratio against center-of-gravity position for stability, stall recovery, and takeoff rotation, ensuring the selected tail encloses every loading condition.
+:::{note} What to take from this page
+- An aircraft is statically stable in pitch when its pitching moment falls as its angle of attack rises. The horizontal tail provides this.
+- The neutral point is the center-of-gravity position at which the stability is lost. The static margin is the distance from the center of gravity back to the neutral point, as a fraction of the mean aerodynamic chord.
+- The center of gravity moves with the loading. The static margin is chosen as a band, and every loading is checked against it.
+- The scissor plot gives the tail area that stability, stall recovery, and takeoff rotation need at each center-of-gravity position. The tail is chosen so that every loading lies inside the three limits.
 :::
 
 ## What the horizontal tail does
 
-The horizontal tail performs three primary functions:
+The horizontal tail has three jobs.
 
-- **Stability:** returns the aircraft toward its trimmed angle of attack after a disturbance (covered on this page).
-- **Trim:** balances aerodynamic pitching moments so the aircraft holds the lift coefficient required for a given airspeed ([page 5.4](trim.md)).
-- **Control:** changes angle of attack and airspeed through {term}`elevator` deflection ([page 5.4](trim.md)).
+- **Stability.** It returns the aircraft to its angle of attack after a disturbance. This page covers it.
+- **Trim.** It balances the pitching moments, so the aircraft holds the lift coefficient of its speed ([page 5.4](trim.md)).
+- **Control.** Its {term}`elevator` changes the angle of attack ([page 5.4](trim.md)).
 
-[Page 4.2](../chapter-4/configuration-options.md) compared competing empennage layouts. Here we analyze a conventional horizontal tail mounted at the aft end of the fuselage, characterized by five design parameters ({numref}`tbl-tail-parameters`).
+[Page 4.2](../chapter-4/configuration-options.md) compared the tail arrangements. This page takes a horizontal tail at the end of the fuselage, behind the wing. The team chooses five things ({numref}`tbl-tail-parameters`).
 
-:::{table} Horizontal tail design parameters and baseline values for the sample survey aircraft.
+:::{table} What the team chooses for the horizontal tail. The last column holds the values of the invented survey aircraft of these notes.
 :label: tbl-tail-parameters
 
-| Parameter | Symbol | Role in design | Example |
+| Parameter | Symbol | What it sets | Example |
 | --- | --- | --- | --- |
-| Area | $S_t$ | Together with tail arm, sets tail moment authority | 0.22 of the wing area |
-| Tail arm | $l_t$ | Distance between the wing and tail aerodynamic centers | 0.55 m |
-| {term}`Aspect ratio` | $\text{AR}_t$ | Sets tail span, lift-curve slope, and stall angle | 4 |
-| Airfoil | | Governs tail lift slope and stall behavior | Symmetric, 9% thick |
-| Incidence | $i_t$ | Angle between tail chord and fuselage reference line; shifts trim elevator angle across all speeds ([page 5.4](trim.md)) | 0° |
+| Area | $S_t$ | With the arm, the size of the moment the tail can produce | 0.22 of the wing area |
+| Tail arm | $l_t$ | The distance from the aerodynamic center of the wing to that of the tail | 0.55 m |
+| {term}`Aspect ratio` | $\text{AR}_t$ | The span of the tail and the lift it gains per degree | 4 |
+| Airfoil | | The lift per degree and the stall of the tail | Symmetric, 9% thick |
+| Incidence | $i_t$ | The angle of the tail chord to the reference line of the fuselage, which shifts the elevator angle of every speed ([page 5.4](trim.md)) | 0° |
 
 :::
 
-Two standard conventions guide initial sizing. Because the tail must generate lift both upward and downward, symmetric airfoils are the default choice. Raymer (2018, Chapter 4) recommends horizontal tail aspect ratios between 3 and 5; keeping tail aspect ratio below wing aspect ratio ensures the tail stalls at a higher angle of attack and remains effective after the main wing stalls.
+Two starting points help. The tail has to lift both up and down, so a symmetric airfoil is the usual choice. Raymer (2018), Chapter 4, gives aspect ratios of 3 to 5 for horizontal tails. An aspect ratio lower than that of the wing makes the tail stall at a higher angle, so the tail still works when the wing has stalled.
 
-The sample wing has an area of 0.314 m² ([page 5.1](wing-design.md)). Assuming a rectangular horizontal tail, its span $b_t$ and chord $\bar c_t$ follow directly from the area ratio and aspect ratio:
+The wing area of the example is 0.314 m² ([page 5.1](wing-design.md)). The tail of the example is rectangular. Its span $b_t$ and its chord $\bar c_t$ follow from the area ratio and the aspect ratio:
 
 $$
 S_t = 0.22 \times 0.314 = 0.0691\ \text{m}^2
@@ -47,64 +47,64 @@ $$
 b_t = \sqrt{4 \times 0.0691} = 0.526\ \text{m} \qquad \bar c_t = \frac{0.0691}{0.526} = 0.131\ \text{m}
 $$
 
-The area ratio of 0.22 is a starting choice; the remainder of this page verifies whether it satisfies all stability and control limits.
+The area ratio of 0.22 is a choice. The rest of this page checks it.
 
 ## How each part changes the pitching moment
 
-Pitching moments are taken about the center of gravity, with nose-up moments defined as positive.
+The pitching moment is taken about the center of gravity, and nose up is positive.
 
 :::{prf:definition} Static stability in pitch
 :label: def-static-stability
 
-An aircraft is {term}`statically stable <Static stability>` in pitch when an increase in angle of attack produces a nose-down restoring pitching moment about the center of gravity, meaning the pitching-moment slope $C_{M_\alpha}$ (also called pitch stiffness) is negative.
+An aircraft is {term}`statically stable <Static stability>` in pitch when a rise in its angle of attack changes the pitching moment about its center of gravity in the nose-down direction. The slope of the pitching moment coefficient with the angle of attack, $C_{M_\alpha}$, is then negative. We call this slope the pitch stiffness.
 :::
 
-Each major component contributes to $C_{M_\alpha}$:
+Each part of the aircraft adds to this slope.
 
-- **Wing.** Wing lift acts at the {term}`aerodynamic center`, near the quarter-chord. Because the center of gravity sits aft of that point on most aircraft, increasing angle of attack adds lift ahead of the center of gravity and creates a nose-up moment. The wing is destabilizing.
-- **Fuselage and nose-mounted propeller.** Both produce a nose-up moment that increases with angle of attack, so both are also destabilizing.
-- **Horizontal tail.** Located well aft of the center of gravity, the tail generates additional upward lift as angle of attack rises, producing a restoring nose-down moment. The tail is stabilizing.
+- **The wing.** Its lift acts at its {term}`aerodynamic center`, near the quarter chord. On most aircraft the center of gravity is behind that point. More angle of attack then gives more lift ahead of the center of gravity and a larger nose-up moment. The wing works against stability.
+- **The fuselage and a propeller on the nose.** Both add a nose-up moment that grows with the angle of attack. They also work against stability.
+- **The tail.** It sits far behind the center of gravity. More angle of attack gives more lift on the tail and a nose-down moment. The tail works for stability.
 
-The complete aircraft is stable when the tail's stabilizing contribution outweighs the destabilizing contributions of the rest of the airframe. {numref}`fig-moment-contributions` plots the wing and tail moment curves for the sample aircraft.
+The aircraft is stable when the tail outweighs the rest. {numref}`fig-moment-contributions` shows the wing and the tail of the example.
 
 :::{figure} figures/p53-moment-contributions.svg
 :label: fig-moment-contributions
 :alt: Plot of the pitching moment coefficient about the center of gravity against the angle of attack, from minus 4 to 14 degrees, with three straight lines. The wing line is negative and rises slowly, from minus 0.08 to minus 0.05. The tail line falls steeply, from 0.14 to minus 0.20. The dashed line for wing and tail together falls from 0.06 to minus 0.25 and crosses zero at a square marked trim, at an angle of attack of minus 0.4 degrees.
 :width: 80%
 
-Wing, tail, and combined pitching-moment curves for the sample survey aircraft (camera installed, elevator neutral). The tail moment drops more than ten times faster than the wing moment rises, producing a negative net slope; trim occurs where the combined curve crosses zero.
+Computed for the invented survey aircraft with the camera on board and the elevator neutral: the moment of the wing rises with the angle of attack, the moment of the tail falls more than ten times as fast, and their sum falls. The aircraft trims where the sum is zero. The sum is drawn dashed, with a square, as the loading with the camera on board is in the figures that follow.
 :::
 
-Three features of {numref}`fig-moment-contributions` are worth noting:
+We read three things from the figure.
 
-- The wing line has a shallow positive slope because, with the camera installed, the center of gravity lies only 0.02 of the chord behind the wing aerodynamic center.
-- The wing curve stays negative everywhere due to the nose-down camber moment of the airfoil.
-- The tail curve is positive at low angles of attack, where the tail generates a download to counter wing camber and hold the nose up.
+- The wing line rises, but slowly. With the camera on board, the center of gravity is only 0.02 of the chord behind the aerodynamic center of the wing.
+- The wing line is below zero. A cambered airfoil has a nose-down moment at every angle.
+- The tail line is above zero at low angles. There the tail pushes down and holds the nose up against the camber of the wing.
 
 ## Moments about the center of gravity
 
-To evaluate stability quantitatively, we sum pitching moments about the center of gravity. {numref}`fig-moment-arms` defines the forces and moment arms: wing lift $L^{W}$ and section moment $M_\text{ac}^{W}$ act at the wing aerodynamic center, while tail lift $L^{T}$ acts at the tail aerodynamic center a distance $l_t$ aft of the wing aerodynamic center.
+To find where the aircraft is stable we need its pitching moment about the center of gravity. {numref}`fig-moment-arms` shows the forces and the distances. The wing lift $L^{W}$ and the wing moment $M_\text{ac}^{W}$ act at the aerodynamic center of the wing. The tail lift $L^{T}$ acts at the aerodynamic center of the tail, a distance $l_t$ behind that of the wing.
 
 :::{figure} figures/p53-moment-arms.svg
 :label: fig-moment-arms
-:alt: Side view of a small high-wing aircraft, nose to the left. A tall upward force arrow, the wing lift, starts at the wing aerodynamic center, with a curved arrow in the nose-up direction next to it, the wing moment, and an upward force arrow less than half as tall, the tail lift, starts at the tail aerodynamic center. The center of gravity is marked in the fuselage, a short distance behind the wing lift. Below the aircraft, a short dimension line shows the wing-lift moment arm, from the wing aerodynamic center to the center of gravity, and a long one shows the tail arm, from the wing aerodynamic center to the tail aerodynamic center.
+:alt: Side view of a small high-wing aircraft, nose to the left. A tall upward force arrow, the wing lift, starts at the aerodynamic center of the wing, with a curved arrow in the nose-up direction next to it, the wing moment, and an upward force arrow less than half as tall, the tail lift, starts at the aerodynamic center of the tail. The center of gravity is marked in the fuselage, a short distance behind the wing lift. Below the aircraft, a short dimension line shows the arm of the wing lift, from the aerodynamic center of the wing to the center of gravity, and a long one shows the tail arm, from the aerodynamic center of the wing to that of the tail.
 :width: 80%
 
-Force and moment-arm schematic (not to scale; the wing-lift moment arm is exaggerated for clarity). Because wing lift acts close ahead of the center of gravity while tail lift acts far aft, a modest tail force balances a large wing force. Forces and moments are drawn in their positive sign conventions; across most flight conditions, tail lift is negative (a download).
+Schematic, not to scale: the arm of the wing lift is drawn many times longer than on the example aircraft, so that it can be seen. The wing lift acts ahead of the center of gravity and the tail lift far behind it, so a small tail force balances a large wing force. Each force and the moment are drawn in their positive direction. In most of the flight the tail lift is negative, a download.
 :::
 
-Summing moments about the center of gravity (nose up positive) gives
+Add the moments about the center of gravity, nose up positive:
 
 :::{math}
 :label: eq-moment-sum
 M_\text{cg} = M_\text{ac}^{W} + L^{W}\,(x_\text{cg} - x_\text{ac}) - L^{T}\,\left[\,l_t - (x_\text{cg} - x_\text{ac})\,\right]
 :::
 
-Three simplifying assumptions apply here: the symmetric tail airfoil has zero aerodynamic pitching moment about its own aerodynamic center, dynamic pressure at the tail equals freestream dynamic pressure, and fuselage and propeller pitching moments are omitted.
+This sum makes three simplifications. The tail section is symmetric, so the tail has no moment of its own. The air reaches the tail with the dynamic pressure of the free stream. The fuselage and the propeller are left out.
 
-Following the notation of [page 5.1](wing-design.md), superscripts $W$ and $T$ denote coefficients referenced to wing or horizontal tail area, while unadorned symbols refer to the complete aircraft.
+The notation is that of [page 5.1](wing-design.md). A superscript $W$ or $T$ marks the wing or the horizontal tail, on its own area, and a coefficient with no superscript belongs to the whole aircraft.
 
-Dividing [](#eq-moment-sum) by $q\,S\,\bar c$, where $q$ is dynamic pressure, $S$ is wing area, and $\bar c$ is {term}`mean aerodynamic chord` ([page 5.1](wing-design.md)), yields
+Divide [](#eq-moment-sum) by $q\,S\,\bar c$, with the dynamic pressure $q$, the wing area $S$, and the {term}`mean aerodynamic chord` $\bar c$ of [page 5.1](wing-design.md):
 
 :::{math}
 :label: eq-pitching-moment
@@ -113,19 +113,19 @@ C_M = C_{m_0} + C_L\,(\bar x_\text{cg} - \bar x_\text{ac}) - V_H\,C_L^{T}
 C_L = C_L^{W} + \frac{S_t}{S}\,C_L^{T}
 :::
 
-Here $C_{m_0}$ is the airfoil zero-lift pitching moment coefficient about its aerodynamic center, $\bar x_\text{cg}$ and $\bar x_\text{ac}$ are stations nondimensionalized by $\bar c$ from the leading edge, and $V_H$ captures the geometric sizing of the horizontal tail.
+Here $C_{m_0}$ is the section pitching moment coefficient, about the aerodynamic center, from the airfoil data. The positions $\bar x_\text{cg}$ and $\bar x_\text{ac}$ are fractions of the mean aerodynamic chord, measured from its leading edge. The last term holds the size of the tail.
 
 :::{prf:definition} Tail volume coefficient
 :label: def-tail-volume
 
-The horizontal {term}`tail volume coefficient` is the product of tail area and {term}`tail arm` normalized by wing area and mean aerodynamic chord:
+The {term}`tail volume coefficient` of the horizontal tail is the tail area times the {term}`tail arm`, divided by the wing area times the mean aerodynamic chord:
 
 $$
 V_H = \frac{S_t\,l_t}{S\,\bar c}
 $$
 :::
 
-A smaller tail on a longer moment arm produces the same $V_H$ and static moment authority as a larger tail on a shorter arm. For the sample aircraft, with $\bar c$ = 0.224 m:
+A small tail on a long arm and a large tail on a short arm give the same $V_H$ and the same moment. For the example, with $\bar c$ = 0.224 m:
 
 $$
 \frac{l_t}{\bar c} = \frac{0.55}{0.224} = 2.46 \qquad V_H = 0.22 \times 2.46 = 0.541
@@ -133,15 +133,15 @@ $$
 
 ## Lift-curve slopes and downwash
 
-Pitch stability depends on how rapidly wing and tail lift vary with angle of attack, governed by the finite-surface lift-curve slopes (in per radian) from [page 5.1](wing-design.md#lift-curve-slope).
+Stability depends on how fast the two lifts grow with the angle of attack. The slopes come from the two relations of [page 5.1](wing-design.md#lift-curve-slope), per radian.
 
-For the sample wing ($C_{l_\alpha} = 6.29$, aspect ratio 6.5, and Oswald efficiency 0.973 from [page 5.2](drag-buildup.md)), lifting-line theory gives
+The wing of the example has a section slope of 6.29, an aspect ratio of 6.5, and an Oswald efficiency of 0.973 ([page 5.2](drag-buildup.md)). The lifting-line relation gives
 
 $$
 C_{L_\alpha}^{W} = \frac{6.29}{1 + 6.29/(\pi \times 0.973 \times 6.5)} = 4.78
 $$
 
-For the low-aspect-ratio horizontal tail, we apply Helmbold's equation with a thin symmetric section slope of $2\pi$ per radian. With $\pi\,\text{AR}_t/C_{l_\alpha} = 4/2 = 2$,
+The tail has a low aspect ratio, so we use Helmbold's relation. For a thin symmetric section we take the slope $2\pi$ per radian. The ratio $\pi\,\text{AR}_t/C_{l_\alpha}$ is then $4/2 = 2$, and
 
 $$
 C_{L_\alpha}^{T} = \frac{\pi \times 4}{1 + \sqrt{1 + 2^{2}}} = 3.88
@@ -149,17 +149,17 @@ $$
 
 ### The downwash factor
 
-The horizontal tail operates in the wake of the lifting wing, which deflects the oncoming flow downward by the {term}`downwash` angle $\varepsilon$ ({numref}`fig-downwash`). Consequently, the tail meets the local flow at an angle of attack $\alpha - \varepsilon + i_t$.
+The tail does not meet the same airflow as the wing. A wing that lifts turns the air behind it downward ({numref}`fig-downwash`). The angle of this turn is the {term}`downwash` angle $\varepsilon$. The tail meets the air at the angle $\alpha - \varepsilon + i_t$.
 
 :::{figure} figures/p53-downwash.svg
 :label: fig-downwash
 :alt: Side view of a wing section and, behind and below it, a smaller tail section, both tilted nose up by the same angle. A level open arrow at the left is the free stream, and its line passes under the wing, bends downward behind it, and ends in a second open arrow that reaches the leading edge of the tail from slightly above. At the wing, the angle between the free stream direction and the chord line is the angle of attack alpha. Behind the tail, three lines show the free stream direction, the direction of the flow at the tail, and the chord line: the angle between the first two is the downwash angle epsilon, and the angle between the last two, the tail angle alpha minus epsilon, is smaller than alpha.
 :width: 95%
 
-Wing downwash schematic (angles exaggerated for visibility). Wing lift deflects the wake downward by $\varepsilon$, reducing the tail's effective angle of attack relative to the wing (shown with zero tail incidence, so both chord lines are parallel).
+Schematic, with the angles drawn larger than in flight. The open arrows are the air. The wing turns the flow down by the downwash angle, so the tail meets the flow at a smaller angle than the wing does. The two chords are drawn parallel, which is a tail with no incidence. The three lines behind the tail repeat the direction of the free stream, the direction of the flow at the tail, and the chord line.
 :::
 
-For an elliptically loaded wing, lifting-line theory gives a downwash angle of $C_L^{W}/(\pi\,\text{AR})$ at the wing and twice that value far downstream. Because a real tail lies between those limits, we write
+Lifting-line theory gives the downwash of a wing with an elliptical lift distribution: $C_L^{W}/(\pi\,\text{AR})$ at the wing itself, and twice that far behind it. A tail lies between the two. We write
 
 :::{math}
 :label: eq-downwash
@@ -169,42 +169,42 @@ For an elliptically loaded wing, lifting-line theory gives a downwash angle of $
 \qquad\text{with}\qquad 1 \le \kappa \le 2
 :::
 
-Throughout this chapter we adopt $\kappa = 2$, which maximizes downwash and gives a conservative lower bound on static stability:
+The examples of this chapter use the downwash factor $\kappa = 2$. It gives the larger downwash and the smaller stability, so the estimate is on the safe side.
 
 $$
 \frac{d\varepsilon}{d\alpha} = \frac{2 \times 4.78}{\pi \times 6.5} = 0.468
 $$
 
-Thus the downwash slope $d\varepsilon/d\alpha$ removes nearly half of every degree of angle-of-attack change before the flow reaches the tail. Referenced to aircraft angle of attack, the effective tail lift-curve slope is
+We call $d\varepsilon/d\alpha$ the downwash slope. Close to half of every degree of angle of attack does not reach the tail. Measured against the angle of attack of the aircraft, the tail gains lift with the slope
 
 $$
 C_{L_\alpha}^{T}\left(1 - \frac{d\varepsilon}{d\alpha}\right) = 3.88 \times (1 - 0.468) = 2.064
 $$
 
-where $1 - 0.468 = 0.532$ is the fraction of angle-of-attack change retained at the tail.
+and $1 - 0.468 = 0.532$ is the share of the angle that the tail keeps.
 
 ## The neutral point
 
-Differentiating [](#eq-pitching-moment) with respect to angle of attack yields the aircraft lift-curve slope
+Take the slope of [](#eq-pitching-moment) with the angle of attack. The lift of the aircraft grows with
 
 $$
 C_{L_\alpha} = C_{L_\alpha}^{W} + \frac{S_t}{S}\,C_{L_\alpha}^{T}\left(1 - \frac{d\varepsilon}{d\alpha}\right) = 4.78 + 0.22 \times 2.064 = 5.234
 $$
 
-and the aircraft pitch stiffness
+and the pitching moment with
 
 :::{math}
 :label: eq-cm-alpha
 C_{M_\alpha} = C_{L_\alpha}\,(\bar x_\text{cg} - \bar x_\text{ac}) - C_{L_\alpha}^{T}\left(1 - \frac{d\varepsilon}{d\alpha}\right) V_H
 :::
 
-The first term is positive whenever the center of gravity lies aft of the wing aerodynamic center and increases as the center of gravity moves aft. The second term is the stabilizing tail contribution, always negative; for the sample aircraft,
+The first term is positive when the center of gravity is behind the aerodynamic center of the wing. It grows as the center of gravity moves aft. The second term is the tail. It is always negative, and for the example it is
 
 $$
 C_{L_\alpha}^{T}\left(1 - \frac{d\varepsilon}{d\alpha}\right) V_H = 2.064 \times 0.541 = 1.117
 $$
 
-The survey aircraft operates in two loading configurations: with the camera installed, $\bar x_\text{cg} = 0.27$, and with the camera removed, $\bar x_\text{cg} = 0.30$:
+The survey aircraft flies with two loadings. With the camera on board, the center of gravity is at 0.27 of the mean aerodynamic chord. With the camera removed, it is at 0.30. These two positions are invented for the example.
 
 $$
 \text{camera on board:}\qquad C_{M_\alpha} = 5.234 \times (0.27 - 0.25) - 1.117 = -1.012
@@ -214,39 +214,39 @@ $$
 \text{camera removed:}\qquad C_{M_\alpha} = 5.234 \times (0.30 - 0.25) - 1.117 = -0.855
 $$
 
-Both slopes are negative, confirming static pitch stability in both loadings, though stability decreases when the camera is removed and the center of gravity shifts aft.
+Both slopes are negative, so the aircraft is stable with both loadings. It is less stable with the camera removed, because the center of gravity is farther aft.
 
-Shifting the center of gravity far enough aft drives $C_{M_\alpha}$ to zero.
+Move the center of gravity far enough aft and the slope reaches zero.
 
 :::{prf:definition} Neutral point
 :label: def-neutral-point
 
-The {term}`neutral point` is the center-of-gravity location where pitch stiffness vanishes ($C_{M_\alpha} = 0$). Placing the center of gravity ahead of the neutral point makes the aircraft statically stable; placing it behind makes the aircraft statically unstable.
+The {term}`neutral point` is the position of the center of gravity at which the pitching moment no longer changes with the angle of attack, $C_{M_\alpha} = 0$. With the center of gravity ahead of the neutral point the aircraft is stable. With the center of gravity behind it the aircraft is unstable.
 :::
 
-Setting [](#eq-cm-alpha) to zero and solving for $\bar x_\text{cg}$ gives the stick-fixed neutral point:
+Set [](#eq-cm-alpha) to zero and solve for the position:
 
 :::{math}
 :label: eq-neutral-point
 \bar x_n = \bar x_\text{ac} + \frac{C_{L_\alpha}^{T}\left(1 - \dfrac{d\varepsilon}{d\alpha}\right) V_H}{C_{L_\alpha}^{W} + \dfrac{S_t}{S}\,C_{L_\alpha}^{T}\left(1 - \dfrac{d\varepsilon}{d\alpha}\right)}
 :::
 
-For the sample aircraft,
+For the example
 
 $$
 \bar x_n = 0.25 + \frac{1.117}{5.234} = 0.463
 $$
 
-Without a tail, the neutral point sits at the wing aerodynamic center (0.25); adding the horizontal tail shifts it aft by $1.117/5.234 = 0.213$ of the chord, placing it $0.463 \times 224 = 104$ mm aft of the mean aerodynamic chord leading edge ({numref}`fig-neutral-point`).
+The wing alone has its neutral point at its aerodynamic center, at 0.25. The tail moves it aft by $1.117/5.234 = 0.213$ of the chord. On this wing it is $0.463 \times 224 = 104$ mm behind the leading edge of the mean aerodynamic chord ({numref}`fig-neutral-point`).
 
-Crucially, the neutral point is a purely aerodynamic property determined by the wing, tail, and tail arm; it does not depend on center-of-gravity location.
+The neutral point depends on the wing, the tail, and the tail arm. It does not depend on where the center of gravity is.
 
 :::{figure} figures/p53-neutral-point.svg
 :label: fig-neutral-point
 :alt: A wing section drawn along the mean aerodynamic chord, with a scale in fractions of that chord from 0 at the leading edge to 1 at the trailing edge. Four points are marked on the chord line: the aerodynamic center of the wing at 0.25, an open circle, the center of gravity with the camera on board at 0.27, a square, the center of gravity with the camera removed at 0.30, a triangle, and the neutral point at 0.463, a diamond. Two dimension lines below the section run from each center of gravity back to the neutral point: a static margin of 0.193 with the camera on board and of 0.163 with the camera removed.
 :width: 85%
 
-Longitudinal stations along the mean aerodynamic chord for the sample survey aircraft (14% generic airfoil outline, ticked in tenths of chord). Both loading centers of gravity lie just behind the wing aerodynamic center and well ahead of the neutral point, with static margins shown below.
+Computed for the invented survey aircraft, to scale along the mean aerodynamic chord, with a tick at every tenth of it: both centers of gravity lie just behind the aerodynamic center of the wing and well ahead of the neutral point. The distance from each one back to the neutral point is its static margin. The outline is a generic section 14% thick.
 :::
 
 ## The static margin
@@ -254,16 +254,16 @@ Longitudinal stations along the mean aerodynamic chord for the sample survey air
 :::{prf:definition} Static margin
 :label: def-static-margin
 
-The {term}`static margin` is the distance from the center of gravity aft to the neutral point, expressed as a fraction of mean aerodynamic chord:
+The {term}`static margin` is the distance from the center of gravity back to the neutral point, as a fraction of the mean aerodynamic chord:
 
 $$
 \text{SM} = \bar x_n - \bar x_\text{cg}
 $$
 
-A positive static margin indicates static pitch stability.
+A positive static margin means a stable aircraft.
 :::
 
-For the two sample loadings:
+For the two loadings of the example:
 
 $$
 \text{camera on board:}\qquad \text{SM} = 0.463 - 0.27 = 0.193
@@ -273,73 +273,74 @@ $$
 \text{camera removed:}\qquad \text{SM} = 0.463 - 0.30 = 0.163
 $$
 
-In physical dimensions on a small aircraft, these margins are tight: $0.193 \times 224 = 43$ mm and $0.163 \times 224 = 37$ mm. Removing the camera shifts the center of gravity aft by 0.03 of the chord, or $0.03 \times 224 = 6.7$ mm.
+These are small distances on a small aircraft: $0.193 \times 224 = 43$ mm and $0.163 \times 224 = 37$ mm. Removing the camera moves the center of gravity by 0.03 of the chord, which is $0.03 \times 224 = 6.7$ mm.
 
-Combining [](#eq-cm-alpha) and [](#eq-neutral-point) shows that static margin also equals the negative ratio of pitch stiffness to aircraft {term}`lift-curve slope`:
+The static margin is also the pitch stiffness divided by the {term}`lift-curve slope`, with the sign changed. Combine [](#eq-cm-alpha) and [](#eq-neutral-point):
 
 :::{math}
 :label: eq-static-margin
 \text{SM} = -\frac{C_{M_\alpha}}{C_{L_\alpha}} = -\frac{dC_M}{dC_L}
 :::
 
-Both forms match identically: $1.012/5.234 = 0.193$ and $0.855/5.234 = 0.163$.
+The two forms agree: $1.012/5.234 = 0.193$ and $0.855/5.234 = 0.163$.
 
 ### How much margin
 
-Static margin involves a direct design trade-off between stability and maneuverability ({numref}`tbl-margin-effects`).
+The static margin is a design choice. {numref}`tbl-margin-effects` shows what it trades.
 
-:::{table} Handling and drag trade-offs between low and high static margins.
+:::{table} What a low and a high static margin do to the aircraft.
 :label: tbl-margin-effects
 
-| Characteristic | Low static margin | High static margin |
+| What changes | Low static margin | High static margin |
 | --- | --- | --- |
-| Gust response | Recovers slowly, or diverges if negative | Recovers crisply |
-| Pilot handling | Pitch-sensitive, demanding to fly manually | Stable, but sluggish to pitch inputs |
-| Elevator authority | Small deflections required | Large deflections needed to trim slowly and rotate at takeoff |
-| Trim drag | Small tail balancing load | Larger tail download and higher trim drag ([page 5.4](trim.md)) |
+| After a gust | Returns slowly, or not at all below zero | Returns quickly |
+| For the pilot | Sensitive in pitch, hard to fly by hand | Steady, but slow to respond |
+| Elevator | Small deflections | Large deflections to trim at low speed and to raise the nose at takeoff |
+| Drag | Small tail load | Larger tail download, so more trim drag ([page 5.4](trim.md)) |
 
 :::
 
-For small remotely piloted aircraft in this course, a practical starting target is a static margin between 0.10 and 0.20.
+In this course we start with a static margin between 0.10 and 0.20 for a small aircraft flown by a pilot on the ground.
 
-Always design to a band rather than a single point for two reasons: center-of-gravity location shifts across payload and battery configurations, and the calculated neutral point carries modeling uncertainty (fuselage and propeller contributions were neglected and move the true neutral point forward, while the downwash factor was assumed).
+Choose a band, for two reasons. The center of gravity moves between loadings: with and without payload, and with each battery position. The neutral point is also an estimate. The fuselage and the propeller were left out, and both move it forward. The downwash factor was assumed.
 
-Applying the 0.10 to 0.20 band to the sample aircraft restricts the center of gravity to
+The example adopts the band from 0.10 to 0.20. The center of gravity then has to stay between
 
 $$
-0.463 - 0.20 = 0.263 \qquad\text{to}\qquad 0.463 - 0.10 = 0.363
+0.463 - 0.20 = 0.263 \qquad\text{and}\qquad 0.463 - 0.10 = 0.363
 $$
 
-Both sample loadings fall inside this 0.10-chord window, which spans $0.10 \times 224 = 22$ mm on the wing.
+Both loadings are inside. The band is 0.10 of the chord long, which is $0.10 \times 224 = 22$ mm on this wing.
 
 :::{warning} A static margin belongs to one center of gravity
-Any mass change or component relocation shifts the center of gravity, altering both $C_{M_\alpha}$ and static margin. Recompute them for every loading after every layout revision; carrying forward a static margin from an earlier design iteration is invalid.
+Every change of a mass or of its position moves the center of gravity, and $C_{M_\alpha}$ and the static margin move with it. Compute them again after each change, for every loading. A static margin copied from an earlier version of the design is wrong.
 :::
 
 ## Stability and trim on one line
 
-Plotting pitching moment against lift coefficient with the elevator held neutral gives a straight line of slope $-\text{SM}$, directly from [](#eq-static-margin):
+Plot the pitching moment against the lift coefficient with the elevator held neutral. By [](#eq-static-margin) the result is a straight line with the slope $-\text{SM}$:
 
 $$
 C_M = C_M\big|_{C_L = 0} - \text{SM}\;C_L
 $$
 
-{numref}`fig-cm-lines` displays these curves for both loadings, highlighting two essential requirements:
+{numref}`fig-cm-lines` shows the line for each loading of the example. We read two things from it.
 
-- **Slope sets stability.** A downward-sloping line indicates static stability, with steeper slopes corresponding to greater stability; when the center of gravity reaches the neutral point, the line becomes horizontal.
-- **Intercept sets trim.** The aircraft trims where the line crosses $C_M = 0$. For trim to occur at a positive lift coefficient, the zero-lift pitching moment $C_M|_{C_L = 0}$ must be positive (nose up).
+**The slope gives the stability.** A line that falls belongs to a stable aircraft, and a steeper line to a more stable one. With the center of gravity at the neutral point the line is level.
 
-Together, steady trimmed flight at positive lift requires both a negative slope and a positive zero-lift pitching moment.
+**The intercept gives the trim.** The aircraft trims where the line crosses zero. For that crossing to lie at a positive lift coefficient, the moment at zero lift has to be positive, nose up.
+
+Only one combination gives an aircraft that flies steadily with positive lift: a negative slope and a positive moment at zero lift.
 
 :::{figure} figures/p53-cm-lines.svg
 :label: fig-cm-lines
 :alt: Plot of the pitching moment coefficient, from minus 0.25 to 0.1, against the lift coefficient, on an axis from 0 to 1.6. Two straight lines start at the same point, labeled 0.051 at zero lift, and fall as far as a lift coefficient of 1.4. The dashed line for the camera on board has a slope of minus 0.193 and crosses zero at a square, at a lift coefficient of 0.264, and the dotted line for the camera removed has a slope of minus 0.163 and crosses zero at a triangle, at 0.313. A level thin dashed line at 0.051 shows the case of the center of gravity at the neutral point.
 :width: 80%
 
-Neutral-elevator pitching-moment lines for both loadings of the sample survey aircraft. Both share the same zero-lift pitching moment, while the forward-CG loading exhibits a steeper slope; each curve crosses $C_M = 0$ at its neutral-elevator trim lift coefficient.
+Computed for the invented survey aircraft with the elevator neutral: the two loadings start from the same moment at zero lift, and the loading with the larger static margin has the steeper line. Each line crosses zero at the lift coefficient where that loading trims.
 :::
 
-In the example, $C_M|_{C_L = 0} = 0.051$ for both loadings because at zero net lift the aerodynamic forces form a pure couple, independent of reference point. The neutral-elevator trim lift coefficients are
+In the example the moment at zero lift is 0.051 for both loadings. At zero lift the forces on the aircraft form a pure moment, and a pure moment is the same about every point. The two lines cross zero at
 
 $$
 \text{camera on board:}\quad C_L = \frac{0.051}{0.193} = 0.264
@@ -347,26 +348,26 @@ $$
 \text{camera removed:}\quad C_L = \frac{0.051}{0.163} = 0.313
 $$
 
-To trim at any other airspeed, the elevator shifts these lines vertically without altering their slope. [Page 5.4](trim.md) derives $C_M|_{C_L = 0}$ from airfoil camber and mounting incidences and solves for trim elevator deflection across the flight envelope.
+These are the lift coefficients at which the aircraft flies with the elevator neutral. At any other speed the elevator shifts the line up or down. [Page 5.4](trim.md) computes the moment at zero lift from the airfoil and the incidences, and the elevator angle for every speed.
 
 ## The scissor plot
 
-Minimum static margin establishes the aft center-of-gravity limit, while two additional requirements constrain the tail sizing. A {term}`scissor plot` displays all three constraints together as required tail area ratio $S_t/S$ versus center-of-gravity station, named for the crossing forward-limit and aft-limit curves that resemble scissor blades.
+The static margin fixes the aft side of the center-of-gravity range. Two more requirements limit the tail. The {term}`scissor plot` puts the three on one diagram: the tail area ratio $S_t/S$ that each one needs, against the position of the center of gravity. The name comes from the two curves that cross like the blades of scissors.
 
 ### Stability
 
-Substituting $\bar x_n = \bar x_\text{cg} + \text{SM}$ and $V_H = (S_t/S)(l_t/\bar c)$ into [](#eq-neutral-point) and solving for $S_t/S$ gives
+Put $\bar x_n = \bar x_\text{cg} + \text{SM}$ and $V_H = (S_t/S)(l_t/\bar c)$ into [](#eq-neutral-point) and solve for the area ratio:
 
 :::{math}
 :label: eq-scissor-stability
 \frac{S_t}{S} = \frac{C_{L_\alpha}^{W}\,(\bar x_\text{cg} - \bar x_\text{ac} + \text{SM})}{C_{L_\alpha}^{T}\left(1 - \dfrac{d\varepsilon}{d\alpha}\right)\left(\dfrac{l_t}{\bar c} - \bar x_\text{cg} + \bar x_\text{ac} - \text{SM}\right)}
 :::
 
-This curve gives the tail area needed to achieve static margin SM at a given $\bar x_\text{cg}$. Shifting the center of gravity aft demands a larger tail; equivalently, for a fixed tail size, this curve defines the aft CG limit. We plot it at the minimum allowable static margin of the target band.
+This is the tail that gives the static margin SM with the center of gravity at $\bar x_\text{cg}$. The farther aft the center of gravity, the larger the tail. For a given tail the curve is the aft limit of the center of gravity. We draw it for the lowest margin of the band.
 
 ### Stall recovery
 
-At stall, the aircraft should pitch nose-down naturally without pilot intervention. Requiring a nose-down recovery moment $C_{M_\text{rec}}$ at maximum lift yields
+At the stall the nose has to come down without help from the pilot. At the maximum lift coefficient the tail has to supply a nose-down moment:
 
 :::{math}
 :label: eq-scissor-stall
@@ -381,36 +382,36 @@ C_{L_\text{rec}}^{T} = C_{L_\alpha}^{T}\,\alpha_\text{stall}
 C_{M_\text{rec}} = C_{m_0} - C_{L_\text{max}}\,\text{SM}
 $$
 
-Here $C_{L_\text{rec}}^{T}$ is the upward tail lift coefficient during recovery, and $C_{M_\text{rec}}$ is chosen to match the pitching moment of an aircraft with static margin SM at its {term}`maximum lift coefficient`. With that choice, $C_{m_0}$ cancels:
+Here $C_{L_\text{rec}}^{T}$ is the lift coefficient of the tail in the recovery. It is positive, because the tail lifts. $C_{M_\text{rec}}$ is the nose-down moment the recovery needs. We take the moment that an aircraft with the static margin SM has at its {term}`maximum lift coefficient`. With that choice the section moment $C_{m_0}$ cancels:
 
 $$
 \frac{S_t}{S} = \frac{C_{L_\text{max}}\,(\bar x_\text{cg} - \bar x_\text{ac} + \text{SM})}{C_{L_\text{rec}}^{T}\left(\dfrac{l_t}{\bar c} - \bar x_\text{cg} + \bar x_\text{ac}\right)}
 $$
 
-This shares the exact algebraic form of [](#eq-scissor-stability), replacing the slope ratio $C_{L_\alpha}^{W} / [C_{L_\alpha}^{T}(1 - d\varepsilon/d\alpha)]$ with $C_{L_\text{max}}/C_{L_\text{rec}}^{T}$ and widening the denominator bracket by SM. Whenever $C_{L_\text{max}}/C_{L_\text{rec}}^{T}$ is smaller than the lift-slope ratio, as in the example below, the stall-recovery curve lies everywhere beneath the stability curve and is not active; like stability, it slopes upward as the center of gravity moves aft.
+This has the form of [](#eq-scissor-stability). The ratio $C_{L_\text{max}}/C_{L_\text{rec}}^{T}$ stands in place of the ratio of the two lift-curve slopes, $C_{L_\alpha}^{W}$ over $C_{L_\alpha}^{T}(1 - d\varepsilon/d\alpha)$, and the bracket of the denominator is larger by SM. When the first ratio is the smaller of the two, as in the example below, the curve lies below the stability curve at every center of gravity. It then does not size the tail, and we draw it as a check. Like the stability curve, it rises as the center of gravity moves aft.
 
-Note that $C_{L_\text{rec}}^{T}$ is an idealized assumption placing the tail at the wing stall angle with zero downwash and assuming no tail stall.
+The value of $C_{L_\text{rec}}^{T}$ is an assumption. It puts the tail at the stall angle of the wing section, with no downwash and with no stall of the tail itself.
 
 ### Takeoff rotation
 
-At liftoff speed, the elevator must generate enough nose-up moment to rotate the aircraft about its main landing gear. While a detailed analysis sums all forces and moments directly about the main wheel contact point, a preliminary screen retains the aerodynamic terms of [](#eq-pitching-moment) and groups the remaining ground moments into a single allowance $C_{M_\text{rot}}$. The tail must generate a download to overcome wing camber moment, forward-CG wing lift moment, and $C_{M_\text{rot}}$:
+At the liftoff speed the elevator has to raise the nose, and the aircraft rotates about its main wheels. A complete check takes the moments about the wheels. This page uses a first screen. It keeps the terms of [](#eq-pitching-moment) and puts every other moment into one number, $C_{M_\text{rot}}$. The tail pushes down, against the nose-down moment of the wing camber and against the lift of the wing when the center of gravity is ahead of it:
 
 :::{math}
 :label: eq-scissor-rotation
 \frac{S_t}{S} = \frac{C_{m_0} + C_{L_\text{rot}}\,(\bar x_\text{cg} - \bar x_\text{ac}) - C_{M_\text{rot}}}{C_{L_\text{rot}}^{T}\left(\dfrac{l_t}{\bar c} - \bar x_\text{cg} + \bar x_\text{ac}\right)}
 :::
 
-Three parameters enter this check:
+Three numbers enter.
 
-- $C_{L_\text{rot}}$ is the aircraft lift coefficient at liftoff speed. Taking liftoff speed as 1.2 times {term}`stall speed` (as in Chapter 2) gives $C_{L_\text{max}}/1.2^{2}$, the peak lift coefficient reached during rotation (higher than the ground-roll value of 0.5 used in Chapter 2).
-- $C_{L_\text{rot}}^{T}$ is the tail lift coefficient at full up-elevator deflection, negative because the tail pushes downward; typical preliminary values lie between $-0.5$ and $-0.8$.
-- $C_{M_\text{rot}}$ is the additional nose-up moment coefficient needed to overcome aircraft weight acting ahead of the main wheels, thrust-line offset, and rolling friction. Depending on main-gear placement, preliminary design uses values between 0.1 and 0.2.
+- $C_{L_\text{rot}}$ is the lift coefficient of the aircraft at the liftoff speed. With a liftoff speed of 1.2 times the {term}`stall speed`, as in Chapter 2, it is $C_{L_\text{max}}/1.2^{2}$. This is the largest lift coefficient the wing reaches during the rotation. On the ground roll it is lower, 0.5 in Chapter 2.
+- $C_{L_\text{rot}}^{T}$ is the lift coefficient of the tail with the elevator fully up. It is negative, because the tail pushes down. In this course we use values between $-0.5$ and $-0.8$.
+- $C_{M_\text{rot}}$ is the nose-up moment that the rotation needs on top of the terms written out. It stands for the weight, which acts ahead of the main wheels, for a thrust line above or below the wheels, and for the friction of the wheels. It depends on where the main wheels are. In this course we use values from 0.1 to 0.2.
 
-Unlike the stability curve, takeoff rotation slopes downward as the center of gravity moves aft: a more forward CG demands a larger tail. For a given tail size, this curve establishes the forward CG limit on the scissor plot.
+This curve falls as the center of gravity moves aft. A forward center of gravity needs a larger tail. For a given tail the curve is the forward limit of the center of gravity on this plot.
 
 ### The scissor plot of the example
 
-Using the SD7062 data from [page 5.1](wing-design.md) ($C_{m_0} = -0.08$, stall angle 15.8°), aircraft $C_{L_\text{max}} = 1.4$, $C_{L_\text{rot}}^{T} = -0.65$, and $C_{M_\text{rot}} = 0.10$:
+The example uses the airfoil data of [page 5.1](wing-design.md), $C_{m_0} = -0.08$ and a stall angle of 15.8°, with a maximum lift coefficient of 1.4 of the aircraft. For the rotation it takes a tail lift coefficient $C_{L_\text{rot}}^{T}$ of $-0.65$ and a moment $C_{M_\text{rot}}$ of 0.10. Then
 
 $$
 C_{L_\text{rot}} = \frac{1.4}{1.2^{2}} = 0.972
@@ -418,9 +419,9 @@ C_{L_\text{rot}} = \frac{1.4}{1.2^{2}} = 0.972
 C_{L_\text{rec}}^{T} = 3.88 \times 0.276 = 1.07
 $$
 
-where 0.276 rad is the stall angle. Because a thin symmetric tail airfoil cannot actually sustain $C_L^{T} = 1.07$ without stalling, a real tail requires slightly more area than this idealized recovery curve indicates.
+where 0.276 is the stall angle in radians. A tail lift coefficient of 1.07 is more than a thin symmetric section reaches before it stalls, so a real tail needs more area than this curve gives.
 
-Comparing the two ratios governing stall recovery versus stability:
+The two ratios that set the stall recovery curve against the stability curve are
 
 $$
 \frac{1.4}{1.07} = 1.31
@@ -428,21 +429,21 @@ $$
 \frac{4.78}{2.064} = 2.32
 $$
 
-Since 1.31 is smaller, the stall-recovery boundary stays below the stability boundary across the entire CG range.
+The first is the smaller, so the stall recovery curve is the lower one.
 
-Evaluating two representative points confirms the curves. For the aft loading (camera removed) at $\text{SM} = 0.10$, [](#eq-scissor-stability) yields
+We check two points of the curves. With the camera removed and a static margin of 0.10, [](#eq-scissor-stability) gives
 
 $$
 \frac{S_t}{S} = \frac{4.78 \times (0.30 - 0.25 + 0.10)}{2.064 \times (2.46 - 0.30 + 0.25 - 0.10)} = 0.15
 $$
 
-For the forward loading (camera installed), [](#eq-scissor-rotation) yields
+With the camera on board, [](#eq-scissor-rotation) gives
 
 $$
 \frac{S_t}{S} = \frac{-0.08 + 0.972 \times (0.27 - 0.25) - 0.10}{-0.65 \times (2.46 - 0.27 + 0.25)} = 0.10
 $$
 
-{numref}`tbl-scissor-needs` summarizes the required tail area ratios for both loading conditions.
+{numref}`tbl-scissor-needs` lists what each limit needs with each loading.
 
 :::{table} Tail area ratio that each limit needs for the two loadings of the invented survey aircraft. The chosen ratio is above all of them.
 :label: tbl-scissor-needs
@@ -461,45 +462,45 @@ $$
 :alt: Scissor plot of the tail area ratio, from 0 to 0.4, against the position of the center of gravity, from minus 0.1 to 0.65 of the mean aerodynamic chord. The takeoff rotation curve falls from 0.28 at the left to zero near 0.44, the stability curve for a static margin of 0.10 rises from zero at 0.15 and leaves the top of the plot at 0.51, the stall recovery curve rises more slowly below it and reaches the chosen ratio at 0.52, and the region above the three curves is shaded. A horizontal bar at the chosen tail area ratio of 0.22 runs from the rotation curve at 0.04 to the stability curve at 0.363, a dashed curve for a static margin of 0.20 crosses it at 0.263, and the two loadings are marked just above it, a square at 0.27 and a triangle at 0.30. The rotation and stability curves cross at the smallest tail, 0.11 at 0.26.
 :width: 85%
 
-Scissor plot for the sample survey aircraft. Any tail inside the shaded feasible region satisfies all three constraints; at the chosen ratio of 0.22, the allowable CG range spans the horizontal bar, with both flight loadings falling cleanly between the 0.20 and 0.10 static-margin boundaries.
+Computed for the invented survey aircraft: a tail in the shaded region meets the three limits. The chosen tail allows the center of gravity to lie anywhere on the bar. Both loadings, marked just above the bar, are on it between the dashed curve and the stability curve.
 :::
 
-Reading {numref}`fig-scissor` along the horizontal bar at $S_t/S = 0.22$:
+Read {numref}`fig-scissor` along the bar at the chosen ratio of 0.22.
 
-- **Forward limit:** takeoff rotation at $\bar x_\text{cg} = 0.04$. ([Page 5.4](trim.md) evaluates a second forward limit based on elevator travel at $C_{L_\text{max}}$, which sits farther aft at 0.09; both loadings still lie well behind it.)
-- **Aft limit:** minimum static margin of 0.10 at $\bar x_\text{cg} = 0.363$.
-- **Stall recovery:** restricts CG only aft of 0.52, behind the stability boundary, so it is non-binding.
-- **Target static-margin band:** static margin stays between 0.10 and 0.20 for CG positions from 0.263 to 0.363, enclosing both loadings (0.27 and 0.30).
+- **Forward limit.** Takeoff rotation, at $\bar x_\text{cg}$ = 0.04. This is the forward limit on this plot. [Page 5.4](trim.md) checks a second one, the elevator travel at the maximum lift coefficient. For the example that limit is farther aft, at 0.09, and both loadings are behind it.
+- **Aft limit.** Stability with the lowest margin of the band, at 0.363.
+- **Stall recovery.** It would limit the center of gravity at 0.52, behind the stability limit, as the two ratios showed. It does not decide this design.
+- **The band.** The static margin is between 0.10 and 0.20 with the center of gravity from 0.263 to 0.363. Both loadings, at 0.27 and 0.30, are in that range.
 
-The rotation and stability boundaries intersect at $S_t/S = 0.11$ and $\bar x_\text{cg} = 0.26$, marking the theoretical minimum tail area. That point leaves zero allowable CG travel, which is impractical for any aircraft carrying variable payloads or facing millimeter-level CG uncertainty. Size the tail well above the intersection to guarantee margin across all loading states.
+The two curves cross at a tail area ratio of 0.11, with the center of gravity at 0.26. That is the smallest tail that meets the three limits. It allows one position of the center of gravity and no other. An aircraft with two loadings, or with a center of gravity that is known to a few millimeters only, cannot use it. The tail has to be larger than the crossing, by enough to give every loading a place on the bar.
 
-Because the scissor plot only maps constraint boundaries, you can also size the tail from another criterion, such as low-speed trim authority at forward CG ([page 5.4](trim.md)), and verify compliance on the scissor plot afterward.
+The scissor plot gives limits only. A team can size the tail from another requirement, such as the elevator travel at the forward center of gravity ([page 5.4](trim.md)), and then check the result on this plot.
 
 :::{admonition} Your RFP
 :class: rfp
 
-The RFP payload consists of 520 g cubes, with at least 1 cube carried in flight. Assignment A5B applies the methods on this page.
+The payload of the RFP is made of cubes of 520 g each, and the aircraft carries at least 1. Assignment A5B uses the methods of this page.
 
-- Where are the payload cubes located relative to the empty-aircraft center of gravity, and how far does the CG shift when they are removed?
-- How much longitudinal adjustment does your battery bay allow, and how much CG travel does that provide?
-- What flight loading conditions will your aircraft experience, and what is the static margin of each?
-- Which target static-margin band has your team selected, and why?
-- On your scissor plot, which constraints establish your forward and aft CG limits, and do all loading conditions fall safely inside them?
+- Where are the cubes, measured from the center of gravity of the empty aircraft? How far does the center of gravity move when they are taken out?
+- How far can your battery slide in your fuselage, and how far does that move the center of gravity?
+- Which loadings does your aircraft fly with? What is the static margin of each one?
+- Which band of static margin does your team adopt, and why?
+- On your scissor plot, which requirement sets the forward limit and which sets the aft limit? Is every loading between them?
 :::
 
 :::{important} Summary
-- The horizontal tail generates the negative $C_{M_\alpha}$ required for pitch stability, though wing downwash reduces its effective angle of attack (by nearly half in the sample aircraft).
-- The neutral point is determined by wing, tail, and tail-arm geometry; static margin is the nondimensional distance from the CG aft to the neutral point and must be rechecked across all loadings after any mass or layout change.
-- On the scissor plot, takeoff rotation bounds the forward CG limit and minimum static margin bounds the aft limit; choose a tail area large enough to accommodate all loadings (and verify the low-speed elevator trim limit from [page 5.4](trim.md)).
+- The tail makes the pitching moment fall as the angle of attack rises. The downwash of the wing takes away part of the angle of attack at the tail, about half of it in the example.
+- The neutral point follows from the wing, the tail, and the tail arm. The static margin is the distance from the center of gravity back to it. Adopt a band for it and check every loading, again after each change of a mass or of its position.
+- On the scissor plot, takeoff rotation limits the forward center of gravity and stability limits the aft one. Choose a tail that leaves a range between them for every loading. The elevator travel of [page 5.4](trim.md) can set a forward limit farther aft.
 :::
 
 :::{exercise} For discussion
 :label: ex-static-stability
 
-1. A team slides its battery forward to increase static margin. Name two adverse consequences: identify which curve on the scissor plot captures the first, and explain why low-speed elevator deflection ([page 5.4](trim.md)) increases for the second.
-2. Two horizontal tails share the same volume coefficient $V_H$, but one has twice the area and half the tail arm of the other. Using [](#eq-neutral-point) and inspecting the denominator, determine which configuration places the neutral point farther aft.
-3. The example adopts a downwash factor $\kappa = 2$. Does the neutral point move forward or aft if $\kappa = 1$, and which assumption is safer for preliminary design?
-4. An aircraft has a downward-sloping $C_M$ versus $C_L$ curve, but its zero-lift pitching moment is negative. What happens if the pilot releases the elevator in flight?
+1. A team moves its battery forward to raise the static margin. Name two things that get worse. One shows on a curve of the scissor plot: which curve? The other is the elevator travel at low speed, which [page 5.4](trim.md) checks: why does it grow?
+2. Two tails have the same tail volume coefficient. One has twice the area of the other and half the arm. Which neutral point is farther aft? Use [](#eq-neutral-point), and look at the denominator.
+3. The example takes the downwash factor as 2. Does the neutral point move forward or aft if the factor is 1? Which assumption would you design with, and why?
+4. The line of pitching moment against lift coefficient of an aircraft falls, and its moment at zero lift is negative. What happens when the pilot lets go of the elevator?
 :::
 
 ## References

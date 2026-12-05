@@ -3,78 +3,78 @@ title: "6.2 The motor, the battery, and the speed controller"
 short_title: 6.2 Motor and battery
 ---
 
-[Page 6.1](propellers.md) showed how to compute propeller thrust and shaft power at a known rotation speed. In the aircraft, an electric motor drives the propeller, drawing energy from a battery pack through a {term}`speed controller`. This page translates the design point into component sizing targets, introduces a simple circuit model for the motor and speed controller, and fits that model to static bench data.
+[Page 6.1](propellers.md) gave the thrust and the shaft power of a propeller at a known rotation speed. The motor turns the propeller, and the battery feeds the motor through the {term}`speed controller`. This page turns the design point into the numbers that these parts have to meet, describes each part with a small model, and fits the motor model to a bench table.
 
-:::{note} Key takeaways
-- The design point specifies required shaft power. Dividing by motor-and-controller efficiency gives battery power, and dividing by pack voltage gives current.
-- Three parameters characterize a brushless motor and speed controller: torque constant, drive resistance, and no-load current. Fit the first two to bench data and hold out one data point to validate the fit.
-- Motor-and-controller efficiency emerges directly from the circuit model and varies with both current and throttle setting.
-- Screen propeller rpm limits using the motor's no-load speed on a fully charged battery pack.
+:::{note} What to take from this page
+- The design point gives a shaft power. Divide it by the efficiency of the motor and speed controller for the battery power. Divide that by the pack voltage for the current.
+- A motor is described by three numbers: a torque constant, a drive resistance, and a no-load current. Fit the first two to bench data, and keep one row out of the fit to test it.
+- The efficiency of the motor and speed controller comes out of the model. It changes with the current and with the throttle setting.
+- Check the rotation speed limit of the propeller with no load on a fully charged pack.
 :::
 
 ## From the design point to a current
 
-The constraint diagram in [Chapter 2](../chapter-2/design-point.md) established a {term}`design point` specified by wing loading and {term}`power loading` (takeoff weight divided by full-throttle {term}`shaft power`). For the example survey aircraft from Chapters 2 and 3, the required shaft power is
+The constraint diagram of [Chapter 2](../chapter-2/design-point.md) ended in a {term}`design point`: a wing loading and a {term}`power loading`. The power loading is the takeoff weight divided by the {term}`shaft power` at full throttle. For the invented survey aircraft of Chapters 2 and 3 the shaft power follows:
 
 $$
 P = \frac{W_0}{W/P} = \frac{35.26}{0.0724} = 487 \text{ W}
 $$
 
-Because the motor and speed controller dissipate a fraction of the input electrical power as heat, the battery must supply more than 487 W. [Chapter 3](../chapter-3/mission-energy.md) assumed a combined motor-and-controller efficiency $\eta_m = 0.80$, giving a battery power of
+This is power at the shaft. The battery supplies more, because the motor and the speed controller lose part of the power as heat. [Chapter 3](../chapter-3/mission-energy.md) assumed an efficiency $\eta_m = 0.80$ for the two together, so the battery power is
 
 $$
 P_B = \frac{P}{\eta_m} = \frac{487}{0.80} = 609 \text{ W}
 $$
 
-Current draw depends on pack voltage $V_B$. Chapter 3 selected a four-cell lithium polymer (4S LiPo) pack at 3.7 V nominal per cell, or $4 \times 3.7 = 14.8$ V:
+The current depends on the pack voltage $V_B$. Chapter 3 took a pack of four lithium polymer cells in series, at 3.7 V each, which is $4 \times 3.7 = 14.8$ V:
 
 $$
 I = \frac{P_B}{V_B} = \frac{609}{14.8} = 41.1 \text{ A}
 $$
 
-These three figures establish initial component targets: a motor capable of 487 W at the shaft, paired with a battery pack and speed controller rated for at least 41.1 A. Because they rely on an assumed efficiency, [page 6.3](matching.md) replaces them with computed operating-point values.
+These three numbers start the search for parts: a motor for 487 W at the shaft, and a pack and a speed controller for 41.1 A. They rest on an assumed efficiency. [Page 6.3](matching.md) replaces them with computed values.
 
 ## The thrust for the takeoff
 
-Shaft power alone does not guarantee takeoff performance. Acceleration along the runway requires thrust at low airspeed, where a propeller operates least efficiently. Approximating thrust as constant over the {term}`ground roll`, the mean thrust required to reach liftoff speed $V_\text{TO}$ within distance $S_\text{TO}$ is
+The power is not the whole requirement. The takeoff needs thrust at low speed, where a propeller is least efficient. We take the thrust as constant over the {term}`ground roll` and find the value that brings the aircraft to its liftoff speed $V_\text{TO}$ within the distance $S_\text{TO}$:
 
 $$
 \bar T = \frac{W_0\,V_\text{TO}^2}{2\,g\,S_\text{TO}} + \bar D + \mu\left(W_0 - \bar L\right)
 $$
 
-The first term provides linear acceleration, the second term $\bar D$ represents aerodynamic drag (here $D$ denotes drag rather than propeller diameter), and the third accounts for rolling friction on the weight still supported by the landing gear. We evaluate mean lift and drag at $V_\text{TO}/\sqrt 2$, where dynamic pressure is half its liftoff value.
+The first term is the force that accelerates the aircraft. The second, $\bar D$, is the drag (in this equation $D$ is the drag and not the diameter), and the third is the rolling friction on the part of the weight that the wing does not carry yet. We take the drag and the lift at the speed $V_\text{TO}/\sqrt 2$, where the dynamic pressure is half of its value at liftoff.
 
-For the example aircraft, liftoff speed is 1.2 times stall speed ($1.2 \times 12 = 14.4$ m/s), required ground roll is 30 m, and rolling friction coefficient is $\mu = 0.08$. The acceleration term is
+For the example, the liftoff speed is 1.2 times the stall speed, $1.2 \times 12 = 14.4$ m/s, the required ground roll is 30 m, and the friction coefficient is $\mu = 0.08$. The first term is
 
 $$
 \frac{35.26 \times 14.4^2}{2 \times 9.81 \times 30} = 12.42 \text{ N}
 $$
 
-With wing area 0.314 m², the mean dynamic pressure times wing area is
+The mean dynamic pressure times the wing area of 0.314 m² is
 
 $$
 \bar q\,S = \frac{1}{2} \times 1.225 \times \frac{14.4^2}{2} \times 0.314 = 19.94 \text{ N}
 $$
 
-At a ground-roll lift coefficient of 0.5, the clean drag polar from [page 5.2](../chapter-5/drag-buildup.md) gives $C_{D,\text{TO}} = 0.0369 + 0.0503 \times 0.5^2 = 0.0495$. The resulting aerodynamic and friction forces are:
+On the ground the lift coefficient is 0.5, and the clean polar of [page 5.2](../chapter-5/drag-buildup.md) gives $C_{D,\text{TO}} = 0.0369 + 0.0503 \times 0.5^2 = 0.0495$. Then:
 
-- Lift: $0.5 \times 19.94 = 9.97$ N
-- Drag: $0.0495 \times 19.94 = 0.987$ N
-- Rolling friction: $0.08 \times (35.26 - 9.97) = 2.023$ N
+- the lift is $0.5 \times 19.94 = 9.97$ N;
+- the drag is $0.0495 \times 19.94 = 0.987$ N;
+- the friction is $0.08 \times (35.26 - 9.97) = 2.023$ N.
 
-Summing all three contributions yields
+Together,
 
 $$
 \bar T = 12.42 + 0.987 + 2.023 = 15.43 \text{ N}
 $$
 
-This required mean thrust equals 0.44 of takeoff weight, with acceleration accounting for 80% of the total. Any candidate propulsion system must deliver at least 15.43 N mean thrust between rest and 14.4 m/s. [Page 6.3](matching.md) re-evaluates the ground roll using the full speed-dependent thrust curve.
+This is 0.44 of the takeoff weight, and 80% of it is the acceleration. A candidate system has to give a mean thrust of 15.43 N from rest to 14.4 m/s. [Page 6.3](matching.md) checks the takeoff again with the computed thrust curve.
 
 ## What each part limits
 
-An electric propulsion system comprises four main components. {numref}`tbl-parts` summarizes the key datasheet parameters and the design limits they govern.
+Four parts make the system. {numref}`tbl-parts` lists what to read on the specification sheet of each one.
 
-:::{table} Key specification-sheet parameters and design limits for each propulsion component.
+:::{table} The numbers to read for each part of the propulsion system.
 :label: tbl-parts
 
 | Part | Numbers to read | What they limit |
@@ -86,23 +86,23 @@ An electric propulsion system comprises four main components. {numref}`tbl-parts
 
 :::
 
-These four components cannot be chosen independently: cell count sets voltage, voltage sets rotation speed, rotation speed sets current draw, and current draw sizes both the speed controller and battery pack. Always evaluate complete motor, propeller, and battery combinations against one another.
+The parts are not chosen one at a time. The number of cells sets the voltage, the voltage sets the rotation speed, the rotation speed sets the current, and the current sets the speed controller and the pack. Compare complete systems: one motor, one propeller, and one pack against another set of three.
 
 ## The motor as a circuit
 
-A spinning electric motor acts simultaneously as a generator, producing a {term}`back voltage` proportional to its angular velocity. To first order, we model the motor and speed controller together as this voltage source in series with an effective resistance, plus a constant no-load current representing friction and magnetic core losses (Drela, 2007; {numref}`fig-motor-circuit`).
+A turning motor is also a generator: it produces a {term}`back voltage` in proportion to its rotation speed. To a good first estimate a motor is this voltage source in series with a resistance, with a constant current lost to friction (Drela, 2007). We use that model of the motor for the motor and its speed controller together ({numref}`fig-motor-circuit`).
 
-The speed controller delivers a fraction of pack voltage to the motor. Denoting this fraction as the {term}`throttle setting` $\delta_t$ (from 0 to 1), the applied voltage is $V_m = \delta_t\,V_B$ (subscripted $V_B$ and $V_m$ denote voltages, while bare $V$ denotes flight speed). The difference between applied voltage and back voltage drives motor winding current $I$ through the drive resistance. At partial throttle, battery current is lower than motor current: the speed controller draws $\delta_t\,I$ from the pack.
+The speed controller applies a share of the pack voltage to the motor. We call this share the {term}`throttle setting` $\delta_t$, from 0 to 1, so the applied voltage is $V_m = \delta_t\,V_B$. A $V$ with the subscript $B$ or $m$ is a voltage, and $V$ alone is the flight speed. The difference between the applied voltage and the back voltage drives the motor current $I$ through the drive resistance. The battery current is smaller than the motor current at part throttle: the speed controller takes $\delta_t\,I$ from the pack.
 
 :::{figure} figures/p62-motor-circuit.svg
 :label: fig-motor-circuit
 :alt: Circuit diagram drawn from top to bottom. At the top a pack with its resistance supplies the battery current at the pack voltage V B. In the middle a box is the speed controller, with the throttle setting delta t. Below it the motor current I goes through the drive resistance R, where the voltage I R is lost, to the motor, whose back voltage is K t times omega. A shaft leaves the motor with a curved arrow for the shaft torque Q m.
 :width: 55%
 
-Schematic, adapted from Drela (2007). Applied voltage $V_m$ equals back voltage plus the resistive voltage drop across the drive resistance.
+Schematic, after Drela (2007). The applied voltage $V_m$ is the back voltage plus the voltage lost in the drive resistance.
 :::
 
-Two governing equations describe the electrical loop and shaft torque:
+Two equations describe the loop and the shaft:
 
 :::{math}
 :label: eq-motor
@@ -111,41 +111,41 @@ V_m = K_t\,\omega + I\,R
 Q_m = K_t\left(I - I_0\right)
 :::
 
-- $K_t$ is the {term}`torque constant` in N·m/A (numerically identical to the back-EMF constant in V·s/rad).
-- $R$ is the total {term}`drive resistance` in ohms, combining motor windings, speed controller, wiring, and connectors.
-- $I_0$ is the {term}`no-load current`, required to overcome mechanical friction and magnetic core losses.
-- $\omega$ is angular velocity in rad/s, and $Q_m$ is shaft torque.
+- $K_t$ is the {term}`torque constant`, in N·m/A. The same number, in V·s/rad, gives the back voltage.
+- $R$ is the {term}`drive resistance`, in ohms: the windings, the speed controller, the wires, and the connectors together.
+- $I_0$ is the {term}`no-load current`, the current the motor draws to turn itself against friction and magnetic losses.
+- $\omega$ is the rotation speed in rad/s, and $Q_m$ is the torque at the shaft.
 
-Motor datasheets rarely list $K_t$ directly; instead, they report the {term}`speed constant` $K_v$ in rpm/V, which is its inverse in conventional units:
+Specification sheets do not give $K_t$. They give the {term}`speed constant` $K_v$, in revolutions per minute (rpm) per volt, which is its inverse, in other units:
 
 $$
 K_t = \frac{60}{2\pi\,K_v}
 $$
 
-Solving the first equation of [](#eq-motor) for current $I$ and substituting into the second yields shaft torque as a linear function of angular velocity:
+Solve the first equation of [](#eq-motor) for the current and put it in the second. The torque of the motor is then a straight line in the rotation speed:
 
 :::{math}
 :label: eq-motor-torque
 Q_m = K_t\left(\frac{\delta_t\,V_B - K_t\,\omega}{R} - I_0\right)
 :::
 
-{numref}`fig-motor-lines` plots this torque-speed relation for the example motor at three throttle settings, using the constants fitted below.
+{numref}`fig-motor-lines` draws it for the motor of the example at three throttle settings, with the constants that we find below.
 
 :::{figure} figures/p62-motor-lines.svg
 :label: fig-motor-lines
 :alt: Plot of motor torque, from 0 to 0.8 newton meters, against rotation speed from 0 to 12,000 rpm. Three steep parallel straight lines fall to the right, each ending in a filled circle at zero torque: full throttle at 10,900 rpm, a throttle setting of 0.75 at 8,200 rpm, and a throttle setting of 0.5 at 5,400 rpm. A small triangle on one line marks the slope: 1,000 rpm slower, 0.30 newton meters and 23 A more. A horizontal dashed line at 0.63 newton meters marks the torque at the maximum continuous current of 50 A.
 :width: 85%
 
-Torque-speed characteristics of the example motor at 14.8 V. Because the lines are steep, slowing the motor by 1,000 rpm increases shaft torque by 0.30 N·m and current by 23 A.
+Computed for the invented motor of the example at 14.8 V. The lines are steep: a motor that is slowed by 1,000 rpm gives 0.30 N·m more torque and draws 23 A more.
 :::
 
-Because these lines are steep, a slightly heavier propeller slows the motor modestly while driving torque and current up sharply. Reducing throttle shifts the line to the left without changing its slope.
+A larger propeller slows the motor a little, and the torque and the current rise a lot. A lower throttle setting moves the line to the left with the same slope.
 
 ## A specification sheet
 
-The example motor used in these notes is a representative synthetic design whose datasheet parameters appear in {numref}`tbl-motor-spec`.
+The motor of the example is invented for these notes. {numref}`tbl-motor-spec` is what its specification sheet would give.
 
-:::{table} Specification sheet for the example motor.
+:::{table} Specification of the invented motor of the example.
 :label: tbl-motor-spec
 
 | Quantity | Value |
@@ -159,20 +159,20 @@ The example motor used in these notes is a representative synthetic design whose
 
 :::
 
-Four items on a motor datasheet warrant careful attention:
+Read such a sheet with care in four places.
 
-- **Maximum power depends on cell count.** Always use the rating specified for your actual battery configuration.
-- **Published resistance covers the motor windings alone**, excluding the speed controller, leads, and connectors.
-- **No-load current is measured at a single test voltage.** In our first-order model, we treat it as constant.
-- **Published $K_v$ is measured unloaded.** When loaded bench data yield a different effective value, use the bench-fitted value for performance predictions.
+- **The maximum power is quoted for one number of cells.** Use the value for the pack you fly.
+- **The resistance is that of the winding alone.**
+- **The no-load current is measured at one voltage.** We use it as a constant.
+- **The speed constant is the maker's number, with no load.** When a bench test with a propeller gives another value, use the bench value for the performance.
 
-Cite the manufacturer's specification sheet for every constant you adopt.
+Cite the specification sheet of the maker for every constant.
 
 ## The bench table
 
-Many manufacturers publish static bench-test tables listing one motor at a fixed supply voltage across several propellers. {numref}`tbl-bench` provides a synthetic bench table for our example motor, including realistic experimental scatter. Voltage and current are measured at the speed-controller input, and static thrust is listed in grams-force (multiply by 9.81 / 1,000 to convert to newtons).
+Many makers publish a table of static runs: one motor, one voltage, several propellers. {numref}`tbl-bench` is such a table for the motor of the example, invented too, with the scatter that a real table has. The voltage and the current are measured at the input of the speed controller. Such tables give the thrust in grams. Multiply by 9.81 / 1,000 for newtons.
 
-:::{table} Static bench data for the example motor at 14.8 V across five propellers.
+:::{table} Bench table of the invented motor of the example: static runs at 14.8 V with five propellers.
 :label: tbl-bench
 
 | Propeller | Current (A) | Electrical power (W) | Rotation speed (rpm) | Thrust (g) | Thrust per watt (g/W) |
@@ -185,75 +185,75 @@ Many manufacturers publish static bench-test tables listing one motor at a fixed
 
 :::
 
-Three practical trends are apparent in this table:
+The table already shows how the system behaves.
 
-- **Higher propeller load slows the motor and raises current.** From the 10 × 5 to the 11 × 10, rotation speed drops by 1,220 rpm while current climbs from 18.7 A to 47.4 A.
-- **Higher pitch does not guarantee higher static thrust.** The 11 × 10 draws 702 W for only 1,730 g of static thrust, whereas the 11 × 8.5 delivers 1,920 g at 546 W. Higher pitch pays off at cruise speed rather than at rest ([page 6.1](propellers.md)).
-- **Thrust per watt is purely a static metric.** It peaks for large-diameter, low-pitch propellers and says little about cruise efficiency.
+- **A larger load slows the motor.** From the first row to the last the rotation speed falls by 1,220 rpm and the current rises from 18.7 A to 47.4 A.
+- **More pitch is not more thrust at rest.** The 11 × 10 draws 702 W for 1,730 g. The 11 × 8.5 gives 1,920 g for 546 W. The extra pitch helps at high flight speed, as on [page 6.1](propellers.md).
+- **Thrust per watt is a number for an aircraft at rest.** It is highest with a large diameter and a low pitch, and it does not describe the cruise.
 
 ## Fitting the motor to the bench table
 
-Each row of {numref}`tbl-bench` supplies a measured current-speed pair at a known input voltage, which must satisfy the first equation of [](#eq-motor) for a single pair of constants $K_t$ and $R$. Estimating two unknowns from multiple rows is a straightforward linear least-squares fit.
+Each row of the table is one measured pair of current and rotation speed at a known voltage. The first equation of [](#eq-motor) has to hold in every row, with the same $K_t$ and the same $R$. Two unknowns and several rows is a least-squares problem.
 
-We fit four of the five rows, holding out the 11 × 8.5 row (our chosen propeller) to validate the model independently. The least-squares fit yields
+We fit four of the five rows. The fifth, the 11 × 8.5, is the propeller of our example, and we keep it out of the fit to test the result. The fit gives
 
 $$
 K_t = 0.01291 \text{ N}{\cdot}\text{m/A} \qquad\qquad R = 0.0582\ \Omega
 $$
 
-with a root-mean-square voltage residual of 0.02 V across the four fitted rows and a maximum residual of 0.03 V. Comparing these fitted constants against the datasheet provides a sanity check:
+and the four rows agree with the fitted line with a root mean square difference of 0.02 V. The largest difference is 0.03 V. Compare the two constants with the specification sheet.
 
-- **Speed constant.** $K_t = 0.01291$ N·m/A corresponds to 740 rpm/V, 2.6% lower than the datasheet value of 760 rpm/V ($60 / (2\pi \times 760) = 0.01256$ N·m/A). Differences of a few percent in either direction are typical because datasheet $K_v$ is measured unloaded and with a different controller.
-- **Drive resistance.** The fitted 0.0582 Ω is 1.4 times the 0.042 Ω bare winding resistance, reflecting added resistance in the speed controller, leads, and connectors. A fitted value lower than the published winding resistance would signal a measurement or fitting error.
+- **The speed constant.** $K_t = 0.01291$ N·m/A is 740 rpm/V. The specification sheet gives 760, and that value gives $60 / (2\pi \times 760) = 0.01256$ N·m/A. The two differ by 2.6%. A fitted and a published speed constant usually differ by a few percent, in either direction, because the published one is measured with no load and with another speed controller. The test of the fit is the row that was left out, below.
+- **The drive resistance.** The fitted 0.0582 Ω is 1.4 times the winding resistance of 0.042 Ω. A fitted value below the winding resistance would be a warning.
 
-Because input voltage and current were measured ahead of the speed controller, the fitted resistance $R$ already captures controller losses. Do not apply an additional speed-controller efficiency factor on top of this model, or you will double-count those losses.
+Because the current and the voltage were measured at the input of the speed controller, $R$ already contains its losses. Do not multiply by an efficiency of the speed controller on top. That would count its losses twice.
 
-**Scope of the fit.** All bench rows were recorded at full throttle: 14.8 V, 18.7 to 47.4 A, and 8,900 to 10,120 rpm. Applying the model at partial throttle extrapolates beyond this test envelope, so collect partial-throttle bench data before making sizing decisions (such as downsizing a battery) that depend heavily on partial-throttle efficiency. Note also that $\delta_t$ represents the fraction of pack voltage applied to the motor, not the transmitter stick position; the mapping between stick position and voltage fraction varies by speed controller.
+**What the fit covers.** Every row of the table is at full throttle: 14.8 V, 18.7 to 47.4 A, and 8,900 to 10,120 rpm. A result at part throttle uses the model outside these rows and is an extrapolation. A bench run at part throttle is needed before a decision rests on such a result, for example before a pack is made smaller. The throttle setting $\delta_t$ of the model is a share of the pack voltage. It is not the stick position of the transmitter, and each speed controller has its own relation between the two.
 
-**Validating against the held-out row.** With the 11 × 8.5 propeller, the motor draws 36.9 A. The resistive drop is $36.9 \times 0.0582 = 2.15$ V, leaving $14.8 - 2.15 = 12.65$ V of back voltage and predicting
+**The row we kept out.** With the 11 × 8.5 the motor draws 36.9 A. The voltage lost in the drive resistance is $36.9 \times 0.0582 = 2.15$ V, which leaves $14.8 - 2.15 = 12.65$ V of back voltage, and
 
 $$
 \omega = \frac{12.65}{0.01291} = 979.9 \text{ rad/s}
 $$
 
-or $979.9 \times 60 / (2\pi) = 9{,}357$ rpm, just 0.7% above the measured 9,290 rpm. By comparison, bare datasheet constants predict $(14.8 - 36.9 \times 0.042) \times 760 = 10{,}070$ rpm, an 8% overestimate ({numref}`fig-bench-fit`).
+This is $979.9 \times 60 / (2\pi) = 9{,}357$ rpm. The table has 9,290 rpm, so the model is 0.7% high on a row that was not in the fit. The constants of the specification sheet give $(14.8 - 36.9 \times 0.042) \times 760 = 10{,}070$ rpm for the same row, 8% high ({numref}`fig-bench-fit`).
 
-Evaluating the same held-out row in reverse illustrates current sensitivity. At the measured 9,290 rpm (972.8 rad/s), back voltage is $0.01291 \times 972.8 = 12.56$ V, predicting a current of
+The same row read the other way gives a larger difference. At the measured 9,290 rpm, or 972.8 rad/s, the back voltage is $0.01291 \times 972.8 = 12.56$ V, and the model draws
 
 $$
 I = \frac{14.8 - 12.56}{0.0582} = 38.5 \text{ A}
 $$
 
-which is 4.3% higher than the measured 36.9 A. Because the motor's torque-speed slope is steep, a small discrepancy in rpm translates into a much larger discrepancy in current. Expect current predictions from this first-order model to be accurate within roughly 5%.
+against the 36.9 A of the table, 4.3% more. The motor lines are steep, so a small difference in rotation speed is a larger one in current. Expect the currents of this model to be right within about 5%.
 
 :::{figure} figures/p62-bench-fit.svg
 :label: fig-bench-fit
 :alt: Plot of rotation speed, from 8,000 to 12,000 rpm with a break mark on the axis, against current from 0 to 60 A. Four filled points, each named by its propeller, at 18.7, 23.3, 23.6, and 47.4 A lie on a heavy straight line that falls from 10,950 rpm at zero current. An open circle at 36.9 A and 9,290 rpm, the 11 × 8.5 row left out of the fit, lies just below the line. A thin gray line from the specification sheet starts at 11,248 rpm, 300 rpm above the fitted line at zero current and 970 rpm above it at 60 A.
 :width: 85%
 
-Linear fit to four rows of the example bench table. The fitted line predicts the held-out 11 × 8.5 point within 0.7%, whereas the datasheet line overpredicts rotation speed across the entire current range. Note that the vertical axis begins at 8,000 rpm.
+Computed for the invented bench table of the example. The line fitted to four rows passes within 0.7% of the fifth, and the line from the specification sheet is above every row. The rotation speed axis starts at 8,000 rpm.
 :::
 
 ## Where the electrical power goes
 
-With the motor constants established, we can break down power losses for any bench run. Taking the 11 × 5.5 row, where $\omega = 2\pi \times 9{,}930 / 60 = 1{,}039.9$ rad/s:
+With the constants known, any row of the table can be taken apart. We take the 11 × 5.5. Its rotation speed is $\omega = 2\pi \times 9{,}930 / 60 = 1{,}039.9$ rad/s.
 
-- Electrical input power: $14.8 \times 23.6 = 349.3$ W
-- Resistive heat loss in the drive: $23.6^2 \times 0.0582 = 32.4$ W
-- No-load mechanical and core loss ($I_0\,K_t\,\omega$): $1.1 \times 0.01291 \times 1{,}039.9 = 14.8$ W
-- Delivered shaft power: $349.3 - 32.4 - 14.8 = 302.1$ W
+- The battery power is $14.8 \times 23.6 = 349.3$ W.
+- The heat in the drive resistance is $23.6^2 \times 0.0582 = 32.4$ W.
+- The no-load loss, $I_0\,K_t\,\omega$, is $1.1 \times 0.01291 \times 1{,}039.9 = 14.8$ W.
+- The shaft power is what is left, $349.3 - 32.4 - 14.8 = 302.1$ W.
 
-The resulting motor-and-controller efficiency for this run is $302.1 / 349.3 = 0.865$ ({numref}`fig-power-split`).
+The efficiency of the motor and speed controller in this run is $302.1 / 349.3 = 0.865$ ({numref}`fig-power-split`).
 
 :::{figure} figures/p62-power-split.svg
 :label: fig-power-split
 :alt: One horizontal bar for the battery power of one bench run, 349.3 W, divided into three parts. Shaft power, 302.1 W, 86.5%. Heat in the drive resistance, 32.4 W, 9.3%. No-load loss, 14.8 W, 4.2%.
 :width: 80%
 
-Power breakdown for the 11 × 5.5 bench run. At this current, resistive heating is roughly twice the no-load loss.
+Computed for the 11 × 5.5 row of the invented bench table. The heat in the drive resistance is about twice the no-load loss at this current.
 :::
 
-This computed shaft power also provides a cross-check against wind-tunnel propeller data. For the 11 × 5.5 row, static thrust is $1.860 \times 9.81 = 18.25$ N and rotation speed is $9{,}930 / 60 = 165.5$ rev/s. Using $D^4 = 0.006094 \text{ m}^4$ and $D^5 = 0.001703 \text{ m}^5$, the dimensionless coefficients from [page 6.1](propellers.md) are
+The shaft power also gives a second test of the model. The thrust of this row is $1.860 \times 9.81 = 18.25$ N and the rotation speed is $9{,}930 / 60 = 165.5$ rev/s. With $D^4 = 0.006094 \text{ m}^4$ and $D^5 = 0.001703 \text{ m}^5$, the coefficients of [page 6.1](propellers.md) are
 
 $$
 C_T = \frac{18.25}{1.225 \times 165.5^2 \times 0.006094} = 0.0893
@@ -261,117 +261,117 @@ C_T = \frac{18.25}{1.225 \times 165.5^2 \times 0.006094} = 0.0893
 C_P = \frac{302.1}{1.225 \times 165.5^3 \times 0.001703} = 0.0319
 $$
 
-Published static wind-tunnel values for this propeller are 0.0903 and 0.0323 (Brandt et al., n.d.), agreeing within 1.1% and 1.2%. Because our synthetic bench table was generated near the UIUC values, this close match mainly confirms our arithmetic; with real hardware, a discrepancy exceeding 10% indicates that either the motor bench data or the propeller database does not accurately represent your parts.
+The wind tunnel values of this propeller at rest are 0.0903 and 0.0323 (Brandt et al., n.d.). The bench and the tunnel agree within 1.1% and 1.2%. The invented table was written close to the published coefficients, so here the agreement shows only that the steps are right. With your own parts, a gap of 10% here would mean that one of the two data sets does not describe them.
 
 ## The efficiency of the motor and speed controller
 
-Expressing combined motor-and-controller efficiency $\eta_m = P / P_B$ via [](#eq-motor) gives
+The efficiency $\eta_m$ of the motor and speed controller is the shaft power over the battery power. With [](#eq-motor) it becomes
 
 $$
 \eta_m = \frac{P}{P_B} = \left(1 - \frac{I_0}{I}\right)\left(1 - \frac{I\,R}{V_m}\right)
 $$
 
-No-load losses dominate the first factor at low current, whereas resistive heating dominates the second factor at high current. Peak efficiency occurs at an intermediate current $I = \sqrt{I_0 V_m / R}$. At full throttle (14.8 V), this optimum is
+The first factor is the no-load loss, which is large at low current. The second is the heat in the drive resistance, which is large at high current. Between the two there is a best current, $I = \sqrt{I_0 V_m / R}$. At full throttle it is
 
 $$
 \sqrt{\frac{1.1 \times 14.8}{0.0582}} = 16.7 \text{ A}
 $$
 
-reaching an efficiency of 0.87 ({numref}`fig-motor-efficiency`).
+with an efficiency of 0.87 ({numref}`fig-motor-efficiency`).
 
 :::{figure} figures/p62-motor-efficiency.svg
 :label: fig-motor-efficiency
 :alt: Plot of the efficiency of the motor and speed controller, from 0 to 1, against motor current from 0 to 60 A, at two throttle settings, both rising steeply from zero at 1.1 A. The solid curve for full throttle is 0.71 at 4 A, peaks at 0.87 at 16.7 A, and falls slowly to 0.79 at 50 A. The dashed curve for a throttle setting of 0.75 peaks at 0.85 at 14.5 A and falls to 0.72 at 50 A. A vertical dashed line marks the maximum continuous current at 50 A.
 :width: 85%
 
-Computed motor-and-controller efficiency for the example motor at 14.8 V. Efficiency peaks at moderate current and drops across the full current range at partial throttle.
+Computed for the invented motor of the example at 14.8 V. The efficiency is highest at a moderate current, and at part throttle the whole curve is lower.
 :::
 
-At the 50 A continuous current limit, efficiency declines to 0.79; at a light load of 4 A, it drops to 0.71. At a throttle setting of 0.75, peak efficiency falls to 0.85 (at 14.5 A) and drops to 0.72 at 50 A. Clearly, a single assumed value like 0.80 cannot remain accurate across all flight phases.
+At the maximum continuous current of 50 A the efficiency has fallen to 0.79. At 4 A, a light load, it is only 0.71. At a throttle setting of 0.75 the best value is 0.85, at 14.5 A, and at 50 A the efficiency is 0.72. One assumed number such as 0.80 cannot be right in all of these conditions.
 
 ## The battery pack
 
-The battery pack must meet voltage, energy, and discharge-current requirements simultaneously. As with the motor, the example pack specifications below are synthetic.
+The pack has to supply the voltage, the energy, and the current. The pack of the example is invented.
 
-**Voltage.** Standard lithium polymer cells operate at 3.6 to 3.7 V nominal and charge to 4.2 V (Battery University, 2023). Four cells in series provide a {term}`nominal voltage` of 14.8 V and a fully charged voltage of $4 \times 4.2 = 16.8$ V.
+**Voltage.** The lithium cells of these packs are 3.6 to 3.7 V nominal and are charged to 4.2 V (Battery University, 2023). Four cells in series give a {term}`nominal voltage` of 14.8 V and $4 \times 4.2 = 16.8$ V when fully charged.
 
-**Energy.** Chapter 3 established a required stored energy of 45.96 Wh, or 3.11 Ah at 14.8 V. Selecting the next standard commercial capacity, 3.3 Ah, provides $14.8 \times 3.3 = 48.84$ Wh. At the 150 Wh/kg specific energy assumed in Chapter 3, pack mass is $48.84 / 150 = 0.326$ kg, slightly above the 0.306 kg budget allocation.
+**Energy.** Chapter 3 needs 45.96 Wh, which is 3.11 Ah at 14.8 V. Packs are sold in steps, and we take the next one, 3.3 Ah. It stores $14.8 \times 3.3 = 48.84$ Wh. At the 150 Wh/kg of Chapter 3 its mass is $48.84 / 150 = 0.326$ kg, against 0.306 kg in the weight budget.
 
-**Current.** Pack {term}`discharge rate` is current divided by capacity (expressed in C, or h⁻¹). Our example pack carries a 30C continuous rating (30 per hour), allowing up to $30 \times 3.3 = 99$ A. The estimated peak current of 41.1 A corresponds to a comfortable $41.1 / 3.3 = 12.5$ per hour.
+**Current.** The {term}`discharge rate` of a pack is its current divided by its capacity. The pack of the example allows 30 per hour continuously (30C on the label), which is $30 \times 3.3 = 99$ A. Our 41.1 A is a rate of $41.1 / 3.3 = 12.5$ per hour.
 
-**Voltage under load.** Internal battery and lead resistance cause terminal voltage to sag under current draw. With 0.028 Ω between the cells and speed controller, 41.1 A produces a voltage drop of $41.1 \times 0.028 = 1.15$ V. Consequently, a fully charged pack delivers $16.8 - 1.15 = 15.65$ V at the controller input, while a pack discharged to nominal open-circuit voltage delivers $14.8 - 1.15 = 13.65$ V.
+**Voltage under load.** A pack has an internal resistance, and its voltage falls when it delivers current. With 0.028 Ω for the pack and the wires up to the speed controller, 41.1 A costs $41.1 \times 0.028 = 1.15$ V. A full pack then gives $16.8 - 1.15 = 15.65$ V at the speed controller. A pack that has come down to its nominal voltage gives $14.8 - 1.15 = 13.65$ V.
 
-As a result, controller input voltage varies continuously with both state of charge and current ({numref}`fig-pack-voltage`). Throughout this chapter, baseline performance calculations use 14.8 V at the controller input, while component limit checks use a fully charged pack where current and rpm reach their maxima.
+So the voltage at the speed controller is not one number ({numref}`fig-pack-voltage`). In this chapter we compute the performance with 14.8 V at the speed controller, and we check the limits of the parts with a full pack, where the current and the rotation speed are highest.
 
-Always specify the state of charge implied by your chosen reference voltage. At static full throttle, the example system draws 36.5 A ([page 6.3](matching.md)), losing $36.5 \times 0.028 = 1.02$ V across pack resistance. Maintaining 14.8 V at the speed controller under that load requires an open-circuit pack voltage of $14.8 + 1.02 = 15.82$ V (3.96 V per cell), representing a pack early in its discharge. Because a pack at nominal open-circuit voltage produces lower thrust, page 6.3 also checks takeoff performance at that depleted state.
+State which pack these 14.8 V describe. At full throttle at rest the system of the example draws 36.5 A ([page 6.3](matching.md)), which costs $36.5 \times 0.028 = 1.02$ V. A pack that gives 14.8 V at the speed controller at that current is at $14.8 + 1.02 = 15.82$ V with no load, or 3.96 V per cell. That is a pack in the first part of its discharge. A pack that has come down to its nominal voltage gives less, and page 6.3 computes the takeoff for that pack too.
 
 :::{figure} figures/p62-pack-voltage.svg
 :label: fig-pack-voltage
 :alt: Plot of the voltage at the speed controller, from 0 to 18 V, against battery current from 0 to 60 A. Two straight lines fall slowly to the right, one for a full pack from 16.8 V with no load and one for a pack at its nominal voltage from 14.8 V with no load. Plus signs mark 15.65 V and 13.65 V at 41.1 A, one on each line. A filled circle at 14.8 V and 36.5 A, the point of the performance numbers of page 6.3, lies between the two lines.
 :width: 85%
 
-Speed-controller input voltage versus current for the example pack (internal resistance 0.028 Ω). The 14.8 V performance reference point sits between a freshly charged pack and one at nominal open-circuit voltage.
+Computed for the invented pack of the example, with a resistance of 0.028 Ω. The 14.8 V of the performance numbers lie between a full pack and a pack at its nominal voltage.
 :::
 
-As noted earlier, the motor, speed controller, and battery pack in this example (along with their ratings) are synthetic values created for these notes.
+The motor and the speed controller of the example are invented too, and so are the limits of all three parts.
 
 ## The speed controller
 
-Size the speed controller based on maximum continuous current, applying a safety margin above peak predicted motor current. Using a 1.2 margin on our initial 41.1 A estimate gives $1.2 \times 41.1 = 49.3$ A, leading us to select a 60 A controller. Many speed controllers also incorporate a regulator powering the receiver and servos; [Chapter 7](../chapter-7/power-and-wiring.md) sizes that auxiliary load.
+The speed controller is chosen by its continuous current. Leave a margin over the highest current the motor can draw. With a factor of 1.2, our first estimate gives $1.2 \times 41.1 = 49.3$ A, and we take a unit rated at 60 A. Many speed controllers also supply the receiver and the servos. [Chapter 7](../chapter-7/power-and-wiring.md) adds up that load.
 
 ## The first check: the rotation speed of the propeller
 
-One structural limit can be screened directly from datasheets before any torque matching. Centrifugal loads increase with rpm squared, so manufacturers specify a maximum allowable rotation speed. For APC thin electric propellers, the recommended limit is 150,000 rpm divided by diameter in inches (APC Propellers, n.d.):
+One limit can be checked from the specification sheets alone. A propeller blade is loaded by its own rotation, and the maker gives a rotation speed that it should not exceed. For the thin electric series of our propeller the suggested limit is 150,000 rpm divided by the diameter in inches (APC Propellers, n.d.):
 
 $$
 \frac{150{,}000}{11} = 13{,}636 \text{ rpm}
 $$
 
-Compare this limit against the highest speed the motor can theoretically reach: unloaded on a fully charged pack. Using the no-load speed is conservative because aerodynamic torque always slows the motor, and checking at 16.8 V accounts for the 13.5% voltage increase above nominal at takeoff. Taking the higher of published and fitted speed constants (760 rpm/V) gives
+Compare it with the highest rotation speed the motor could reach: with no load, on a full pack. We take no load because a loaded motor always turns slower, so the check is on the safe side. We take a full pack because a flight starts at 16.8 V, 13.5% above the nominal voltage. We take the higher of the published and the fitted speed constants, here the published 760 rpm/V.
 
 $$
 760 \times 16.8 = 12{,}768 \text{ rpm}
 $$
 
-Our example motor clears the limit cleanly. Consider instead a higher-$K_v$ winding of the same motor at 820 rpm/V chosen for extra power: at nominal voltage it reaches $820 \times 14.8 = 12{,}136$ rpm (within the limit), but on a freshly charged pack it reaches $820 \times 16.8 = 13{,}776$ rpm, exceeding the limit ({numref}`fig-speed-check`).
+The motor of the example passes. Suppose we had taken another winding of the same motor, with 820 rpm/V, to get more power. At the nominal voltage it gives $820 \times 14.8 = 12{,}136$ rpm, inside the limit. On a full pack it gives $820 \times 16.8 = 13{,}776$ rpm, over the limit ({numref}`fig-speed-check`).
 
-Treat this no-load calculation as an initial screening check. Any motor that passes is structurally safe under all load conditions. A candidate that exceeds the limit unloaded need not be rejected immediately; instead, compute its loaded rpm on a full pack ([page 6.3](matching.md)) and compare that loaded value against the limit.
+This check is a screen. A candidate that passes it is safe at any load. A candidate that is over the limit with no load is not removed yet: compute its rotation speed with the propeller on, on a full pack, as [page 6.3](matching.md) does, and compare that speed with the limit.
 
 :::{figure} figures/p62-speed-check.svg
 :label: fig-speed-check
 :alt: Horizontal bar chart of rotation speed with no load for two motor windings at two pack voltages, with a vertical dashed line at the limit of the 11 inch propeller, 13,636 rpm. 760 rpm/V on a nominal pack at 14.8 V, 11,248 rpm. 760 rpm/V on a full pack at 16.8 V, 12,768 rpm. 820 rpm/V on a nominal pack, 12,136 rpm. 820 rpm/V on a full pack, 13,776 rpm, the one bar with a heavier edge and the words over the limit.
 :width: 90%
 
-No-load rotation speed screening for two motor windings compared with the propeller manufacturer's rpm limit (APC Propellers, n.d.). The 820 rpm/V winding clears the limit at nominal voltage but exceeds it on a fully charged pack.
+Computed for the invented motor of the example, with the rotation speed limit suggested by the propeller maker (APC Propellers, n.d.). The second winding passes at the nominal voltage and is over the limit on a full pack.
 :::
 
-Verifying electrical current and power limits requires finding the loaded operating speed with the propeller installed, which is the subject of [page 6.3](matching.md).
+The other checks, on the current and the power, need the rotation speed with the propeller on, which [page 6.3](matching.md) finds.
 
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A6 applies the methods on this page.
+Assignment A6 uses the methods of this page.
 
-- What required shaft power follows from your design point, and what battery power and current result? Which efficiencies did you assume?
-- The RFP caps propulsion electrical power. Where in this calculation chain does that cap apply: at the shaft or at the battery?
-- What mean takeoff thrust does your aircraft require? Which term dominates, and which RFP parameter drives it?
-- What bench test data do you have for your candidate motor? How many rows did you include in the fit, and how many did you hold out for validation?
-- What is your motor's no-load rpm on a full pack, and how does it compare with your propeller's rpm limit?
+- What shaft power does your design point give, and what battery power and current follow from it? Which efficiencies did you assume to get there?
+- The RFP limits the electrical power of the propulsion system. Where in your chain of numbers does that limit apply: at the shaft or at the battery?
+- What mean thrust does your takeoff need? Which term is the largest, and which input of that term comes from the RFP?
+- Which bench data do you have for your motor? How many rows did you fit, and how many did you keep to test the fit?
+- What is the no-load rotation speed of your motor on a full pack, and what is the rotation speed limit of your propeller?
 :::
 
 :::{important} Summary
-- The design point determines required shaft power, assumed efficiency gives battery power, and pack voltage sets initial target current; a mean-thrust ground-roll calculation gives an initial takeoff thrust target.
-- A brushless drive is modeled by torque constant, drive resistance, and no-load current. Fit the first two to input-side bench data, validate against a held-out row, and avoid double-counting controller losses.
-- Terminal voltage varies with state of charge and current draw. Report the reference voltage used for performance predictions, and screen component limits on a fully charged pack.
+- The design point gives the shaft power, the assumed efficiency gives the battery power, and the pack voltage gives the current. A mean thrust over the ground roll gives a first number for the takeoff.
+- A torque constant, a drive resistance, and a no-load current describe the motor. Fit the first two to bench data measured at the input of the speed controller, test the fit on a row you kept out, and do not count the speed controller twice.
+- The pack voltage changes with the charge and with the current. Compute the performance at a stated voltage, and check the limits on a full pack.
 :::
 
 :::{exercise} For discussion
 :label: ex-motor-and-battery
 
-1. A team multiplies $K_v = 760$ rpm/V by 14.8 V and reports that its propeller turns at 11,248 rpm. Identify two physical reasons why the actual rotation speed is lower.
-2. Fitting a bench table produces a drive resistance smaller than the datasheet winding resistance. List three possible causes to investigate.
-3. Two battery packs store equal energy, one configured with three cells in series (3S) and the other with six (6S). How does switching from 3S to 6S affect motor $K_v$, speed-controller current rating, and wire sizing?
-4. A motor draws 4 A in cruise while its efficiency peaks at 16.7 A. What propulsion change would improve cruise efficiency, and what penalty would it impose at takeoff?
+1. A team reads a speed constant of 760 rpm/V and a pack of 14.8 V, and writes that its propeller turns at 11,248 rpm. Name two reasons why the real rotation speed is lower.
+2. The fit of a bench table gives a drive resistance below the winding resistance of the specification sheet. List three things you would check.
+3. Two packs store the same energy. One has three cells and the other has six. What changes for the motor, the speed controller, and the wires?
+4. A motor runs at 4 A in cruise and has its best efficiency at 16.7 A. What would you change in the system, and what would that cost at takeoff?
 :::
 
 ## References

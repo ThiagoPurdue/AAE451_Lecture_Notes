@@ -5,66 +5,66 @@
    "id": "C1-q1",
    "page": "design-process",
    "section": "From a request to an aircraft that flies",
-   "question": "In which phase does the team select the aircraft layout and calculate initial estimates of weight, wing area, and power?",
+   "question": "In which phase does the team choose the layout of the aircraft and find the first values of its weight, its wing area, and its power?",
    "options": [
     "Conceptual design",
     "Preliminary design",
     "Detail design",
     "Flight test"
    ],
-   "explanation": "Conceptual design starts from requirements and produces a selected layout with initial sizing estimates. Preliminary design analyzes that frozen layout in deeper detail, detail design defines every part for fabrication, and flight test measures the built aircraft."
+   "explanation": "Conceptual design starts from the requirements and ends with a layout and its first sizing. Preliminary design analyzes a layout that is already chosen. Detail design defines each part to be built. The flight test measures an aircraft that already exists."
   },
   {
    "id": "C1-q2",
    "page": "design-process",
    "section": "The uncrewed aircraft system",
-   "question": "Which item is part of an uncrewed aircraft system but not onboard the aircraft?",
+   "question": "Which of these is an element of an uncrewed aircraft system that is not on the aircraft?",
    "options": [
     "The ground control station",
     "The flight controller",
-    "Weather at the flying site",
-    "Airspace regulations"
+    "The weather at the flying site",
+    "The rules of the airspace"
    ],
-   "explanation": "The ground control station lies inside the UAS boundary but operates on the ground. The flight controller is also inside the UAS, mounted onboard the aircraft. Weather and airspace regulations lie outside the system boundary: the team must design for them but cannot change them."
+   "explanation": "The ground control station is inside the system and stays on the ground. The flight controller is inside the system too, but it is on board the aircraft. The weather and the rules of the airspace are outside the system: the team has to account for them and cannot change them."
   },
   {
    "id": "C1-q3",
    "page": "design-process",
    "section": "The conceptual design loop",
-   "question": "A team sizes its wing using an estimated weight, and subsequent analysis yields a higher weight than assumed. What should the team do next?",
+   "question": "A team sizes the wing with an estimated weight. The analysis that follows gives a weight that is higher than the estimate. What does the team do next?",
    "options": [
-    "Repeat sizing with the updated weight and reanalyze the design",
-    "Keep the wing area because it satisfied requirements at the estimated weight",
-    "Proceed to detail design and plan to trim weight during fabrication",
-    "Relax requirements until the initial sizing passes"
+    "Repeat the sizing with the computed weight, then analyze the new design",
+    "Keep the wing area, because it met the requirements with the estimated weight",
+    "Move on to detail design and remove the extra weight during the build",
+    "Relax the requirements until the first design meets them"
    ],
-   "explanation": "Conceptual design is iterative: computed weights replace initial estimates and sizing repeats until values converge. Keeping the original wing leaves it undersized for the heavier aircraft, late weight fixes are costly, and stakeholder requirements cannot be arbitrarily relaxed."
+   "explanation": "Conceptual design is a loop: each computed value replaces its estimate, and the sizing is repeated until the two agree. Keeping the wing area leaves a wing sized for a lighter aircraft. A weight problem costs more to fix in each later phase. The requirements come from the stakeholders, so the design is what changes."
   },
   {
    "id": "C1-q4",
    "page": "needs-and-conops",
    "section": "Needs",
-   "question": "Which statement is a stakeholder need rather than a requirement or design decision?",
+   "question": "Which sentence is a need, and not a requirement or a design choice?",
    "options": [
-    "The pilot needs to prepare the aircraft for flight alone at a field",
-    "The aircraft shall be flight-ready within 12 min of unpacking",
-    "The wing consists of two halves joined by a carbon tube",
-    "The aircraft shall have a wing that detaches without tools"
+    "The pilot needs to get the aircraft ready alone at the edge of a field",
+    "The aircraft shall be ready for flight within 12 min of leaving its case",
+    "The wing is in two halves joined by a carbon tube",
+    "The aircraft shall have a wing that comes off without tools"
    ],
-   "explanation": "A stakeholder need expresses what a user wants to accomplish without prescribing a solution. The 12 min statement is a quantitative requirement, the carbon-tube statement describes a design decision, and the detachable-wing statement embeds a solution inside a requirement."
+   "explanation": "A need says what a stakeholder wants to be able to do and names no solution. The 12 min sentence is a requirement: a \"shall\" statement with a value. The carbon tube sentence describes a design. The wing that comes off is a solution written as a requirement."
   },
   {
    "id": "C1-q5",
    "page": "needs-and-conops",
    "section": "Concept of operations",
-   "question": "A team writes requirements covering only takeoff, climb, cruise, and landing. What has it most likely overlooked?",
+   "question": "A team writes requirements for the takeoff, the climb, the cruise, and the landing, and for nothing else. What has it most likely missed?",
    "options": [
-    "Ground-operation demands such as transport, assembly, and battery swaps",
-    "Numbering endpoints on the mission profile",
-    "Flight-test verification of takeoff distance",
-    "Selecting between fixed-wing and rotorcraft configurations"
+    "What the ground steps ask of the aircraft: transport, assembly, battery changes",
+    "The numbering of the points of the mission profile",
+    "The verification of the takeoff distance by flight test",
+    "The choice between a fixed wing and rotors"
    ],
-   "explanation": "A CONOPS spans both ground and flight operations, and ground handling drives key requirements like packed dimensions and setup time. Endpoint numbering is a plotting convention, verification methods follow requirements, and configuration selection is a design choice."
+   "explanation": "The concept of operations covers the ground and the air. The ground steps set requirements such as the size of the largest part and the time to get ready. The numbering of the profile is a drawing convention. A verification method is chosen for a requirement that is already written. The layout is a design choice, and requirements do not make it."
   },
   {
    "id": "C1-q6",
@@ -74,36 +74,36 @@
    "options": [
     "The aircraft shall stop within 40 m of touchdown on dry, short grass in no wind",
     "The aircraft shall land in a short distance",
-    "The aircraft shall stop within 40 m of touchdown and taxi back without assistance",
+    "The aircraft shall stop within 40 m of touchdown and taxi back without help",
     "The aircraft shall have wheel brakes strong enough to stop within 40 m"
    ],
-   "explanation": "The first option states a single obligation with a measurable value, unit, and test condition. \"Short distance\" is unmeasurable, the taxi statement combines two obligations, and specifying wheel brakes prescribes a design solution while omitting test conditions."
+   "explanation": "The answer has one obligation, a value, a unit, and the condition in which it applies. \"A short distance\" cannot be measured. The taxi sentence holds two obligations, so it can be half met. The brake sentence names a solution and leaves out the condition."
   },
   {
    "id": "C1-q7",
    "page": "requirements",
    "section": "Verification",
-   "question": "A requirement limits wingspan on a built aircraft. Which verification method confirms compliance with the least effort?",
+   "question": "A requirement limits the wingspan of an aircraft. The aircraft is built. Which method verifies the requirement with the least work?",
    "options": [
-    "Inspection: measure the wingspan with a tape measure",
-    "Analysis: compute span from wing area and aspect ratio",
-    "Demonstration: assemble the aircraft for the customer",
-    "Test: fly the aircraft and analyze flight logs"
+    "Inspection: measure the span with a tape measure",
+    "Analysis: compute the span from the wing area and the aspect ratio",
+    "Demonstration: assemble the aircraft in front of the customer",
+    "Test: fly the aircraft and record the flight data"
    ],
-   "explanation": "Inspection directly measures the finished aircraft without operating it, which is sufficient for a geometric dimension. Analysis reflects only the design value, demonstration checks functionality without measuring span, and flight testing adds unnecessary cost."
+   "explanation": "Inspection measures the finished aircraft without operating it, and a length needs nothing more. The analysis gives the span that was designed, which may differ from the span that was built. A demonstration shows a function and takes no measurement. A flight test adds cost and tells us nothing about a length."
   },
   {
    "id": "C1-q8",
    "page": "requirements",
    "section": "The compliance matrix",
-   "question": "A takeoff requirement has a 30 m threshold and a 20 m target. Current analysis predicts 26 m. How should the compliance matrix classify this row?",
+   "question": "A takeoff distance has a threshold of 30 m and a target of 20 m. The analysis of the current design gives 26 m. What does the compliance matrix say for this row?",
    "options": [
-    "Meets threshold, does not meet target",
-    "Meets target",
-    "Does not meet threshold",
-    "Undetermined prior to flight test"
+    "It meets the threshold and does not meet the target",
+    "It meets the target",
+    "It does not meet the threshold",
+    "Nothing can be said before the flight test"
    ],
-   "explanation": "For takeoff distance, lower is better. A 26 m takeoff falls below the 30 m threshold but above the 20 m target, so it meets threshold only. The compliance matrix tracks current analytical estimates until physical measurements replace them."
+   "explanation": "For a takeoff distance, smaller is better. The 26 m is below the 30 m threshold and above the 20 m target, so only the threshold is met. \"Meets the target\" reads the row as if larger were better. \"Does not meet the threshold\" compares 26 m with the target. The matrix records the current value from analysis until a measurement replaces it."
   }
  ]
 }

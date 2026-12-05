@@ -3,61 +3,61 @@ title: "2.3 The design point"
 short_title: 2.3 Design point
 ---
 
-We now construct a complete constraint diagram using the equations from [page 2.2](five-constraints.md), applied to the example survey aircraft introduced in Chapter 1.
+We work one constraint diagram with the equations of [page 2.2](five-constraints.md). The example is the invented survey aircraft of Chapter 1.
 
-:::{note} Key takeaways
-- Compute the stall limit first, because the other constraints are evaluated at that wing loading.
-- A constraint diagram may have multiple corners; the team must weigh the trade-off between them and justify its selection.
-- Applying a design margin shifts the design point inward into the design space, adding wing area and installed power.
-- Because the design point depends on assumed parameters, vary them one at a time to identify the strongest sensitivities.
+:::{note} What to take from this page
+- The stall limit is computed first, because the other constraints are evaluated at it.
+- A diagram can have more than one corner. The team chooses between them and gives the reason.
+- A margin moves the design point inside the design space, toward more wing and more power.
+- The design point depends on the assumptions. Change them one at a time to see which ones matter.
 :::
 
 ## The example
 
-The survey aircraft must take off from dry, short grass within 30 m, with an initial mass estimate of 3.8 kg. The performance requirements in {numref}`tbl-ex-requirements` and the assumptions in {numref}`tbl-ex-assumptions` are illustrative values for this worked example, not targets for your aircraft. The final column of {numref}`tbl-ex-assumptions` indicates where a design team obtains each parameter.
+The survey aircraft has to take off from dry, short grass within 30 m. Its mass estimate is 3.8 kg. The other requirements in {numref}`tbl-ex-requirements` and every assumption in {numref}`tbl-ex-assumptions` are invented for this page. They are not values for your aircraft. The last column of {numref}`tbl-ex-assumptions` says where a team gets each number.
 
-:::{table} Performance requirements for the example survey aircraft.
+:::{table} Performance requirements of the invented survey aircraft.
 :label: tbl-ex-requirements
 
 | Requirement | Symbol | Value |
 | --- | --- | ---: |
-| Maximum stall speed | $V_s$ | 12 m/s |
+| Stall speed, at most | $V_s$ | 12 m/s |
 | Cruise speed | $V_\text{cr}$ | 24 m/s |
-| Minimum climb angle after takeoff | $\gamma$ | 6° |
-| Maximum turn radius between survey lines | $R$ | 40 m |
-| Maximum takeoff ground roll | $S_\text{TO}$ | 30 m |
+| Climb angle after takeoff, at least | $\gamma$ | 6° |
+| Radius of the turn between two survey lines, at most | $R$ | 40 m |
+| Takeoff ground roll, at most | $S_\text{TO}$ | 30 m |
 
 :::
 
-:::{table} Assumptions for the worked example (illustrative values).
+:::{table} Assumptions of the example. Every value is invented.
 :label: tbl-ex-assumptions
 
-| Assumption | Symbol | Value | Source |
+| Assumption | Symbol | Value | Where a team gets it |
 | --- | --- | ---: | --- |
-| Air density | $\rho$ | 1.225 kg/m³ | Flying-site altitude and temperature |
-| Gravitational acceleration | $g$ | 9.81 m/s² | Physical constant |
-| Whole-aircraft maximum lift coefficient | $C_{L_\text{max}}$ | 1.4 | Airfoil data, reduced for finite wing and trim |
-| Aspect ratio | AR | 6.5 | Team selection |
-| Oswald efficiency factor | $e$ | 0.78 | Estimated from wing planform |
-| Zero-lift drag coefficient (landing gear included) | $C_{D_0}$ | 0.032 | Similar aircraft, later refined by drag buildup |
-| Fraction of full-throttle power used in cruise | $\Phi$ | 0.75 | Team selection |
-| Airspeed in the turn | $V$ | 16 m/s | Team selection |
-| Rolling friction coefficient on dry, short grass | $\mu$ | 0.08 | Published surface values |
-| Liftoff-to-stall speed ratio | $V_\text{TO}/V_s$ | 1.2 | Team selection |
-| Ground-roll lift coefficient | $C_{L_G}$ | 0.5 | Wing incidence and ground attitude |
-| Propeller efficiency at liftoff speed (ground roll and climb) | $\eta_p$ | 0.50 | Propeller performance data at liftoff speed |
-| Propeller efficiency in the turn | $\eta_p$ | 0.55 | Propeller performance data at turn speed |
-| Propeller efficiency in cruise | $\eta_p$ | 0.72 | Propeller performance data at cruise speed |
-| Combined motor and speed controller efficiency | none | 0.80 | Motor and speed controller data |
-| Design-point margin factor | none | 1.1 | Team selection |
+| Air density | $\rho$ | 1.225 kg/m³ | Altitude and temperature of the flying site |
+| Acceleration of gravity | $g$ | 9.81 m/s² | Constant |
+| Maximum lift coefficient of the aircraft | $C_{L_\text{max}}$ | 1.4 | Airfoil data, reduced for the whole aircraft |
+| Aspect ratio | AR | 6.5 | Choice of the team |
+| Oswald efficiency factor | $e$ | 0.78 | Estimate from the wing planform |
+| Zero-lift drag coefficient, landing gear included | $C_{D_0}$ | 0.032 | Aircraft of the same class, then a drag buildup |
+| Fraction of the full-throttle power used in cruise | $\Phi$ | 0.75 | Choice of the team |
+| Speed in the turn | $V$ | 16 m/s | Choice of the team |
+| Rolling friction coefficient on dry, short grass | $\mu$ | 0.08 | Published values for the surface |
+| Liftoff speed over stall speed | $V_\text{TO}/V_s$ | 1.2 | Choice of the team |
+| Lift coefficient during the ground roll | $C_{L_G}$ | 0.5 | Wing incidence and attitude on the ground |
+| Propeller efficiency at the liftoff speed, for the ground roll and the climb | $\eta_p$ | 0.50 | Propeller data at that speed |
+| Propeller efficiency in the turn | $\eta_p$ | 0.55 | Propeller data at that speed |
+| Propeller efficiency in cruise | $\eta_p$ | 0.72 | Propeller data at that speed |
+| Efficiency of the motor and the speed controller together | none | 0.80 | Motor and speed controller data |
+| Margin on the design point | none | 1.1 | Choice of the team |
 
 :::
 
-With these propeller efficiencies, available thrust $\eta_p P / V$ decreases as airspeed rises, matching the behavior of a fixed-pitch propeller. Verify this same trend for your own assumed efficiencies.
+With these propeller efficiencies the thrust $\eta_p P / V$ falls as the speed rises, as it does for a fixed-pitch propeller. Make the same check on your values.
 
 ## The five constraints
 
-**Stall speed.** We compute the stall limit first:
+**Stall speed.** The stall limit comes first:
 
 $$
 \begin{aligned}
@@ -66,15 +66,15 @@ $$
 \end{aligned}
 $$
 
-To compare the four power constraints directly, we evaluate each at this wing loading.
+To compare the four power constraints, we compute each one at this wing loading.
 
-**Drag polar.** The induced drag factor appears in several constraints:
+**Drag polar.** The induced drag factor is used several times:
 
 $$
 k = \frac{1}{\pi \times 6.5 \times 0.78} = 0.06278
 $$
 
-**Cruise speed.** The constant slope in the cruise constraint is
+**Cruise speed.** The bracket of the cruise constraint is a constant:
 
 $$
 \frac{0.72 \times 0.75}{0.5 \times 1.1 \times 0.032 \times 1.225 \times {24}^{3}} = 0.001812
@@ -82,19 +82,19 @@ $$
 
 At the stall limit, $W/P = 0.001812 \times 123.5 = 0.224$ N/W.
 
-**Climb.** At the stall limit, the airspeed for maximum lift-to-drag ratio is
+**Climb.** The speed for the best lift-to-drag ratio at the stall limit is
 
 $$
 V_{(L/D)_\text{max}} = \sqrt{\frac{2 \times 123.5}{1.225}\sqrt{\frac{0.06278}{0.032}}} = 16.81\ \text{m/s}
 $$
 
-The minimum-power speed is $0.76 \times 16.81 = 12.78$ m/s, only $12.78 - 12 = 0.78$ m/s above stall. Because this falls below the liftoff speed $V_\text{TO} = 1.2 \times 12 = 14.4$ m/s, we climb at liftoff speed and apply [the general climb constraint of page 2.2](#eq-climb-general). At the stall limit, the lift coefficient at liftoff speed is
+The speed for minimum power is $0.76 \times 16.81 = 12.78$ m/s, which is $12.78 - 12 = 0.78$ m/s above the stall speed. The liftoff speed is $V_\text{TO} = 1.2 \times 12 = 14.4$ m/s. The minimum-power speed is below it, so we climb at the liftoff speed and use [the general climb constraint of page 2.2](#eq-climb-general). At the stall limit, the lift coefficient at that speed is
 
 $$
 C_{L_R} = \frac{1.4}{{1.2}^{2}} = 0.9722
 $$
 
-The corresponding lift-to-drag ratio and power loading are
+The lift-to-drag ratio and the constraint are
 
 $$
 \frac{L}{D} = \frac{0.9722}{0.032 + 0.06278 \times {0.9722}^{2}} = 10.64
@@ -107,13 +107,13 @@ $$
 \end{aligned}
 $$
 
-**Sustained turn.** Dynamic pressure in the turn is $q = 0.5 \times 1.225 \times {16}^{2} = 156.8$ Pa. The turn radius and airspeed give a load factor of
+**Sustained turn.** The dynamic pressure in the turn is $q = 0.5 \times 1.225 \times {16}^{2} = 156.8$ Pa. The load factor follows from the radius and the speed:
 
 $$
 n = \sqrt{1 + \left(\frac{{16}^{2}}{40 \times 9.81}\right)^{2}} = 1.194
 $$
 
-This corresponds to a bank angle of 33°. Evaluated at the stall limit, the turn constraint gives
+That is a bank angle of 33°. The constraint at the stall limit is
 
 $$
 \begin{aligned}
@@ -122,9 +122,9 @@ $$
 \end{aligned}
 $$
 
-This curve reaches its peak at $W/S = 93.8$ N/m².
+The curve has its maximum at $W/S = 93.8$ N/m².
 
-**Takeoff.** Liftoff speed and $C_{L_R}$ match the climb calculation above. The effective ground-roll drag coefficient is
+**Takeoff.** The liftoff speed and $C_{L_R}$ are those of the climb. The other coefficient is
 
 $$
 C_{D_G} = 0.032 + 0.06278 \times {0.5}^{2} - 0.08 \times 0.5 = 0.007695
@@ -136,7 +136,7 @@ $$
 \frac{1.225 \times 9.81 \times 0.007695 \times 30}{123.5} = 0.02246
 $$
 
-giving $1 - \exp(-0.02246) = 0.02221$. The required thrust-to-weight ratio and power loading are
+and $1 - \exp(-0.02246) = 0.02221$. The thrust-to-weight ratio and the constraint are
 
 $$
 \frac{T}{W} = 0.08 + \frac{0.007695 / 0.9722}{0.02221} = 0.4364
@@ -146,62 +146,62 @@ $$
 \frac{W}{P} = \frac{0.50}{14.4 \times 0.4364} = 0.0796\ \text{N/W}
 $$
 
-Checking against the simplified form:
+Check with the simple form:
 
 $$
 0.08 + \frac{{14.4}^{2}}{2 \times 9.81 \times 30} = 0.4323
 $$
 
-The alternative form with 0.6 in the exponent ([page 2.2](five-constraints.md)) gives 0.0517 N/W here, which requires 54% more power.
+The form with 0.6 in the exponent ([page 2.2](five-constraints.md)) gives 0.0517 N/W here, which is 54% more power.
 
 ## The diagram
 
-{numref}`fig-constraint-diagram` plots all five constraints across the full wing-loading range.
+{numref}`fig-constraint-diagram` shows the five constraints over the whole range of wing loading.
 
 :::{figure} figures/p23-constraint-diagram.svg
 :label: fig-constraint-diagram
 :alt: Constraint diagram of the example: power loading from 0 to 0.40 newtons per watt against wing loading from 0 to 160 newtons per square meter. The stall limit, 12 meters per second, is a solid vertical line at 123.5 with hash marks on its right. The cruise line, 24 meters per second, is dashed and rises from the origin through 0.224 at the stall limit. The climb line, 6 degrees, is horizontal at 0.175. The sustained turn curve, 40 meter radius, peaks at 0.32 near a wing loading of 94. The takeoff curve, 30 meters, is dotted and falls from the top of the plot through 0.0796 at the stall limit. Hash marks are above each of these four. The shaded design space lies below the cruise line at low wing loading and below the takeoff curve at higher wing loading, and ends at the stall limit. An open circle, A, marks where the cruise line meets the takeoff curve. A dot, B, marks where the takeoff curve meets the stall limit.
 :width: 85%
 
-Constraint diagram for the example survey aircraft. The cruise line bounds the design space at low wing loading, and the takeoff curve bounds it at higher wing loading.
+Computed for the invented survey aircraft. The cruise line bounds the design space at low wing loading and the takeoff curve bounds it at high wing loading.
 :::
 
-To interpret the diagram:
+Read it in this order:
 
-1. Identify the unhatched (feasible) side of each constraint; the design space is the region where all five feasible sides overlap.
-2. Determine which constraints form active boundaries of that region. Here, cruise, takeoff, and stall speed define the boundary, while climb and sustained turn lie above it everywhere and are met with power to spare.
-3. Locate the corners along the upper-right boundary. This diagram has two: A and B.
+1. Find the side of each line that has no hash marks. The design space is where all five of those sides overlap.
+2. Find which constraints form its edge. Here they are the cruise, the takeoff, and the stall speed. The climb and the turn lie above the edge everywhere, so this aircraft meets them with power to spare.
+3. Find the corners of the edge. This diagram has two, A and B.
 
 ## Two corners
 
-{numref}`fig-design-point` enlarges the region around these corners, and {numref}`tbl-corners` compares the resulting aircraft sizes for a takeoff weight of $W = 3.8 \times 9.81 = 37.28$ N.
+{numref}`fig-design-point` shows the corners, and {numref}`tbl-corners` gives the aircraft that each one stands for. The weight is $W = 3.8 \times 9.81 = 37.28$ N.
 
 :::{figure} figures/p23-design-point.svg
 :label: fig-design-point
 :alt: Enlarged part of the constraint diagram, wing loading from 60 to 150 newtons per square meter and power loading from 0.03 to 0.19 newtons per watt. Point A, an open circle at a wing loading of 78.3 and a power loading of 0.142, is where the cruise line meets the takeoff curve. Point B, a dot at 123.5 and 0.0796, is where the takeoff curve meets the stall limit. An arrow labeled divided by 1.1 points from B to point C, a diamond at 112.3 and 0.0724, inside the shaded design space. The climb line is horizontal near the top of the plot, above all three points.
 :width: 85%
 
-Enlarged view of the design space for the example survey aircraft (hash marks omitted). Corner A minimizes motor power and corner B minimizes wing area. Point C divides both coordinates of corner B by 1.1.
+Computed for the invented survey aircraft, with the hash marks left out. Corner A has the smallest motor and corner B the smallest wing. Point C is corner B with both coordinates divided by 1.1.
 :::
 
-:::{table} Comparison of the two corners and final design point for a weight of 37.28 N.
+:::{table} The two corners and the design point of the example, for a weight of 37.28 N.
 :label: tbl-corners
 
 | Point | Wing loading, $W/S$ (N/m²) | Power loading, $W/P$ (N/W) | Wing area, $S$ (m²) | Shaft power, $P$ (W) |
 | --- | ---: | ---: | ---: | ---: |
 | A: cruise meets takeoff | 78.3 | 0.142 | 0.476 | 263 |
-| B: takeoff meets stall limit | 123.5 | 0.0796 | 0.302 | 468 |
-| C: B with design margin | 112.3 | 0.0724 | 0.332 | 515 |
+| B: takeoff meets the stall limit | 123.5 | 0.0796 | 0.302 | 468 |
+| C: B with a margin | 112.3 | 0.0724 | 0.332 | 515 |
 
 :::
 
-Corner A requires 44% less shaft power than corner B, but 58% more wing area. Because corner A sits higher and corner B sits farther to the right, neither dominates the other and the team must weigh the trade-off. A larger wing adds structural weight and drag, takes more room in transport, and increases gust sensitivity; a larger motor adds propulsion weight and requires a higher-current speed controller and battery. For this example, we select corner B to keep the wing compact and accept the larger motor.
+Corner A needs 44% less power than corner B, and 58% more wing. A is further up and B is further right, so the team has to choose. A large wing adds weight and drag, takes more room in transport, and is disturbed more by gusts. A large motor is heavier, and it needs a speed controller and a battery that can deliver its current. For this example we take corner B, the smaller wing, and accept the larger motor.
 
-Once takeoff weight is estimated in Chapter 3, this comparison can be revisited with separate weight estimates for each option.
+Chapter 3 estimates the weight, and the comparison can be repeated then with a weight for each option.
 
 ## The margin
 
-A design point sitting directly on a constraint boundary leaves no margin: if the finished aircraft is heavier than estimated or propeller efficiency falls short, the requirement will be missed. To guard against this, we shift the design point inward into the design space. Dividing both coordinates of corner B by a margin factor of 1.1 yields
+A design point on a constraint line has nothing to spare. If the aircraft comes out heavier than estimated, or the propeller less efficient, the requirement is missed. So we move the point inside the design space. Here both coordinates of corner B are divided by a margin of 1.1:
 
 $$
 \frac{W}{S} = \frac{123.5}{1.1} = 112.3\ \text{N/m}^2
@@ -209,23 +209,23 @@ $$
 \frac{W}{P} = \frac{0.0796}{1.1} = 0.0724\ \text{N/W}
 $$
 
-This gives point C. If the finished aircraft turns out 10% heavier with the same wing and motor, both ratios rise by 10%, shifting the operating point right back to corner B.
+This is point C. If the aircraft comes out 10% heavier with the same wing and the same motor, both ratios rise by 10% and the point is back at corner B.
 
-Because the cruise line passes through the origin, dividing both coordinates by the same factor keeps a point on the cruise line sitting on that boundary. At corner A, the margin would be applied to power loading alone.
+A point on the cruise line stays on it when both coordinates are divided by the same number. At corner A the margin would go on the power loading alone.
 
-At point C, wing area is $37.28 / 112.3 = 0.332$ m² and shaft power is $37.28 / 0.0724 = 515$ W. With a combined motor and speed controller efficiency of 0.80, the battery must deliver $515 / 0.80 = 644$ W of electrical power at full throttle.
+At point C the wing area is $37.28 / 112.3 = 0.332$ m² and the shaft power is $37.28 / 0.0724 = 515$ W. With an efficiency of 0.80 for the motor and the speed controller together, the battery has to deliver $515 / 0.80 = 644$ W of electrical power at full throttle.
 
-Choosing the margin factor is a team decision; state the chosen value and justify it.
+The value of the margin is a choice of the team. State it and give the reason.
 
 ## Three checks
 
-The constraint plot alone does not confirm whether the assumptions built into each equation remain valid. We check all three at corner B, whose higher wing loading represents the most demanding case for both turn and cruise.
+The plot does not show whether the assumptions inside the constraints hold. Check them at corner B. Its wing loading is the highest, which is the most severe case for the turn and for the cruise.
 
-**Climb speed.** We already made this check before computing the climb constraint: because minimum-power speed fell below liftoff speed, the climb is flown at liftoff speed.
+**Climb speed.** We made this check before computing the climb. The speed for minimum power is below the liftoff speed, so the climb is flown at the liftoff speed.
 
-**Load factor in the turn.** At the turn airspeed, the wing can achieve $n = 156.8 \times 1.4 / 123.5 = 1.78$. Because the turn requires only 1.194, the maneuver stays well clear of stall.
+**Load factor in the turn.** The wing can reach $n = 156.8 \times 1.4 / 123.5 = 1.78$ at the turn speed. The turn needs 1.194, so it can be flown.
 
-**Induced drag in cruise.** The cruise constraint assumed that induced drag equals 0.1 of parasite drag. With dynamic pressure $q = 0.5 \times 1.225 \times {24}^{2} = 352.8$ Pa at cruise speed,
+**Induced drag in cruise.** The cruise constraint assumed that the induced drag is 0.1 of the parasite drag. With $q = 0.5 \times 1.225 \times {24}^{2} = 352.8$ Pa at the cruise speed:
 
 $$
 C_L = \frac{123.5}{352.8} = 0.350
@@ -233,56 +233,56 @@ C_L = \frac{123.5}{352.8} = 0.350
 k\,C_L^2 = 0.06278 \times {0.350}^{2} = 0.00769
 $$
 
-The actual ratio is $0.00769 / 0.032 = 0.24$, more than double the assumed 0.1. Re-evaluating the cruise constraint with the full drag polar reduces allowable power loading at the stall limit from 0.224 N/W to 0.198 N/W, showing that the simplified assumption underestimated cruise power. Here, takeoff still governs power at corner B, so the design point does not move. At the lower wing loading of corner A, the cruise lift coefficient is smaller and the ratio stays close to 0.1.
+The ratio is $0.00769 / 0.032 = 0.24$, where the constraint assumed 0.1. With the full drag polar the cruise constraint at the stall limit is 0.198 N/W where the assumption gave 0.224 N/W. The assumption allows a smaller motor than the cruise needs. Here the takeoff sets the power at corner B, so the design point does not move. At the lower wing loading of corner A the lift coefficient is lower, and the ratio is close to 0.1.
 
 ## When an assumption changes
 
-{numref}`tbl-sensitivity` recalculates corner B seven times, perturbing one input at a time. Takeoff governs required power in every row.
+{numref}`tbl-sensitivity` repeats the calculation of corner B seven times, each time with one input changed. The takeoff sets the power in every row.
 
-:::{table} Sensitivity of corner B to individual input changes, holding takeoff weight fixed at 37.28 N.
+:::{table} Corner B of the example when one input changes, for the same weight of 37.28 N.
 :label: tbl-sensitivity
 
 | Change | Wing loading, $W/S$ (N/m²) | Power loading, $W/P$ (N/W) | Wing area, $S$ (m²) | Shaft power, $P$ (W) |
 | --- | ---: | ---: | ---: | ---: |
-| Baseline | 123.5 | 0.0796 | 0.302 | 468 |
-| $C_{L_\text{max}}$ lowered to 1.2 | 105.8 | 0.0795 | 0.352 | 469 |
-| $V_\text{TO}/V_s$ lowered to 1.1 | 123.5 | 0.0998 | 0.302 | 373 |
-| $V_\text{TO}/V_s$ raised to 1.3 | 123.5 | 0.0643 | 0.302 | 579 |
-| Liftoff $\eta_p$ lowered to 0.40 | 123.5 | 0.0637 | 0.302 | 586 |
-| $\mu$ increased to 0.12 | 123.5 | 0.0745 | 0.302 | 500 |
-| $C_{D_0}$ increased to 0.040 | 123.5 | 0.0788 | 0.302 | 473 |
-| $S_\text{TO}$ shortened to 20 m | 123.5 | 0.0567 | 0.302 | 658 |
+| None | 123.5 | 0.0796 | 0.302 | 468 |
+| $C_{L_\text{max}}$ of 1.2 | 105.8 | 0.0795 | 0.352 | 469 |
+| $V_\text{TO}/V_s$ of 1.1 | 123.5 | 0.0998 | 0.302 | 373 |
+| $V_\text{TO}/V_s$ of 1.3 | 123.5 | 0.0643 | 0.302 | 579 |
+| $\eta_p$ of 0.40 at the liftoff speed | 123.5 | 0.0637 | 0.302 | 586 |
+| $\mu$ of 0.12 | 123.5 | 0.0745 | 0.302 | 500 |
+| $C_{D_0}$ of 0.040 | 123.5 | 0.0788 | 0.302 | 473 |
+| $S_\text{TO}$ of 20 m | 123.5 | 0.0567 | 0.302 | 658 |
 
 :::
 
-Among these inputs, liftoff speed ratio, liftoff propeller efficiency, and takeoff distance have the largest effect on required power. Reducing maximum lift coefficient increases wing area while barely changing power. Zero-lift drag coefficient has little impact at corner B, though it matters far more at corner A along the cruise boundary.
+Of these inputs, the liftoff speed, the propeller efficiency at that speed, and the takeoff distance change the power the most. A lower maximum lift coefficient costs wing area and almost no power. The zero-lift drag coefficient changes the power little at corner B, and more at corner A on the cruise line.
 
-For your own aircraft, identify the two or three assumptions that move your design point the most, and prioritize measuring or refining those parameters first.
+For your aircraft, find the two or three assumptions that move your design point the most, and measure or estimate those first.
 
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A2 asks for your aircraft's constraint diagram with the design space shaded and a justified design point. Check the assignment brief for all required elements.
+Assignment A2 asks for the constraint diagram of your aircraft, with the design space marked and a design point that you justify. The brief lists what the diagram has to show.
 
-- Which constraints form the active boundary of your design space, and which ones are inactive?
-- Does your diagram have more than one corner? What mission factors decide between them?
-- What margin factor will you apply, to which coordinates, and why?
-- Which assumption, varied across a realistic range, shifts your design point the most?
-- Does your design point pass all three validity checks on this page?
+- Which constraints form the edge of your design space? Which ones never reach it?
+- Does your diagram have more than one corner? What decides between them for your mission?
+- What margin do you apply, to which coordinate, and why that value?
+- Which assumption, changed by a realistic amount, moves your design point the most?
+- Does your design point pass the three checks of this page?
 :::
 
 :::{important} Summary
-- Compute the stall limit first, evaluate each power constraint, and identify the active boundaries of the design space.
-- Choose a corner, justify the trade-off, and apply a documented margin.
-- Verify climb speed, turn load factor, and cruise induced drag, and test the sensitivity of your design point to key assumptions.
+- Compute the stall limit first, then each power constraint, and find which ones form the edge of the design space.
+- Choose a corner, give the reason, and apply a stated margin.
+- Check the climb speed, the load factor, and the induced drag in cruise, and vary the assumptions that the design point depends on.
 :::
 
 :::{exercise} For discussion
 :label: ex-design-point
 
-1. In the worked example, suppose the cruise speed requirement is raised. Which corner moves, and in what direction?
-2. A team applies its margin to power loading only. What uncertainties does this protect against, and what does it leave unprotected?
-3. Suppose the mass estimate for the example aircraft increases by 10% after the diagram is drawn. Which entries in {numref}`tbl-corners` change, and which remain unchanged?
+1. In the example, the cruise speed requirement is raised. Which corner moves, and in which direction?
+2. A team applies its margin to the power loading only. What does it protect against, and what does it leave unprotected?
+3. The mass estimate of the example rises by 10% after the diagram is drawn. Which numbers of {numref}`tbl-corners` change, and which stay the same?
 :::
 
 ## Quiz
@@ -292,7 +292,7 @@ Assignment A2 asks for your aircraft's constraint diagram with the design space 
 :width: 100%
 :enumerated: false
 
-Chapter 2 self-check quiz: eight questions, one at a time, with explanations after each answer. Ungraded and unrecorded.
+Quiz on Chapter 2: eight questions, one at a time, with the explanation after each answer. It is not graded and nothing is recorded.
 :::
 
 ## References

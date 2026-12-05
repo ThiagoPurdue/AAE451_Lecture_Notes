@@ -3,20 +3,20 @@ title: "3.2 The energy of the mission"
 short_title: 3.2 Mission energy
 ---
 
-The propulsion battery must store enough energy for the entire mission. This page evaluates mission energy one segment (or phase) at a time and expresses each contribution as a fraction of takeoff weight. Summing these fractions and accounting for unusable battery capacity yields the battery weight fraction needed in [page 3.1](empty-weight.md).
+The battery has to hold the energy of the whole mission. This page computes that energy one segment of the mission profile at a time and writes each result as a fraction of the takeoff weight. The sum, corrected for the part of the battery that cannot be used, is the battery weight fraction that [page 3.1](empty-weight.md) asked for. A segment is also called a phase of the mission.
 
-:::{note} Key takeaways
-- A battery stores a fixed amount of energy per newton of weight. Watch the units: specific energy in Wh/kg must be converted to J/kg and divided by $g$.
-- Each mission segment requires a share of takeoff weight in battery, its segment fraction. In level flight, this equals distance divided by the product of lift-to-drag ratio, propulsion efficiencies, and battery energy per unit weight.
-- Lift-to-drag ratio varies across segments; evaluate it at the flight speed of each segment.
-- Divide the sum of segment fractions by two capacity factors to account for stored energy that is unavailable in flight.
+:::{note} What to take from this page
+- A battery stores a fixed energy for each newton of its weight. Check the units: a specific energy in Wh/kg has to be divided by $g$.
+- Each segment of the mission needs a share of the takeoff weight in battery, its segment fraction. In level flight it is the distance divided by the lift-to-drag ratio, the two efficiencies, and the energy per unit weight of the battery.
+- The lift-to-drag ratio is different in each segment. Compute it at the speed of the segment.
+- The sum of the segment fractions is divided by two capacity factors, because a part of the stored energy is not available in flight.
 :::
 
 ## From the battery to the thrust
 
-Recall the three-stage propulsion power chain from [page 2.1](../chapter-2/constraint-diagram.md). The battery delivers electrical power $P_B$, the motor and speed controller convert it to shaft power $P = \eta_m P_B$, and the propeller converts shaft power to thrust power $T V = \eta_p P$. Throughout these notes, $\eta_m$ represents the combined efficiency of the motor and speed controller; do not multiply by a separate speed controller efficiency when your motor data already include it.
+The power chain of [page 2.1](../chapter-2/constraint-diagram.md) has three steps. The battery delivers electrical power $P_B$. The motor and the speed controller turn it into shaft power, $P = \eta_m P_B$. The propeller turns the shaft power into thrust power, $T V = \eta_p P$. In these notes $\eta_m$ is the efficiency of the motor and the speed controller together. Do not multiply by a separate speed controller efficiency when your motor data already includes it.
 
-To produce thrust $T$ at airspeed $V$, the battery must supply
+For a thrust $T$ at a speed $V$ the battery has to deliver
 
 :::{math}
 :label: eq-battery-power
@@ -28,12 +28,12 @@ P_B = \frac{T\,V}{\eta_p\,\eta_m}
 :::{prf:definition} Specific energy
 :label: def-specific-energy
 
-The {term}`specific energy` $e_B$ of a battery is the energy stored per unit mass, typically quoted in watt-hours per kilogram (Wh/kg).
+The {term}`specific energy` $e_B$ of a battery is the energy it stores divided by its mass. It is usually given in watt hours per kilogram, Wh/kg.
 :::
 
-A pack label specifies nominal voltage and capacity, and a scale gives pack mass. Consider a sample 14.8 V, 3.0 Ah pack with a mass of 0.296 kg. It stores $14.8 \times 3.0 = 44.4$ Wh, giving a specific energy of $44.4 / 0.296 = 150$ Wh/kg. Compute this figure for an actual pack of the type you plan to purchase, including wires and connector.
+The label of a pack gives a voltage and a capacity, and a scale gives its mass. Take an invented pack of 14.8 V and 3.0 Ah with a mass of 0.296 kg. It stores $14.8 \times 3.0 = 44.4$ Wh, and its specific energy is $44.4 / 0.296 = 150$ Wh/kg. Compute this number from a pack of the kind you plan to buy, wires and connector included.
 
-Because weights in this chapter are forces, we need energy per unit weight, $\rho_B$. Since one watt-hour equals 3,600 J,
+The weights of this chapter are forces, so we need the energy per unit weight, $\rho_B$. One watt hour is 3,600 J:
 
 $$
 150 \times 3{,}600 = 540{,}000\ \text{J/kg}
@@ -41,105 +41,105 @@ $$
 \rho_B = \frac{540{,}000}{9.81} = 55{,}046\ \text{J/N}
 $$
 
-A joule per newton simplifies to a meter: this battery stores enough energy to lift its own weight by 55 km. A battery of weight $W_B$ stores total energy $\rho_B W_B$.
+A joule per newton is a meter. This battery stores enough energy to lift its own weight by 55 km. A battery of weight $W_B$ stores the energy $\rho_B W_B$.
 
 :::{warning} Divide by g
-Using specific energy in J/kg alongside weights in newtons produces a battery weight fraction that is 9.81 times too small. Convert to J/N first, and check that every segment fraction below is dimensionless.
+A specific energy in J/kg used with a weight in newtons gives a battery weight fraction that is 9.81 times too small. Convert to J/N first, and check that every segment fraction below comes out with no unit.
 :::
 
 ## The energy that can be used
 
-Two capacity factors reduce the share of stored energy available in flight:
+Two capacity factors reduce the energy that a flight can take from the pack.
 
-- **Usable capacity**, $\eta_\text{use}$. Deeply discharging a lithium-polymer pack damages its cells and causes voltage sag near the end of discharge. Standard practice is to size the mission for 80% of rated capacity.
-- **Temperature factor**, $\eta_\text{temp}$. A cold pack delivers less usable energy than a warm one (Battery University, 2021). Choose this factor based on expected flight-day temperature.
+- **Usable capacity**, $\eta_\text{use}$. A lithium polymer pack is damaged when it is emptied completely, and its voltage falls near the end of the discharge. A usual rule is to plan the flight on 80% of the capacity.
+- **Temperature**, $\eta_\text{temp}$. A cold pack delivers less energy than a warm one (Battery University, 2021). The factor depends on the temperature of the flight day.
 
-The worked example uses $\eta_\text{use} = 0.80$ and $\eta_\text{temp} = 0.95$. {numref}`fig-energy-chain` traces 100 Wh from the battery pack to useful thrust work in cruise using the example efficiencies.
+The example uses $\eta_\text{use} = 0.80$ and $\eta_\text{temp} = 0.95$. {numref}`fig-energy-chain` follows 100 Wh from the pack to the aircraft in cruise, with the efficiencies of the example.
 
 :::{figure} figures/p32-energy-chain.svg
 :label: fig-energy-chain
 :alt: Horizontal bar chart of energy in watt hours for each 100 watt hours stored. Stored in the pack, 100. Available on a cool morning, 95. Used in the mission, 76. At the motor shaft, 60.8. Thrust work in cruise, 44.
 :width: 85%
 
-Energy cascade computed with the illustrative values of the example. Out of 100 Wh stored in the pack, less than half becomes thrust work in cruise.
+Computed with the invented values of the example. Of 100 Wh stored, less than half becomes thrust work in cruise.
 :::
 
-Step by step, $100 \times 0.95 = 95$ Wh remain available on a cool morning, of which $95 \times 0.80 = 76$ Wh are usable for the mission. Passing through the motor and speed controller leaves $76 \times 0.80 = 60.8$ Wh at the motor shaft, and multiplying by cruise propeller efficiency yields $60.8 \times 0.72 = 44$ Wh of thrust work.
+The steps are $100 \times 0.95 = 95$ Wh available on a cool morning and $95 \times 0.80 = 76$ Wh used in the mission. Of these, $76 \times 0.80 = 60.8$ Wh reach the motor shaft, and $60.8 \times 0.72 = 44$ Wh become thrust work with the propeller efficiency of the cruise.
 
 ## The fraction of one segment
 
-A segment lasting duration $t$ at battery power $P_B$ draws energy $P_B\,t$ from the pack, requiring a battery weight of $P_B\,t / \rho_B$. Dividing by takeoff weight defines the segment fraction $f$. Substituting [](#eq-battery-power) and distance $d = V t$ gives
+A segment that lasts a time $t$ at a battery power $P_B$ takes the energy $P_B\,t$ from the pack. The battery weight that stores this energy is $P_B\,t / \rho_B$. We divide it by the takeoff weight and call the result the segment fraction, $f$. With [](#eq-battery-power), and with the distance flown $d = V t$:
 
 :::{math}
 :label: eq-phase-fraction
 f = \frac{P_B\,t}{\rho_B\,W_0} = \frac{T}{W_0}\;\frac{d}{\eta_p\,\eta_m\,\rho_B}
 :::
 
-Each segment requires its thrust-to-weight ratio (from the force balances of Chapter 2), distance, and propeller efficiency. The capacity factors are applied once to the total sum:
+Each segment needs its thrust-to-weight ratio, its distance, and its propeller efficiency. The thrust-to-weight ratios come from the force balances of Chapter 2. The capacity factors are applied once, to the sum:
 
 :::{math}
 :label: eq-battery-fraction
 \frac{W_B}{W_0} = \frac{f_1 + f_2 + \dots}{\eta_\text{use}\,\eta_\text{temp}}
 :::
 
-**Level flight.** Thrust equals drag and lift equals weight, so $T/W_0 = 1/(L/D)$:
+**Level flight.** The thrust equals the drag and the lift equals the weight, so $T/W_0 = 1/(L/D)$:
 
 :::{math}
 :label: eq-f-level
 f = \frac{d}{(L/D)\,\eta_p\,\eta_m\,\rho_B}
 :::
 
-**Level turn.** Lift equals $n$ times weight, where $n$ is the {term}`load factor` from [page 2.2](../chapter-2/five-constraints.md). Thrust is $n\,W_0/(L/D)$, with $L/D$ evaluated at the turn lift coefficient:
+**Level turn.** The lift is $n$ times the weight, where $n$ is the {term}`load factor` of [page 2.2](../chapter-2/five-constraints.md). The thrust is $n\,W_0/(L/D)$, with the lift-to-drag ratio at the lift coefficient of the turn:
 
 :::{math}
 :label: eq-f-turn
 f = \frac{n\,d}{(L/D)\,\eta_p\,\eta_m\,\rho_B}
 :::
 
-**Climb.** Along a path inclined at angle $\gamma$, thrust balances drag plus the weight component along the path, while lift equals $W_0 \cos\gamma$. Climbing to altitude $h$ at airspeed $V$ takes time $t = h / (V \sin\gamma)$, giving
+**Climb.** On a path that rises at the angle $\gamma$, the thrust balances the drag and a part of the weight, and the lift is $W_0 \cos\gamma$. A climb to the height $h$ at the speed $V$ takes the time $t = h / (V \sin\gamma)$:
 
 :::{math}
 :label: eq-f-climb
 f = \frac{V\,t}{\eta_p\,\eta_m\,\rho_B}\left(\frac{\cos\gamma}{L/D} + \sin\gamma\right)
 :::
 
-**Takeoff.** During the ground roll, the motor runs at full throttle with shaft power $P = W_0 / (W/P)$ (using the design-point power loading) and battery power $P/\eta_m$. For a ground roll lasting time $t$,
+**Takeoff.** The motor runs at full throttle. Its shaft power is $P = W_0 / (W/P)$, with the power loading of the design point, and the battery delivers $P/\eta_m$. For a ground roll that lasts the time $t$,
 
 :::{math}
 :label: eq-f-takeoff
 f = \frac{t}{\eta_m\,(W/P)\,\rho_B}
 :::
 
-Assuming uniform acceleration from rest to liftoff speed $V_\text{TO}$ over ground roll $S_\text{TO}$ gives $t = 2\,S_\text{TO}/V_\text{TO}$. We evaluate this using the maximum ground roll permitted by the requirement.
+If the aircraft accelerates evenly from rest to the liftoff speed $V_\text{TO}$ over the ground roll $S_\text{TO}$, the time is $t = 2\,S_\text{TO}/V_\text{TO}$. We use the ground roll of the requirement, the longest one allowed.
 
-**Warm-up.** The motor also draws power on the ground during preflight checks, taxiing, and any aborted takeoff attempt. We model this allowance as an equivalent number $N$ of full-throttle takeoffs, setting its segment fraction to $N$ times the takeoff fraction (equivalent to a longer run at partial throttle).
+**Warm-up.** The motor also runs on the ground before the takeoff, for the control check, the taxi, and a takeoff that is stopped and started again. We count this as a number $N$ of takeoffs at full throttle, so its fraction is $N$ times that of the takeoff. A longer run at part throttle takes the same energy.
 
-**Descent and landing.** These segments require minimal power. Modeling the return leg as level cruise over its entire distance covers their energy.
+**Descent and landing.** These take little power. We count the return as level cruise over its whole distance and add nothing for them.
 
 ## The lift-to-drag ratio of each segment
 
-Because {term}`lift-to-drag ratio` varies with airspeed, we evaluate it from the {term}`drag polar` of [page 2.2](../chapter-2/five-constraints.md) at the design-point wing loading. In each segment, the lift coefficient is
+The {term}`lift-to-drag ratio` changes with the speed. We compute it from the {term}`drag polar` of [page 2.2](../chapter-2/five-constraints.md) at the wing loading of the design point. In each segment the lift coefficient is
 
 $$
 C_L = \frac{n \cos\gamma}{q}\,\frac{W}{S}
 $$
 
-where $q = \tfrac12 \rho V^2$ is dynamic pressure, $n = 1$ outside turns, and $\gamma = 0$ outside climbs. Drag coefficient follows from $C_D = C_{D_0} + k\,C_L^2$, giving $L/D = C_L / C_D$.
+Here $q = \tfrac12 \rho V^2$ is the dynamic pressure, $n = 1$ outside the turn, and $\gamma = 0$ outside the climb. The drag coefficient is $C_D = C_{D_0} + k\,C_L^2$, and $L/D = C_L / C_D$.
 
 :::{warning} Use the lift-to-drag ratio of each segment
-Maximum lift-to-drag ratio occurs at only one airspeed. Any segment flown faster or slower operates at a lower $L/D$ and requires more energy. If you apply $(L/D)_\text{max}$ everywhere, note explicitly that the result is only a lower bound on mission energy.
+The maximum lift-to-drag ratio belongs to one speed. A segment flown faster or slower has a lower ratio, and its energy is higher. If you use the maximum everywhere, say that the result is the lowest energy the mission could need.
 :::
 
 ## The mission of the example
 
-The example survey aircraft takes off from a farm track, climbs to 100 m, and cruises 1,500 m to the field. Over the field, it flies 10 parallel lines of 750 m spaced 80 m apart, connected by 9 half-turns of 40 m radius ({numref}`fig-survey-pattern`), imaging $10 \times 750 \times 80 = 600{,}000$ m² (60 ha). The return transit is also 1,500 m. {numref}`fig-mission-phases` shows the complete mission profile.
+The invented survey aircraft takes off from a farm track, climbs to 100 m, and flies 1,500 m to the field. There it flies 10 parallel lines of 750 m, 80 m apart, joined by 9 half turns of 40 m radius ({numref}`fig-survey-pattern`). It photographs $10 \times 750 \times 80 = 600{,}000$ m², which is 60 ha. The return is also taken as 1,500 m. {numref}`fig-mission-phases` shows the profile.
 
 :::{figure} figures/p32-mission-phases.svg
 :label: fig-mission-phases
 :alt: Mission profile drawn as altitude against distance, with points numbered 0 to 7. From 0 to 1, warm-up and takeoff along the ground. From 1 to 2, climb. From 2 to 3, cruise out at constant altitude. From 3 to 4, survey lines and turns at the same altitude. From 4 to 5, return at the same altitude. From 5 to 6, descent, and from 6 to 7, landing, both drawn with a thin line.
 :width: 95%
 
-Mission profile for the example survey aircraft (not to scale). The energy budget explicitly models segments drawn with a thick line; descent and landing are absorbed into the return leg.
+Schematic of the mission of the invented survey aircraft, not to scale. The estimate counts the segments drawn with a thick line. The descent and the landing are counted inside the return.
 :::
 
 :::{figure} figures/p32-survey-pattern.svg
@@ -147,47 +147,47 @@ Mission profile for the example survey aircraft (not to scale). The energy budge
 :alt: Plan view of a shaded rectangular field, 750 meters wide. The flight path enters at the lower left, crosses the field from left to right, makes a half turn outside the field, and crosses back, 10 times in all, moving up the field by 80 meters at each half turn. It leaves at the upper left. A label reads 10 lines 80 m apart, 9 half turns of radius 40 m.
 :width: 65%
 
-Plan view of the survey pattern for the example aircraft (to scale). Line spacing equals twice the turn radius, so a single half-turn joins adjacent lines.
+The survey of the invented survey aircraft seen from above, to scale. The spacing of the lines is twice the turn radius, so one half turn joins two lines.
 :::
 
-Total segment distances are $2 \times 1{,}500 = 3{,}000$ m of cruise, $10 \times 750 = 7{,}500$ m of survey lines, and $9 \times \pi \times 40 = 1{,}131$ m of turns. {numref}`tbl-energy-inputs` lists the remaining illustrative inputs alongside where a team obtains each value.
+The distances are $2 \times 1{,}500 = 3{,}000$ m of cruise, $10 \times 750 = 7{,}500$ m of survey lines, and $9 \times \pi \times 40 = 1{,}131$ m of turns. {numref}`tbl-energy-inputs` lists the other inputs. Every value is invented, and the last column says where a team gets its own.
 
-:::{table} Inputs for the example mission energy estimate (illustrative values).
+:::{table} Inputs of the energy estimate of the example. Every value is invented.
 :label: tbl-energy-inputs
 
-| Input | Symbol | Value | Source |
+| Input | Symbol | Value | Where a team gets it |
 | --- | --- | ---: | --- |
-| Air density | $\rho$ | 1.225 kg/m³ | Flying-site altitude and temperature |
-| Survey altitude above field | $h$ | 100 m | Mission profile |
-| Cruise airspeed | $V$ | 24 m/s | Chapter 2 requirement |
-| Airspeed on survey lines and in turns | $V$ | 16 m/s | Team selection |
-| Climb airspeed (liftoff speed) | $V_\text{TO}$ | 14.4 m/s | Page 2.3 |
-| Climb angle | $\gamma$ | 6° | Chapter 2 requirement |
-| Load factor in turns | $n$ | 1.194 | Page 2.3, from turn radius and airspeed |
-| Takeoff ground roll | $S_\text{TO}$ | 30 m | Chapter 2 requirement |
-| Wing loading | $W/S$ | 112.3 N/m² | Page 2.3 design point |
-| Power loading | $W/P$ | 0.0724 N/W | Page 2.3 design point |
+| Air density | $\rho$ | 1.225 kg/m³ | Altitude and temperature of the flying site |
+| Height of the survey above the field | $h$ | 100 m | Mission |
+| Speed in cruise | $V$ | 24 m/s | Requirement of Chapter 2 |
+| Speed on the survey lines and in the turns | $V$ | 16 m/s | Choice of the team |
+| Speed in the climb, the liftoff speed | $V_\text{TO}$ | 14.4 m/s | Page 2.3 |
+| Climb angle | $\gamma$ | 6° | Requirement of Chapter 2 |
+| Load factor in the turns | $n$ | 1.194 | Page 2.3, from the radius and the speed |
+| Takeoff ground roll | $S_\text{TO}$ | 30 m | Requirement of Chapter 2 |
+| Wing loading | $W/S$ | 112.3 N/m² | Design point of page 2.3 |
+| Power loading | $W/P$ | 0.0724 N/W | Design point of page 2.3 |
 | Zero-lift drag coefficient | $C_{D_0}$ | 0.032 | Page 2.3 |
 | Induced drag factor | $k$ | 0.06278 | Page 2.3 |
-| Propeller efficiency in cruise | $\eta_p$ | 0.72 | Propeller data at cruise speed and thrust |
-| Propeller efficiency on survey lines | $\eta_p$ | 0.60 | Propeller data at survey speed and thrust |
-| Propeller efficiency in turns | $\eta_p$ | 0.55 | Propeller data at turn speed and thrust |
-| Propeller efficiency in climb | $\eta_p$ | 0.50 | Propeller data at climb speed and thrust |
-| Combined motor and speed controller efficiency | $\eta_m$ | 0.80 | Motor and speed controller data |
-| Battery specific energy | $e_B$ | 150 Wh/kg | Pack specifications and measured mass |
-| Usable capacity factor | $\eta_\text{use}$ | 0.80 | Discharge guideline for battery chemistry |
-| Temperature factor | $\eta_\text{temp}$ | 0.95 | Battery performance at flight-day temperature |
-| Ground warm-up allowance (equivalent takeoffs) | $N$ | 10 | Ground checkout procedure |
+| Propeller efficiency in cruise | $\eta_p$ | 0.72 | Propeller data at that speed and thrust |
+| Propeller efficiency on the survey lines | $\eta_p$ | 0.60 | Propeller data at that speed and thrust |
+| Propeller efficiency in the turns | $\eta_p$ | 0.55 | Propeller data at that speed and thrust |
+| Propeller efficiency in the climb | $\eta_p$ | 0.50 | Propeller data at that speed and thrust |
+| Efficiency of the motor and the speed controller together | $\eta_m$ | 0.80 | Motor and speed controller data |
+| Specific energy of the battery | $e_B$ | 150 Wh/kg | Label and mass of a pack |
+| Usable capacity | $\eta_\text{use}$ | 0.80 | Rule for the battery type |
+| Temperature factor | $\eta_\text{temp}$ | 0.95 | Battery data at the temperature of the flight day |
+| Warm-up, in takeoffs | $N$ | 10 | Procedure on the ground |
 
 :::
 
-Although survey lines and turns are flown at the same airspeed, their thrust levels differ, leading to different propeller efficiencies. Climbing at the minimum required angle and retaining full transit distance for cruise are both conservative choices.
+The survey lines and the turns are flown at the same speed with different thrust, so their propeller efficiencies differ. The example climbs at the angle of the requirement and does not take the ground distance of the climb off the cruise. Both choices are on the careful side.
 
 ## The example, segment by segment
 
-{numref}`tbl-ld` lists the lift-to-drag ratio across all four flight conditions, with $C_L$ multiplied by $n = 1.194$ in turns and by $\cos {6}^\circ$ in climb. Each calculation uses the rounded values shown in preceding steps, so carrying full precision throughout may differ in the final digit.
+{numref}`tbl-ld` gives the lift-to-drag ratio of the four flight conditions. In the turn the lift coefficient is multiplied by $n = 1.194$, and in the climb by $\cos {6}^\circ$. Each step uses the rounded values printed before it, so a result worked with more digits can differ in its last digit.
 
-:::{table} Lift-to-drag ratio of the example survey aircraft in each flight condition at a wing loading of 112.3 N/m².
+:::{table} Lift-to-drag ratio of the invented survey aircraft in each flight condition, at a wing loading of 112.3 N/m².
 :label: tbl-ld
 
 | Segment | Speed (m/s) | $q$ (Pa) | $C_L$ | $C_D$ | $L/D$ |
@@ -199,15 +199,15 @@ Although survey lines and turns are flown at the same airspeed, their thrust lev
 
 :::
 
-From the formula on page 2.2, the airspeed for maximum lift-to-drag ratio at this wing loading is
+With the formula of page 2.2, the speed of the maximum lift-to-drag ratio at this wing loading is
 
 $$
 \sqrt{\frac{2 \times 112.3}{1.225}\sqrt{\frac{0.06278}{0.032}}} = 16.03\ \text{m/s}
 $$
 
-Thus, the survey lines are flown right at $(L/D)_\text{max}$. Cruise is flown considerably faster, reducing $L/D$ to $8.298 / 11.16 = 0.74$ of its peak; using $(L/D)_\text{max}$ in every segment would underestimate cruise energy by roughly one-quarter.
+so the survey lines are flown at the maximum. The cruise is flown much faster, and its ratio is $8.298 / 11.16 = 0.74$ of that. With the maximum ratio in every segment, the cruise energy would come out a quarter too low.
 
-**Cruise out and return,** from [](#eq-f-level):
+**Cruise out and return,** with [](#eq-f-level):
 
 $$
 f = \frac{3{,}000}{8.298 \times 0.72 \times 0.80 \times 55{,}046} = 0.0114
@@ -219,13 +219,13 @@ $$
 f = \frac{7{,}500}{11.16 \times 0.60 \times 0.80 \times 55{,}046} = 0.0254
 $$
 
-**Turns,** from [](#eq-f-turn):
+**Turns,** with [](#eq-f-turn):
 
 $$
 f = \frac{1.194 \times 1{,}131}{10.98 \times 0.55 \times 0.80 \times 55{,}046} = 0.00508
 $$
 
-**Climb.** Time to climb to 100 m is
+**Climb.** The time to 100 m is
 
 $$
 t = \frac{100}{14.4 \times \sin {6}^\circ} = 66.4\ \text{s}
@@ -240,19 +240,19 @@ f &= \frac{14.4 \times 66.4}{0.50 \times 0.80 \times 55{,}046}\left(\frac{\cos {
 \end{aligned}
 $$
 
-**Takeoff.** Ground roll duration is $2 \times 30 / 14.4 = 4.17$ s, and [](#eq-f-takeoff) yields
+**Takeoff.** The ground roll lasts $2 \times 30 / 14.4 = 4.17$ s, and [](#eq-f-takeoff) gives
 
 $$
 f = \frac{4.17}{0.80 \times 0.0724 \times 55{,}046} = 0.00131
 $$
 
-**Warm-up.** Ten equivalent takeoffs correspond to $10 \times 4.17 = 41.7$ s at full throttle, giving $f = 10 \times 0.00131 = 0.0131$.
+**Warm-up.** Ten takeoffs are $10 \times 4.17 = 41.7$ s at full throttle, and $f = 10 \times 0.00131 = 0.0131$.
 
 ## The battery weight fraction
 
-{numref}`tbl-phase-fractions` and {numref}`fig-phase-fractions` summarize all six mission segments.
+{numref}`tbl-phase-fractions` and {numref}`fig-phase-fractions` collect the six segments.
 
-:::{table} Segment fractions and percentage energy shares for the example survey aircraft.
+:::{table} Segment fractions of the invented survey aircraft, and the share of each segment in the sum.
 :label: tbl-phase-fractions
 
 | Segment | Distance or time | Fraction, $f$ | Share (%) |
@@ -272,47 +272,47 @@ $$
 :alt: Horizontal bar chart of the six segment fractions, on an axis from 0 to 0.03. Warm-up, 0.0131. Takeoff, 0.00131. Climb, 0.00849. Cruise out and return, 0.0114. Survey lines, 0.0254. Turns, 0.00508.
 :width: 85%
 
-Mission segment fractions for the example survey aircraft. Survey lines consume the most energy, while ground warm-up exceeds climb.
+Computed for the invented survey aircraft. The survey lines take the most energy, and the warm-up takes more than the climb.
 :::
 
-Applying both capacity factors in [](#eq-battery-fraction) gives
+With the two capacity factors, [](#eq-battery-fraction) gives
 
 $$
 \frac{W_B}{W_0} = \frac{0.06478}{0.80 \times 0.95} = 0.08524
 $$
 
-Three points deserve attention:
+Three remarks on this result.
 
-- **No takeoff weight was needed.** Every segment used dimensionless ratios (wing loading, power loading, or lift-to-drag ratio). This battery weight fraction holds for any aircraft weight sharing the same design point, drag polar, efficiencies, and mission.
-- **Ground warm-up is substantial.** At 20% of total mission energy, warm-up exceeds the climb segment. The equivalent takeoff count remains a rough estimate until you time your actual ground procedure.
-- **Total flight time is modest.** Airborne durations are 125 s in cruise, 469 s on survey lines, 71 s in turns, and 66 s in climb, totaling 731 s (about 12 min). Check this total against any mission endurance requirement.
+- **No weight was needed.** Every segment used a ratio: the wing loading, the power loading, or a lift-to-drag ratio. The fraction holds for an aircraft of any weight with this design point, this drag polar, these efficiencies, and this mission.
+- **The warm-up is large.** It is 20% of the sum, more than the climb. The number of takeoffs it stands for is a guess until you have timed your own procedure.
+- **The flight is short.** The times in the air are 125 s of cruise, 469 s on the survey lines, 71 s in the turns, and 66 s of climb. That is 731 s, about 12 min. Check it against the flight time the mission asks for.
 
-This estimate omits headwinds, go-arounds, and avionics or payload power draw, and applies a single combined motor and speed controller efficiency across all throttle settings. The usable capacity factor absorbs minor unmodeled losses; if any omitted item is large for your mission, add it as an explicit segment.
+The estimate leaves out the wind, a second approach to the runway, and the power of the avionics and the payload. It also uses one efficiency for the motor and the speed controller at every throttle setting. The usable capacity factor covers a part of these. If one of them is large in your mission, add it as a segment.
 
 :::{admonition} Your RFP
 :class: rfp
 
-The RFP requires a takeoff within 25 m, a climb to 30 m, and 3 full laps. Assignment A3 asks for the battery weight fraction of your mission, evaluated segment by segment.
+The RFP asks for a takeoff within 25 m, a climb to 30 m, and 3 full laps. Assignment A3 asks for the battery weight fraction of your mission, segment by segment.
 
-- What is the total length of one lap at your flying field, how much of it consists of turns, and at what turn radius?
-- At what airspeed will you fly each segment, and what lift-to-drag ratio does your drag polar predict at each speed?
-- How long does your motor run on the ground before takeoff, and who on the team can time your procedure?
-- What specific energy do candidate commercial packs achieve once wires and connectors are included?
-- What flight-day temperature do you anticipate, and what usable capacity fraction will you assume?
+- What is the length of one lap at your flying field? How much of it is flown in turns, and at what radius?
+- At what speed do you fly each segment, and what is the lift-to-drag ratio of your drag polar at that speed?
+- How long does your motor run on the ground before a takeoff? Who on the team can time it?
+- What specific energy do the packs you can buy reach, with their wires and connector?
+- What temperature do you expect on the flight day, and what share of the capacity do you plan to use?
 :::
 
 :::{important} Summary
-- Convert battery specific energy to J/N, then compute each segment fraction from its thrust-to-weight ratio, distance, and efficiencies.
-- Evaluate lift-to-drag ratio at each segment's actual flight speed, and include ground warm-up energy.
-- Sum all segment fractions and divide by usable capacity and temperature factors to obtain $W_B/W_0$.
+- Convert the specific energy of the battery to joules per newton, and compute the fraction of each segment from its thrust-to-weight ratio, its distance, and its efficiencies.
+- Use the lift-to-drag ratio of each flight condition, and count the time the motor runs on the ground.
+- Add the segment fractions and divide by the usable capacity and the temperature factor.
 :::
 
 :::{exercise} For discussion
 :label: ex-mission-energy
 
-1. In the worked example, suppose cruise speed is reduced to match the survey speed. Which rows of {numref}`tbl-phase-fractions` change, and in which direction?
-2. A team finds a propeller with higher efficiency in cruise but lower efficiency in climb. Based on the shares in {numref}`tbl-phase-fractions`, is that a favorable trade for the survey aircraft?
-3. Computing the battery weight fraction did not require takeoff weight. Which inputs in {numref}`tbl-energy-inputs` would change if takeoff weight came out much higher than expected while keeping the same wing and motor?
+1. In the example the cruise speed is lowered to the survey speed. Which rows of {numref}`tbl-phase-fractions` change, and in which direction?
+2. A team finds a propeller with a higher efficiency in cruise and a lower one in the climb. With the shares of {numref}`tbl-phase-fractions`, is that a good exchange for the survey aircraft?
+3. The battery weight fraction did not need the takeoff weight. Which inputs of {numref}`tbl-energy-inputs` would change if the takeoff weight came out much higher than expected with the same wing and motor?
 :::
 
 ## References

@@ -3,36 +3,36 @@ title: "7.1 The avionics and where they go"
 short_title: 7.1 Avionics and placement
 ---
 
-[Chapter 6](../chapter-6/propellers.md) sized the motor, propeller, and battery. To fly and collect data, the aircraft also requires a receiver for pilot commands, a flight controller, sensors, servos, and wiring, collectively called the {term}`avionics`. This page catalogs each component, assigns it a physical position in the airframe, and verifies every placement quantitatively. [Page 7.2](servos-and-linkages.md) sizes the servos and linkages, and [page 7.3](power-and-wiring.md) addresses power distribution and wiring.
+[Chapter 6](../chapter-6/propellers.md) selects the motor, the propeller, and the battery. The aircraft still needs the equipment that flies it: a receiver for the commands of the pilot, a flight controller, sensors, servos, and the wires between them. Together these are the {term}`avionics`. This page lists them, gives every item a position in the airframe, and checks each position with a number. [Page 7.2](servos-and-linkages.md) sizes the servos, and [page 7.3](power-and-wiring.md) covers the power supply and the wiring.
 
-:::{note} Key takeaways
-- Every command and sensor signal routes through the flight controller; no receiver or sensor connects directly to a servo or another sensor.
-- An avionics register records each component's mass, installed envelope, and coordinates relative to a single reference datum, citing manufacturer datasheets or layout drawings.
-- Express every placement guideline as a quantitative check with a computed value, limit, and pass/fail result, and verify three-axis clearance between every pair of components.
-- Every mounted component requires a defined fastener or bond, a continuous structural load path, and a positive margin of safety.
+:::{note} What to take from this page
+- Every signal passes through the flight controller. No other item connects two signals.
+- The register lists every item with its mass, its size, and its position, each from the manufacturer or from your layout, in one datum.
+- A placement rule is a check: a value, a limit, and a result. Items are also checked against each other, along three axes.
+- Every item has a mount, a load path that ends in structure, and a margin of safety.
 :::
 
 ## The control chain
 
-We begin with signal flow across the avionics suite. On the ground, the pilot moves the transmitter sticks, sending commands over a radio link to the airborne {term}`receiver`, which relays them to the {term}`flight controller`. Using its internal inertial sensors together with two external sensors, a Global Positioning System (GPS) unit for position and ground speed and a {term}`pitot probe` feeding an airspeed sensor, the flight controller computes target control-surface deflections and throttle commands. Each {term}`servo` converts its command into surface deflection through a mechanical linkage, while the {term}`speed controller` modulates motor power ({numref}`fig-av-chain`).
+We start with what the avionics do. The pilot moves the sticks of the transmitter on the ground. A radio link carries the commands to the {term}`receiver` in the aircraft, and the receiver passes them to the {term}`flight controller`. The flight controller measures the rotation and the acceleration of the aircraft with its own sensors. It also reads two sensors outside its case: a Global Positioning System (GPS) unit for the position and the speed over the ground, and an airspeed sensor fed by a {term}`pitot probe`. From the commands and the measurements it computes an angle for each control surface and a throttle setting. A {term}`servo` turns each angle into a motion of a surface through a linkage, and the {term}`speed controller` turns the throttle setting into motor power ({numref}`fig-av-chain`).
 
 :::{figure} figures/p71-control-chain.svg
 :label: fig-av-chain
 :alt: A block diagram that reads from top to bottom. At the top, on the ground, is the transmitter in the hands of the pilot, and a dashed arrow, the radio link, crosses a dashed boundary down to the receiver in the aircraft. The receiver, the GPS unit, and the airspeed sensor fed by the pitot probe each have an arrow down to one wide box, the flight controller, which measures the motion of the aircraft and computes the commands. From the flight controller one arrow goes down to the four servos and their linkages and on to the ailerons, the elevator, and the rudder, and a second arrow goes to the speed controller and on to the motor and the propeller.
 :width: 70%
 
-Schematic signal-flow diagram. Every onboard signal enters or leaves the flight controller; the transmitter stays on the ground, and the dashed radio link is the only wireless connection.
+Schematic. The arrows show the direction of the signal. Every signal enters or leaves the flight controller. The transmitter stays on the ground, and the radio link, dashed, is the only connection that is not a wire.
 :::
 
-Neither the receiver nor the external sensors connect directly to servos or to one another. Routing all signals through the flight controller keeps the [page 7.3](power-and-wiring.md) wiring diagram clean and simplifies fault isolation during ground testing.
+The receiver does not drive a servo directly, and no sensor is wired to another sensor. This keeps the wiring diagram of [page 7.3](power-and-wiring.md) readable, and you know where to look when a signal is missing.
 
-The same avionics suite also logs flight-test data. Because the RFP requires teams to record GPS altitude, ground speed, airspeed, accelerations, and turn and roll rates, poor sensor placement directly degrades your flight-test dataset.
+The same hardware also records the flight. The RFP requires each team to collect the GPS altitude, the ground speed, the airspeed, the accelerations, and the turn and roll rates during the flight test. All of these come from the flight controller and its two sensors, so a sensor in a bad place gives bad flight test data.
 
 ## The register
 
-Before laying out the fuselage and wings, compile an {term}`avionics register`: a master table recording each installed component's mass, installed dimensions, coordinates, and power rail.
+Before we can place anything, we need a list of what goes into the aircraft. The {term}`avionics register` is a table with one row for each item: its mass, its installed size, its position, and its supply.
 
-The course supplies six core items listed in the RFP:
+The course provides part of the equipment. The RFP lists six items:
 
 - 2.4 GHz transmitter
 - 2.4 GHz receiver
@@ -41,11 +41,11 @@ The course supplies six core items listed in the RFP:
 - GPS antenna
 - Digital airspeed sensor
 
-Throughout these notes, we refer to the GPS antenna as the GPS unit. Your team supplies the servos, speed controller, and pitot probe (if not included in the kit). Because the transmitter stays on the ground, it is omitted from the aircraft register.
+These notes call the GPS antenna the GPS unit. Your team adds the servos, the speed controller, and the pitot probe if the kit does not include it. The transmitter is not in the register.
 
-Source every mass and dimension directly from the manufacturer's datasheet or product specification page, and record the URL. Values taken from third-party resellers, analogous parts, or memory are only preliminary estimates; even a few grams of error across multiple components can shift the center of gravity noticeably on a small aircraft. Once hardware arrives, weigh and measure every component and update the register.
+Every mass and every size in the register comes from the product page or the datasheet of the manufacturer, with its web address. A value from a reseller, from a similar part, or from memory is an estimate. A few grams of error on each of several items add up, and in a small aircraft they move the center of gravity. When the hardware is in your hands, weigh it and measure it, and correct the register.
 
-Datasheets list bare case dimensions, whereas layout planning requires installed envelopes. Account for connector plug lengths, cable bend radii, and servo mounting tabs; otherwise components will not fit where the layout places them. Our example adds a representative 15 mm connector allowance at each end of the flight controller and 8 mm at each end of the power module:
+The datasheet gives the size of the case, and the register needs the installed size. A box with a cable plugged into one end needs the length of the connector and of the bend of the cable, and a servo needs its mounting tabs. Add them to the box, or the item will not fit where the register says it does. The example adds an invented allowance of 15 mm at each end of the flight controller and 8 mm at each end of the power module:
 
 :::{math}
 L_\text{flight controller} = 84.8 + 2 \times 15 = 114.8\ \text{mm}
@@ -53,11 +53,11 @@ L_\text{flight controller} = 84.8 + 2 \times 15 = 114.8\ \text{mm}
 L_\text{power module} = 25 + 2 \times 8 = 41\ \text{mm}
 :::
 
-Similarly, servo lengths include mounting tabs: 33 mm for the small servo (23 mm case) and 41 mm for the large servo (30 mm case).
+A servo is listed with its tabs: 33 mm for the small servo, whose case is 23 mm long, and 41 mm for the large one, whose case is 30 mm.
 
-{numref}`tbl-av-register` presents the complete register for our example survey aircraft. Four entries use published Holybro specifications: the Pixhawk 6C flight controller, PM02 V3 power module, M9N GPS unit, and MS5525DSO airspeed sensor (Holybro, n.d.-a, n.d.-b, n.d.-c, n.d.-d). The receiver, speed controller, four servos, pitot probe, and all coordinates are representative values created for these notes. Always verify the exact revision of hardware you receive against its current datasheet.
+{numref}`tbl-av-register` is the register of the example, the invented survey aircraft of the earlier chapters. Four items use the published data of one Holybro product each: the Pixhawk 6C flight controller, the PM02 V3 power module, the M9N GPS unit, and the MS5525DSO airspeed sensor (Holybro, n.d.-a, n.d.-b, n.d.-c, n.d.-d). The receiver, the speed controller, the four servos, and the pitot probe are invented for these notes. So are all positions. Check the model you receive against its own datasheet.
 
-:::{table} Avionics register for the example survey aircraft. Dimensions are length ($x$), width ($y$), and height ($z$); coordinates locate each component's box center in the reference datum below. Item numbers correspond to figure labels on this page.
+:::{table} The avionics register of the example. Sizes are length along $x$, width along $y$, and height along $z$. A position is the center of the box of the item, in the datum of the next section. The numbers in the first column mark the items in the figures of this page.
 :label: tbl-av-register
 
 | No. | Item | Mass, g | Size, mm | $x$, m | $y$, m | $z$, m | Supply |
@@ -76,23 +76,23 @@ Similarly, servo lengths include mounting tabs: 33 mm for the small servo (23 mm
 
 :::
 
-These 11 components total 216.2 g, or 6.0% of the 3.594 kg takeoff mass, excluding wiring. [Page 7.3](power-and-wiring.md) estimates harness mass and defines the {term}`servo rail` and {term}`controller rail` listed in the final column.
+The 11 items add up to 216.2 g, which is 6.0% of the takeoff mass of 3.594 kg. The wiring is not in this total. [Page 7.3](power-and-wiring.md) computes it and explains the last column, the {term}`servo rail` and the {term}`controller rail`.
 
 ## One datum for every position
 
-Every placement check compares two locations, such as a sensor relative to a spar, a servo relative to a fuselage wall, or the flight controller relative to the center of gravity. Such comparisons are meaningful only when all coordinates share a single origin, axis orientation, and component reference point.
+A placement rule compares two positions: a sensor and a spar, a servo and a wall, the flight controller and the center of gravity. The comparison means something only when both positions are measured from the same origin, along the same axes, and to the same point of each item.
 
 :::{prf:definition} Reference datum
 :label: def-reference-datum
 
-The {term}`reference datum` defines the origin and three coordinate axes used to measure every position in the aircraft. Established once, it is shared across the avionics layout, weight build-up, wiring schedule, and computer-aided design (CAD) model.
+The {term}`reference datum` is the origin and the three axes from which every position in the aircraft is measured. It is stated once and used by the layout, the weight build-up, the wiring, and the computer-aided design (CAD) model.
 :::
 
-For our example aircraft, $x$ is measured positive aft from the fuselage nose, $y$ positive toward the right wing from the plane of symmetry, and $z$ positive upward from the fuselage centerline (in top views with the nose pointing left, the right wing lies toward the top of the page). Each coordinate locates the geometric center of the component's bounding box. The fuselage is modeled as a 1.05 m cylinder, 120 mm in outer diameter with a 2 mm wall and rounded nose and tail, so centerline components have $y = 0$ and $z = 0$. The high wing sits atop the fuselage with its quarter-chord at $x$ = 0.300 m and wing root at $z$ = 0.055 m; 2° of dihedral raises wing-mounted components by $|y| \tan 2°$, explaining why the outboard aileron servos sit higher than the airspeed sensor in {numref}`tbl-av-register`.
+The example measures $x$ from the nose of the fuselage, positive aft. It measures $y$ from the plane of symmetry, positive toward the right wing, and $z$ from the centerline of the fuselage, positive up. The views from above in this chapter have the nose to the left, so the right wing, where $y$ is positive, is toward the top of the page. The position of an item is the center of its box. The fuselage of the example is a cylinder of 120 mm diameter with a wall of 2 mm and rounded ends, 1.05 m long, so an item on the centerline has $y = 0$ and $z = 0$. The wing sits on top of the fuselage with its quarter chord at $x$ = 0.300 m. An item in the wing at its root is at $z$ = 0.055 m, and the 2° of dihedral raise an item at a distance $y$ from the centerline by $|y| \tan 2°$. That is why the aileron servos in {numref}`tbl-av-register` are higher than the airspeed sensor.
 
-Non-avionics items, namely the motor, battery, camera, wing spar, and wing mount, also occupy fuselage and wing volume ({numref}`tbl-av-boxes`) and must be included in all clearance checks.
+The motor, the battery, the camera, the wing spar, and the wing mount also take room in and on the fuselage without being avionics ({numref}`tbl-av-boxes`). The placement checks below use them as they use the items of the register.
 
-:::{table} Non-avionics bounding boxes for the example aircraft in the same reference datum (representative dimensions and coordinates).
+:::{table} The boxes of the example that are not avionics, in the same datum. All sizes and positions are invented.
 :label: tbl-av-boxes
 
 | Box | Size, mm | $x$, m | $y$, m | $z$, m | What it is |
@@ -105,48 +105,48 @@ Non-avionics items, namely the motor, battery, camera, wing spar, and wing mount
 
 :::
 
-From Chapter 5, the center of gravity sits at $x$ = 0.304 m with the camera installed and 0.311 m without it. Because the 0.224 m mean aerodynamic chord starts at $x$ = 0.244 m, these positions correspond to 27% and 30% of the mean aerodynamic chord.
+The center of gravity of Chapter 5 is at $x$ = 0.304 m with the camera on board and at 0.311 m without it. The mean aerodynamic chord of the wing is 0.224 m long and starts at $x$ = 0.244 m, so these are 27% and 30% of the mean aerodynamic chord.
 
-Maintain a single source of truth for component coordinates: if placement scripts and CAD models store separate copies, they will diverge after the first design revision without warning. {numref}`fig-av-layout` illustrates the fuselage layout generated directly from the register.
+Write each position once. If the placement check has one copy of a position and the CAD model has another, the two will differ after the first change, and nothing will warn you. {numref}`fig-av-layout` shows the items inside the fuselage at the positions of the register.
 
 :::{figure} figures/p71-layout.svg
 :label: fig-av-layout
 :alt: The example aircraft from the left side, to scale, nose to the left, over an axis of the position x from 0 at the nose to 1.0 meters. Inside the fuselage, from the nose, are the motor, the battery with the speed controller, number 1, and the power module, number 2, below it, all drawn dark, and then the camera, a large white box under the wing. Two vertical lines at the center of gravity symbol mark the center of gravity with and without the camera, and a dimension of 0.096 meters runs from the forward one to the flight controller, number 3, behind the camera, with the receiver, number 4, behind it and lower. The GPS unit, number 5, sits on top of the fuselage just behind the trailing edge of the wing, and the elevator servo, number 10, and the rudder servo, number 11, lie ahead of the tails. A gray frame around the wing root, with the wing spar and the hatched wing mount inside it, marks the detail of a later figure.
 :width: 100%
 
-Scale left-side fuselage layout for the example survey aircraft; item numbers match {numref}`tbl-av-register`. Throughout this chapter, dark shading marks battery-supply components, light shading marks servo-rail or controller-rail components, and white marks unpowered items (pitot probe and payload camera). Because the camera occupies the center-of-gravity bay, the flight controller (3) sits 0.096 m aft of the forward CG. The gray box indicates the detail region in {numref}`fig-av-pair`, while wing-mounted items (6 to 8, with left aileron servo 9 mirroring 8) appear in {numref}`fig-av-zones`.
+Computed for the invented survey aircraft: the layout from the left side, to scale. The numbers are the rows of {numref}`tbl-av-register`. In every figure of this chapter a dark box is on the battery supply, a light box is fed from the servo rail or the controller rail, and a white box has no supply: the pitot probe, and the camera, which is the payload. The camera takes the place at the center of gravity, so the flight controller (3) sits 0.096 m behind the forward one. The gray frame is the detail of {numref}`fig-av-pair`, and the items in the wing (6 to 8; the left aileron servo, 9, mirrors 8) appear in {numref}`fig-av-zones`.
 :::
 
 ## What limits a position
 
-Avionics placement is governed by four physical constraints beyond raw volume:
+An item cannot go wherever there is room. Four things in the aircraft limit where each one may sit.
 
-1. **Propeller wash and wing flowfield.** Immediately aft of the propeller, accelerated flow forms a cylindrical {term}`propeller wash` roughly equal to the disk diameter; a pitot probe placed inside it reads artificially high airspeed. Mount the probe outboard of the slipstream, far enough ahead of the wing leading edge to clear local upwash and stagnation effects, and well inboard of the wingtip to avoid tip vortices and ground contact during wing-low landings.
-2. **Sky visibility.** Satellite signals reaching the GPS unit are weak. Mount it on the upper surface of the aircraft with an unobstructed view of the sky, free of overhead wings or carbon structure.
-3. **High-current propulsion wiring.** The battery, speed controller, motor, and connecting leads carry tens of amperes, generating magnetic fields that bias the GPS compass and switching noise that degrades receiver sensitivity. Keep both the GPS unit and receiver well separated from high-current components.
-4. **Structural interference and RF shielding.** Spars, wing mounts, and landing gear bulkheads claim fixed structural volume, while carbon fiber and metal attenuate radio signals and must stay clear of receiver and GPS antennas.
+1. **The propeller wash and the wing.** Behind the propeller the air moves faster than the aircraft flies, inside a tube about as wide as the propeller disk. A pitot probe in this tube reads too high. The probe goes outside the {term}`propeller wash`. The wing also changes the flow just ahead of its leading edge, so the tip of the probe sits ahead of it by a share of the local chord. Near the wing tip the flow turns around the tip, and the tip is the first part to touch the ground in a landing with a wing low, so the probe also stays inboard of the tip.
+2. **The view of the sky.** The GPS unit receives weak signals from satellites above it. It goes on top of the aircraft, with no wing and no carbon above it.
+3. **The battery supply.** The battery, the speed controller, the motor, and the wires between them carry tens of amperes. The current makes a magnetic field that disturbs the compass in the GPS unit, and the switching of the speed controller makes radio noise that reaches the receiver. Both items keep a distance from this group.
+4. **The structure.** A spar, a wing mount, or a landing gear mount already has its place, and an avionics box cannot share it. Carbon and metal also block radio signals, so the antennas keep clear of them.
 
-Three additional rules apply specifically to the flight controller. First, mount it near the center of gravity so its accelerometers are minimally affected by rotational accelerations; if a payload occupies the CG bay, enter the exact offset in the flight-controller firmware so it can compensate mathematically. Second, align the forward reference arrow on the case with the nose (or program the exact mounting rotation in firmware). Third, isolate the case on vibration-damping foam pads to attenuate motor and propeller vibrations.
+Three more rules are for the flight controller. Its accelerometers measure the motion of the point where it sits. Away from the center of gravity they also sense the rotation of the aircraft, so the flight controller goes close to the center of gravity. When it cannot sit there, enter its offset in the setup of the flight controller, which then corrects the measurement. Its sensors also need to know which way is forward: mount it with the arrow on its case pointing to the nose, or enter its turn in the setup. And the motor and the propeller shake the airframe, so the flight controller sits on soft pads that keep this vibration away from its sensors.
 
-Finally, design for physical access. Batteries come out for charging, wings detach for transport, and flight controllers need USB access during preflight setup. Position every frequently disconnected plug and service port where hands can reach them easily through a hatch.
+The last rule is access. The battery comes out for charging, the wing comes off for transport, and the flight controller needs its cable for the setup. Put each connector that is undone at an assembly, and each port you use on the ground, where a hand can reach it through a hatch.
 
-{numref}`fig-av-zones` maps these exclusion zones onto the example aircraft, where the 0.28 m propeller creates a slipstream extending 0.14 m to either side of the centerline.
+{numref}`fig-av-zones` draws these zones on the example. The propeller has a diameter of 0.28 m, so the propeller wash reaches 0.14 m to each side of the centerline.
 
 :::{figure} figures/p71-zones.svg
 :label: fig-av-zones
 :alt: The example aircraft from above, to scale, nose to the left, over the same position axis as the side view, with the right wing toward the top and the left wing cut at a break line. A gray band as wide as the propeller, 0.28 meters, runs from the propeller to the tail: the propeller wash. A dash-dot rectangle around the nose marks the space within 150 millimeters of the items on the battery supply, which are drawn dark. The pitot probe, number 7, points forward from the right wing, 0.21 meters outside the propeller wash, with its tip 0.36 chords, 0.080 meters, ahead of the leading edge. The front of the flight controller, number 3, is inside the dash-dot rectangle, and the receiver, number 4, and the GPS unit, number 5, lie on the fuselage behind it, with the two tail servos, numbers 10 and 11, farther aft and the airspeed sensor, number 6, and the right aileron servo, number 8, in the wing behind the carbon wing spar.
 :width: 100%
 
-Scale top-view exclusion zones for the example aircraft along the same $x$-axis as {numref}`fig-av-layout`. The GPS unit (5) and receiver (4) clear the dash-dot high-current zone, while the pitot probe (7) sits well outside the propeller wash. Thin dashed lines indicate aileron and elevator hinge lines.
+Computed for the invented survey aircraft: the zones of the placement rules from above, to scale and on the position axis of {numref}`fig-av-layout`. The GPS unit (5) and the receiver (4) are outside the dash-dot zone of the battery supply, and the pitot probe (7) is outside the propeller wash. The thin dashed lines are the hinge lines of the aileron and the elevator.
 :::
 
 ## Each rule is a check with a number
 
-Qualitative statements such as "the GPS unit is far from power wiring with a clear view of the sky" cannot be verified automatically and easily become outdated after a layout change. Instead, formalize every placement guideline as a quantitative check with three elements: a computed value, an explicit limit, and a pass/fail outcome.
+A sentence such as "the GPS unit is away from the wiring and sees the sky" cannot be tested. A reader has to take it on trust, and it stays in the report after the layout has changed. We write each rule as a check with three parts: a value computed from the positions, a limit, and the result. A check can be run again after every change.
 
-{numref}`tbl-av-checks` lists all 11 placement checks for the example aircraft. Note that these numerical limits are illustrative choices rather than universal standards; establish your own limits from component datasheets and instructor guidance, and document them explicitly.
+{numref}`tbl-av-checks` lists the 11 checks of the example. The limits are choices made for this example. They are not published rules. Set your own from the datasheets of your items and from the advice of the teaching team, and state them.
 
-:::{table} Quantitative placement checks for the example aircraft. Position-to-feature distances are in meters; box-to-box clearances (defined below) are in millimeters.
+:::{table} The placement checks of the example. A distance between two positions is in meters. A distance between two items is the clearance between their boxes, defined in the next section, in millimeters.
 :label: tbl-av-checks
 
 | No. | Check | Value | Limit | Result |
@@ -165,37 +165,37 @@ Qualitative statements such as "the GPS unit is far from power wiring with a cle
 
 :::
 
-Every entry derives directly from the register and airframe geometry. With the pitot probe at $y = 0.35$ m and the propeller disk ending at 0.14 m, Check 1 gives $0.35 - 0.14 = 0.21$ m. With the probe tip at $x$ = 0.165 m, local leading edge at 0.245 m, and local chord 0.220 m, Check 2 gives $(0.245 - 0.165)/0.220 = 0.36$ chords. Given the 0.715 m half-span, Check 3 yields 0.365 m inboard of the tip.
+Each value follows from the register and the geometry. The pitot probe is 0.35 m from the centerline, and the propeller disk ends at 0.14 m, so check 1 gives $0.35 - 0.14 = 0.21$ m. The tip of the probe is at $x$ = 0.165 m. At the probe the leading edge is at 0.245 m and the chord is 0.220 m, so check 2 gives $(0.245 - 0.165)/0.220 = 0.36$ chords. The half span is 0.715 m, which gives the 0.365 m of check 3.
 
-With the front of the GPS unit at $x$ = 0.520 m and the wing-root trailing edge at 0.506 m, Check 4 passes by only $0.520 - 0.506 = 0.014$ m, making it a critical margin to re-verify after any wing or fuselage adjustment.
+The front of the GPS unit is at $x$ = 0.520 m and the trailing edge of the wing root is at 0.506 m. Check 4 gives $0.520 - 0.506 = 0.014$ m. It passes by a small distance. Run this check again at every change of the layout.
 
-Check 9 evaluates distance from the flight controller to the farther extreme of the CG envelope (here the forward CG): $0.400 - 0.304 = 0.096$ m. Using the closer aft CG would yield 0.089 m and could mask an excessive offset at the opposite loading extreme.
+Check 9 uses the end of the center of gravity range that is farther from the flight controller, the forward one: $0.400 - 0.304 = 0.096$ m. From the aft end it would be 0.089 m, and a check that took the nearer end would pass a flight controller that is too far from the other one.
 
-Check 11 inspects all 9 boxes housed inside the fuselage (fuselage avionics plus motor, battery, and camera), measuring the radial gap from each box's outermost corner to the inner fuselage wall at both front and rear ends to capture nose and tail taper. The camera has the tightest wall clearance at 6.7 mm, ensuring room for installation and preventing fuselage deflection from crushing internal hardware during a hard landing.
+Check 11 takes every box inside the fuselage: the 9 of them are the items of the register in the fuselage, the motor, the battery, and the camera. For each box it measures the distance from the corner farthest from the centerline to the inner wall, at both ends of the box, because the nose and the tail of the fuselage are rounded. The camera has the least room, 6.7 mm. A box that touches the wall cannot be slid in, and a hard landing presses the wall onto it.
 
-Whenever any check fails, document the failure, revise the layout, and re-run the entire suite, since relocating a single component alters clearances to every neighboring item.
+When a check fails, report it, change the layout, and run all the checks again. Moving one item changes the distances to all the others.
 
 ## Pairs of boxes in three dimensions
 
-Checks against fixed geometric boundaries (such as slipstream edges, trailing edges, or spars) cannot detect physical collisions between two components. Pairwise interference checks across all bounding boxes are required to catch those overlaps.
+The checks so far compare an item with a fixed line: the edge of the propeller wash, the trailing edge, a spar. Two items can each pass every such check and still be in the same place. So we also check every item against every other item.
 
-Represent each component as an axis-aligned box centered at $(x, y, z)$ with dimensions $L$, $W$, and $H$. Along the $x$-axis, the separation between boxes 1 and 2 is the center-to-center distance minus half the sum of their lengths:
+Treat each item as a box with its center at $(x, y, z)$ and its sizes $L$, $W$, and $H$ along the three axes. Along $x$, two boxes 1 and 2 are apart by the distance of their centers minus half the sum of their lengths:
 
 :::{math}
 :label: eq-av-gap
 s_x = |x_1 - x_2| - \frac{L_1 + L_2}{2}
 :::
 
-Separations $s_y$ and $s_z$ follow analogously from widths and heights. A negative value denotes overlap along that axis. Because two boxes intersect physically only when they overlap along all three axes simultaneously, a single positive gap guarantees separation, and the conservative pair clearance is the largest of the three gaps:
+The gaps $s_y$ and $s_z$ follow in the same way with the widths and the heights. A negative gap means that the boxes overlap along that axis. Two boxes share space only when they overlap along all three axes. So one positive gap is enough to keep them apart, and the clearance of the pair is the largest of the three:
 
 :::{math}
 :label: eq-av-clearance
 s = \max\,(s_x,\; s_y,\; s_z)
 :::
 
-True Euclidean distance between two separated boxes is never less than $s$, making this check conservative.
+The true distance between the two boxes is never smaller than $s$, so the check is on the safe side.
 
-Consider the battery and camera in our example: both lie on the centerline with centers separated by 123 mm in $x$ and 30 mm in $z$. Using their bounding-box dimensions,
+Take the battery and the camera of the example. Their centers are 123 mm apart along $x$ and 30 mm apart along $z$, and both are on the centerline. With the sizes given with the datum,
 
 :::{math}
 \begin{aligned}
@@ -205,39 +205,39 @@ s_z &= 30 - 43 = -13.0\ \text{mm}
 \end{aligned}
 :::
 
-Although they overlap in width and height, 9.0 mm of longitudinal gap keeps them clear. Among all 119 pairs checked (14 components against one another, plus each against the wing spar and wing mount), this is the tightest clearance (Check 10 of {numref}`tbl-av-checks`).
+The two boxes overlap in width and in height, and 9.0 mm along the fuselage keep them apart. This is the tightest of the 119 pairs of the example: 14 boxes against each other (the 11 items, the motor, the battery, and the camera), and each of them against the wing spar and the wing mount. It is check 10 of {numref}`tbl-av-checks`.
 
-This pairwise check caught a real packaging clash in the example layout. Initially, the flight controller was placed on a shelf above the camera at $x$ = 0.308 m, directly over the center of gravity, where Checks 1 through 9 all passed. At $z$ = 0.016 m, however, its gaps to the camera were −71.4 mm, −50.0 mm, and −3.2 mm along $x$, $y$, and $z$. All three were negative, revealing a 3.2 mm vertical overlap ({numref}`fig-av-pair`). Relocating the flight controller aft of the camera resolved the interference, providing 20.6 mm clearance to the camera and 22.8 mm to the wing mount.
+The pair check changed the example. The first position tried for the flight controller was a shelf above the camera at $x$ = 0.308 m, right at the center of gravity. Checks 1 to 9 all pass there. At $z$ = 0.016 m the gaps to the camera are −71.4 mm, −50.0 mm, and −3.2 mm along $x$, $y$, and $z$. All three are negative, so the two boxes share 3.2 mm of height ({numref}`fig-av-pair`). The flight controller moved aft of the camera, to the position of the register, where it is 20.6 mm from the camera and 22.8 mm from the wing mount.
 
 :::{figure} figures/p71-pair-check.svg
 :label: fig-av-pair
 :alt: A detail of the side view between 0.18 and 0.45 meters from the nose, to scale, the frame marked in the side view of the layout. The wing root section sits on top of the fuselage, with the wing spar as a black square inside it and the hatched wing mount below it, and the camera is a large box under the wing mount. A dashed outline between the camera and the wing mount is the first position of the flight controller; its lower edge lies inside the camera, and the shared strip is cross-hatched with the note s z equals minus 3.2 millimeters, shared height. The final position of the flight controller is a filled box behind the camera on the centerline, running out of the right edge of the detail, with a dimension s x of 20.6 millimeters between the two.
 :width: 90%
 
-Scale side-view detail (from the gray frame in {numref}`fig-av-layout`) comparing the initial and final flight-controller locations. In the initial layout, the flight controller clears the wing mount but overlaps the camera by 3.2 mm, a collision invisible to single-boundary checks.
+Computed for the invented survey aircraft: the first and the final position of the flight controller, to scale, in the frame of {numref}`fig-av-layout`. In the first position the flight controller clears the wing mount and overlaps the camera, which no check against a fixed line would find.
 :::
 
 ## Attachment and load path
 
-Every component must remain securely retained during maneuvers and hard landings. For each item in the register, document three details:
+Each item also has to stay in its position in a hard landing. For every item of the register we state three things.
 
-1. **Fastener or bond.** Specify the exact attachment hardware and size (for example, two mounting screws, a retention strap, or four foam-tape pads).
-2. **Load path.** Trace forces continuously from the component into primary structure (for instance, from servo screws into a plywood rail, from the rail into adjacent wing ribs, and from ribs into the main spar) so the load terminates in a member analyzed in Chapter 8. A servo glued directly to unsupported skin lacks a valid load path.
-3. **Margin of safety.** Verify that mount capacity exceeds factored design load.
+1. **The attachment.** Name the fastener or the bond and its size: two screws, a strap, four pads of foam tape.
+2. **The load path.** Follow the load from the item to the structure: from the screws to a plywood strip, from the strip to a rib, from the rib to the spar. The path has to end in a part that the structural analysis of Chapter 8 counts. A servo glued to a skin panel with nothing behind it has no load path.
+3. **The margin.** Compare the load on the mount with the load the mount can carry.
 
-Mount loads consist of up to two components. First, inertial loading during maneuvers or landings pulls on a component of mass $m$ with force $n\,m\,g$, where $n$ is the design {term}`load factor` and $g$ = 9.81 m/s². Second, servo mounts carry an additional actuator reaction: at maximum {term}`stall torque` $T$, the pushrod acting at arm radius $r_s$ exerts force $F = T/r_s$ on the servo arm ({numref}`fig-av-mount`).
+The load on a mount has two parts. The first is the inertia of the item. In a maneuver or a landing an item of mass $m$ pulls on its mount with $n$ times its weight, $n\,m\,g$, where $n$ is the {term}`load factor` and $g$ = 9.81 m/s². The second part exists only for a servo. The servo holds its arm against the pushrod, and the largest torque it can make is its {term}`stall torque` $T$. The pushrod then pulls on the hole of the arm, a radius $r_s$ from the shaft, with the force $F = T/r_s$ ({numref}`fig-av-mount`).
 
-The servo transfers this pushrod force to its two mounting screws in two ways: each screw resists $F/2$ in shear, and because the pushrod acts at height $h + r_s$ above the mounting rails (where $h$ is the output-shaft height above the rails), the resulting overturning moment $F\,(h + r_s) = T\,(1 + h/r_s)$ produces an equal-and-opposite pull-out/compression couple across screws spaced distance $a$ apart.
+The servo passes this force to its two screws in two ways. The screws share it as a shear force, $F/2$ each. And because the hole is a height $h + r_s$ above the strips, where $h$ is the height of the shaft, the force also tries to tip the servo over. The two screws, a distance $a$ apart, react this moment, $F\,(h + r_s) = T\,(1 + h/r_s)$, as a pair of equal and opposite forces.
 
 :::{figure} figures/p71-servo-mount.svg
 :label: fig-av-mount
 :alt: A servo seen from the side, held by two screws through its mounting tabs into a plywood strip on each side of its case. The servo arm stands on the output shaft near one end of the top of the case. At the hole of the arm a force arrow points left: the pushrod force on the arm, F equals T over r s. On the right, two dimensions give the height h from the top of the strips to the shaft and the radius r s from the shaft to the hole. Below the strips, at the left screw a force arrow points down and at the right screw a force arrow of the same size points up, each labeled T times the quantity 1 plus h over r s, over a: these are the forces of the servo on the two strips. A dimension between the two screws reads a, and a note says that each strip also takes F over 2 along it at its screw.
 :width: 60%
 
-Schematic free-body diagram of a servo mount. Pushrod force $F$ acts at height $h + r_s$ above the mounting strips, generating an overturning screw couple $T(1 + h/r_s)/a$ in addition to $F/2$ shear per screw.
+Schematic. The pushrod force $F$ acts at the hole of the arm, $h + r_s$ above the strips. Its moment puts a pair of forces $T(1 + h/r_s)/a$ on the two strips, one pulling a screw out and one pressing the other in, and each screw also carries $F/2$ in shear.
 :::
 
-Combining both pull-out loads on a single screw, multiplying by a {term}`factor of safety` $FS$, and comparing against mount capacity $P_\text{cap}$ gives
+We add the two loads that pull on a screw, multiply the sum by a {term}`factor of safety` $FS$, and compare it with the capacity of the mount, $P_\text{cap}$:
 
 :::{math}
 :label: eq-av-mount
@@ -249,24 +249,24 @@ MS = \frac{P_\text{cap}}{P} - 1
 :::{prf:definition} Margin of safety
 :label: def-margin-of-safety
 
-The {term}`margin of safety` $MS$ equals allowable mount capacity divided by factored applied load, minus one. A mount passes whenever $MS \ge 0$.
+The {term}`margin of safety` $MS$ is the load a part can carry divided by the load it has to carry, minus one. The load it has to carry includes the factor of safety. A part passes when its margin of safety is zero or positive.
 :::
 
-Our example assumes $n$ = 6 and $FS$ = 1.5 as preliminary values until Chapter 8 establishes structural load factors. Allowable capacities should come from fastener datasheets or coupon pull tests; the capacities in {numref}`tbl-av-mounts` are representative values. Both the battery and flight controller rest on a plywood tray bonded to the fuselage wall.
+The example uses $n$ = 6 and $FS$ = 1.5 for its mounts. Both are assumptions until Chapter 8 gives the load factors of your aircraft. The capacity of a mount comes from the datasheet of the fastener or from a pull test on a sample. The capacities in {numref}`tbl-av-mounts` are invented. The battery and the flight controller of the example sit on a plywood tray glued to the wall of the fuselage.
 
-For the 0.326 kg battery, inertial load is $6 \times 0.326 \times 9.81 = 19.2$ N, giving a factored load of $1.5 \times 19.2 = 28.8$ N. A retention strap rated at 60 N provides $MS = 60/28.8 - 1 = 1.08$, whereas hook-and-loop tape alone (20 N capacity) would fail at $20/28.8 - 1 = -0.31$. Because the battery is the heaviest item in the table, positive strap retention is essential.
+For the battery of 0.326 kg, the inertia load is $6 \times 0.326 \times 9.81 = 19.2$ N. With the factor of safety the load is $1.5 \times 19.2 = 28.8$ N, and a strap that holds 60 N has a margin of $60/28.8 - 1 = 1.08$. Hook-and-loop tape alone, with a capacity of 20 N, would give $20/28.8 - 1 = -0.31$. The battery is the heaviest item of the table, and in the example it gets a strap.
 
-For the 0.014 kg right aileron servo, stall torque at the 5.0 V servo rail is 26.3 N·cm ([page 7.2](servos-and-linkages.md)). With $r_s$ = 1.0 cm, representative shaft height $h$ = 0.8 cm, and screw spacing $a$ = 2.8 cm, pushrod force is $F = 26.3/1.0 = 26.3$ N and the overturning pull-out load is
+The right aileron servo weighs 0.014 kg. Its stall torque at the 5.0 V of the servo rail is 26.3 N·cm ([page 7.2](servos-and-linkages.md)). Its arm has $r_s$ = 1.0 cm, its shaft is $h$ = 0.8 cm above the strips, and its two screws are $a$ = 2.8 cm apart; the height is invented. The pushrod force is $F = 26.3/1.0 = 26.3$ N, and the pair on the screws is
 
 :::{math}
 \frac{26.3 \times (1 + 0.8/1.0)}{2.8} = 16.9\ \text{N}
 :::
 
-which dwarfs the 0.8 N inertial load. Conservatively assigning the entire inertial load to the tension screw yields $1.5 \times (0.8 + 16.9) = 26.6$ N; against a 40 N pull-out capacity, $MS = 40/26.6 - 1 = 0.50$. In shear, each screw resists $26.3/2 = 13.15$ N unfactored, or $1.5 \times 13.15 = 19.7$ N factored, giving $MS = 50/19.7 - 1 = 1.54$ against a representative 50 N shear capacity.
+against 0.8 N from the inertia of the servo. The check adds the whole inertia load to one screw, which is on the safe side: $1.5 \times (0.8 + 16.9) = 26.6$ N, and a capacity of 40 N gives $40/26.6 - 1 = 0.50$. In shear each screw carries $26.3/2 = 13.15$ N. With the factor of safety this is $1.5 \times 13.15 = 19.7$ N, and the example takes an invented shear capacity of 50 N for one screw: $50/19.7 - 1 = 1.54$.
 
-The larger rudder servo produces 50.7 N·cm at rail voltage, with $r_s$ = 1.0 cm, $h$ = 1.0 cm, and $a$ = 3.6 cm, and fastens into a hardwood block rated for 60 N pull-out. In shear, each screw resists $50.7/2 = 25.35$ N unfactored, or $1.5 \times 25.35 = 38.0$ N factored, yielding $MS = 50/38.0 - 1 = 0.32$.
+The rudder servo is the large servo, with 50.7 N·cm at the rail voltage, the same 1.0 cm arm, $h$ = 1.0 cm, and $a$ = 3.6 cm. Its two screws go into a hardwood block that holds 60 N. In shear each carries $50.7/2 = 25.35$ N, and $1.5 \times 25.35 = 38.0$ N gives $50/38.0 - 1 = 0.32$.
 
-:::{table} Representative mount checks for four items in the example aircraft ($n = 6$, $FS = 1.5$). Servo load is the overturning pull-out force $T(1 + h/r_s)/a$ on one screw; mount capacities are illustrative.
+:::{table} The mount checks of four items of the example, with a load factor of 6 and a factor of safety of 1.5. The servo load is the pair $T(1 + h/r_s)/a$ on one screw. The capacities are invented.
 :label: tbl-av-mounts
 
 | Item | Held by | Inertia load, N | Servo load, N | Load with the factor of safety, N | Capacity, N | Margin of safety |
@@ -278,37 +278,37 @@ The larger rudder servo produces 50.7 N·cm at rail voltage, with $r_s$ = 1.0 cm
 
 :::
 
-For both servos, stall-torque loading exceeds inertial loading by more than a factor of 20 and completely governs mount design. Notice also the penalty of shaft height: mounting the servo flush at shaft level ($h$ = 0) would reduce screw pull-out to $T/a$.
+For each servo of the example the stall torque gives more than 20 times the inertia load, so it sizes the mount. The height of the shaft adds to it: the same servo held at the level of its shaft, with $h$ = 0, would put only $T/a$ on its screws.
 
-Always compute margins of safety for the exact fastener size actually installed; if hardware changes during fabrication, re-run the check.
+Compute the margin for the fastener that is installed, with its real size. If a different screw goes in, repeat the calculation.
 
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A7 applies the methods on this page.
+Assignment A7 uses the methods of this page.
 
-- Which avionics items are RFP-supplied and which does your team procure? What sources back every mass and dimension in your register?
-- What is your reference datum, and what point on each component do your coordinates represent? Do your layout, weight build-up, and CAD model pull from a single set of coordinates?
-- Where does your propeller slipstream lie, and does your pitot probe clear it?
-- Which placement check has the tightest margin, and what layout change would cause it to fail?
-- Which pair of components has the smallest clearance, and along which axis are they separated?
-- How far is your flight controller from the center of gravity across all loading configurations?
-- How is each component fastened, what is its load path to primary structure, and what is its margin of safety?
+- Which items does the RFP provide, and which does your team add? Where does each mass and each size in your register come from?
+- What is your datum, and to which point of an item does a position refer? Do your layout, your weight build-up, and your CAD model read the same positions?
+- Where does the propeller wash of your aircraft run, and is your pitot probe outside it?
+- Which of your placement checks passes by the smallest amount? Which change of the layout would make it fail?
+- Which pair of items is the tightest in your aircraft, and along which axis are they apart?
+- How far is your flight controller from the center of gravity, for each loading?
+- How is each item held, where does its load go, and what is its margin of safety?
 :::
 
 :::{important} Summary
-- Record every avionics item's mass, installed envelope, and coordinates relative to a single reference datum in an avionics register backed by manufacturer datasheets.
-- Express every placement guideline as a numerical check (value, limit, result), and verify pairwise 3D clearances so that every box pair maintains at least one positive axis gap.
-- Size mounts for inertial loads and, on servos, stall-torque shear and overturning reactions; verify positive margins of safety for the actual installed fasteners.
+- The register lists the mass, the installed size, and the position of every item, each from the manufacturer or from the layout, in one datum.
+- A placement rule is written as a value, a limit, and a result. Every pair of boxes is also checked, and two boxes are apart when one of their three gaps is positive.
+- A mount carries the inertia of its item and, for a servo, the pushrod force at the stall torque: a shear on each screw and a pair of forces that grows with the height of the arm. Its margin of safety is computed for the fastener that is installed.
 :::
 
 :::{exercise} For discussion
 :label: ex-avionics-placement
 
-1. A report states: "The receiver is mounted far from the motor." Rewrite this as a quantitative placement check with a value, limit, and result, specifying which coordinates are needed.
-2. Two bounding boxes have axis gaps $s_x$ = −12 mm, $s_y$ = 3 mm, and $s_z$ = −20 mm. Do they collide, and what is their clearance?
-3. Suppose the example battery shifts 20 mm aft to adjust center of gravity. Which checks in {numref}`tbl-av-checks` must be re-evaluated, and which fails first?
-4. A 12 g servo with 30 N·cm stall torque is fastened by two screws 2.0 cm apart, with pushrod radius 1.2 cm and output shaft 0.9 cm above the mounting strips. For $n = 6$ and $FS = 1.5$, compute the factored pull-out load per screw, and determine the separate contributions of servo mass and shaft height.
+1. A team writes in its report: "The receiver is mounted far from the motor." Rewrite the sentence as a check with a value, a limit, and a result. Which positions do you need?
+2. Two boxes have the gaps $s_x$ = −12 mm, $s_y$ = 3 mm, and $s_z$ = −20 mm. Do they share space? What is their clearance?
+3. The battery of the example moves 20 mm aft to shift the center of gravity. Which checks of {numref}`tbl-av-checks` have to be run again, and which one fails first?
+4. A servo with a stall torque of 30 N·cm is held by two screws 2.0 cm apart. Its mass is 12 g, its arm hole is 1.2 cm from the shaft, and the shaft is 0.9 cm above the strips. With a load factor of 6 and a factor of safety of 1.5, what load does each screw have to hold? How much of it comes from the mass of the servo, and how much from the height of the arm?
 :::
 
 ## References
