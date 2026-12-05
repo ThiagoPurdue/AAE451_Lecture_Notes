@@ -3,51 +3,51 @@ title: "5.4 Trim and trim drag"
 short_title: 5.4 Trim
 ---
 
-A stable aircraft returns to the angle of attack at which its pitching moment is zero ([page 5.3](static-stability.md)). That angle has to be the one that gives the lift the flight needs, at every speed from the stall to the maximum speed. The elevator makes this possible. This page finds the elevator angle for each speed, checks that the elevator has enough travel, and counts the drag that the balance costs.
+A statically stable aircraft returns to the angle of attack where its net pitching moment vanishes ([page 5.3](static-stability.md)). For steady flight across the entire speed range from stall to maximum speed, that equilibrium angle must match the lift coefficient required by airspeed, which is the role of the elevator. This page determines the trim elevator deflection across the flight envelope, verifies elevator travel margins, and quantifies the drag penalty of trimming.
 
-:::{note} What to take from this page
-- The aircraft is trimmed when its pitching moment about the center of gravity is zero at the lift coefficient the speed needs. The two conditions give the angle of attack and the elevator angle.
-- With a fixed tail, the elevator angle at each speed follows from the airfoil, the incidences of the wing and the tail, and the center of gravity. It is a result of the design.
-- The forward center of gravity at the maximum lift coefficient needs the most up elevator. That case sizes the elevator.
-- The tail load that balances the aircraft adds a little drag, and much more with a strongly cambered airfoil. Performance calculations use the trimmed polar.
+:::{note} Key takeaways
+- Longitudinal trim requires zero pitching moment about the center of gravity at the lift coefficient dictated by airspeed; together these two conditions solve for angle of attack and elevator deflection.
+- For a fixed horizontal stabilizer, trim elevator deflection at any speed is fixed by airfoil camber, wing and tail incidence angles, and center-of-gravity position.
+- The forward center of gravity at maximum lift coefficient demands the largest up-elevator deflection and sizes the elevator.
+- Balancing tail downloads introduce trim drag that grows sharply with airfoil camber; performance estimates should use the trimmed drag polar.
 :::
 
 ## The trim condition
 
-In steady level flight the moments about the center of gravity balance and the lift carries the weight. For the pitch axis this gives two conditions:
+In steady, level flight, aerodynamic lift balances weight and net pitching moment about the center of gravity equals zero:
 
 :::{math}
 :label: eq-trim-condition
 C_M = 0 \qquad\text{and}\qquad C_L = \frac{W/S}{q}
 :::
 
-Here $q = \tfrac{1}{2}\rho V^2$ is the dynamic pressure. The second condition gives the lift coefficient that the speed needs: a low speed needs a high lift coefficient.
+where $q = \tfrac{1}{2}\rho V^2$ is dynamic pressure; slower airspeeds demand higher lift coefficients.
 
 :::{prf:definition} Trim
 :label: def-trim
 
-An aircraft is {term}`trimmed <Trim>` in pitch when the pitching moment about its center of gravity is zero at the lift coefficient that the flight condition needs, with the controls held where they are.
+An aircraft is {term}`trimmed <Trim>` in pitch when net pitching moment about its center of gravity is zero at the lift coefficient required for the flight condition, with control surfaces held fixed.
 :::
 
-We have two unknowns to meet the two conditions: the angle of attack $\alpha$ and the {term}`elevator` angle $\delta_e$. The signs we use are these ({numref}`fig-trim-elevator-sign`):
+Two unknowns satisfy these two equilibrium equations: angle of attack $\alpha$ and {term}`elevator` deflection $\delta_e$. We follow standard flight-mechanics sign conventions ({numref}`fig-trim-elevator-sign`):
 
-- The angle of attack $\alpha$ is measured from the airflow to the reference line of the fuselage, positive nose up.
-- The pitching moment coefficient $C_M$ is positive nose up.
-- The elevator angle $\delta_e$ is positive with the trailing edge down. A positive angle adds lift on the tail. The tail is behind the center of gravity, so it gives a nose-down moment. A nose-up moment needs a negative angle, trailing edge up.
+- Angle of attack $\alpha$ is measured from the freestream velocity to the fuselage reference line, positive nose up.
+- Pitching moment coefficient $C_M$ is positive nose up.
+- Elevator deflection $\delta_e$ is positive trailing edge down. Positive deflection increases tail lift, creating a nose-down pitching moment; a nose-up moment requires negative deflection (trailing edge up).
 
-The angles are in radians in the equations. The text and the figures give them in degrees.
+All angles enter the equations in radians, while prose and plots report them in degrees.
 
 :::{figure} figures/p54-elevator-sign.svg
 :label: fig-trim-elevator-sign
 :alt: Side view of a symmetric tail section, with an open arrow for the airflow coming from the left. The rear part of the section, the elevator, is hatched and turned about a hinge so that its trailing edge points down, and the angle between the chord line of the tail and the chord line of the elevator is marked as the elevator angle delta e, positive trailing edge down. An arrow that points up from the fixed part is labeled added tail lift. One dimension spans the whole section, the chord of the tail section c, and a second one spans the elevator from the hinge to its trailing edge, the elevator chord c f.
 :width: 85%
 
-Schematic. The elevator is the rear part of the tail, turned about a hinge. A positive angle, trailing edge down, adds lift on the tail. The elevator is drawn with a chord of 0.30 of the chord of the tail section, at 15°.
+Elevator sign convention schematic. Deflecting the hinged trailing edge downward (positive $\delta_e$) increases tail lift and pitches the nose down; shown with chord fraction $c_f/c = 0.30$ deflected 15°.
 :::
 
 ## Lift and moment of the whole aircraft
 
-Below the stall, the lift and the pitching moment of the aircraft change in proportion to the angle of attack and to the elevator angle (Nelson, 1998):
+In the linear regime below stall, aircraft lift and pitching moment vary linearly with angle of attack and elevator deflection (Nelson, 1998):
 
 :::{math}
 :label: eq-trim-lines
@@ -57,9 +57,9 @@ C_M &= C_{M_0} + C_{M_\alpha}\,\alpha + C_{M_{\delta_e}}\,\delta_e
 \end{aligned}
 :::
 
-Each line has three numbers: the value at zero angle of attack with the elevator neutral, the slope with the angle of attack, and the change per unit of elevator angle. We take them one group at a time.
+Each expression contains three coefficients: the zero-angle-of-attack value (elevator neutral), the angle-of-attack slope, and the elevator control derivative.
 
-**The slopes.** They are the ones of [page 5.3](static-stability.md). The wing and the tail both add lift, and the tail gets only the share $1 - d\varepsilon/d\alpha$ of a change in angle of attack, because of the {term}`downwash` of the wing:
+**Angle-of-attack slopes.** These come directly from [page 5.3](static-stability.md), where wing {term}`downwash` reduces the angle-of-attack change experienced by the tail by the factor $1 - d\varepsilon/d\alpha$:
 
 $$
 \begin{aligned}
@@ -68,7 +68,7 @@ C_{M_\alpha} &= C_{L_\alpha}\left(\bar x_\text{cg} - \bar x_\text{ac}\right) - C
 \end{aligned}
 $$
 
-**The values at zero angle of attack.** A cambered airfoil lifts at zero angle of attack. Its zero-lift angle is $\alpha_0 = -C_{l_0}/C_{l_\alpha}$, which is negative for positive camber. The wing is mounted at the {term}`incidence` $i_w$ to the reference line of the fuselage ({numref}`fig-trim-incidences`), so at $\alpha = 0$ it carries
+**Zero-angle-of-attack terms.** A cambered airfoil has a negative zero-lift angle $\alpha_0 = -C_{l_0}/C_{l_\alpha}$. Mounted at wing {term}`incidence` $i_w$ relative to the fuselage reference line ({numref}`fig-trim-incidences`), the wing produces the following lift at $\alpha = 0$:
 
 $$
 C_{L_0}^{W} = C_{L_\alpha}^{W}\left(i_w - \alpha_0\right)
@@ -79,16 +79,16 @@ $$
 :alt: Side view of a fuselage with a wing section and a smaller tail section, and an open arrow for the airflow coming from the lower left. A dash-dot line along the fuselage is its reference line. The chord line of the wing is tilted leading edge up from the reference line by the wing incidence i w, and the chord line of the tail by the tail incidence i t. The angle of attack alpha is marked ahead of the nose, between the direction of the airflow and the reference line.
 :width: 80%
 
-Schematic. The incidence of a surface is the angle from the reference line of the fuselage to its chord line, positive with the leading edge up. The angle of attack is measured from the airflow to the same reference line. The three angles are drawn positive and larger than on a real aircraft.
+Wing and tail incidence sign conventions (exaggerated for clarity). Incidence is measured from the fuselage reference line to each surface's chord line, positive leading edge up; angle of attack is measured from the oncoming airflow to the same reference line.
 :::
 
-This lift already turns the airflow down by $\varepsilon_0 = \kappa\,C_{L_0}^{W}/(\pi\,\text{AR})$ at the tail, with the downwash factor $\kappa$ of page 5.3. The tail is mounted at the incidence $i_t$, so at $\alpha = 0$ it carries
+That wing lift creates a zero-alpha downwash angle $\varepsilon_0 = \kappa\,C_{L_0}^{W}/(\pi\,\text{AR})$ at the tail (with $\kappa$ from page 5.3). Mounted at tail incidence $i_t$, the horizontal tail generates
 
 $$
 C_{L_0}^{T} = C_{L_\alpha}^{T}\left(i_t - \varepsilon_0\right)
 $$
 
-The lift and the moment of the aircraft at zero angle of attack are then
+Combining wing and tail contributions yields the aircraft zero-angle-of-attack coefficients:
 
 :::{math}
 :label: eq-trim-zero
@@ -98,22 +98,22 @@ C_{M_0} &= C_{m_0} + C_{L_0}\left(\bar x_\text{cg} - \bar x_\text{ac}\right) - C
 \end{aligned}
 :::
 
-The lowercase $C_{m_0}$ is the section pitching moment coefficient, about the aerodynamic center. We take it from the airfoil data of [page 5.1](wing-design.md). It is negative for positive camber.
+Here lowercase $C_{m_0}$ is the airfoil zero-lift pitching moment coefficient about the aerodynamic center from [page 5.1](wing-design.md) (negative for positively cambered sections).
 
-Notice what sets $C_{L_0}$ and $C_{M_0}$: the camber of the airfoil, the two incidences, and the center of gravity. All of them are fixed when the aircraft is built. With a fixed tail, the elevator angle at each speed is then a result. If your team wants the elevator near neutral at the cruise speed, choose the tail incidence for it now and write it on the drawing.
+Notice that $C_{L_0}$ and $C_{M_0}$ are fixed by airfoil camber, mounting incidences, and CG location. Once a fixed stabilizer is built, trim elevator angle at every speed is determined automatically; if you want the elevator near neutral in cruise, select the tail incidence now and specify it on the fabrication drawings.
 
 (control-effectiveness)=
 ## The elevator and its effectiveness
 
-A deflected elevator changes the camber of the tail section. For the lift, this does the same as a change in the angle of attack of the whole tail, by a fraction $\tau$ of the deflection.
+Deflecting an elevator modifies the effective camber of the horizontal tail, producing the same lift change as rotating the entire stabilizer by a fraction $\tau$ of the elevator angle.
 
 :::{prf:definition} Control effectiveness
 :label: def-control-effectiveness
 
-The {term}`control effectiveness` $\tau$ of a hinged surface is the change in angle of attack of the whole lifting surface that gives the same lift as one unit of deflection of the hinged part. It is 0 for a surface with no effect and 1 for a surface that moves as a whole.
+The {term}`control effectiveness` $\tau$ of a hinged control surface is the equivalent change in whole-surface angle of attack per unit control deflection. It ranges from 0 (no effect) to 1 (an all-moving surface).
 :::
 
-For a hinged part of chord $c_f$ on a section of chord $c$,
+For a hinged surface of chord $c_f$ on a lifting surface of total chord $c$,
 
 :::{math}
 :label: eq-trim-tau
@@ -122,17 +122,17 @@ For a hinged part of chord $c_f$ on a section of chord $c$,
 \cos\theta_f = 2\,\frac{c_f}{c} - 1
 :::
 
-The bracket is the result of thin airfoil theory for a flapped section, with $\theta_f$ in radians (McCormick, 1995). The factor 0.85 is the value used in this course for the losses of a real surface: the boundary layer is thick over the rear of the section, and air leaks through the hinge gap. {numref}`fig-trim-effectiveness` shows the relation. The first part of the chord gives most of the effect. The same relation is used for the rudder and the ailerons on [page 5.5](control-surfaces.md).
+The bracketed term is the thin-airfoil theory result for a plain flap with $\theta_f$ in radians (McCormick, 1995), while the empirical factor 0.85 accounts for viscous losses from the thickened aft boundary layer and hinge-gap leakage. As {numref}`fig-trim-effectiveness` illustrates, modest chord fractions already deliver most of the available effectiveness, with diminishing returns at larger ratios. The same equation applies to the rudder and ailerons on [page 5.5](control-surfaces.md).
 
 :::{figure} figures/p54-effectiveness.svg
 :label: fig-trim-effectiveness
 :alt: Plot of the control effectiveness tau, from 0 to 1, against the chord of the control surface over the chord of the section, from 0 to 0.5. Two curves start at zero, rise steeply and then flatten. The upper one, thin airfoil theory, reaches 0.82 at a chord fraction of 0.5, and the lower one, with the factor 0.85, reaches 0.70. A point on the lower curve marks the elevator of the example, at a chord fraction of 0.30 and an effectiveness of 0.562.
 :width: 85%
 
-Computed for the invented survey aircraft: control effectiveness against the chord fraction of the control surface, from [](#eq-trim-tau). An elevator of 0.30 of the chord of the tail section already gives 0.562, and each further part of the chord adds less.
+Control effectiveness versus control-surface chord fraction from [](#eq-trim-tau). At $c_f/c = 0.30$, the sample elevator achieves $\tau = 0.562$, with progressively smaller gains from larger chord fractions.
 :::
 
-The elevator adds tail lift, and that lift acts on the tail arm:
+The elevator lift increment acts through the tail moment arm to produce the longitudinal control derivatives:
 
 :::{math}
 :label: eq-trim-elevator
@@ -142,11 +142,11 @@ C_{M_{\delta_e}} &= C_{L_\alpha}^{T}\,\tau_e\left[\frac{S_t}{S}\left(\bar x_\tex
 \end{aligned}
 :::
 
-The first term in the bracket is small next to the tail volume coefficient $V_H$. The pitching moment per unit of elevator is close to $-V_H\,C_{L_\alpha}^{T}\,\tau_e$. A larger $V_H$ gives more stability and more elevator power.
+Because the first term inside the bracket is negligible compared with $V_H$, elevator pitch authority is closely approximated by $-V_H\,C_{L_\alpha}^{T}\,\tau_e$; increasing $V_H$ boosts both static stability and pitch control power.
 
 ## Solving for the trim angles
 
-Trim is now two equations in two unknowns. Put $C_M = 0$ and the required $C_L$ into [](#eq-trim-lines). These are two linear equations in $\alpha$ and $\delta_e$. Their solution is
+Substituting $C_M = 0$ and the required lift coefficient $C_L$ into [](#eq-trim-lines) gives two linear equations in $\alpha$ and $\delta_e$, with the closed-form solution
 
 :::{math}
 :label: eq-trim-solution
@@ -159,7 +159,7 @@ Trim is now two equations in two unknowns. Put $C_M = 0$ and the required $C_L$ 
 
 ### Example: the survey aircraft at cruise
 
-We trim the invented survey aircraft at its cruise speed of 24 m/s, with the camera on board. That is its forward center of gravity. {numref}`tbl-trim-inputs` collects what the earlier pages give. The elevator and the incidences are invented for this example.
+We now solve for cruise trim at 24 m/s with the camera installed (the forward CG loading). {numref}`tbl-trim-inputs` gathers the parameters carried forward from pages 5.1 through 5.3 together with the assumed incidence and elevator parameters.
 
 :::{table} Inputs of the trim example. The section coefficients are published data for the SD7062 airfoil ([page 5.1](wing-design.md)). Every other value is invented or computed on pages 5.1 to 5.3.
 :label: tbl-trim-inputs
@@ -184,31 +184,31 @@ We trim the invented survey aircraft at its cruise speed of 24 m/s, with the cam
 
 :::
 
-**Step 1, the elevator effectiveness.** From [](#eq-trim-tau), $\cos\theta_f = 2 \times 0.30 - 1 = -0.40$. This gives $\theta_f = 1.982$ rad and $\sin\theta_f = 0.917$. Thin airfoil theory alone gives $1 - (1.982 - 0.917)/\pi = 0.661$, and with the factor
+**Step 1: elevator effectiveness.** From [](#eq-trim-tau), $\cos\theta_f = 2 \times 0.30 - 1 = -0.40$, giving $\theta_f = 1.982$ rad and $\sin\theta_f = 0.917$. Thin-airfoil theory alone yields $1 - (1.982 - 0.917)/\pi = 0.661$; applying the 0.85 viscous factor gives
 
 $$
 \tau_e = 0.85\left[1 - \frac{1.982 - 0.917}{\pi}\right] = 0.562
 $$
 
-**Step 2, the values at zero angle of attack.** The zero-lift angle of the airfoil is $\alpha_0 = -0.43/6.29 = -0.0684$ rad, which is −3.92°. The wing incidence is zero, so at zero angle of attack the wing carries
+**Step 2: zero-angle-of-attack coefficients.** The airfoil zero-lift angle is $\alpha_0 = -0.43/6.29 = -0.0684$ rad (−3.92°). With zero wing incidence, wing lift at $\alpha = 0$ is
 
 $$
 C_{L_0}^{W} = 4.78 \times \left[0 - (-0.0684)\right] = 0.327
 $$
 
-The downwash at the tail is then
+The resulting downwash at the tail is
 
 $$
 \varepsilon_0 = \frac{2 \times 0.327}{\pi \times 6.5} = 0.0320\ \text{rad}
 $$
 
-which is 1.83°. The tail incidence is zero, so the tail sits at a negative angle of attack and pushes down:
+or 1.83°. With zero tail incidence, the tail sees a negative local angle of attack and generates a download:
 
 $$
 C_{L_0}^{T} = 3.88 \times (0 - 0.0320) = -0.124
 $$
 
-For the aircraft, [](#eq-trim-zero) gives
+Evaluating [](#eq-trim-zero) for the complete aircraft gives
 
 $$
 C_{L_0} = 0.327 + 0.22 \times (-0.124) = 0.300
@@ -218,7 +218,7 @@ $$
 C_{M_0} = -0.080 + 0.300 \times (0.27 - 0.25) - (-0.124) \times 0.541 = -0.0069
 $$
 
-**Step 3, the slopes and the elevator terms.** The two slopes are
+**Step 3: slopes and control derivatives.** The angle-of-attack slopes are
 
 $$
 C_{L_\alpha} = 4.78 + 0.22 \times 3.88 \times (1 - 0.468) = 5.23
@@ -228,7 +228,7 @@ $$
 C_{M_\alpha} = 5.23 \times (0.27 - 0.25) - 3.88 \times (1 - 0.468) \times 0.541 = -1.012
 $$
 
-and [](#eq-trim-elevator) gives the two elevator terms:
+and [](#eq-trim-elevator) gives the elevator derivatives:
 
 $$
 C_{L_{\delta_e}} = 0.22 \times 3.88 \times 0.562 = 0.480
@@ -238,7 +238,7 @@ $$
 C_{M_{\delta_e}} = 3.88 \times 0.562 \times \left[0.22 \times (0.27 - 0.25) - 0.541\right] = -1.170
 $$
 
-{numref}`tbl-trim-coefficients` collects the six numbers.
+{numref}`tbl-trim-coefficients` summarizes all six coefficients.
 
 :::{table} Lift and pitching moment of the invented survey aircraft with the camera on board, about its center of gravity. The slopes are per radian.
 :label: tbl-trim-coefficients
@@ -251,7 +251,7 @@ $$
 
 :::
 
-**Step 4, the trim angles.** The cruise lift coefficient is 0.318 ([page 5.2](drag-buildup.md)). From [](#eq-trim-solution),
+**Step 4: trim angles.** At the cruise lift coefficient of 0.318 ([page 5.2](drag-buildup.md)), [](#eq-trim-solution) gives
 
 $$
 \Delta = 5.23 \times (-1.170) - 0.480 \times (-1.012) = -5.633
@@ -265,112 +265,110 @@ $$
 \delta_{e,\text{trim}} = -\,\frac{(-0.0069)(5.23) + (-1.012)(0.318 - 0.300)}{-5.633} = -0.00964\ \text{rad}
 $$
 
-At cruise the fuselage flies 0.25° nose up, and the elevator is at −0.55°, a little trailing edge up.
+In cruise, the fuselage flies 0.25° nose up with the elevator deflected −0.55° (slightly trailing edge up).
 
-The elevator is close to neutral here only because of the invented values of this example. With the elevator at zero, [](#eq-trim-solution) gives the one lift coefficient at which the aircraft trims by itself:
+That near-neutral cruise deflection is specific to this example's parameters. Setting $\delta_e = 0$ in [](#eq-trim-solution) gives the neutral-elevator trim lift coefficient:
 
 $$
 C_L = 0.300 - \frac{(-0.0069)(5.23)}{-1.012} = 0.264
 $$
 
-With the wing loading of 112.3 N/m² and an air density of 1.225 kg/m³, that is a speed of
+With wing loading 112.3 N/m² and air density 1.225 kg/m³, this corresponds to an airspeed of
 
 $$
 V = \sqrt{\frac{2 \times 112.3}{1.225 \times 0.264}} = 26.4\ \text{m/s}
 $$
 
-The cruise speed is a little lower, so the cruise needs a little up elevator. Another airfoil or another incidence moves this speed. One degree of tail incidence does the work of $1/0.562 = 1.78$ degrees of elevator at every speed.
+Because cruise is slightly slower than 26.4 m/s, it requires a small amount of up elevator. Changing the airfoil or stabilizer incidence shifts this neutral-trim speed; each degree of tail incidence replaces $1/0.562 = 1.78$ degrees of elevator deflection across the entire speed range.
 
 ## The trim envelope
 
-We need the elevator angle over the whole speed range and for every loading. {numref}`fig-trim-envelope` repeats the solution for lift coefficients from zero to $C_{L_\text{max}} = 1.4$, with the camera on board and with the camera removed.
+We must verify elevator authority across the full speed range and every loading condition. {numref}`fig-trim-envelope` sweeps [](#eq-trim-solution) from $C_L = 0$ to $C_{L_\text{max}} = 1.4$ for both loading states.
 
 :::{figure} figures/p54-trim-envelope.svg
 :label: fig-trim-envelope
 :alt: Plot of the elevator angle to trim, from minus 30 to plus 20 degrees, against the lift coefficient, from 0 to 1.6. Two straight lines start together at plus 2.7 degrees at zero lift and fall to the right: the steeper one, camera on board, ends in a square at minus 11.69 degrees at the maximum lift coefficient of 1.4, and the other, camera removed, ends in a triangle at minus 9.45 degrees. A second square on the steeper line marks the cruise, at minus 0.55 degrees. Horizontal lines mark the travel limits at 25 degrees up and 15 degrees down, and an arrow at the maximum lift coefficient shows 13.3 degrees left between the steeper line and the up limit.
 :width: 85%
 
-Computed for the invented survey aircraft: elevator to trim against lift coefficient for its two loadings, camera on board (center of gravity at 0.27) and camera removed (0.30). The forward center of gravity at the maximum lift coefficient needs the most up elevator, and 13.3° of travel are left there.
+Trim elevator deflection versus lift coefficient for both loadings of the sample survey aircraft (camera on board, CG at 0.27; camera removed, CG at 0.30). The forward CG at $C_{L_\text{max}}$ requires the largest up-elevator deflection, leaving 13.3° of travel in reserve.
 :::
 
-We read three things from the figure.
+Three features of {numref}`fig-trim-envelope` are worth noting:
 
-**The lines are straight.** Each unit of lift coefficient takes the same elevator: 10.3° with the camera on board and 8.7° with the camera removed. The forward center of gravity has the larger {term}`static margin`, and it takes more elevator for the same change of speed.
-
-**The lines meet at zero lift.** With no lift, the position of the center of gravity has no effect. Both loadings need 2.7° of down elevator there.
-
-**The forward center of gravity at $C_{L_\text{max}}$ needs the most up elevator.** With the coefficients of {numref}`tbl-trim-coefficients`,
+- **Linear slope.** Required elevator deflection changes linearly with $C_L$, at 10.3° per unit $C_L$ with the camera installed and 8.7° per unit $C_L$ with the camera removed. A more forward CG increases {term}`static margin` and demands more elevator per unit speed change.
+- **Common zero-lift intercept.** At zero lift, CG location produces no moment arm, so both loadings converge at 2.7° of down elevator.
+- **Sizing condition at forward CG and $C_{L_\text{max}}$.** Substituting $C_L = 1.4$ with the coefficients from {numref}`tbl-trim-coefficients` gives
 
 $$
 \delta_{e,\text{trim}} = -\,\frac{(-0.0069)(5.23) + (-1.012)(1.4 - 0.300)}{-5.633} = -0.2040\ \text{rad}
 $$
 
-That is −11.69°. Of the 25° of up travel, $25 - 11.69 = 13.3$ degrees are left. With the camera removed the same point needs −9.45°.
+or −11.69°, leaving $25 - 11.69 = 13.3$ degrees of the 25° up-elevator limit unused (with the camera removed, the same point requires −9.45°).
 
-This is the case that sizes the elevator. The aircraft flies at its maximum lift coefficient just before it touches down, with the nose high and the speed low. If the elevator reaches its stop before the wing reaches $C_{L_\text{max}}$, the aircraft cannot be slowed to its stall speed, and it lands faster than planned. The nose-up moment that rotates the aircraft at takeoff is a separate case, on [page 5.3](static-stability.md).
+This low-speed, forward-CG case sizes the elevator. Just before touchdown, the aircraft flies near $C_{L_\text{max}}$ at high angle of attack and low airspeed; if the elevator hits its mechanical stop before the wing reaches $C_{L_\text{max}}$, the pilot cannot slow to the planned stall speed and must land faster than intended. (Takeoff rotation is a separate ground-roll sizing case evaluated on [page 5.3](static-stability.md).)
 
-Keep some travel in reserve. A real elevator gives less than the straight line at large deflections, and the pilot needs travel to correct for gusts.
+Always preserve a travel margin in reserve, because elevator effectiveness drops off nonlinearly at large deflections and the pilot needs extra authority for gust recovery.
 
-The elevator travel also gives a forward limit of the center of gravity. Each step forward takes more up elevator at $C_{L_\text{max}}$. In the example, the trim at $C_{L_\text{max}}$ takes the whole 25° of up travel with the center of gravity at 0.09 of the mean aerodynamic chord. With 5° kept in reserve, 20° can be used, and the limit is at 0.16. The scissor plot of [page 5.3](static-stability.md) shows takeoff rotation as its forward limit, at 0.04 for the tail of the example. The limit of the elevator travel is farther aft, so it is the one that holds here. The loading with the camera on board, at 0.27, is aft of both.
+Elevator authority also establishes a forward CG limit: shifting the CG forward increases the up-elevator deflection required at $C_{L_\text{max}}$. For the sample aircraft, full 25° up-elevator travel is exhausted at $\bar x_\text{cg} = 0.09$, and reserving 5° (leaving 20° usable) places the limit at 0.16. On the scissor plot of [page 5.3](static-stability.md), takeoff rotation placed the forward CG limit at 0.04; here elevator travel is the more restrictive forward limit, though the forward loading at 0.27 remains safely aft of both.
 
-When the travel is short, the choices are these:
+If trim travel is insufficient, four design adjustments are available:
 
-- A longer elevator chord. {numref}`fig-trim-effectiveness` shows how little each further part of the chord adds.
-- A larger tail or a longer tail arm, which raises $V_H$. This also moves the {term}`neutral point` aft, so check the static margin again.
-- A forward limit of the center of gravity that is farther aft.
-- A tail incidence with the leading edge down. It moves every point of {numref}`fig-trim-envelope` toward down elevator by the same amount, so check the high-speed end.
+- Increase elevator chord fraction, noting the diminishing returns in {numref}`fig-trim-effectiveness`.
+- Increase horizontal tail area or tail arm to raise $V_H$ (recheck static margin, since this also shifts the {term}`neutral point` aft).
+- Shift the forward CG limit aft.
+- Set negative tail incidence (leading edge down), which shifts every point in {numref}`fig-trim-envelope` toward down elevator by a constant offset (recheck the high-speed end to ensure down-elevator travel remains sufficient).
 
 ## The trim diagram
 
-The trim diagram shows the same solution in the form of [page 5.3](static-stability.md): the pitching moment against the lift coefficient, with the elevator held at one angle. Eliminate $\alpha$ from [](#eq-trim-lines). For a fixed elevator angle the moment is a straight line in $C_L$ with the slope
+Eliminating $\alpha$ from [](#eq-trim-lines) expresses the same trim equilibrium in the $C_M$-versus-$C_L$ format of [page 5.3](static-stability.md). At any fixed elevator deflection, pitching moment varies linearly with lift coefficient at slope
 
 $$
 \frac{dC_M}{dC_L} = \frac{C_{M_\alpha}}{C_{L_\alpha}} = \frac{-1.012}{5.23} = -0.193
 $$
 
-This is the static margin of page 5.3 for this loading, 0.193, with a minus sign. Each elevator angle gives one line, and the lines are parallel ({numref}`fig-trim-diagram`). The aircraft trims where a line crosses $C_M = 0$.
+matching the negative of the static margin (0.193) for the camera-installed loading. Varying elevator deflection generates a family of parallel lines ({numref}`fig-trim-diagram`), each intersecting $C_M = 0$ at its corresponding trim lift coefficient.
 
 :::{figure} figures/p54-trim-diagram.svg
 :label: fig-trim-diagram
 :alt: Plot of the pitching moment coefficient, from minus 0.3 to plus 0.3, against the lift coefficient, from 0 to 1.6. Four parallel straight lines fall to the right, one for each elevator angle: plus 2 degrees, 0 degrees, minus 4 degrees, and minus 8 degrees, and more up elevator moves the line up. Squares mark where each line crosses zero moment: at lift coefficients of 0.07, 0.26, 0.65, and 1.04. The line of 0 degrees starts at a moment coefficient of plus 0.051 at zero lift, and a vertical line marks the maximum lift coefficient of 1.4.
 :width: 85%
 
-Computed for the invented survey aircraft with the camera on board: pitching moment about the center of gravity against lift coefficient, with the elevator held at four angles. The elevator moves the line up or down without changing its slope, and each line crosses zero at the one lift coefficient that this elevator angle trims.
+Trim diagram for the sample survey aircraft (camera on board) across four elevator deflections. Deflecting the elevator translates the line vertically without changing its slope, shifting the zero-moment trim lift coefficient.
 :::
 
-Take the line of the neutral elevator. At zero lift its moment is
+For the neutral-elevator line ($\delta_e = 0$), the zero-lift intercept is
 
 $$
 C_M = -0.0069 - \frac{(-1.012)(0.300)}{5.23} = 0.051
 $$
 
-It is positive, nose up, as page 5.3 requires of an aircraft that trims at a positive lift coefficient. The line falls to zero at $C_L = 0.264$, the lift coefficient we found above. More up elevator moves the line up and the trim point to a higher lift coefficient, which is a lower speed.
+As required on page 5.3 for stable trim at positive lift, this intercept is positive (nose up), and the line crosses zero at $C_L = 0.264$. Additional up elevator shifts the line upward, trimming the aircraft at a higher lift coefficient and lower airspeed.
 
 ## Trim drag
 
-Trimming changes the drag. To see why, we write the balance of moments with the lift of the wing and the lift of the tail. For a tail with a symmetric airfoil, the tail lift coefficient that balances the aircraft is
+Maintaining pitch equilibrium alters total aircraft drag. Writing moment balance directly in terms of wing and tail lift for a symmetric tail section gives the required tail lift coefficient:
 
 :::{math}
 :label: eq-trim-tail-lift
 C_L^{T} = \frac{C_{m_0} + C_L\left(\bar x_\text{cg} - \bar x_\text{ac}\right)}{V_H}
 :::
 
-A negative value is a download. The negative $C_{m_0}$ of the cambered wing needs one. With the center of gravity aft of the aerodynamic center, the lift acts ahead of it and gives a nose-up moment. This takes back part of the download as the lift coefficient grows.
+A negative value indicates a tail download, required whenever wing camber produces a negative $C_{m_0}$. When the CG lies aft of the aerodynamic center, wing lift creates a nose-up moment that partially offsets camber moment and reduces the download as $C_L$ rises.
 
-The wing has to carry the weight and the download:
+To support both aircraft weight and any tail download, the main wing must generate
 
 :::{math}
 :label: eq-trim-wing-lift
 C_L^{W} = C_L - \frac{S_t}{S}\,C_L^{T}
 :::
 
-The tail load changes the drag in three ways:
+Tail balancing loads modify total drag through three mechanisms:
 
-- The wing carries more lift than the weight needs, so its induced drag grows from $k\,C_L^2$ to $k\left(C_L^{W}\right)^2$.
-- The tail has induced drag from its own lift.
-- The tail works in the downwash of the wing. The air reaches it turned down by the angle $\varepsilon$, and the tail force is at a right angle to that air, so the force is tilted by $\varepsilon$. A download is tilted forward, and part of it pulls the aircraft forward. The lift of a tail that pushes up is tilted back, and part of it is drag.
+- **Extra wing induced drag:** carrying the tail download raises wing lift from $C_L$ to $C_L^{W}$, increasing wing induced drag from $k\,C_L^2$ to $k\left(C_L^{W}\right)^2$.
+- **Tail induced drag:** the horizontal tail incurs induced drag proportional to $(C_L^{T})^2$.
+- **Downwash tilt of tail lift:** because the tail operates in airflow deflected downward by $\varepsilon$, its lift vector (normal to the local flow) tilts by $\varepsilon$. A downward tail force tilts forward, producing a small thrust component, whereas an upward tail force tilts aft and adds drag.
 
-The trimmed polar is the sum:
+Summing all contributions gives the trimmed drag polar:
 
 :::{math}
 :label: eq-trim-polar
@@ -379,17 +377,17 @@ C_D = C_{D_0} + k\left(C_L^{W}\right)^2 + \frac{S_t}{S}\,\frac{\left(C_L^{T}\rig
 \varepsilon = \frac{\kappa\,C_L^{W}}{\pi\,\text{AR}}
 :::
 
-Here $k$ is the induced drag factor of [page 5.2](drag-buildup.md) (many texts write $K$), $e_t$ and $\text{AR}_t$ are the Oswald efficiency and the aspect ratio of the tail, and $\varepsilon$ is the downwash angle at the tail. This term takes the downwash factor $\kappa = 2$ of [page 5.3](static-stability.md), the value far behind the wing, whatever value the stability estimate uses.
+Here $k$ is the wing induced drag factor from [page 5.2](drag-buildup.md) (often written $K$), $e_t$ and $\text{AR}_t$ are tail Oswald efficiency and aspect ratio, and $\varepsilon$ is the far-field downwash angle at the tail, evaluated with $\kappa = 2$ regardless of the $\kappa$ used in stability estimates.
 
-For a download the last term is negative, a forward force. In the example it cancels almost all of the extra induced drag of the wing. The stagger theorem of Munk (1923) gives the reason: the total induced drag of two lifting surfaces does not depend on how far one is behind the other. What is left depends on the Oswald efficiency of the aircraft. The example has a high one, so its trim drag is small. With a lower Oswald efficiency the trim drag is larger.
+For a tail download, the final term is negative (thrust-like) and in this example cancels nearly all of the wing's extra induced drag. This follows from Munk's stagger theorem (Munk, 1923), which states that total induced drag of a multi-surface lifting system is independent of longitudinal spacing. The residual trim drag depends largely on aircraft Oswald efficiency: because the sample aircraft uses a high $e$, its trim drag is very small, whereas a lower Oswald efficiency increases trim drag.
 
 :::{prf:definition} Trim drag
 :label: def-trim-drag
 
-The {term}`trim drag` is the drag of the trimmed aircraft less the drag that the {term}`clean polar` gives at the same lift coefficient.
+{term}`Trim drag` is the difference between the drag coefficient of the trimmed aircraft and that of the {term}`clean polar` at the same lift coefficient.
 :::
 
-**The example at cruise, camera on board.** With $C_L = 0.318$, the tail and the wing carry
+**Cruise example (camera on board).** At $C_L = 0.318$, the required tail and wing lift coefficients are
 
 $$
 C_L^{T} = \frac{-0.080 + 0.318 \times (0.27 - 0.25)}{0.541} = -0.136
@@ -399,117 +397,117 @@ $$
 C_L^{W} = 0.318 - 0.22 \times (-0.136) = 0.348
 $$
 
-The tail pushes down, and the wing carries 0.348 where the weight alone needs 0.318. The downwash angle at the tail is
+The tail generates a download, forcing the wing to carry $C_L^{W} = 0.348$ instead of 0.318. The local downwash angle at the tail is
 
 $$
 \varepsilon = \frac{2 \times 0.348}{\pi \times 6.5} = 0.0341\ \text{rad}
 $$
 
-which is 1.95°. The induced drag of the wing is
+or 1.95°. Wing induced drag rises to
 
 $$
 k\left(C_L^{W}\right)^2 = 0.0503 \times {0.348}^{2} = 0.00609
 $$
 
-On the clean polar the induced drag is
+compared with the clean-polar induced drag
 
 $$
 k\,C_L^2 = 0.0503 \times {0.318}^{2} = 0.00509
 $$
 
-The download adds the difference to the drag of the wing:
+an increment of
 
 $$
 0.00609 - 0.00509 = 0.00100
 $$
 
-For the tail, of aspect ratio 4, we take $e_t = 0.75$. This is an assumed value of the example. The induced drag of the tail is
+Assuming a tail Oswald efficiency of $e_t = 0.75$ for $\text{AR}_t = 4$, tail induced drag is
 
 $$
 \frac{0.22 \times (-0.136)^{2}}{\pi \times 0.75 \times 4} = 0.00043
 $$
 
-The tilt of the download gives
+while the forward tilt of the tail download contributes
 
 $$
 \frac{S_t}{S}\,C_L^{T}\,\varepsilon = 0.22 \times (-0.136) \times 0.0341 = -0.00102
 $$
 
-This forward force takes back the 0.00100 that the download added on the wing. With $C_{D_0} = 0.0369$ from page 5.2,
+essentially canceling the 0.00100 penalty on the wing. Adding $C_{D_0} = 0.0369$ from page 5.2 gives
 
 $$
 C_D = 0.0369 + 0.00609 + 0.00043 - 0.00102 = 0.0424
 $$
 
-The clean polar gives 0.0420 at this lift coefficient. The trim drag is
+Compared with the clean-polar value of 0.0420, cruise trim drag is
 
 $$
 \Delta C_D = 0.0424 - 0.0420 = 0.0004
 $$
 
-That is 4 drag counts, about 1% of the drag. The lift-to-drag ratio at cruise falls from 7.6 to
+just 4 drag counts, or roughly 1% of total drag. Cruise lift-to-drag ratio decreases slightly from 7.6 to
 
 $$
 \frac{C_L}{C_D} = \frac{0.318}{0.0424} = 7.5
 $$
 
-With the camera removed the download is smaller, and the trim drag at cruise is 0.0003.
+With the camera removed, the smaller tail download reduces cruise trim drag to 0.0003.
 
-{numref}`fig-trim-drag` shows the trim drag over the whole range of the lift coefficient.
+{numref}`fig-trim-drag` plots trim drag across the full lift-coefficient range.
 
 :::{figure} figures/p54-trim-drag.svg
 :label: fig-trim-drag
 :alt: Plot of the trim drag coefficient, from 0 to 0.0006, against the lift coefficient, from 0 to 1.6. Two curves start together at 0.0005 at zero lift and fall to the right, up to the maximum lift coefficient of 1.4. The upper one, camera on board, has a square at the cruise lift coefficient of 0.318, where it is 0.0004, and it ends at 0.0003. The lower one, camera removed, has a triangle at the cruise, where it is 0.0003, and it ends at 0.00002.
 :width: 85%
 
-Computed for the invented survey aircraft: the trim drag coefficient against lift coefficient for the two loadings. It is the drag of the trimmed polar, from [](#eq-trim-polar), less the drag of the clean polar. The trim drag is largest at low lift coefficients, where the download is largest.
+Trim drag coefficient versus lift coefficient for both loadings of the sample survey aircraft, computed as the difference between [](#eq-trim-polar) and the clean polar. Trim drag peaks at low lift coefficients where tail download is largest.
 :::
 
-For both loadings of the example the trimmed polar lies above the clean one at every lift coefficient up to $C_{L_\text{max}}$, by 0.0005 or less.
+Across the entire flight envelope up to $C_{L_\text{max}}$, the trimmed polar exceeds the clean polar by no more than 0.0005 for either loading.
 
-The maximum lift-to-drag ratio of the clean polar is $1/(2\sqrt{0.0503 \times 0.0369}) = 11.61$ ([page 5.2](drag-buildup.md)). On the {term}`trimmed polar` it is 11.55 with the camera on board, a loss of about 0.5%, and 11.58 with the camera removed. It is reached at $C_L = 0.86$, the same value as on the clean polar. The performance calculations of the later chapters use the trimmed polar of the loading that is flown.
+Clean maximum lift-to-drag ratio is $1/(2\sqrt{0.0503 \times 0.0369}) = 11.61$ ([page 5.2](drag-buildup.md)). On the {term}`trimmed polar`, $(L/D)_\text{max}$ drops to 11.55 with the camera on board (about a 0.5% penalty) and 11.58 with the camera removed, still occurring at $C_L = 0.86$. Subsequent performance calculations should always use the trimmed polar for the active flight loading.
 
-The airfoil sets most of this cost. At zero lift the download is $C_{m_0}/V_H$:
+Airfoil camber drives most of this penalty. At zero lift, the required tail lift coefficient is $C_{m_0}/V_H$:
 
 $$
 C_L^{T} = \frac{-0.080}{0.541} = -0.148
 $$
 
-An airfoil with more camber has a larger pitching moment. The section with the highest lift in the airfoil table of [page 5.1](wing-design.md) has $C_{m_0} = -0.271$. With that section on the same aircraft, the tail lift coefficient at cruise is
+A heavily cambered section carries a far larger pitching moment. Using the highest-lift airfoil from [page 5.1](wing-design.md) ($C_{m_0} = -0.271$) on the same airframe raises cruise tail download to
 
 $$
 C_L^{T} = \frac{-0.271 + 0.318 \times (0.27 - 0.25)}{0.541} = -0.489
 $$
 
-That is 3.6 times the download of the example. The trim drag grows with the square of the tail load: [](#eq-trim-polar) gives 0.0051, more than ten times the 0.0004 of the example.
+which is 3.6 times larger. Because tail induced drag scales with the square of tail lift, [](#eq-trim-polar) gives a cruise trim drag of 0.0051, more than ten times the 0.0004 penalty of SD7062.
 
-Read [](#eq-trim-polar) as a first estimate. It takes the downwash from the simple relation of page 5.3 and uses one assumed efficiency for the tail. In the example the tail lift coefficient at $C_{L_\text{max}}$ is $(-0.080 + 1.4 \times (0.27 - 0.25))/0.541 = -0.096$ with the camera on board and −0.018 with the camera removed. The tail pushes down over the whole range. The download would reach zero at $C_{L_\text{max}}$ with the center of gravity at $0.25 + 0.080/1.4 = 0.307$. Aft of that point the tail lifts. In the example the trim drag stays zero or positive there, to four decimals. With a lower Oswald efficiency the equation can give a slightly negative trim drag when the tail lifts. Take that as the limit of a first estimate.
+Treat [](#eq-trim-polar) as a preliminary estimate, since it relies on the simplified downwash model of page 5.3 and an assumed tail Oswald efficiency. In the sample aircraft, tail lift coefficient at $C_{L_\text{max}}$ is $(-0.080 + 1.4 \times (0.27 - 0.25))/0.541 = -0.096$ with the camera installed and −0.018 with the camera removed, so the tail produces a download throughout the envelope. Tail load would vanish at $C_{L_\text{max}}$ for $\bar x_\text{cg} = 0.25 + 0.080/1.4 = 0.307$, becoming an upload aft of that station. While trim drag remains nonnegative to four decimals here, using a lower wing Oswald efficiency can yield a slightly negative trim drag when the tail carries positive lift, reflecting the approximation limits of this model.
 
 :::{admonition} Your RFP
 :class: rfp
 
-The RFP asks the aircraft to carry at least 1 payload cube of 520 g. Assignment A5B uses the methods of this page.
+The RFP requires carrying at least 1 payload cube of 520 g. Assignment A5B applies the methods on this page.
 
-- Which of your loadings has the most forward center of gravity, and where is it on the mean aerodynamic chord?
-- At that loading and at your maximum lift coefficient, how much elevator does the trim take, and how much travel is left?
-- What is the pitching moment coefficient of your airfoil? What tail download does it need at your cruise speed?
-- At which incidences are your wing and your tail mounted? What elevator angle follows at your cruise speed?
-- How much does trimming lower your maximum lift-to-drag ratio, and for which loading is the loss larger?
+- Which loading condition gives your most forward center of gravity, and where does it sit along the mean aerodynamic chord?
+- At that forward CG and maximum lift coefficient, how much up-elevator deflection is required to trim, and how much travel remains in reserve?
+- What is your airfoil's zero-lift pitching moment coefficient, and what tail download does it require in cruise?
+- What wing and tail incidence angles have you specified, and what cruise elevator deflection results?
+- By how much does trimming reduce your maximum lift-to-drag ratio, and which loading incurs the larger loss?
 :::
 
 :::{important} Summary
-- Trim is two conditions, zero pitching moment and the lift coefficient of the speed. They give the angle of attack and the elevator angle.
-- The camber of the airfoil, the two incidences, and the center of gravity set the elevator angle at each speed. The elevator has to trim the forward center of gravity at the maximum lift coefficient with travel left.
-- The tail load changes the drag in three ways: more induced drag on the wing, induced drag on the tail, and a tail force tilted by the downwash. For a tail that pushes down the sum is small, and it grows with the square of the tail load.
+- Pitch trim imposes two conditions, $C_M = 0$ and $C_L = (W/S)/q$, solved simultaneously for trim angle of attack and elevator deflection.
+- Airfoil camber, wing and tail incidences, and CG position determine trim elevator angle across the speed range; the forward-CG, $C_{L_\text{max}}$ condition sizes elevator travel.
+- Tail trim loads alter total drag via extra wing induced drag, tail induced drag, and downwash tilt of the tail force; total trim drag is modest for moderate-camber wings but grows rapidly with strong camber.
 :::
 
 :::{exercise} For discussion
 :label: ex-trim
 
-1. The center of gravity of an aircraft moves forward by 0.05 of the mean aerodynamic chord. What happens to the elevator angle at the maximum lift coefficient, and what happens to the trim drag at cruise?
-2. A team mounts its tail with the leading edge 2° down. Which way does the line of {numref}`fig-trim-envelope` move? At which end of the speed range does the elevator gain travel, and at which end does it lose travel?
-3. Two airfoils give the same maximum lift coefficient. One has twice the pitching moment coefficient of the other. Name two things that change on the aircraft with the first one.
-4. With the elevator neutral, the example trims at 26.4 m/s. What would the pilot of this aircraft do with the pitch trim of the transmitter for a cruise at 20 m/s?
+1. If an aircraft's center of gravity shifts forward by 0.05 of the mean aerodynamic chord, how do up-elevator deflection at $C_{L_\text{max}}$ and trim drag at cruise change?
+2. A team mounts its horizontal stabilizer with the leading edge 2° down (negative $i_t$). Which direction does the trim line in {numref}`fig-trim-envelope` shift, at which end of the speed envelope does elevator travel margin increase, and at which end does it decrease?
+3. Two airfoils achieve identical maximum lift coefficients, but one has twice the zero-lift pitching moment of the other. Name two design or performance penalties incurred by choosing the higher-moment section.
+4. With neutral elevator, the sample aircraft trims at 26.4 m/s. Which way must the pilot adjust transmitter pitch trim to cruise hands-off at 20 m/s?
 :::
 
 ## References

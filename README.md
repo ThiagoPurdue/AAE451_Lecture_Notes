@@ -12,7 +12,7 @@ estimation (three pages, ten figures, one quiz), Chapter 4, Concept generation a
 selection (three pages, 22 figures, one quiz), Chapter 5, Wing and tail design, stability
 and control (five pages, 27 figures, one quiz), Chapter 6, Propulsion sizing (three pages,
 22 figures, one quiz), and Chapter 7, Avionics and electronics (three pages, 16 figures, one
-quiz), are written. Chapters 5 to 7 are not yet published.
+quiz), are written and published.
 Chapters follow the order of the
 course, so Chapter 3 comes from Lecture 04 and Chapter 4 from Lecture 03. The site is published at
 https://thiagopurdue.github.io/AAE451_Lecture_Notes/.
