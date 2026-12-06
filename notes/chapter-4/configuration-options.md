@@ -247,7 +247,7 @@ The RFP limits wingspan to 150 cm within a storage volume of 75 cm by 75 cm by 1
 
 1. A team wants both a forward-looking nose camera and a quiet propeller. Which propeller placements on this page provide the first, which provide the second, and which provide both?
 2. Why does a tail-dragger tend to diverge in a ground swerve while a tricycle gear tends to track straight?
-3. A flying wing and a conventional tailed aircraft have the same weight and stall speed. Which requires more wing area, and why?
+3. A flying wing has the same weight and stall speed as an aircraft with a conventional tail. Which of the two needs more wing area, and why?
 :::
 
 ## References
