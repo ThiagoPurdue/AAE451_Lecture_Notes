@@ -41,3 +41,12 @@
 - [7.1 The avionics and where they go](chapter-7/avionics-and-placement.md)
 - [7.2 Servos and linkages](chapter-7/servos-and-linkages.md)
 - [7.3 Power and wiring](chapter-7/power-and-wiring.md)
+
+**Chapter 8: Structures**
+
+- [8.1 The load path and the V-n diagram](chapter-8/loads-and-vn-diagram.md)
+- [8.2 The wing and the tail as beams](chapter-8/wing-and-tail.md)
+- [8.3 Landing gear placement and sizing](chapter-8/landing-gear.md)
+- [8.4 The fuselage, the joints, and the margins](chapter-8/fuselage-and-margins.md)
+- [8.5 Built-up structure: boom idealization and shear flow](chapter-8/shear-flow.md)
+- [8.6 Mass properties: center of gravity and moments of inertia](chapter-8/mass-properties.md)

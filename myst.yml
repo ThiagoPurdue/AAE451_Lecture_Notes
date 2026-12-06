@@ -68,6 +68,14 @@ project:
         - file: notes/chapter-7/avionics-and-placement.md
         - file: notes/chapter-7/servos-and-linkages.md
         - file: notes/chapter-7/power-and-wiring.md
+    - title: "Chapter 8: Structures"
+      children:
+        - file: notes/chapter-8/loads-and-vn-diagram.md
+        - file: notes/chapter-8/wing-and-tail.md
+        - file: notes/chapter-8/landing-gear.md
+        - file: notes/chapter-8/fuselage-and-margins.md
+        - file: notes/chapter-8/shear-flow.md
+        - file: notes/chapter-8/mass-properties.md
     - file: notes/glossary.md
     - file: notes/accessibility.md
 site:

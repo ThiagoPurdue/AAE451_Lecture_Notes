@@ -222,7 +222,7 @@ Scale side-view detail (from the gray frame in {numref}`fig-av-layout`) comparin
 Every component must remain securely retained during maneuvers and hard landings. For each item in the register, document three details:
 
 1. **Fastener or bond.** Specify the exact attachment hardware and size (for example, two mounting screws, a retention strap, or four foam-tape pads).
-2. **Load path.** Trace forces continuously from the component into primary structure (for instance, from servo screws into a plywood rail, from the rail into adjacent wing ribs, and from ribs into the main spar) so the load terminates in a member analyzed in Chapter 8. A servo glued directly to unsupported skin lacks a valid load path.
+2. **Load path.** Trace forces continuously from the component into primary structure (for instance, from servo screws into a plywood rail, from the rail into adjacent wing ribs, and from ribs into the main spar) so the load terminates in a member analyzed in [Chapter 8](../chapter-8/loads-and-vn-diagram.md). A servo glued directly to unsupported skin lacks a valid load path.
 3. **Margin of safety.** Verify that mount capacity exceeds factored design load.
 
 Mount loads consist of up to two components. First, inertial loading during maneuvers or landings pulls on a component of mass $m$ with force $n\,m\,g$, where $n$ is the design {term}`load factor` and $g$ = 9.81 m/s². Second, servo mounts carry an additional actuator reaction: at maximum {term}`stall torque` $T$, the pushrod acting at arm radius $r_s$ exerts force $F = T/r_s$ on the servo arm ({numref}`fig-av-mount`).
@@ -252,7 +252,7 @@ MS = \frac{P_\text{cap}}{P} - 1
 The {term}`margin of safety` $MS$ equals allowable mount capacity divided by factored applied load, minus one. A mount passes whenever $MS \ge 0$.
 :::
 
-Our example assumes $n$ = 6 and $FS$ = 1.5 as preliminary values until Chapter 8 establishes structural load factors. Allowable capacities should come from fastener datasheets or coupon pull tests; the capacities in {numref}`tbl-av-mounts` are representative values. Both the battery and flight controller rest on a plywood tray bonded to the fuselage wall.
+Our example assumes $n$ = 6 and $FS$ = 1.5 as preliminary values until [Chapter 8](../chapter-8/loads-and-vn-diagram.md) establishes structural load factors. Allowable capacities should come from fastener datasheets or coupon pull tests; the capacities in {numref}`tbl-av-mounts` are representative values. Both the battery and flight controller rest on a plywood tray bonded to the fuselage wall.
 
 For the 0.326 kg battery, inertial load is $6 \times 0.326 \times 9.81 = 19.2$ N, giving a factored load of $1.5 \times 19.2 = 28.8$ N. A retention strap rated at 60 N provides $MS = 60/28.8 - 1 = 1.08$, whereas hook-and-loop tape alone (20 N capacity) would fail at $20/28.8 - 1 = -0.31$. Because the battery is the heaviest item in the table, positive strap retention is essential.
 

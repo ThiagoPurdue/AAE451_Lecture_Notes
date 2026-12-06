@@ -330,7 +330,7 @@ m = 216.2 + 59.7 = 275.9\ \text{g}
 
 or 7.7% of the 3.594 kg takeoff mass. Wiring alone represents 22% of the avionics group; omitting it underestimates empty mass by 59.7 g.
 
-Location matters equally. While avionics components alone have a combined CG at $x$ = 0.374 m, heavy 12 AWG and 14 AWG propulsion leads in the nose pull the overall avionics CG forward to 0.343 m. A single lumped "wiring" allowance might approximate total mass while misplacing its CG. Using the wiring schedule supplies both mass and station directly to Chapter 8's weight build-up.
+Location matters equally. While avionics components alone have a combined CG at $x$ = 0.374 m, heavy 12 AWG and 14 AWG propulsion leads in the nose pull the overall avionics CG forward to 0.343 m. A single lumped "wiring" allowance might approximate total mass while misplacing its CG. Using the wiring schedule supplies both mass and station directly to the [weight build-up of Chapter 8](../chapter-8/mass-properties.md).
 
 :::{admonition} Your RFP
 :class: rfp

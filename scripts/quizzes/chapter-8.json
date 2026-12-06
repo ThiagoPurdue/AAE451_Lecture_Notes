@@ -1,0 +1,109 @@
+{
+  "chapter": 8,
+  "questions": [
+    {
+      "id": "C8-q1",
+      "page": "loads-and-vn-diagram",
+      "section": "Limit and ultimate loads",
+      "question": "At limit load a spar carries a bending stress of 20 MPa. Its material allows 36 MPa, and the factor of safety is 1.5. What is its margin of safety?",
+      "options": [
+        "0.20",
+        "0.80",
+        "1.20",
+        "0.53"
+      ],
+      "explanation": "Margins are taken at ultimate load. The ultimate stress is 1.5 &times; 20 = 30 MPa, so the margin is 36/30 - 1 = 0.20. Dividing the allowable by the limit stress gives 0.80 and overstates the reserve."
+    },
+    {
+      "id": "C8-q2",
+      "page": "loads-and-vn-diagram",
+      "section": "The V-n diagram",
+      "question": "Two aircraft fly at the same equivalent airspeed through the same vertical gust. Aircraft A has twice the wing loading of aircraft B. Which statement is true?",
+      "options": [
+        "A sees the smaller increase in load factor, because the gust increment is divided by the wing loading",
+        "A sees the larger increase in load factor, because its heavier wing must carry more lift",
+        "Both see the same increase in load factor, because the gust and the airspeed are the same for both",
+        "A sees the smaller increase in load factor, because its gust alleviation factor is smaller"
+      ],
+      "explanation": "The gust adds the same lift per unit wing area to both aircraft, and the load factor increment is that lift divided by the wing loading. The gust alleviation factor grows a little with wing loading, which does not reverse the result: a light wing loading makes the same gust produce a large load factor."
+    },
+    {
+      "id": "C8-q3",
+      "page": "wing-and-tail",
+      "section": "Which point of the envelope governs",
+      "question": "A wing spar sits on the quarter-chord line. At the same positive limit load factor, why can the dive speed load it more than the maneuvering speed?",
+      "options": [
+        "Torsion from the airfoil moment and the tail download both grow with dynamic pressure",
+        "The lift coefficient of the wing, and with it the bending moment, is higher at the dive speed",
+        "The spanwise lift distribution moves toward the wing tips at high speed, raising the root moment",
+        "The factor of safety is applied twice above the cruise speed, once for speed and once for load"
+      ],
+      "explanation": "At one load factor the wing lift, and so the bending moment, is nearly the same at every speed. The section pitching moment q c<sup>2</sup> C<sub>m0</sub> grows with dynamic pressure, and so does the tail download that the wing must carry, so the corner at the dive speed governs."
+    },
+    {
+      "id": "C8-q4",
+      "page": "landing-gear",
+      "section": "The landing load factor",
+      "question": "A team replaces its main legs with stiffer legs of the same height and keeps the same design sink rate. What happens to the landing load factor?",
+      "options": [
+        "It rises, because the energy of the sink is absorbed over a shorter deflection",
+        "It falls, because a stiffer leg deflects less and the touchdown feels firmer but lighter",
+        "It stays the same, because it depends only on the sink rate and the weight",
+        "It stays the same, because the weight of the aircraft has not changed"
+      ],
+      "explanation": "The landing load factor is 1 + (V<sub>sink</sub>/g) &radic;(N k/m). A stiffer leg stops the same vertical speed over a shorter stroke, so it needs a larger force. A stiff leg protects the propeller clearance but loads the airframe more."
+    },
+    {
+      "id": "C8-q5",
+      "page": "fuselage-and-margins",
+      "section": "The fuselage as a free-free beam",
+      "question": "You sum the shear and bending moment of the fuselage from the nose, with every inertia load, the wing lift, the wing pitching couple, and the tail load. At the tail the moment comes out at 3 N&middot;m. What does this tell you?",
+      "options": [
+        "A load or a couple is missing or wrong, because a free-free beam in equilibrium closes at zero at both ends",
+        "The tail must be glued more strongly to carry the 3 N&middot;m",
+        "The result is acceptable if 3 N&middot;m is small compared with the largest bending moment on the keel",
+        "The keel should be made deeper near the tail"
+      ],
+      "explanation": "The fuselage in flight is held by no support: its loads balance among themselves. The shear and bending moment summed from the nose must therefore return to zero at the tail. A residual is a bookkeeping error, often a missing wing couple or a tail load with the wrong sign."
+    },
+    {
+      "id": "C8-q6",
+      "page": "shear-flow",
+      "section": "The shear center",
+      "question": "A shear load acts on a single closed wing box through its centroid. The shear center of the box lies forward of the centroid. What does the box do?",
+      "options": [
+        "It bends and also twists, because the load has an arm about the shear center",
+        "It bends without twisting, because the load passes through the centroid",
+        "It twists without bending, because a closed cell carries shear only",
+        "Nothing can be said until the stringers are sized"
+      ],
+      "explanation": "The centroid is the reference for the direct stress; the shear center is the point through which a shear load bends the section without twisting it. A load off the shear center adds a torque equal to the load times its arm, carried by a constant shear flow around the cell."
+    },
+    {
+      "id": "C8-q7",
+      "page": "mass-properties",
+      "section": "Which item moves the center of gravity",
+      "question": "A 100 g item is added 0.50 m aft of the center of gravity of a 3.5 kg aircraft. How far does the center of gravity move?",
+      "options": [
+        "About 14 mm aft",
+        "About 14 mm forward",
+        "About 50 mm aft",
+        "About 1.4 mm aft"
+      ],
+      "explanation": "The shift is m (x<sub>i</sub> - x<sub>cg</sub>)/(M + m) = 0.1 &times; 0.50/3.6 = 0.014 m, toward the item. A small mass far from the center of gravity moves it as much as a heavy one close to it, so weigh the far items first."
+    },
+    {
+      "id": "C8-q8",
+      "page": "mass-properties",
+      "section": "Moments of inertia",
+      "question": "A team computes the roll moment of inertia by treating every item as a point mass at its own center of gravity. Which part of the result is most in error?",
+      "options": [
+        "The wing, whose mass along the span is placed on the centerline and almost drops out",
+        "The battery, because it is the heaviest single item and sits far from the roll axis",
+        "The fuselage, because it is the longest item and its own inertia dominates in roll",
+        "None, because point masses give the roll inertia exactly when every item is listed"
+      ],
+      "explanation": "In roll the wing's own inertia, m b<sup>2</sup>/12 for a slender wing of span b, is most of the total, and its center lies on the centerline, so as a point mass it contributes almost nothing. Long and wide items need their own inertia added to the parallel-axis term."
+    }
+  ]
+}
