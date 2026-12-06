@@ -97,6 +97,8 @@ Chapter 3 also assumed how much of the takeoff weight is {term}`empty weight`: e
 
 The loads of pages 8.2 to 8.4 were computed with the center of gravity of this list, and the spar and keel they sized are rows of it. This is a loop: a heavier part moves the center of gravity, which changes the loads, which can change the part. Repeat the loads, the sizing, and the build-up until the weight and the center of gravity stop changing. In the example one pass is enough, because the loads computed with this list pick the same spar and keel.
 
+The performance analysis of [Chapter 9](../chapter-9/level-flight.md) starts from this build-up: every speed, distance, and energy there is computed at the loaded weight and center of gravity of this page, and the payload sweep of [page 9.3](../chapter-9/mission-and-payload.md) starts from the weight without payload.
+
 ## The center of gravity and the static margin
 
 The center of gravity is at $x$ = 0.3098 m with the camera on board and at $x$ = 0.3178 m with the camera removed. Sideways it is 1.1 mm and 1.3 mm right of the centerline, because the pitot probe and the airspeed sensor sit on the right wing at $y$ = 0.35 m. The offset is small, and it should not be zero, since these two items are off the centerline. Vertically it is 11.0 mm and 17.2 mm above the fuselage centerline. Removing the camera moves the center of gravity aft and up, because the camera sits forward of it and below it.

@@ -326,6 +326,8 @@ Always compare consistent definitions when reporting an {term}`energy margin`. C
 
 Your team now faces a standard design trade-off: downsizing the battery reduces takeoff weight and power demand, whereas keeping the 3.3 Ah pack preserves reserve for headwinds or a go-around. Because most mission energy is consumed at partial throttle, where the motor model has not been validated (page 6.2), run partial-throttle bench tests before committing to a smaller battery. Either way, close the sizing loop by re-running the weight estimate with actual motor, speed controller, propeller, and battery masses. Keep in mind that any net weight increase cascades through thrust, motor, and battery sizing according to the growth factor introduced on [page 3.3](../chapter-3/takeoff-weight.md).
 
+[Page 9.3](../chapter-9/mission-and-payload.md) computes the same mission segment by segment at the built-up weight of Chapter 8, with the avionics draw and the heat in the pack counted, and compares its energy with this estimate.
+
 ## The installation
 
 Wind-tunnel and bench data characterize an isolated propeller. Installing that propeller on an airframe introduces three additional design considerations.

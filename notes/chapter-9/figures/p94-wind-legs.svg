@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="527.624167pt" height="156.533333pt" viewBox="0 0 527.624167 156.533333" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 156.533333 
+L 527.624167 156.533333 
+L 527.624167 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 69.7575 34.933333 
+Q 214.490833 34.933333 356.767669 34.933333 
+" clip-path="url(#p700a954076)" style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter"/>
+    <path d="M 347.767669 31.833333 
+L 356.767669 34.933333 
+L 347.767669 38.033333 
+z
+" clip-path="url(#p700a954076)" style="stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 359.224167 46.2 
+Q 390.424167 46.2 419.167669 46.2 
+" clip-path="url(#p700a954076)" style="fill: none; stroke: #8e6f3e; stroke-width: 1.6; stroke-linejoin: miter"/>
+    <path d="M 410.167669 43.1 
+L 419.167669 46.2 
+L 410.167669 49.3 
+z
+" clip-path="url(#p700a954076)" style="fill: #8e6f3e; stroke: #8e6f3e; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 69.7575 57.466667 
+Q 245.690833 57.466667 419.167669 57.466667 
+" clip-path="url(#p700a954076)" style="fill: none; stroke: #555960; stroke-width: 1.6; stroke-linejoin: miter"/>
+    <path d="M 410.167669 54.366667 
+L 419.167669 57.466667 
+L 410.167669 60.566667 
+z
+" clip-path="url(#p700a954076)" style="fill: #555960; stroke: #555960; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 69.7575 102.533333 
+Q 214.490833 102.533333 356.767669 102.533333 
+" clip-path="url(#p700a954076)" style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter"/>
+    <path d="M 347.767669 99.433333 
+L 356.767669 102.533333 
+L 347.767669 105.633333 
+z
+" clip-path="url(#p700a954076)" style="stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 359.224167 113.8 
+Q 328.024167 113.8 299.280664 113.8 
+" clip-path="url(#p700a954076)" style="fill: none; stroke: #8e6f3e; stroke-width: 1.6; stroke-linejoin: miter"/>
+    <path d="M 308.280664 116.9 
+L 299.280664 113.8 
+L 308.280664 110.7 
+z
+" clip-path="url(#p700a954076)" style="fill: #8e6f3e; stroke: #8e6f3e; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 69.7575 125.066667 
+Q 183.290833 125.066667 294.367669 125.066667 
+" clip-path="url(#p700a954076)" style="fill: none; stroke: #555960; stroke-width: 1.6; stroke-linejoin: miter"/>
+    <path d="M 285.367669 121.966667 
+L 294.367669 125.066667 
+L 285.367669 128.166667 
+z
+" clip-path="url(#p700a954076)" style="fill: #555960; stroke: #555960; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <g id="patch_8">
+     <path d="M 150.020833 31.373333 
+L 278.960833 31.373333 
+L 278.960833 17.372708 
+L 150.020833 17.372708 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle" x="214.490833" y="27.548333" transform="rotate(-0 214.490833 27.548333)">true airspeed 16.70 m/s</text>
+   </g>
+   <g id="text_2">
+    <g id="patch_9">
+     <path d="M 426.184167 53.127187 
+L 503.092917 53.127187 
+L 503.092917 39.272812 
+L 426.184167 39.272812 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: start; fill: #8e6f3e" x="427.624167" y="49.302187" transform="rotate(-0 427.624167 49.302187)">wind 3.60 m/s</text>
+   </g>
+   <g id="text_3">
+    <g id="patch_10">
+     <path d="M 182.882083 75.167917 
+L 308.499583 75.167917 
+L 308.499583 61.026667 
+L 182.882083 61.026667 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #555960" x="245.690833" y="71.202292" transform="rotate(-0 245.690833 71.202292)">ground speed 20.3 m/s</text>
+   </g>
+   <g id="text_4">
+    <g id="patch_11">
+     <path d="M 5.76 53.127187 
+L 63.9975 53.127187 
+L 63.9975 39.272812 
+L 5.76 39.272812 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: end" x="62.5575" y="49.302187" transform="rotate(-0 62.5575 49.302187)">Downwind</text>
+   </g>
+   <g id="text_5">
+    <g id="patch_12">
+     <path d="M 150.020833 98.973333 
+L 278.960833 98.973333 
+L 278.960833 84.972708 
+L 150.020833 84.972708 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle" x="214.490833" y="95.148333" transform="rotate(-0 214.490833 95.148333)">true airspeed 16.70 m/s</text>
+   </g>
+   <g id="text_6">
+    <g id="patch_13">
+     <path d="M 363.784167 120.727187 
+L 440.692917 120.727187 
+L 440.692917 106.872812 
+L 363.784167 106.872812 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: start; fill: #8e6f3e" x="365.224167" y="116.902187" transform="rotate(-0 365.224167 116.902187)">wind 3.60 m/s</text>
+   </g>
+   <g id="text_7">
+    <g id="patch_14">
+     <path d="M 120.482083 142.767917 
+L 246.099583 142.767917 
+L 246.099583 128.626667 
+L 120.482083 128.626667 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #555960" x="183.290833" y="138.802292" transform="rotate(-0 183.290833 138.802292)">ground speed 13.1 m/s</text>
+   </g>
+   <g id="text_8">
+    <g id="patch_15">
+     <path d="M 21.099375 120.727187 
+L 63.9975 120.727187 
+L 63.9975 106.872812 
+L 21.099375 106.872812 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-anchor: end" x="62.5575" y="116.902187" transform="rotate(-0 62.5575 116.902187)">Upwind</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p700a954076">
+   <rect x="52.424167" y="7.2" width="468" height="142.133333"/>
+  </clipPath>
+ </defs>
+</svg>

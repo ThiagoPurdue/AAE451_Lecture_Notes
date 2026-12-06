@@ -76,6 +76,12 @@ project:
         - file: notes/chapter-8/fuselage-and-margins.md
         - file: notes/chapter-8/shear-flow.md
         - file: notes/chapter-8/mass-properties.md
+    - title: "Chapter 9: Aircraft performance"
+      children:
+        - file: notes/chapter-9/level-flight.md
+        - file: notes/chapter-9/takeoff-climb-turn.md
+        - file: notes/chapter-9/mission-and-payload.md
+        - file: notes/chapter-9/validation.md
     - file: notes/glossary.md
     - file: notes/accessibility.md
 site:

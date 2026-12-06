@@ -50,3 +50,10 @@
 - [8.4 The fuselage, the joints, and the margins](chapter-8/fuselage-and-margins.md)
 - [8.5 Built-up structure: boom idealization and shear flow](chapter-8/shear-flow.md)
 - [8.6 Mass properties: center of gravity and moments of inertia](chapter-8/mass-properties.md)
+
+**Chapter 9: Aircraft performance**
+
+- [9.1 Level flight: drag, power, endurance, and range](chapter-9/level-flight.md)
+- [9.2 Takeoff, climb, and turns](chapter-9/takeoff-climb-turn.md)
+- [9.3 Mission and payload](chapter-9/mission-and-payload.md)
+- [9.4 Validation and verification](chapter-9/validation.md)

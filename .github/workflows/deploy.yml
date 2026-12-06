@@ -18,19 +18,20 @@ env:
   # The site is served from https://<user>.github.io/<repository>/
   BASE_URL: /${{ github.event.repository.name }}
 
+# Action versions: the first major of each that targets Node.js 24.
 # Two jobs: the site artifact is complete before the deploy job asks for it. With both in
 # one job the deploy step sometimes found no artifact one second after the upload.
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v6
+      - uses: actions/setup-node@v5
         with:
           # puppeteer-core 25 needs Node 22.12 or later
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install Jupyter Book 2
@@ -58,7 +59,7 @@ jobs:
           npm init -y > /dev/null
           npm install --no-audit --no-fund axe-core@4.14.0 puppeteer-core@25.16.0
           CHROME=$(command -v google-chrome) node "$GITHUB_WORKSPACE/scripts/check_accessibility.mjs" "$GITHUB_WORKSPACE/_build/html"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ./_build/html
 
@@ -70,4 +71,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

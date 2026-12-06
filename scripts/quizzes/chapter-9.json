@@ -1,0 +1,109 @@
+{
+  "chapter": 9,
+  "questions": [
+    {
+      "id": "C9-q1",
+      "page": "level-flight",
+      "section": "Power at the airframe and power at the battery",
+      "question": "In cruise at 24 m/s the airframe needs 112.5 W of thrust power. Which list contains every draw between that power and the power the cells deliver?",
+      "options": [
+        "The propeller losses, the motor and speed controller losses, the avionics, and the heat in the pack resistance",
+        "The propeller losses and the motor losses only, because the avionics run from a separate supply",
+        "The propeller losses only, because the motor efficiency is already contained in the thrust",
+        "The motor and speed controller losses and the avionics, because the pack resistance matters only at full throttle"
+      ],
+      "explanation": "Page 9.1 follows the cruise point from the air to the cells: 112.5 W of thrust power needs 156.0 W at the shaft, the speed controller draws 182.9 W, the avionics add 7.2 W from the same pack, and the pack resistance adds 4.62 W of heat. The cells deliver 194.7 W, 1.73 times the thrust power."
+    },
+    {
+      "id": "C9-q2",
+      "page": "level-flight",
+      "section": "Endurance and range",
+      "question": "The best range speed of the example in still air is 15.09 m/s. In an 8 m/s headwind, the speed that gives the longest range over the ground is:",
+      "options": [
+        "Higher, 18.50 m/s, where a tangent drawn from the wind speed on the speed axis touches the curve",
+        "Lower than 15.09 m/s, to save battery power against the extra drag that the headwind adds",
+        "The same 15.09 m/s, because a steady wind does not change the battery power the aircraft needs",
+        "The still air speed plus the wind, 23.09 m/s, so that the ground speed stays at 15.09 m/s"
+      ],
+      "explanation": "Into a headwind <i>w</i> the range is the usable energy times (<i>V</i> - <i>w</i>) divided by the battery power. The best speed is where a line from (<i>w</i>, 0) is tangent to the battery power curve, which for 8 m/s is 18.50 m/s. Holding the ground speed at 15.09 m/s means flying at 23.09 m/s, where the battery power has grown much faster than the ground speed, so each meter over the ground costs more energy. The tangent marks the speed where a little more ground speed just pays for the extra power."
+    },
+    {
+      "id": "C9-q3",
+      "page": "takeoff-climb-turn",
+      "section": "The ground roll",
+      "question": "The ground roll is integrated with a fixed time step. Halving the step from 0.2 s to 0.1 s lengthens the roll by 0.086 m, and halving it again to 0.05 s lengthens it by 0.042 m. What does this show?",
+      "options": [
+        "The scheme is first order and converging: each halving halves the change, and the roll approaches its limit from below",
+        "The scheme is second order: each halving divides the change by four, so the 0.05 s step is already exact",
+        "The scheme is diverging: the roll keeps growing as the step gets smaller, so a smaller step is less accurate",
+        "The scheme has an error in the acceleration: a correct integration gives the same roll for every step"
+      ],
+      "explanation": "From 0.2 s to 0.1 s the roll grows by 21.354 - 21.268 = 0.086 m, and from 0.1 s to 0.05 s by 21.396 - 21.354 = 0.042 m. Halving the step halves the change, the signature of a first-order scheme. Each step holds the acceleration of its start, and the acceleration falls along the roll, so a long step reaches liftoff early and the roll converges from below. Between 2 ms and 1 ms the roll changes by 1 mm. You can run this check on your own code with no known answer."
+    },
+    {
+      "id": "C9-q4",
+      "page": "takeoff-climb-turn",
+      "section": "The conditions that move the roll",
+      "question": "On a 35 &deg;C afternoon a field 500 m above sea level has a density ratio of 0.881, the density of the standard atmosphere at 1,300 m. What happens to the takeoff of the example aircraft?",
+      "options": [
+        "It takes off as at 1,300 m: a higher true airspeed at liftoff and less thrust, so the roll grows",
+        "It takes off as at 500 m: the density altitude changes only what the altimeter reads",
+        "The roll is unchanged: the liftoff happens at the same airspeed reading at any field",
+        "The roll is shorter: the warm air lowers the drag more than it lowers the thrust"
+      ],
+      "explanation": "The density altitude is the altitude in the standard atmosphere with the same density as the field, here 1,300 m. Lift, drag, and thrust follow the density, not the elevation. The aircraft lifts off at the same airspeed reading, but at a higher true airspeed, and the roll is set by the true airspeed it has to reach; the propeller also gives less thrust. On a nominal pack the roll grows from 24.88 m to 31.83 m, past the 30 m threshold, which it reaches at a density altitude of 995 m."
+    },
+    {
+      "id": "C9-q5",
+      "page": "mission-and-payload",
+      "section": "The same mission in wind",
+      "question": "Two survey lines of 750 m are flown at 16 m/s airspeed, one into an 8 m/s wind and one with it. Compared with 93.75 s in calm air, the pair takes:",
+      "options": [
+        "125.00 s, so the wind costs energy even though one line is flown downwind",
+        "93.75 s, because the time lost on the upwind line is regained on the downwind line",
+        "62.50 s, because the downwind line is three times as fast as the upwind line",
+        "187.50 s, twice the time of the upwind line"
+      ],
+      "explanation": "The ground speeds are 8 and 24 m/s, so the lines take 750/8 = 93.75 s and 750/24 = 31.25 s, 125.00 s together. The airspeed and the battery power are the same on both lines, so the energy grows with the time. The time lost upwind is larger than the time gained downwind."
+    },
+    {
+      "id": "C9-q6",
+      "page": "mission-and-payload",
+      "section": "The maximum payload",
+      "question": "With the center of gravity held and the takeoff judged on a nominal pack, which limit sets the maximum payload of the example aircraft?",
+      "options": [
+        "The survey in the 8 m/s wind of the requirement, reached at a payload of 0.903 kg",
+        "The 30 m ground roll on a nominal pack, reached at a payload of 0.997 kg",
+        "The 12 m/s stall speed, reached at a payload of 1.061 kg",
+        "The ten survey lines in calm air, reached at a payload of 1.83 kg"
+      ],
+      "explanation": "The maximum payload is the smallest payload at which any limit is reached. In the 8 m/s wind of the requirement the mission leaves no usable energy after the ten lines at 0.903 kg, only 0.203 kg more than the camera, and that limit rests on the computed Oswald efficiency. The ground roll on a nominal pack follows at 0.997 kg. On the other battery states the roll limit moves out, and the stall speed limit, 1.061 kg, comes second, after the wind."
+    },
+    {
+      "id": "C9-q7",
+      "page": "validation",
+      "section": "The Oswald efficiency",
+      "question": "The example uses the computed Oswald efficiency of 0.973. If the measured value is 0.70, at the bottom of the typical range, what happens to the survey requirements?",
+      "options": [
+        "In calm air the survey still has margin, but the 8 m/s wind leaves energy for only 9.04 of the 10 lines",
+        "Every requirement still passes, because the mission energy rises by less than 10% from 0.973 to 0.70",
+        "The survey in calm air fails, because only 9.04 lines are then possible on the usable energy",
+        "The stall speed requirement fails, because the induced drag rises most at the lowest speeds"
+      ],
+      "explanation": "At <i>e</i> = 0.70 the mission takes 33.77 Wh, and the calm air survey still allows 12.10 lines. In the 8 m/s wind the energy left allows only 9.04 lines. The wind requirement needs <i>e</i> of at least 0.853, about the top of the typical range of 0.70 to 0.85, and up to 0.920 with the low-rpm propeller penalty of page 6.1. A flight test of the drag decides it. The stall speed depends on the maximum lift coefficient, not on the induced drag."
+    },
+    {
+      "id": "C9-q8",
+      "page": "validation",
+      "section": "The requirements",
+      "question": "The takeoff distance requirement of page 1.3 is verified by test. The analysis predicts a roll of 24.9 m against the 30 m threshold. What outcome does the compliance matrix record now?",
+      "options": [
+        "Open, with the prediction of 24.9 m, until the roll is measured on the built aircraft",
+        "Verified, because the analysis shows the threshold met with 5.1 m to spare",
+        "Failed, because the roll on a hot afternoon at a field 500 m up is 31.83 m",
+        "Verified for the threshold and Failed for the 20 m target"
+      ],
+      "explanation": "The outcome follows from the verification method. A requirement whose method is analysis is Verified when it holds over the plausible range of every assumed input: the 30 m ground roll of page 2.3 is 29.7 m at worst, at a maximum lift coefficient of 1.3, an Oswald efficiency of 0.70, and a rolling friction coefficient of 0.12. A requirement verified by test stays Open, with the prediction and a plan that says when it will be measured. The hot afternoon is a question of validation: the requirement names the surface and the wind but not the field elevation, the temperature, or the battery state."
+    }
+  ]
+}
