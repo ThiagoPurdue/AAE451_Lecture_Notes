@@ -2,9 +2,14 @@
 (notes/chapter-1/needs-and-conops.md).
 
 The running example of the page is invented for these notes: a small electric aircraft that
-photographs the fields of a farm cooperative. It is not the aircraft of the RFP. The only
-values of the RFP the page prints are the givens of its mission, taken from scripts/rfp.py.
+photographs the fields of a farm cooperative. It is not the aircraft of the RFP. The page
+states the invented RFP of that example once (example_rfp()), and the later chapters link to
+it. The only values of the course RFP the page prints are the givens of its mission, taken
+from scripts/rfp.py.
 """
+import json
+from pathlib import Path
+
 from chapter_1.style import *
 
 TAG = "p12"
@@ -98,8 +103,71 @@ def make_all():
     survey_profile()
 
 
+# ------------------------------------------------------------- the RFP of the example aircraft
+# Page 1.2 states the RFP of the invented survey aircraft once (section "example-aircraft"), and
+# every later page links to it. Its numbers are read from the code of the pages that use them, so
+# none is typed twice: the compliance table of page 1.3 (area, takeoff, setup time, mass, wind),
+# the performance requirements of page 2.3 (chapter_2/example.py) and the mission and the camera
+# of page 3.2 (chapter_3/example.py). The packed length is the one number typed here: it is
+# invented, and the aircraft of Chapters 5 to 9 meets it (asserted against Chapter 5's geometry).
+from chapter_1.p13_requirements import COMPLIANCE  # noqa: E402
+from chapter_2.example import EX  # noqa: E402
+from chapter_3.example import SIZ, SPACING  # noqa: E402
+
+PACKED_MAX_M = 1.2      # m, longest part of the aircraft packed in its case (invented)
+
+
+def _limit(value, larger, unit):
+    """'at least 40 ha' or 'at most 30 m'."""
+    nd = 1 if isinstance(value, float) else 0
+    return f"{'at least' if larger else 'at most'} {fmt_dec(value, nd)} {unit}"
+
+
+def _target(value, unit):
+    return f"{fmt_dec(value, 1 if isinstance(value, float) else 0)} {unit}"
+
+
+def example_rfp():
+    """The rows of the two tables of the section, and the numbers of its mission paragraph."""
+    area, takeoff, setup, mass, wind = COMPLIANCE
+    assert takeoff[2] == EX["s_TO"], "one takeoff distance: page 1.3's threshold is page 2.3's ground roll"
+    assert area[3] == SIZ["n_lines"] * SIZ["line"] * SPACING / 1e4, "the mission photographs the target area"
+    assert SPACING == 2 * EX["R"], "the turn joins two neighboring lines"
+    performance = [
+        (f"{area[0]}", _limit(area[2], area[5], area[1]), _target(area[3], area[1])),
+        (f"{takeoff[0]} of dry, short grass, in no wind", _limit(takeoff[2], takeoff[5], takeoff[1]),
+         _target(takeoff[3], takeoff[1])),
+        (f"Steady {wind[0][0].lower()}{wind[0][1:]}", _limit(wind[2], wind[5], wind[1]), _target(wind[3], wind[1])),
+        ("Stall speed", _limit(EX["V_s"], False, "m/s"), "none"),
+        ("Cruise speed to the field and back", f"{fmt_dec(EX['V_cr'], 0)} m/s", "none"),
+        ("Climb angle after takeoff", f"at least {fmt_dec(EX['gamma'], 0)}°", "none"),
+        ("Turn radius between two survey lines", _limit(EX["R"], False, "m"), "none"),
+    ]
+    size = [
+        (f"{mass[0]}, with the battery and the camera", _limit(mass[2], mass[5], mass[1]), _target(mass[3], mass[1])),
+        (f"{setup[0]}, by one person", _limit(setup[2], setup[5], setup[1]), _target(setup[3], setup[1])),
+        ("Longest part, packed in its case", _limit(PACKED_MAX_M, False, "m"), "none"),
+    ]
+    # the aircraft of Chapters 5 to 9 meets the invented packed length: the one-piece fuselage
+    # (page 5.2) and each half of the wing (page 5.1) are the longest parts
+    c5 = json.loads((Path(__file__).resolve().parent.parent / "chapter_5" / "values.json").read_text(encoding="utf-8"))
+    fuselage, half_span = float(c5["drag-buildup"]["len-fuse"]), float(c5["wing-design"]["b"]) / 2.0
+    assert max(fuselage, half_span) < PACKED_MAX_M, (fuselage, half_span)
+    mission = dict(h=fmt_dec(SIZ["h"], 0), transit=fmt_dec(SIZ["d_transit"], 0), lines=str(SIZ["n_lines"]),
+                   line=fmt_dec(SIZ["line"], 0), spacing=fmt_dec(SPACING, 0), area=fmt_dec(area[3], 0),
+                   camera=fmt_dec(SIZ["payload_kg"], 2))
+    return performance, size, mission
+
+
 def values():
-    """The givens of the RFP mission that the RFP box of page 1.2 quotes, and the segment count."""
+    """The givens of the RFP mission that the RFP box of page 1.2 quotes, the segment count, and
+    the RFP of the example aircraft."""
+    performance, size, mission = example_rfp()
+    for name, rows in (("perf", performance), ("size", size)):
+        for k, r in enumerate(rows, 1):
+            record(TAG, f"rfp-{name}-{k}", "| " + " | ".join(r) + " |")
+    for k, s in mission.items():
+        record(TAG, f"rfp-{k}", s)
     record(TAG, "takeoff_max_m", fmt_dec(RFP["takeoff_max_m"], 0))
     record(TAG, "climb_altitude_m", fmt_dec(RFP["climb_altitude_m"], 0))
     record(TAG, "laps", fmt_dec(RFP["laps"], 0))

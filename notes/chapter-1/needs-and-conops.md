@@ -3,7 +3,7 @@ title: "1.2 Needs, mission statement, and concept of operations"
 short_title: 1.2 Needs and CONOPS
 ---
 
-Before sizing an aircraft, the team must understand who will use it, what mission it performs, and how it will be operated. This page introduces stakeholders and their needs, the mission statement, the concept of operations, and the mission profile. The next page translates those needs into formal requirements.
+Before sizing an aircraft, the team must understand who will use it, what mission it performs, and how it will be operated. This page introduces the example aircraft that these notes follow and its RFP, then stakeholders and their needs, the mission statement, the concept of operations, and the mission profile. The next page translates those needs into formal requirements.
 
 :::{note} Key takeaways
 - A stakeholder is anyone with an interest in the system. A stakeholder need states what a user wants to accomplish without prescribing a design solution.
@@ -12,13 +12,42 @@ Before sizing an aircraft, the team must understand who will use it, what missio
 - The mission profile breaks the design flight into numbered segments for performance and energy calculations.
 :::
 
-## The example of this chapter
+(example-aircraft)=
+## The example aircraft and its RFP
 
-To illustrate each step without giving away answers for your course RFP, this chapter uses a hypothetical customer.
+To illustrate each step without giving away answers for your course RFP, these notes follow one invented aircraft from its RFP to its flight test. A farming cooperative wants aerial imagery of its fields during the growing season so its agronomist can detect crop stress before it spreads. It asks for a small uncrewed aircraft system that a single operator can transport to a field, fly, and retrieve. We call the result the example aircraft, or the survey aircraft. The customer and every number in this section are invented for these notes and differ from your course RFP.
 
-A farming cooperative wants aerial imagery of its fields during the growing season so its agronomist can detect crop stress before it spreads. The cooperative wants a small uncrewed aircraft system that a single operator can transport to a field, fly, and retrieve. Throughout these notes, we refer to this example as the survey aircraft.
+**Mission.** The aircraft takes off from a farm track of dry, short grass, climbs to 100 m above the field, and flies 1,500 m to the field. It photographs the field on 10 parallel lines of 750 m spaced 80 m apart, 60 ha in all, then flies back and lands on the same track. The payload is the cooperative's camera and its mount, 0.70 kg.
 
-Both the customer and all example numbers are invented for these notes; their mission, constraints, and sizing results differ from your course RFP.
+**Requirements.** {numref}`tbl-ex-rfp-performance` lists the performance requirements and {numref}`tbl-ex-rfp-size` the limits on size, mass, and handling. A threshold must be met; a target is the value the customer would prefer ([page 1.3](requirements.md)).
+
+:::{table} Performance requirements in the RFP of the example aircraft.
+:label: tbl-ex-rfp-performance
+
+| Requirement | Threshold | Target |
+| --- | --- | --- |
+| Area photographed in one flight | at least 40 ha | 60 ha |
+| Takeoff distance from a farm track of dry, short grass, in no wind | at most 30 m | 20 m |
+| Steady wind in which the survey can be flown | at least 8 m/s | 10 m/s |
+| Stall speed | at most 12 m/s | none |
+| Cruise speed to the field and back | 24 m/s | none |
+| Climb angle after takeoff | at least 6° | none |
+| Turn radius between two survey lines | at most 40 m | none |
+
+:::
+
+:::{table} Size, mass, and handling limits in the RFP of the example aircraft.
+:label: tbl-ex-rfp-size
+
+| Requirement | Threshold | Target |
+| --- | --- | --- |
+| Mass of the aircraft ready for flight, with the battery and the camera | at most 4.0 kg | 3.5 kg |
+| Time from the case to ready for flight, by one person | at most 12 min | 8 min |
+| Longest part, packed in its case | at most 1.2 m | none |
+
+:::
+
+**Operation.** One person carries the aircraft in a case that fits in a passenger car, assembles it without tools, and flies it under the FAA rules for small uncrewed aircraft (14 CFR Part 107, [page 1.1](design-process.md)). The cooperative also wants a low cost per flight and little noise over nearby homes, but the RFP gives no number for either.
 
 ## Stakeholders
 
@@ -213,5 +242,6 @@ The RFP describes its flight mission in words: takeoff from a paved runway withi
 
 ## References
 
+- Code of Federal Regulations, Title 14, Part 107, *Small Unmanned Aircraft Systems*.
 - NASA (2016). *NASA Systems Engineering Handbook*, NASA/SP-2016-6105 Rev 2. National Aeronautics and Space Administration. Section 4.2.1.1.
 - Ulrich, K. T., and Eppinger, S. D. (2016). *Product Design and Development* (6th ed.). McGraw-Hill Education.

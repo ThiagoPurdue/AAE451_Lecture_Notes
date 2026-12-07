@@ -276,7 +276,7 @@ If your $C_{D_0}$ already includes fixed landing gear, do not add landing gear d
 
 ## The five shapes
 
-{numref}`fig-constraint-shapes` shows each constraint individually and all five overlaid together for the example aircraft on the next page. {numref}`tbl-constraints` summarizes the inputs for each constraint.
+{numref}`fig-constraint-shapes` shows each constraint individually and all five overlaid together for the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) on the next page. {numref}`tbl-constraints` summarizes the inputs for each constraint.
 
 :::{figure} figures/p22-constraint-shapes.svg
 :label: fig-constraint-shapes

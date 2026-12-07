@@ -3,7 +3,7 @@ title: "8.1 The load path and the V-n diagram"
 short_title: 8.1 Loads and the V-n diagram
 ---
 
-Chapters 5 through 7 established the geometry, propulsion system, and internal component layout of the example aircraft. Before flight testing, we must verify that the airframe can withstand flight and landing loads without failing or deflecting excessively. This page defines those loads by tracing each load from its point of application to where it reacts into the structure, then constructing the {term}`V-n diagram` of {term}`equivalent airspeeds <Equivalent airspeed>` and {term}`load factors <Load factor>` that the structure must sustain. [Page 8.2](wing-and-tail.md) uses this diagram to size the wing and tail {term}`spars <Spar>`.
+Chapters 5 through 7 established the geometry, propulsion system, and internal component layout of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft). Before flight testing, we must verify that the airframe can withstand flight and landing loads without failing or deflecting excessively. This page defines those loads by tracing each load from its point of application to where it reacts into the structure, then constructing the {term}`V-n diagram` of {term}`equivalent airspeeds <Equivalent airspeed>` and {term}`load factors <Load factor>` that the structure must sustain. [Page 8.2](wing-and-tail.md) uses this diagram to size the wing and tail {term}`spars <Spar>`.
 
 :::{note} Key takeaways
 - Structural design addresses three questions in sequence: what loads act on the aircraft, which structural members and joints carry them, and whether each member is strong and stiff enough.

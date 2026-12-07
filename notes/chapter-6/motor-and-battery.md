@@ -14,7 +14,7 @@ short_title: 6.2 Motor and battery
 
 ## From the design point to a current
 
-The constraint diagram in [Chapter 2](../chapter-2/design-point.md) established a {term}`design point` specified by wing loading and {term}`power loading` (takeoff weight divided by full-throttle {term}`shaft power`). For the example survey aircraft from Chapters 2 and 3, the required shaft power is
+The constraint diagram in [Chapter 2](../chapter-2/design-point.md) established a {term}`design point` specified by wing loading and {term}`power loading` (takeoff weight divided by full-throttle {term}`shaft power`). For the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) from Chapters 2 and 3, the required shaft power is
 
 $$
 P = \frac{W_0}{W/P} = \frac{35.26}{0.0724} = 487 \text{ W}

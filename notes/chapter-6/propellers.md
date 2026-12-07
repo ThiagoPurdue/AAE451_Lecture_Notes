@@ -3,7 +3,7 @@ title: "6.1 Propellers"
 short_title: 6.1 Propellers
 ---
 
-Chapters 2 and 3 required an assumed {term}`propeller efficiency` for every flight condition. Chapter 5 replaced our initial drag polar estimate with one built from aircraft geometry. Here we do the same for the example survey aircraft's propulsion system: selecting a propeller, motor, battery, and {term}`speed controller`, then computing the thrust and efficiencies they actually deliver. This page develops the propeller model.
+Chapters 2 and 3 required an assumed {term}`propeller efficiency` for every flight condition. Chapter 5 replaced our initial drag polar estimate with one built from aircraft geometry. Here we do the same for the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft)'s propulsion system: selecting a propeller, motor, battery, and {term}`speed controller`, then computing the thrust and efficiencies they actually deliver. This page develops the propeller model.
 
 :::{note} Key takeaways
 - A propeller blade section behaves like a small rotating wing. Its angle of attack equals its pitch angle minus the angle of the air, which increases with flight speed.

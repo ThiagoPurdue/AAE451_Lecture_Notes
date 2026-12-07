@@ -38,7 +38,7 @@
         "The integration scheme is diverging because computed roll keeps increasing as the step size shrinks",
         "The acceleration calculation contains an error because a valid integration gives identical results for all time steps"
       ],
-      "explanation": "Reducing the step from 0.2 s to 0.1 s lengthens the roll by 21.354 - 21.268 = 0.086 m, and from 0.1 s to 0.05 s by 21.396 - 21.354 = 0.042 m. Halving the change when the time step halves is the characteristic behavior of a first-order scheme. Because each step holds the higher starting acceleration constant while actual acceleration decreases with speed, coarser steps reach liftoff early and converge from below. Between 2 ms and 1 ms the change is just 1 mm. This convergence test requires no analytical reference solution."
+      "explanation": "Reducing the step from 0.2 s to 0.1 s lengthens the roll by 21.354 - 21.268 = 0.086 m, and from 0.1 s to 0.05 s by 21.396 - 21.354 = 0.042 m. Halving the change when the time step halves is the characteristic behavior of a first-order scheme. Because each step holds the higher starting acceleration constant while actual acceleration decreases with speed, coarser steps reach liftoff early and converge from below. Between 2 ms and 1 ms the change is just 1 mm. This convergence test requires no exact solution to compare against."
     },
     {
       "id": "C9-q4",

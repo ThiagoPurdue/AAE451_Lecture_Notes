@@ -26,7 +26,7 @@ All mass properties derive from the component weight build-up (Raymer, 2018). Ea
 - **Sized.** Components whose mass follows from engineering sizing: the wing {term}`spar`, {term}`keel`, and landing gear from pages 8.2 to 8.4, the Chapter 6 battery sized from mission energy and specific energy, and the Chapter 7 wiring harness.
 - **Estimate.** Subassemblies not yet detailed, such as foam wing panels, fuselage shells, and tail surfaces, whose masses remain preliminary until fabricated and weighed.
 
-The 0.70 kg camera and mount make up the removable payload from [page 3.3](../chapter-3/takeoff-weight.md). By contrast, the 25 g camera tray is permanent fuselage structure (the structural floor to which the mount bolts) and stays installed when the camera is removed. {numref}`tbl-mp-items` lists all 31 components of the example aircraft with the camera installed.
+The 0.70 kg camera and mount make up the removable payload from [page 3.3](../chapter-3/takeoff-weight.md). By contrast, the 25 g camera tray is permanent fuselage structure (the structural floor to which the mount bolts) and stays installed when the camera is removed. {numref}`tbl-mp-items` lists all 31 components of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) with the camera installed.
 
 :::{table} Component weight build-up for the example aircraft with the camera installed. Coordinates give each component's center of gravity in the Chapter 7 reference datum.
 :label: tbl-mp-items

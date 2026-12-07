@@ -73,7 +73,7 @@ S_v = \frac{V_V\, S\, b}{l_v} \qquad h_v = \sqrt{\text{AR}_v\, S_v} \qquad c_v =
 
 For reference, Raymer (2018, Table 6.4) cites $V_V = 0.04$ for single-engine general aviation aircraft, squarely inside the starting range of {numref}`tbl-cs-starting`.
 
-**Example.** The sample survey aircraft has $S = 0.314$ m² and $b = 1.43$ m. Its vertical tail uses $\text{AR}_v = 1.5$ and shares the horizontal tail arm $l_v = 0.55$ m. Although we initially tried $V_V = 0.05$, the directional stiffness check below shows that value is too small, so the design increases $V_V$ to 0.07:
+**Example.** The [sample survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) has $S = 0.314$ m² and $b = 1.43$ m. Its vertical tail uses $\text{AR}_v = 1.5$ and shares the horizontal tail arm $l_v = 0.55$ m. Although we initially tried $V_V = 0.05$, the directional stiffness check below shows that value is too small, so the design increases $V_V$ to 0.07:
 
 $$
 S_v = \frac{0.07 \times 0.314 \times 1.43}{0.55} = 0.0571\ \text{m}^2

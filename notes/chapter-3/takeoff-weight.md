@@ -3,7 +3,7 @@ title: "3.3 The takeoff weight"
 short_title: 3.3 Takeoff weight
 ---
 
-With payload weight and both weight fractions established, we can solve for the takeoff weight of the example survey aircraft and break it into its three weight groups. Combining takeoff weight with the Chapter 2 design point yields initial wing area and shaft power. Finally, we vary the assumptions one at a time to identify the strongest drivers of aircraft weight.
+With payload weight and both weight fractions established, we can solve for the takeoff weight of the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) and break it into its three weight groups. Combining takeoff weight with the Chapter 2 design point yields initial wing area and shaft power. Finally, we vary the assumptions one at a time to identify the strongest drivers of aircraft weight.
 
 :::{note} Key takeaways
 - At the converged takeoff weight, the weight remaining after empty weight equals battery weight plus payload weight.

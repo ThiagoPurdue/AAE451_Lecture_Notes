@@ -46,7 +46,7 @@ Schematic of the concept-generation loop. Comparing candidates often yields new 
 
 Brainstorming is a practical method for gathering a large number of ideas in a short session. The whole team participates using the following sequence:
 
-1. Start from a single guiding question. For the survey aircraft in [Chapter 1](../chapter-1/needs-and-conops.md): "What could an aircraft look like that photographs the cooperative's fields and operates from its farm tracks?" The question must align with the mission statement, CONOPS, and requirements; otherwise, the session generates solutions to the wrong problem.
+1. Start from a single guiding question. For the [survey aircraft of Chapter 1](../chapter-1/needs-and-conops.md#example-aircraft): "What could an aircraft look like that photographs the cooperative's fields and operates from its farm tracks?" The question must align with the mission statement, CONOPS, and requirements; otherwise, the session generates solutions to the wrong problem.
 2. Have each team member work independently first, sketching ideas on cards (one idea per card, with only brief annotations).
 3. Have members present one idea at a time while others build on it or combine it with their own sketches.
 4. Cap the session at 30 minutes.

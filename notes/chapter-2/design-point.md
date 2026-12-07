@@ -3,7 +3,7 @@ title: "2.3 The design point"
 short_title: 2.3 Design point
 ---
 
-We now construct a complete constraint diagram using the equations from [page 2.2](five-constraints.md), applied to the example survey aircraft introduced in Chapter 1.
+We now construct a complete constraint diagram using the equations from [page 2.2](five-constraints.md), applied to the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) introduced in Chapter 1.
 
 :::{note} Key takeaways
 - Compute the stall limit first, because the other constraints are evaluated at that wing loading.

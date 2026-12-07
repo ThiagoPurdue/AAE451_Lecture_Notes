@@ -204,7 +204,7 @@ $$
 C_{L_\alpha}^{T}\left(1 - \frac{d\varepsilon}{d\alpha}\right) V_H = 2.064 \times 0.541 = 1.117
 $$
 
-The survey aircraft operates in two loading configurations: with the camera installed, $\bar x_\text{cg} = 0.27$, and with the camera removed, $\bar x_\text{cg} = 0.30$:
+The [survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) operates in two loading configurations: with the camera installed, $\bar x_\text{cg} = 0.27$, and with the camera removed, $\bar x_\text{cg} = 0.30$:
 
 $$
 \text{camera on board:}\qquad C_{M_\alpha} = 5.234 \times (0.27 - 0.25) - 1.117 = -1.012

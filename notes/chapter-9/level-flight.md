@@ -3,7 +3,7 @@ title: "9.1 Level flight: drag, power, endurance, and range"
 short_title: 9.1 Level flight
 ---
 
-Chapters 2 through 7 sized the example aircraft using assumed or estimated values. [Chapter 8](../chapter-8/mass-properties.md) then established the component-level mass build-up: 3.591 kg with the camera on board, and a center of gravity at 29.4% of the {term}`mean aerodynamic chord`. This chapter evaluates the performance of that built-up aircraft.
+Chapters 2 through 7 sized the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) using assumed or estimated values. [Chapter 8](../chapter-8/mass-properties.md) then established the component-level mass build-up: 3.591 kg with the camera on board, and a center of gravity at 29.4% of the {term}`mean aerodynamic chord`. This chapter evaluates the performance of that built-up aircraft.
 
 This page computes level-flight speeds, {term}`endurance`, and {term}`range`. [Page 9.2](takeoff-climb-turn.md) covers takeoff, climb, and sustained turns. [Page 9.3](mission-and-payload.md) evaluates the survey mission and maximum payload. [Page 9.4](validation.md) compares every result against the requirements from [Chapter 1](../chapter-1/requirements.md) and [Chapter 2](../chapter-2/five-constraints.md) and against the modeling assumptions made earlier.
 

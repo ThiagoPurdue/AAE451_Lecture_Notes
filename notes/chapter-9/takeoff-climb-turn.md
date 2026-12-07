@@ -3,7 +3,7 @@ title: "9.2 Takeoff, climb, and turns"
 short_title: 9.2 Takeoff, climb, and turns
 ---
 
-[Page 9.1](level-flight.md) analyzed the example aircraft in steady level flight. Three phases of the survey mission are non-level: takeoff from the farm track, climb to survey altitude, and turns between survey lines. Each appeared as a constraint on the diagram in [Chapter 2](../chapter-2/constraint-diagram.md) using assumed efficiencies and coefficients. This page evaluates all three maneuvers for the built-up aircraft using the propulsion model from [page 6.3](../chapter-6/matching.md) and the same $1.2V_s$ {term}`stall margin` ([page 9.1](level-flight.md)).
+[Page 9.1](level-flight.md) analyzed the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) in steady level flight. Three phases of the survey mission are non-level: takeoff from the farm track, climb to survey altitude, and turns between survey lines. Each appeared as a constraint on the diagram in [Chapter 2](../chapter-2/constraint-diagram.md) using assumed efficiencies and coefficients. This page evaluates all three maneuvers for the built-up aircraft using the propulsion model from [page 6.3](../chapter-6/matching.md) and the same $1.2V_s$ {term}`stall margin` ([page 9.1](level-flight.md)).
 
 :::{note} Key takeaways
 - Ground roll distance is obtained by integrating the equation of motion along the runway. Always verify time-step convergence: in a first-order scheme, halving the step size halves the discretization error.
@@ -67,7 +67,7 @@ A numerical solution is incomplete until step-size independence is verified. {nu
 
 Two trends appear in the table. First, the computed roll converges from below: each step holds the starting acceleration constant even though acceleration decreases as speed builds, so a coarse step overpredicts speed gain and reaches liftoff prematurely. Second, halving the time step halves the error. Reducing the step from 0.2 s to 0.1 s increases the roll by $21.354 - 21.268 = 0.086$ m, and halving again to 0.05 s adds $21.396 - 21.354 = 0.042$ m, which is the expected behavior of a first-order scheme. Between 2 ms and 1 ms the result changes by 1 mm, so the 2 ms step is well converged for design calculations.
 
-This convergence check requires no analytical reference solution; if halving the time step does not halve the change between solutions, inspect the integration scheme for implementation errors.
+This convergence check requires no exact solution to compare against; if halving the time step does not halve the change between solutions, inspect the integration scheme for implementation errors.
 
 ## The liftoff speed
 

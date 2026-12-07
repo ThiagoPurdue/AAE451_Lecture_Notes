@@ -55,7 +55,7 @@ L_\text{power module} = 25 + 2 \times 8 = 41\ \text{mm}
 
 Similarly, servo lengths include mounting tabs: 33 mm for the small servo (23 mm case) and 41 mm for the large servo (30 mm case).
 
-{numref}`tbl-av-register` presents the complete register for our example survey aircraft. Four entries use published Holybro specifications: the Pixhawk 6C flight controller, PM02 V3 power module, M9N GPS unit, and MS5525DSO airspeed sensor (Holybro, n.d.-a, n.d.-b, n.d.-c, n.d.-d). The receiver, speed controller, four servos, pitot probe, and all coordinates are representative values created for these notes. Always verify the exact revision of hardware you receive against its current datasheet.
+{numref}`tbl-av-register` presents the complete register for our [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft). Four entries use published Holybro specifications: the Pixhawk 6C flight controller, PM02 V3 power module, M9N GPS unit, and MS5525DSO airspeed sensor (Holybro, n.d.-a, n.d.-b, n.d.-c, n.d.-d). The receiver, speed controller, four servos, pitot probe, and all coordinates are representative values created for these notes. Always verify the exact revision of hardware you receive against its current datasheet.
 
 :::{table} Avionics register for the example survey aircraft. Dimensions are length ($x$), width ($y$), and height ($z$); coordinates locate each component's box center in the reference datum below. Item numbers correspond to figure labels on this page.
 :label: tbl-av-register

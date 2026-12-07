@@ -3,7 +3,7 @@ title: "4.3 Selecting a concept"
 short_title: 4.3 Selecting a concept
 ---
 
-[Page 4.1](generating-concepts.md) produced four concepts for the survey aircraft before any quantitative analysis. This page shows how to narrow a candidate pool to the one or two concepts worth carrying forward, applying both the Pugh matrix and the weighted decision matrix to the survey aircraft.
+[Page 4.1](generating-concepts.md) produced four concepts for the [survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) before any quantitative analysis. This page shows how to narrow a candidate pool to the one or two concepts worth carrying forward, applying both the Pugh matrix and the weighted decision matrix to the survey aircraft.
 
 :::{note} Key takeaways
 - Screen out any concept that violates a hard requirement before scoring begins.

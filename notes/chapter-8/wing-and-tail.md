@@ -6,7 +6,7 @@ short_title: 8.2 Wing and tail
 [Page 8.1](loads-and-vn-diagram.md) established the {term}`load factors <Load factor>` and airspeeds bounding the flight envelope. This page converts those flight conditions into shear force, bending moment, and torque distributions along the wing and tail {term}`spars <Spar>`, then selects the lightest cross-section for each spar that satisfies strength and stiffness requirements. Each spar is modeled as a cantilever beam fixed at the root and free at the tip.
 
 :::{note} Key takeaways
-- For the example aircraft, the positive limit at dive speed governs the wing spar because both the downward tail balance load (which increases required wing lift) and airfoil torsion scale with dynamic pressure.
+- For the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft), the positive limit at dive speed governs the wing spar because both the downward tail balance load (which increases required wing lift) and airfoil torsion scale with dynamic pressure.
 - Schrenk's approximation models spanwise lift as proportional to the average of the planform chord and an equal-area elliptical chord distribution. Integrating inboard from the free tip, where shear, moment, and torque are zero, yields internal loads at every station.
 - Spars must pass strength checks at ultimate load and deflection limits at limit load. Anisotropic materials (carbon and wood) are checked separately in direct stress and shear; select the lightest candidate passing every check.
 - Full elevator and rudder deflections at dive speed govern tail spar loads, with aerodynamic stall capping the surface load whenever a control deflection demands more lift than the airfoil can generate (as occurs for the example elevator).

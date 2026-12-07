@@ -35,7 +35,7 @@ which increases with rotation speed. Because one curve falls while the other ris
 The {term}`operating point` of a coupled motor and propeller is the rotation speed at which motor shaft torque equals propeller torque demand for a given flight speed, {term}`throttle setting`, and battery voltage.
 :::
 
-Because $C_P$ depends on advance ratio $J$, which in turn depends on the unknown rotation speed, we solve $Q_m = Q_p$ numerically. {numref}`tbl-trial` illustrates this iteration for the example survey aircraft at static full throttle with 14.8 V at the speed controller. At 9,000 revolutions per minute (rpm), the motor produces excess torque and accelerates the propeller; at 10,000 rpm, propeller demand exceeds motor torque. The two balance at 9,375 rpm.
+Because $C_P$ depends on advance ratio $J$, which in turn depends on the unknown rotation speed, we solve $Q_m = Q_p$ numerically. {numref}`tbl-trial` illustrates this iteration for the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) at static full throttle with 14.8 V at the speed controller. At 9,000 revolutions per minute (rpm), the motor produces excess torque and accelerates the propeller; at 10,000 rpm, propeller demand exceeds motor torque. The two balance at 9,375 rpm.
 
 :::{table} Motor and propeller torque for the example survey aircraft at static full throttle (14.8 V at the speed controller).
 :label: tbl-trial

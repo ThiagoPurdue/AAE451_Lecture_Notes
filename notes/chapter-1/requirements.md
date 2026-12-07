@@ -3,7 +3,7 @@ title: "1.3 Requirements"
 short_title: 1.3 Requirements
 ---
 
-Stakeholder needs express goals in general terms, but an engineering team cannot size an aircraft from qualitative statements alone. Each need must be translated into formal requirements: verifiable statements that the finished aircraft either passes or fails. This page explains how to write requirements, trace them to needs, select verification methods, and track compliance through the project using the hypothetical survey aircraft from [page 1.2](needs-and-conops.md).
+Stakeholder needs express goals in general terms, but an engineering team cannot size an aircraft from qualitative statements alone. Each need must be translated into formal requirements: verifiable statements that the finished aircraft either passes or fails. This page explains how to write requirements, trace them to needs, select verification methods, and track compliance through the project using the [survey aircraft of page 1.2](needs-and-conops.md#example-aircraft).
 
 :::{note} Key takeaways
 - A requirement is a single "shall" statement specifying a measurable value with units (or a verifiable binary state) and its operating condition.

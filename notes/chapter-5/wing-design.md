@@ -76,7 +76,7 @@ where $\bar{y}$ is its spanwise distance from the centerline.
 
 Longitudinal positions along the aircraft, including center-of-gravity location, are expressed as fractions of $\bar{c}$ aft of its leading edge. The wing {term}`Reynolds number` is also based on $\bar{c}$.
 
-**The example.** For the sample survey aircraft, takeoff weight is 35.26 N and wing loading is 112.3 N/m² ([page 3.3](../chapter-3/takeoff-weight.md)), with an aspect ratio of 6.5 and a selected taper ratio of 0.60.
+**The example.** For the [sample survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft), takeoff weight is 35.26 N and wing loading is 112.3 N/m² ([page 3.3](../chapter-3/takeoff-weight.md)), with an aspect ratio of 6.5 and a selected taper ratio of 0.60.
 
 $$
 S = \frac{35.26}{112.3} = 0.314\ \text{m}^2

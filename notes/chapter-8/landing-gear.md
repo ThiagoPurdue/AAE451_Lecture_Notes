@@ -3,7 +3,7 @@ title: "8.3 Landing gear placement and sizing"
 short_title: 8.3 Landing gear
 ---
 
-We first establish wheel placement geometrically relative to the {term}`center of gravity`, because discovering a placement error later forces a layout change. Next, we size the gear legs for landing loads. Our example aircraft uses the {term}`tricycle gear <Tricycle landing gear>` shown on [page 5.2](../chapter-5/drag-buildup.md): a music-wire nose leg and two music-wire main legs fitted with 70 mm wheels. [Page 8.4](fuselage-and-margins.md) traces those landing loads into the fuselage structure.
+We first establish wheel placement geometrically relative to the {term}`center of gravity`, because discovering a placement error later forces a layout change. Next, we size the gear legs for landing loads. Our [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) uses the {term}`tricycle gear <Tricycle landing gear>` shown on [page 5.2](../chapter-5/drag-buildup.md): a music-wire nose leg and two music-wire main legs fitted with 70 mm wheels. [Page 8.4](fuselage-and-margins.md) traces those landing loads into the fuselage structure.
 
 :::{note} Key takeaways
 - Establish wheel geometry relative to the center of gravity before sizing the legs for loads. Measure every placement angle in the ground frame at both loading extremes: tip-back is critical at the aft center of gravity, whereas nose-wheel load, takeoff rotation, and overturn are critical at the forward center of gravity.

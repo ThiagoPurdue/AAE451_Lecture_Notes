@@ -88,7 +88,7 @@ Finally, {numref}`tbl-sv-coefficients` applies strictly to plain flaps hinged at
 
 ## The three surfaces of the example
 
-We now evaluate [](#eq-sv-hinge) for the three control surfaces sized in Chapter 5, checking each at its maximum deflection and at maximum level airspeed (the highest steady speed achievable at full throttle). Because level speed peaks on a fully charged battery pack, we use the full-pack value of 34.1 m/s computed on [page 6.3](../chapter-6/matching.md).
+We now evaluate [](#eq-sv-hinge) for the three control surfaces of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) sized in Chapter 5, checking each at its maximum deflection and at maximum level airspeed (the highest steady speed achievable at full throttle). Because level speed peaks on a fully charged battery pack, we use the full-pack value of 34.1 m/s computed on [page 6.3](../chapter-6/matching.md).
 
 Starting with the elevator: it spans the full 0.526 m horizontal tail, with chord fraction 0.30 ($c_f = 0.0393$ m) and deflection limits of 25° up and 15° down.
 

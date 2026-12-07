@@ -159,7 +159,7 @@ Substituting $C_M = 0$ and the required lift coefficient $C_L$ into [](#eq-trim-
 
 ### Example: the survey aircraft at cruise
 
-We now solve for cruise trim at 24 m/s with the camera installed (the forward CG loading). {numref}`tbl-trim-inputs` gathers the parameters carried forward from pages 5.1 through 5.3 together with the assumed incidence and elevator parameters.
+We now solve for cruise trim of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) at 24 m/s with the camera installed (the forward CG loading). {numref}`tbl-trim-inputs` gathers the parameters carried forward from pages 5.1 through 5.3 together with the assumed incidence and elevator parameters.
 
 :::{table} Inputs of the trim example. The section coefficients are published data for the SD7062 airfoil ([page 5.1](wing-design.md)). Every other value is invented or computed on pages 5.1 to 5.3.
 :label: tbl-trim-inputs

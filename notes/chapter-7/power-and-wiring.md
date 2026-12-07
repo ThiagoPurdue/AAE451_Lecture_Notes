@@ -14,7 +14,7 @@ short_title: 7.3 Power and wiring
 
 ## Two supplies from one battery
 
-Our example aircraft flies on a 4-cell lithium polymer battery: 3.7 V nominal and 4.2 V fully charged per cell ([page 6.2](../chapter-6/motor-and-battery.md)), giving $4 \times 3.7 = 14.8$ V nominal and $4 \times 4.2 = 16.8$ V full. While the motor operates directly off pack voltage, avionics cannot: our servos accept 4.8 to 6.0 V, and the flight controller power input is capped at 6 V (Holybro, n.d.-a).
+Our [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) flies on a 4-cell lithium polymer battery: 3.7 V nominal and 4.2 V fully charged per cell ([page 6.2](../chapter-6/motor-and-battery.md)), giving $4 \times 3.7 = 14.8$ V nominal and $4 \times 4.2 = 16.8$ V full. While the motor operates directly off pack voltage, avionics cannot: our servos accept 4.8 to 6.0 V, and the flight controller power input is capped at 6 V (Holybro, n.d.-a).
 
 Two independent voltage regulators step pack voltage down for distinct component groups ({numref}`fig-pw-supplies`).
 

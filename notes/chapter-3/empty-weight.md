@@ -121,7 +121,7 @@ Because historical data span a range rather than a single value, your team must 
 
 A low empty weight fraction is harder to build in practice. Weight tends to grow during detail design as hardware is added and rarely removed, so choosing a value from the lower end of your reference group requires solid justification.
 
-For the example survey aircraft, we adopt an illustrative baseline of 0.72, with 0.68 and 0.76 as the low and high bounds.
+For the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft), we adopt an illustrative baseline of 0.72, with 0.68 and 0.76 as the low and high bounds.
 
 :::{tip} A constant or a fitted line
 A weight estimating relationship can take a linear form, $W_e/W_0 = a\,W_0 + b$, which turns [](#eq-takeoff-weight) into a quadratic equation for $W_0$. With a constant fraction, the equation solves in one step. Because the data in {numref}`fig-empty-weight-data` show no trend with takeoff weight, these notes use a constant fraction.

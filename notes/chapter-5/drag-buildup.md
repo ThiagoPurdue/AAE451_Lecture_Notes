@@ -159,7 +159,7 @@ Circular-strut drag depends strongly on Reynolds number. A 5 mm wire strut at 24
 
 ## The example
 
-We now assemble the parasite drag buildup for the sample survey aircraft at its 24 m/s cruise speed. From [page 5.1](wing-design.md), the wing has an area of 0.314 m², root chord 0.274 m, mean aerodynamic chord 0.224 m, and thickness ratio 0.14. The fuselage is 1.05 m long with a 0.12 m diameter. Horizontal and vertical tail areas (sized on pages 5.3 and 5.5) are 0.0691 m² and 0.0571 m², each with a thickness ratio of 0.09.
+We now assemble the parasite drag buildup for the [sample survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) at its 24 m/s cruise speed. From [page 5.1](wing-design.md), the wing has an area of 0.314 m², root chord 0.274 m, mean aerodynamic chord 0.224 m, and thickness ratio 0.14. The fuselage is 1.05 m long with a 0.12 m diameter. Horizontal and vertical tail areas (sized on pages 5.3 and 5.5) are 0.0691 m² and 0.0571 m², each with a thickness ratio of 0.09.
 
 **Wing.** At cruise, the Reynolds number based on mean aerodynamic chord is 368,000 ([page 5.1](wing-design.md)):
 

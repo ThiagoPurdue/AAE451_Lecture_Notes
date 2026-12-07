@@ -132,7 +132,7 @@ Maximum lift-to-drag ratio occurs at only one airspeed. Any segment flown faster
 
 ## The mission of the example
 
-The example survey aircraft takes off from a farm track, climbs to 100 m, and cruises 1,500 m to the field. Over the field, it flies 10 parallel lines of 750 m spaced 80 m apart, connected by 9 half-turns of 40 m radius ({numref}`fig-survey-pattern`), imaging $10 \times 750 \times 80 = 600{,}000$ m² (60 ha). The return transit is also 1,500 m. {numref}`fig-mission-phases` shows the complete mission profile.
+The [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) takes off from a farm track, climbs to 100 m, and cruises 1,500 m to the field. Over the field, it flies 10 parallel lines of 750 m spaced 80 m apart, connected by 9 half-turns of 40 m radius ({numref}`fig-survey-pattern`), imaging $10 \times 750 \times 80 = 600{,}000$ m² (60 ha). The return transit is also 1,500 m. {numref}`fig-mission-phases` shows the complete mission profile.
 
 :::{figure} figures/p32-mission-phases.svg
 :label: fig-mission-phases
