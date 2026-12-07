@@ -3,75 +3,75 @@ title: "8.3 Landing gear placement and sizing"
 short_title: 8.3 Landing gear
 ---
 
-We first place the wheels by geometry against the {term}`center of gravity`, because a placement error found later means moving the gear. Then we size the legs for the landing loads. The example aircraft has the {term}`tricycle gear <Tricycle landing gear>` drawn on [page 5.2](../chapter-5/drag-buildup.md): a nose leg and two main legs of music wire on 70 mm wheels. [Page 8.4](fuselage-and-margins.md) carries the landing loads into the fuselage.
+We first establish wheel placement geometrically relative to the {term}`center of gravity`, because discovering a placement error later forces a layout change. Next, we size the gear legs for landing loads. Our example aircraft uses the {term}`tricycle gear <Tricycle landing gear>` shown on [page 5.2](../chapter-5/drag-buildup.md): a music-wire nose leg and two music-wire main legs fitted with 70 mm wheels. [Page 8.4](fuselage-and-margins.md) traces those landing loads into the fuselage structure.
 
 :::{note} Key takeaways
-- Place the gear by geometry against the center of gravity, then size it for loads. Measure every placement angle from the ground, at both loadings: tip-back is worst at the aft center of gravity, and the nose wheel load, rotation, and overturn at the forward one.
-- A tricycle gear needs a tip-back angle of at least 15° and at least 2° above the tail-down angle, a nose wheel load inside a stated band, an overturn angle of 63° or less, a rotation speed below the liftoff speed, and propeller clearance. Tip-back pushes the main wheels aft; nose wheel load and rotation speed push them forward.
-- The landing load factor comes from the sink rate and the stiffness of the legs. A stiffer leg deflects less and takes a larger load.
+- Establish wheel geometry relative to the center of gravity before sizing the legs for loads. Measure every placement angle in the ground frame at both loading extremes: tip-back is critical at the aft center of gravity, whereas nose-wheel load, takeoff rotation, and overturn are critical at the forward center of gravity.
+- Tricycle gear geometry must satisfy a tip-back angle of at least 15° and at least 2° above the tail-down angle, a nose-wheel load within a stated range, an overturn angle of 63° or less, a rotation speed below liftoff speed, and adequate propeller clearance. Tip-back drives the main wheels aft, while nose-wheel load and rotation speed drive them forward.
+- Landing load factor depends on touchdown sink rate and leg stiffness: stiffer legs deflect less and transmit higher impact loads.
 :::
 
 ## What the landing gear must do
 
-The gear has five jobs, and each becomes a check on this page or the next.
+Landing gear must perform five primary functions, each corresponding to a design check on this page or the next.
 
-1. **Stand** without tipping back, forward, or sideways, at every loading.
-2. **Roll and steer** with enough weight on the steering wheel.
-3. **Rotate** for takeoff, and land at a high angle without striking the tail or the propeller.
-4. **Absorb** the touchdown as a spring between the ground and the airframe.
-5. **Carry** these loads into the primary structure through its attachment.
+1. **Stand** without tipping aft, forward, or sideways at any loading.
+2. **Roll and steer** with sufficient weight on the steerable wheel.
+3. **Rotate** for takeoff and land at a high pitch attitude without striking the tail or propeller.
+4. **Absorb** touchdown impact energy like a spring between the ground and the airframe.
+5. **Transfer** ground loads into primary structure through the gear attachments.
 
-Three items of the RFP act on the gear directly: the soft-field landing, the 25 m takeoff, and the storage box the disassembled aircraft must fit in.
+Three RFP requirements affect the gear directly: soft-field landing, the 25 m takeoff roll, and disassembly to fit inside the storage box.
 
 ## Tricycle or tail-dragger
 
-A tricycle landing gear puts the center of gravity ahead of the main wheels and adds a steerable nose wheel. A {term}`tail-dragger` puts the center of gravity behind the main wheels and carries the tail on a small wheel or skid ({numref}`fig-lg-configurations`).
+A tricycle landing gear places the center of gravity ahead of the main wheels and uses a steerable nose wheel. A {term}`tail-dragger` places the center of gravity behind the main wheels and supports the tail with a small wheel or skid ({numref}`fig-lg-configurations`).
 
 :::{figure} figures/p83-configurations.svg
 :label: fig-lg-configurations
-:alt: The example aircraft from the left side, drawn twice: level on its tricycle gear with the center of gravity ahead of the main wheels, and tail down on an invented tail-dragger gear with the main wheels ahead of the center of gravity and a small tail wheel.
+:alt: The example aircraft from the left side, drawn twice: level on its tricycle gear with the center of gravity ahead of the main wheels, and tail down on an assumed tail-dragger gear with the main wheels ahead of the center of gravity and a small tail wheel.
 :width: 90%
 
-Schematic. The two layouts of the example: top, on its tricycle gear; bottom, on an invented tail-dragger gear, with the main wheels at $x$ = 0.232 m, ahead of the center of gravity, resting on its tail wheel. The fin is cut short.
+Schematic comparison of landing gear layouts for the example aircraft: top, its tricycle gear; bottom, an assumed tail-dragger layout with the main wheels at $x$ = 0.232 m ahead of the center of gravity, resting on a tail wheel. The vertical fin is cropped for clarity.
 :::
 
-- **Tricycle.** Stable on the ground and steered by the nose wheel; it lands at a flat attitude. On a soft field the nose wheel can dig in.
-- **Tail-dragger.** Lighter, with more room for the propeller, and suited to rough ground. A yaw on the ground grows unless the pilot corrects it; left alone, it swings the aircraft around (a ground loop).
+- **Tricycle.** Stable on the ground and steered by the nose wheel, landing at a flat attitude. On a soft field, however, the nose wheel can dig in.
+- **Tail-dragger.** Lighter, with greater propeller clearance and better suitability for rough ground. Because the center of gravity sits aft of the main wheels, any yaw perturbation during ground roll tends to diverge unless actively corrected, risking a ground loop.
 
-We work the tricycle in full, the layout of the example; the [tail-dragger criteria](#lg-taildragger) follow the placement.
+We work through the tricycle layout in full for the example aircraft; the [tail-dragger criteria](#lg-taildragger) follow at the end of the placement section.
 
 ## The design variables
 
-{numref}`tbl-lg-variables` lists what you can change and which criteria each change moves.
+{numref}`tbl-lg-variables` lists the main geometric parameters you can adjust and which placement criteria each governs.
 
-:::{table} The design variables of the gear and the criteria they move.
+:::{table} Landing gear design variables and the placement criteria they affect.
 :label: tbl-lg-variables
 
 | Variable | Tricycle | Tail-dragger |
 | --- | --- | --- |
-| Main wheel station, $x_m$ | {term}`Tip-back angle`, nose wheel load, {term}`rotation speed` | Tip-forward angle, tail wheel load, ground loop |
-| Second wheel station, $x_n$ or the tail wheel | Nose wheel load (through the wheelbase), overturn | Tail wheel load, three-point attitude |
+| Main wheel station, $x_m$ | {term}`Tip-back angle`, nose-wheel load, {term}`rotation speed` | Tip-forward angle, tail-wheel load, ground loop |
+| Second wheel station, $x_n$ or tail wheel | Nose-wheel load (via wheelbase), overturn | Tail-wheel load, three-point attitude |
 | Track, $t$ | {term}`Overturn angle` | Overturn angle, ground loop |
-| Leg height, $h$ | Height of the center of gravity, {term}`tail-down angle`, propeller clearance | Height of the center of gravity, three-point attitude, propeller clearance with the tail up |
-| Tire radius, $r_t$ | Adds to the leg height in every criterion above, and sets how far the tire sinks into a soft field | The same |
+| Leg height, $h$ | Center-of-gravity height, {term}`tail-down angle`, propeller clearance | Center-of-gravity height, three-point attitude, propeller clearance with tail raised |
+| Tire radius, $r_t$ | Adds directly to leg height in all criteria above and governs soft-field sinkage | Same effect |
 :::
 
-For placement, the leg height and the tire radius act as one variable, so choose the tire before you place the gear.
+For geometric placement, leg height and tire radius act together as a single vertical offset, so select the tires before laying out the gear.
 
-The example's positions are measured from the nose, $x$ aft and $z$ up from the fuselage centerline. The fuselage radius is 0.060 m. The nose leg drops 130 mm below the fuselage, with its axle trailing the leg by a rake of 20 mm. Each main leg starts on the side of the fuselage at $z$ = −0.030 m and drops 160 mm to its axle. The wheels are 70 mm in diameter, so all three axles sit at $z$ = −0.190 m and the ground is at $z$ = −0.225 m. The nose wheel is at $x_n$ = 0.050 m, the main wheels at $x_m$ = 0.400 m, and the track is 0.38 m. The legs are 5 mm music wire. The rake and the root height are invented for the example, and the page marks each other invented gear value where it appears.
+For the example aircraft, coordinates are measured with $x$ aft from the nose and $z$ upward from the fuselage centerline. The fuselage radius is 0.060 m. The nose leg drops 130 mm below the fuselage, with its axle trailing the leg by a 20 mm rake. Each main leg attaches to the fuselage side at $z$ = −0.030 m and drops 160 mm to its axle. With 70 mm diameter wheels, all three axles lie at $z$ = −0.190 m and the ground plane sits at $z$ = −0.225 m. The nose wheel is positioned at $x_n$ = 0.050 m, the main wheels at $x_m$ = 0.400 m, and the track is 0.38 m, using 5 mm music-wire legs. Both the nose-leg rake and main-leg root height are representative values chosen for this example; any other assumed gear values are noted where introduced.
 
 ## The ground frame and the height of the center of gravity
 
-Every placement angle is measured from the ground. If the legs give unequal heights, the aircraft stands at a ground attitude $\theta_g$; rotate the layout into a frame with the ground horizontal before you measure anything. In the example the three axles are at one height, so $\theta_g$ = 0. Standing, the main legs sag 2.9 mm under the weight, which tilts the aircraft 0.46° nose-up; the example neglects it. The height of the center of gravity above the ground enters most of the criteria:
+Measure every placement angle in the ground frame. If the nose and main legs place the fuselage at unequal heights above the ground, the aircraft rests at a static pitch attitude $\theta_g$; rotate the geometry into a horizontal ground frame before measuring placement angles. In our example, all three axles lie at the same elevation, so $\theta_g$ = 0. Under static weight, the main legs deflect 2.9 mm, pitching the aircraft 0.46° nose-up; we neglect this small static deflection. Center-of-gravity height above the ground appears in most placement criteria:
 
 :::{math}
 :label: eq-lg-hcg
 h_{cg} = z_{cg} - z_\text{ground}
 :::
 
-{numref}`tbl-lg-loadings` gives the two loadings of the example from [page 8.6](mass-properties.md). Check every criterion at both.
+{numref}`tbl-lg-loadings` lists both loading configurations from [page 8.6](mass-properties.md); verify every placement criterion for both.
 
-:::{table} The two loadings of the example aircraft standing on its gear.
+:::{table} Example aircraft loading configurations on the ground.
 :label: tbl-lg-loadings
 
 | Loading | Mass, kg | Weight, N | $x_{cg}$, m | $z_{cg}$, m | $h_{cg}$, m |
@@ -97,9 +97,9 @@ The **tip-back angle** $\alpha_{tb}$ is the angle at the main wheel contact betw
 \end{gathered}
 :::
 
-where $x_\text{tail}$ and $z_\text{tail}$ locate the lowest aft point, $z_\text{tail}$ its height above the ground. With too little tip-back the aircraft sits on its tail when loaded aft or rolled over a bump; with tip-back below tail-down, the center of gravity passes over the main wheels before the tail touches, and the aircraft falls back onto its tail (Raymer, 2018). If you know the attitude at liftoff, $\alpha_\text{TO}$, also keep $\alpha_{tb} \ge \alpha_\text{TO} + 5^\circ$, so the rotation for takeoff cannot tip the aircraft back.
+where $x_\text{tail}$ and $z_\text{tail}$ locate the lowest aft fuselage point, with $z_\text{tail}$ measured above the ground. With insufficient tip-back margin, the aircraft can tip onto its tail when loaded aft or rolled over a bump; if tip-back falls below the tail-down angle, the center of gravity passes behind the main wheels before the tail contacts the ground, causing the aircraft to fall onto its tail (Raymer, 2018). When the liftoff pitch attitude $\alpha_\text{TO}$ is known, also enforce $\alpha_{tb} \ge \alpha_\text{TO} + 5^\circ$ so takeoff rotation cannot tip the aircraft back.
 
-For the example, camera removed, the main wheels are behind the center of gravity by
+For the example aircraft with the camera removed, the main wheels sit aft of the center of gravity by
 
 :::{math}
 \begin{aligned}
@@ -108,28 +108,28 @@ x_m - x_{cg} &= 0.400 - 0.31778 \\
 \end{aligned}
 :::
 
-and the tip-back angle is $\arctan(0.08222/0.24224)$ = 18.7°. With the camera on board the arm is 0.09017 m and the angle 20.9°. The tail-down angle is set where the rounded aft end of the fuselage begins, at $x_\text{tail}$ = 0.990 m and 0.165 m above the ground, 0.590 m behind the main wheels: $\arctan(0.165/0.590)$ = 15.62°. The line from the main wheel contact touches the rounded end a little further round, at a slightly smaller angle, so this point is conservative. The tip-back floor is the larger of 15° and 15.62° + 2° = 17.62°, and the aircraft without its camera clears it by about one degree ({numref}`fig-lg-tipback`).
+giving a tip-back angle of $\arctan(0.08222/0.24224)$ = 18.7°. With the camera installed, the moment arm increases to 0.09017 m and the tip-back angle to 20.9°. The tail-down angle is set where the rounded aft tailcone begins, at $x_\text{tail}$ = 0.990 m and 0.165 m above the ground (0.590 m behind the main wheels), giving $\arctan(0.165/0.590)$ = 15.62°. A tangent line from the main-wheel contact touches the rounded tailcone slightly farther aft at a slightly smaller angle, so using this corner point is conservative. The minimum required tip-back angle is the larger of 15° and 15.62° + 2° = 17.62°, which the camera-removed aircraft clears by about one degree ({numref}`fig-lg-tipback`).
 
 :::{figure} figures/p83-tipback.svg
 :label: fig-lg-tipback
 :alt: The example aircraft from the left side on its tricycle gear, camera removed. From the main wheel contact, the line to the center of gravity makes the tip-back angle, 18.7°, with the vertical, and the line to the lowest aft point of the fuselage makes the tail-down angle, 15.62°, with the ground. The center of gravity is 0.242 m above the ground.
 :width: 100%
 
-The tip-back angle at the most aft center of gravity, camera removed, computed. The example clears the tip-back floor by about one degree. $h_{cg}$ is the height of the center of gravity above the ground, and the fin is cut short.
+Computed tip-back geometry at the most aft center of gravity (camera removed). The example aircraft clears the minimum tip-back angle by about one degree. Here $h_{cg}$ is the center-of-gravity height above the ground, and the vertical fin is cropped.
 :::
 
-Taller legs hurt this criterion twice. They raise $h_{cg}$, which lowers $\alpha_{tb}$, and they lift the tail, which raises $\alpha_{td}$ and the floor $\alpha_{tb}$ must clear.
+Longer gear legs penalize tip-back margin in two ways: they increase $h_{cg}$, which lowers $\alpha_{tb}$, and they elevate the tail, which raises $\alpha_{td}$ and pushes up the required $\alpha_{tb}$.
 
 ## The nose wheel load
 
-The lever rule about the main wheels gives the share of the weight on the nose wheel at rest:
+Taking static moments about the main wheels gives the fraction of aircraft weight carried by the nose wheel:
 
 :::{math}
 :label: eq-lg-nose
 \frac{F_n}{W} = \frac{x_m - x_{cg}}{x_m - x_n}
 :::
 
-Too little load and the aircraft cannot steer; too much and it cannot rotate. For transport aircraft the guideline is 8 to 15% (Raymer, 2018; Sadraey, 2013). On a small aircraft it can be out of reach. A tip-back of 15° alone puts the main wheels behind the aft center of gravity by
+Too little nose-wheel load compromises ground steering, whereas too much prevents takeoff rotation. For transport aircraft, the standard guideline is 8 to 15% (Raymer, 2018; Sadraey, 2013), though on a small aircraft with a short wheelbase this band is often unattainable. Enforcing a 15° tip-back angle alone places the main wheels aft of the aft center of gravity by
 
 :::{math}
 \begin{aligned}
@@ -138,16 +138,16 @@ h_{cg}\tan 15^\circ &= 0.24224 \times \tan 15^\circ \\
 \end{aligned}
 :::
 
-at $x_m = 0.31778 + 0.0649 = 0.383$ m, where the wheelbase $b = x_m - x_n$ is 0.333 m. The nose wheel then carries $0.0649/0.333 = 0.195$ of the weight, 19.5%, before the tail-down floor adds anything. The example adopts a band of 8 to 30%; the rotation check below confirms the upper bound. Its nose wheel carries $0.09017/0.350$ = 0.258 of the weight with the camera on board, 25.8%, and 23.5% with the camera removed. State the band you adopt and why.
+putting them at $x_m = 0.31778 + 0.0649 = 0.383$ m with a wheelbase $b = x_m - x_n$ of 0.333 m. The nose wheel already carries $0.0649/0.333 = 0.195$ (19.5%) of the weight even before the tail-down constraint moves the main wheels farther aft. For the example aircraft, we adopt an allowable range of 8 to 30% and verify the upper bound with the takeoff rotation check below. The nose wheel carries $0.09017/0.350$ = 0.258 (25.8%) of the weight with the camera installed and 23.5% with the camera removed. In your report, state the range you adopt and justify it.
 
 ## The overturn angle
 
-A tricycle tips over sideways, in a fast turn on the ground, about the line through the nose wheel and one main wheel.
+During a sharp ground turn, a tricycle aircraft tends to roll sideways about the tip-over axis connecting the nose wheel and one main wheel.
 
 :::{prf:definition} Overturn angle
 :label: def-lg-overturn
 
-The **overturn angle** $\phi$ is the angle, seen along the tip-over axis through the nose wheel and one main wheel, between the ground and the line from the axis to the center of gravity.
+The **overturn angle** $\phi$ is the angle, viewed along the tip-over axis through the nose wheel and one main wheel, between the ground and the line from that axis to the center of gravity.
 :::
 
 :::{math}
@@ -158,17 +158,17 @@ d = \frac{(t/2)(x_{cg} - x_n)}{\sqrt{b^2 + (t/2)^2}} \\
 \end{gathered}
 :::
 
-where $d$ is the distance in plan from the center of gravity to the axis, and $b$ is the wheelbase ({numref}`fig-lg-overturn`). The limit of 63° is the usual one (Raymer, 2018).
+where $d$ is the horizontal plan-view distance from the center of gravity to the tip-over axis, and $b$ is the wheelbase ({numref}`fig-lg-overturn`). The standard upper limit is 63° (Raymer, 2018).
 
 :::{figure} figures/p83-overturn.svg
 :label: fig-lg-overturn
 :alt: Two views. On the left, the wheel triangle from above, with the wheelbase of 0.350 m, the half track of 0.190 m, and the tip-over axis through the nose wheel and the right main wheel, at the distance d from the center of gravity. On the right, the view along the axis, where an arc marks the overturn angle, 62.2°, between the ground and the line to the center of gravity, 0.1278 m inboard of the axis.
 :width: 95%
 
-The overturn angle of the example, camera removed, computed. Seen along the tip-over axis, the center of gravity sits high and only a short distance inboard. A wider track or a lower center of gravity reduces the overturn angle.
+Computed overturn geometry for the example aircraft (camera removed). Viewed along the tip-over axis, the center of gravity sits high and only a short distance inboard. Widening the track or lowering the center of gravity reduces the overturn angle.
 :::
 
-For the example with the camera removed, the axis is $\sqrt{0.350^2 + 0.190^2}$ = 0.3982 m long and
+For the example aircraft with the camera removed, the tip-over axis length is $\sqrt{0.350^2 + 0.190^2}$ = 0.3982 m and
 
 :::{math}
 \begin{aligned}
@@ -179,16 +179,16 @@ d &= \frac{0.190 \times 0.26778}{0.3982} \\
 \end{aligned}
 :::
 
-With the camera on board, the forward center of gravity is closer to the axis: $d$ = 0.1240 m and $\phi$ = 62.3°, the larger angle. Both pass. At that loading the narrowest track that passes is 0.365 m, only 15 mm less than the example's; a narrower track to fit the storage box needs this check again.
+With the camera installed, the forward shift brings the center of gravity closer to the tip-over axis, giving $d$ = 0.1240 m and $\phi$ = 62.3°, which is the governing case. Both loadings satisfy the 63° limit. At the camera-installed loading, the minimum passing track is 0.365 m, only 15 mm narrower than the current design, so any track reduction for storage-box fit requires rechecking overturn.
 
 ## Takeoff rotation
 
-At the rotation speed the elevator must lift the nose wheel off the ground. [Page 5.3](../chapter-5/static-stability.md) screened this with one allowance for the ground moments. Here we sum every moment about the main wheel contact ({numref}`fig-lg-rotation`).
+At rotation speed, full nose-up elevator must lift the nose wheel off the ground. [Page 5.3](../chapter-5/static-stability.md) screened takeoff rotation using a simplified allowance for ground moments; here we sum all pitching moments about the main-wheel contact ({numref}`fig-lg-rotation`).
 
 :::{prf:definition} Rotation speed
 :label: def-lg-rotation
 
-The **rotation speed** $V_R$ is the lowest speed on the ground roll at which full nose-up elevator gives a nose-up moment about the main wheel contact, so the nose wheel lifts off. It must not exceed the liftoff speed $V_\text{TO}$.
+The **rotation speed** $V_R$ is the lowest ground-roll speed at which full nose-up elevator produces a net nose-up pitching moment about the main-wheel contact, lifting the nose wheel off the ground. It must not exceed the liftoff speed $V_\text{TO}$.
 :::
 
 :::{math}
@@ -200,17 +200,17 @@ V_R = &\min\{V : M_\text{up} \ge 0\} \le V_\text{TO}
 \end{aligned}
 :::
 
-Nose-up moments are positive. The weight, the nose-down $M_{ac}$ of a cambered airfoil, and the thrust on a line $h_T$ above the ground hold the nose down. The wing lift at $x_{ac}$, the tail download ($L_t$ negative), and the drag and inertia force $ma$ at the center of gravity lift it. The nose wheel reaction is zero at $V_R$ and the rolling friction $\mu N$ acts in the ground plane, so neither has an arm.
+Nose-up moments are positive. Weight, the nose-down aerodynamic moment $M_{ac}$ of a cambered wing, and thrust acting at height $h_T$ above the ground all pitch the nose down. Wing lift at $x_{ac}$, tail download ($L_t$ negative), and the combined drag and inertia force $D + ma$ at the center of gravity pitch the nose up. At $V_R$, the nose-wheel reaction drops to zero, and rolling friction $\mu N$ acts along the ground plane, so neither produces a moment about the main-wheel contact.
 
 :::{figure} figures/p83-rotation-fbd.svg
 :label: fig-lg-rotation
 :alt: The example aircraft from the left side on its gear with the forces at the rotation speed: thrust, weight, drag with inertia force, wing lift, the wing pitching moment as a curved arrow, the tail download, and the main wheel reaction and friction. Dimensions give the heights and arms of the moment equation.
 :width: 90%
 
-The free body at the rotation speed, camera on board, with moments about the main wheel contact, computed. The thrust and the drag and inertia force lie at nearly one height, so their large moments nearly cancel. Forces are to one scale except the tail download and the friction, drawn longer, and the fin is cut short.
+Computed free-body diagram at rotation speed (camera installed), with moments summed about the main-wheel contact. Because thrust and the combined drag and inertia force act at nearly the same height, their large moments nearly cancel. Force vectors share a common scale except for tail download and rolling friction, which are enlarged for visibility; the vertical fin is cropped.
 :::
 
-With the camera on board, the example rotates at 13.56 m/s, where the dynamic pressure is 112.56 Pa. The wing at the ground-roll lift coefficient of 0.5 from [page 2.3](../chapter-2/design-point.md) lifts 17.67 N. With the section moment coefficient −0.08,
+With the camera installed, the example aircraft rotates at 13.56 m/s, corresponding to a dynamic pressure of 112.56 Pa. At the ground-roll lift coefficient of 0.5 from [page 2.3](../chapter-2/design-point.md), the wing generates 17.67 N of lift. With a section pitching-moment coefficient of −0.08,
 
 :::{math}
 \begin{aligned}
@@ -220,9 +220,9 @@ M_{ac} &= q S \bar{c}\, C_{m_0} \\
 \end{aligned}
 :::
 
-The tail works at the lift coefficient −0.65 of [page 5.3](../chapter-5/static-stability.md), a download of 5.056 N on its 0.0691 m² area. Like page 5.3, we take the tail force at the free-stream dynamic pressure, without the tail efficiency that [page 8.2](wing-and-tail.md) applies in flight, though on the ground at full throttle the {term}`propeller wash` raises the dynamic pressure at the tail. Full throttle gives 17.76 N on a thrust line 0.225 m above the ground. The main wheels carry $N = W - L_w - L_t$ = 22.6 N, and the rolling friction, with $\mu$ = 0.08 from [page 2.3](../chapter-2/design-point.md), is 1.81 N. The thrust left after the drag of 1.75 N and the friction accelerates the aircraft, $ma = 17.76 - 1.75 - 1.81 = 14.20$ N, so the drag and inertia force is 15.95 N ({numref}`tbl-lg-rotation`).
+The horizontal tail operates at a lift coefficient of −0.65 ([page 5.3](../chapter-5/static-stability.md)), producing a 5.056 N download over its 0.0691 m² area. Consistent with page 5.3, we evaluate tail force at free-stream dynamic pressure without the in-flight tail efficiency factor used on [page 8.2](wing-and-tail.md), noting that full-throttle {term}`propeller wash` actually increases dynamic pressure over the tail on the ground. At full throttle, thrust is 17.76 N along a thrust line 0.225 m above the ground. The main wheels carry a vertical reaction of $N = W - L_w - L_t$ = 22.6 N, giving a rolling friction force of 1.81 N for $\mu$ = 0.08 ([page 2.3](../chapter-2/design-point.md)). Subtracting 1.75 N of aerodynamic drag and 1.81 N of rolling friction leaves the net accelerating force $ma = 17.76 - 1.75 - 1.81 = 14.20$ N, for a combined drag and inertia force of 15.95 N ({numref}`tbl-lg-rotation`).
 
-:::{table} The moments about the main wheel contact at the rotation speed of the example, camera on board, nose-up positive.
+:::{table} Pitching moments about the main-wheel contact at rotation speed for the example aircraft (camera installed, nose-up positive).
 :label: tbl-lg-rotation
 
 | Term | Force, N | Arm, m | Moment, N·m |
@@ -236,30 +236,30 @@ The tail works at the lift coefficient −0.65 of [page 5.3](../chapter-5/static
 | Net | | | 0.000 |
 :::
 
-The thrust and inertia terms are the largest and nearly cancel, −0.23 N·m together. The wing pitching moment is 20% of the weight term; leaving it out makes $V_R$ too low. The example rotates below its liftoff speed of 14.4 m/s.
+Thrust and drag-plus-inertia are the two largest terms, yet they nearly cancel to a net −0.23 N·m. Wing pitching moment equals 20% of the weight moment, so omitting $M_{ac}$ artificially lowers $V_R$. The example aircraft rotates below its 14.4 m/s liftoff speed.
 
 ## The window of main wheel stations
 
-Moving the main wheels aft raises the tip-back angle, which helps, and the nose wheel load and the rotation speed, which hurt. {numref}`fig-lg-station` draws the three criteria against the main wheel station, each at the loading that governs it.
+Moving the main wheels aft improves tip-back margin, but increases both nose-wheel load and rotation speed. {numref}`fig-lg-station` plots all three criteria as functions of main-wheel station, each evaluated at its governing loading.
 
 :::{figure} figures/p83-station-trade.svg
 :label: fig-lg-station
 :alt: Three stacked graphs against the main wheel station, with a shaded band for the window that passes. The tip-back angle, camera removed, crosses its floor at the forward end of the window; with the camera on board, the nose wheel load crosses its upper bound at the aft end, and the rotation speed reaches the liftoff speed a little further aft.
 :width: 85%
 
-The window of main wheel stations, computed. The tip-back floor opens it and the nose wheel load band closes it, before the rotation speed reaches the liftoff speed. Filled circles mark the installed station and where each curve meets its bound.
+Computed feasible range of main-wheel stations. The minimum tip-back angle sets the forward limit, and the upper nose-wheel load limit sets the aft limit just before rotation speed reaches liftoff speed. Filled circles mark the chosen station and the intersection of each curve with its limit.
 :::
 
-The window runs from 0.394 m, where the tip-back angle without the camera meets its floor, to 0.421 m, where the nose wheel load with the camera on board reaches 30%: 27 mm wide. Rotation alone would allow 0.422 m. Search the three criteria together; placed one at a time, each pushes the main wheels to a station that fails another.
+The feasible range spans from 0.394 m (where camera-removed tip-back reaches its minimum) to 0.421 m (where camera-installed nose-wheel load reaches 30%), leaving a 27 mm window. Takeoff rotation alone would permit placement up to 0.422 m. Evaluate all three criteria simultaneously; optimizing them sequentially pushes the main wheels into a region that violates another constraint.
 
 ## Clearances
 
-The clearances also bound the placement, so list them before you choose the main wheel station.
+Physical clearances also constrain gear geometry and should be checked before finalizing wheel stations.
 
-- **Propeller to ground.** The example's 279 mm propeller sits on a thrust line 225 mm above the ground, so its tip clears level ground by 85.3 mm against an invented requirement of 50 mm. On a soft field with grass up to 10 cm tall, the tip runs in the grass. Check it nose-down with the nose leg compressed; the example's nose axle drops 0.3 mm under the landing load.
-- **Nose wheel to propeller disk.** The nose wheel must stay behind the disk plane by a clearance $c_\text{prop}$ ([](#eq-lg-xn)).
-- **Wing tip to ground**, for a low wing rolling on uneven ground.
-- **Structure.** Each leg attaches to load-carrying structure and clears the {term}`spar`, the payload, and the battery.
+- **Propeller to ground.** The 279 mm propeller sits on a thrust line 225 mm above the ground, so its tip clears level ground by 85.3 mm against a representative 50 mm minimum requirement. On a soft field with grass up to 10 cm tall, however, the propeller tip will still sweep through the grass. Always verify tip clearance in a nose-down attitude with the nose leg compressed; here the nose axle deflects by 0.3 mm under landing load.
+- **Nose wheel to propeller disk.** The nose wheel must sit aft of the propeller disk plane by a clearance $c_\text{prop}$ ([](#eq-lg-xn)).
+- **Wing tip to ground.** For low-wing aircraft, check tip clearance when rolling on uneven ground.
+- **Structure.** Each leg must attach to load-bearing structure and clear the {term}`spar`, payload, and battery.
 
 :::{math}
 :label: eq-lg-xn
@@ -270,37 +270,37 @@ x_n &\ge x_\text{prop} + r_t + c_\text{prop} \\
 \end{aligned}
 :::
 
-The disk plane, 0.020 m ahead of the nose, and the 20 mm clearance are invented. The nose wheel at 0.050 m passes.
+Both the propeller disk location (0.020 m ahead of the nose) and the 20 mm clearance are assumed values for this example. Placing the nose wheel at 0.050 m satisfies [](#eq-lg-xn).
 
 (lg-taildragger)=
 ## The tail-dragger criteria
 
-A tail-dragger is placed with the same method, but its main wheels sit ahead of the center of gravity and the checks change ({numref}`tbl-lg-compare`; Raymer, 2018).
+Tail-dragger placement follows the same geometric approach, but placing the main wheels ahead of the center of gravity changes the specific criteria ({numref}`tbl-lg-compare`; Raymer, 2018).
 
-:::{table} The placement criteria of the two gear layouts.
+:::{table} Placement criteria for tricycle and tail-dragger landing gear.
 :label: tbl-lg-compare
 
 | Criterion | Tricycle | Tail-dragger |
 | --- | --- | --- |
-| Center of gravity against the main wheels | Tip-back of at least 15° at the aft center of gravity | Tip-forward of 16° to 25°, both ends of the range of centers of gravity |
-| Attitude for rotation or landing | Tip-back above tail-down by 2° | Three-point attitude below the stall angle by 2° |
-| Load on the steering wheel | Nose wheel 8 to 15% as a guideline; state the band you adopt | Tail wheel a few percent to about 15% |
-| Sideways | Overturn of 63° or less about the nose-to-main axis | Overturn of 63° or less about the main-to-tail axis |
-| Takeoff | Rotation speed below the liftoff speed | The tail lifts early; propeller clearance with the tail up |
-| Clearances | Propeller, nose wheel to disk, structure | Propeller with the tail up, structure |
+| Center of gravity relative to main wheels | Tip-back of at least 15° at aft center of gravity | Tip-forward of 16° to 25° across full center-of-gravity range |
+| Attitude for rotation or landing | Tip-back at least 2° above tail-down | Three-point attitude at least 2° below stall angle |
+| Steering-wheel load | Nose wheel 8 to 15% as a guideline; state adopted range | Tail wheel a few percent up to about 15% |
+| Lateral stability | Overturn of 63° or less about nose-to-main axis | Overturn of 63° or less about main-to-tail axis |
+| Takeoff | Rotation speed below liftoff speed | Tail lifts early; verify propeller clearance with tail raised |
+| Clearances | Propeller, nose wheel to disk, structure | Propeller with tail raised, structure |
 :::
 
-The ground loop depends on the main wheel station and the track ({numref}`tbl-lg-variables`) but has no single angle to check, so it is not in the table.
+Ground-loop tendency depends on main-wheel station and track ({numref}`tbl-lg-variables`), though it cannot be captured by a single geometric angle and is omitted from the table.
 
 ## The landing load factor
 
 :::{prf:definition} Sink rate and landing load factor
 :label: def-lg-landing
 
-The {term}`sink rate` $V_\text{sink}$ is the vertical speed of the aircraft at touchdown. The {term}`landing load factor` $n_L$ is the vertical inertia load factor at the center of gravity at the peak of the touchdown.
+The {term}`sink rate` $V_\text{sink}$ is the vertical speed of the aircraft at touchdown. The {term}`landing load factor` $n_L$ is the peak vertical inertia load factor at the center of gravity during touchdown.
 :::
 
-If the wing still carries the weight during the touchdown, the gear absorbs only the kinetic energy of the vertical motion. With $N_\text{legs}$ legs of vertical stiffness $k$ at the wheel, each deflecting by $\delta$,
+Assuming the wing continues to support aircraft weight during touchdown, the gear absorbs only vertical kinetic energy. With $N_\text{legs}$ legs of vertical stiffness $k$ at the wheel, each deflecting by $\delta$,
 
 :::{math}
 :label: eq-lg-nl
@@ -310,23 +310,23 @@ n_L = 1 + \frac{N_\text{legs}\, k\,\delta}{m g} = 1 + \frac{V_\text{sink}}{g}\sq
 \end{gathered}
 :::
 
-The model also takes the legs as linear springs without damping, the airframe as rigid, and the sink as purely vertical, and it neglects the tires and the mass of the legs and wheels. A stiffer leg deflects less and raises $n_L$; if a deflection limit forces a stiffer leg, compute the load again.
+This energy-balance model assumes undamped linear-spring legs, a rigid airframe, and purely vertical descent, while neglecting tire compliance and gear mass. Because a stiffer leg deflects less and increases $n_L$, any stiffness increase required to meet a deflection limit requires recomputing the landing load.
 
-The certification rules for crewed airplanes set the descent velocity (the sink rate) at $4.4\,(W/S)^{1/4}$ ft/s, with $W/S$ in lb/ft², held between 7 and 10 ft/s (2.1 to 3.0 m/s), and no inertia {term}`load factor` below 2.67 (Federal Aviation Administration [FAA], 2016, § 23.473). A small uncrewed aircraft on grass lands more gently; the example designs for 0.6 m/s, an invented value. Measure yours from flight logs.
+Certification standards for crewed airplanes set the design descent velocity (sink rate) at $4.4\,(W/S)^{1/4}$ ft/s (with $W/S$ in lb/ft²), bounded between 7 and 10 ft/s (2.1 to 3.0 m/s), with a minimum inertia {term}`load factor` of 2.67 (Federal Aviation Administration [FAA], 2016, § 23.473). A small uncrewed aircraft on grass lands more gently; our example uses an assumed design sink rate of 0.6 m/s. Whenever possible, determine your team's design sink rate from flight-test logs.
 
 ### The stiffness of an inclined leg
 
-Seen from behind, each main leg runs from its root on the side of the fuselage, 52.0 mm from the centerline, down and outboard to the axle ({numref}`fig-lg-leg`). It reaches outboard by $a_y$ = 138.0 mm while it drops $h$ = 160 mm, and its length is $\ell$ = 211.3 mm.
+Viewed from the rear, each main leg runs downward and outboard from its root on the fuselage side, 52.0 mm from the centerline, to the axle ({numref}`fig-lg-leg`). It spans $a_y$ = 138.0 mm laterally and drops $h$ = 160 mm vertically, for a total length of $\ell$ = 211.3 mm.
 
 :::{figure} figures/p83-main-leg.svg
 :label: fig-lg-leg
 :alt: The fuselage from behind with two straight main legs running down and outboard to the wheels. Dimensions give the lateral arm a y and the drop h, and the left leg is labeled with its length l. An arrow gives the vertical load and a dot in a circle the drag load, toward the viewer, and dashed lines show the leg and its wheel under load.
 :width: 80%
 
-A main leg seen from behind, computed. It is a cantilever from its root. The vertical load bends it with the arm $a_y$ and the drag load, aft, with the full length $\ell$; neither twists the wire. The dashed leg and wheel are under the limit landing load, to scale.
+Computed rear view of a main landing-gear leg, modeled as a cantilever fixed at its root. The vertical load acts with moment arm $a_y$ and the aft drag load acts over the full length $\ell$; neither induces torsion in the wire. Dashed lines show the deflected leg and wheel at limit landing load, drawn to scale.
 :::
 
-A vertical force $F$ at the wheel bends the leg with a moment that grows from zero at the wheel to $F a_y$ at the root. The unit-load method gives the deflection at the wheel and the stiffness:
+A vertical force $F$ at the wheel produces a bending moment increasing linearly from zero at the wheel to $F a_y$ at the root. Applying the unit-load method yields the vertical wheel deflection and stiffness:
 
 :::{math}
 :label: eq-lg-k
@@ -336,9 +336,9 @@ k = \frac{3 E I}{\ell\, a_y^2}
 \end{gathered}
 :::
 
-For the 5 mm wire, with $E$ = 200 GPa, $EI$ = 6.136 N·m², and $k$ = 4,572 N/m. The common cantilever form $k = 3EI/\ell^3$ treats the force as if it were across the leg and makes an inclined leg softer by $(\ell/a_y)^2$ = 2.34. It gives $k$ = 1,951 N/m and a landing load factor of 3.02, 26% low. Use [](#eq-lg-k) for any leg that is not horizontal.
+For the 5 mm music wire with $E$ = 200 GPa, flexural rigidity is $EI$ = 6.136 N·m² and vertical stiffness is $k$ = 4,572 N/m. The standard cantilever formula $k = 3EI/\ell^3$ assumes a force perpendicular to the leg axis and underestimates an inclined leg's stiffness by a factor of $(\ell/a_y)^2$ = 2.34. That approximation yields $k$ = 1,951 N/m and a landing load factor of 3.02, which is 26% too low. Always apply [](#eq-lg-k) to inclined legs.
 
-With the camera on board, $m$ = 3.591 kg, and two main legs taking the touchdown:
+With the camera installed ($m$ = 3.591 kg) and two main legs absorbing the touchdown:
 
 :::{math}
 \begin{aligned}
@@ -351,10 +351,10 @@ n_L &= 1 + \frac{0.6}{9.81} \times 50.46 \\
 
 ## Reactions at the landing load factor
 
-The total ground reaction in this hard landing is $R = n_L W$ = 144.0 N. Without the camera, $n_L$ is higher, 4.439, but $R$ is smaller, 125.9 N, so the loading with the camera governs the legs. A tricycle is checked in two landing attitudes (FAA, 2016, § 23.479).
+Total ground reaction in this hard landing is $R = n_L W$ = 144.0 N. Without the camera, $n_L$ rises to 4.439, but the total reaction drops to 125.9 N, so the camera-installed configuration governs leg sizing. Certification rules specify two landing attitudes for tricycle gear (FAA, 2016, § 23.479).
 
-- **Hard landing on three wheels.** All three wheels touch together. The lever rule splits $R$ by [](#eq-lg-reactions): $F_\text{main}$ = 106.9 N on the two main wheels and $F_n$ = 37.1 N on the nose wheel. The nose leg is sized for this case.
-- **Hard landing with the nose wheel clear.** The whole reaction goes to the main wheels, $F_v = n_L W/2$ = 71.98 N on each. The main legs are sized for this case.
+- **Hard landing on three wheels.** All three wheels touch down simultaneously. Static moment balance splits $R$ according to [](#eq-lg-reactions), placing $F_\text{main}$ = 106.9 N on the two main wheels and $F_n$ = 37.1 N on the nose wheel. This case governs nose-leg sizing.
+- **Hard landing with the nose wheel clear.** The entire reaction is carried by the main wheels, putting $F_v = n_L W/2$ = 71.98 N on each leg. This case governs main-leg sizing.
 
 :::{math}
 :label: eq-lg-reactions
@@ -364,13 +364,13 @@ F_n = R\,\frac{x_m - x_{cg}}{b}
 \end{gathered}
 :::
 
-Spin-up drag acts with the vertical load while the tire accelerates to the landing speed: at least 25% of the vertical reaction, here $F_d$ = 17.99 N at each main axle. The rules also check a landing on one main wheel, with the reaction of that side, for the whole airplane (FAA, 2016, § 23.483).
+Spin-up drag acts simultaneously with the vertical load while each tire accelerates to landing speed: at least 25% of the vertical reaction, or $F_d$ = 17.99 N at each main axle here. Certification standards also specify a one-wheel landing case, applying a single main-wheel reaction to evaluate asymmetric airframe torsion (FAA, 2016, § 23.483).
 
-The example takes no credit for wing lift in the ground reaction, which is conservative against the rules. They allow a lift of up to two thirds of the weight through the touchdown (FAA, 2016, § 23.473); the same energy balance then gives a ground reaction of 3.44 $W$ and an inertia load factor of 4.104. If the wing lifts nothing, the gear also absorbs the work of the weight over its stroke, and the reaction is 4.24 $W$, about 4% more than $n_L W$.
+Here we conservatively take no credit for wing lift in computing the ground reaction. Part 23 permits assuming wing lift up to two-thirds of aircraft weight during touchdown (FAA, 2016, § 23.473), under which the same energy balance yields a ground reaction of 3.44 $W$ and an inertia load factor of 4.104. Conversely, if wing lift drops to zero completely, the gear must also absorb gravitational work over its deflection stroke, raising the ground reaction to 4.24 $W$, about 4% above $n_L W$.
 
 ## Sizing the main legs
 
-The root of a main leg carries two perpendicular bending moments, the vertical load on the arm $a_y$ and the drag load on the full length $\ell$, which add as a vector sum:
+At its root, each main leg experiences two orthogonal bending moments, one from the vertical load acting over arm $a_y$ and one from the spin-up drag acting over full length $\ell$, which combine vectorially:
 
 :::{math}
 :label: eq-lg-root
@@ -380,9 +380,9 @@ M = \sqrt{(F_v a_y)^2 + (F_d\,\ell)^2} \\
 \end{gathered}
 :::
 
-The stress at {term}`ultimate load`, with the {term}`factor of safety` $FS$, is compared with the yield stress, because a bent leg has failed. The deflection at {term}`limit load`, $\delta = F_v/k$, must stay below a stated share of the leg height; the example allows an invented 25%, which is 40 mm.
+We compare stress at {term}`ultimate load` (using {term}`factor of safety` $FS$) against material yield strength, since permanent yielding renders the leg unserviceable. Vertical deflection at {term}`limit load`, $\delta = F_v/k$, must also remain within a chosen fraction of leg height; for this example we cap deflection at 25%, or 40 mm.
 
-For the 5 mm leg, $F_v a_y$ = 9.9357 N·m and $F_d \ell$ = 3.8025 N·m, so the root moment, the stress, and the {term}`margin of safety` (M.S.) are
+For the 5 mm leg, $F_v a_y$ = 9.9357 N·m and $F_d \ell$ = 3.8025 N·m, so the resultant root moment, ultimate bending stress, and {term}`margin of safety` (M.S.) are
 
 :::{math}
 \begin{aligned}
@@ -395,9 +395,9 @@ M &= \sqrt{9.9357^2 + 3.8025^2} \\
 \end{aligned}
 :::
 
-with $Z$ = 12.27 mm³ and the music wire yield of 1,500 MPa. The leg deflects $\delta = 71.98/4{,}572 = 0.0157$ m, 15.74 mm, 9.8% of its height. {numref}`tbl-lg-struts` compares the three wire sizes.
+using $Z$ = 12.27 mm³ and a music-wire yield strength of 1,500 MPa. Under limit load, the leg deflects $\delta = 71.98/4{,}572 = 0.0157$ m (15.74 mm, or 9.8% of its height). {numref}`tbl-lg-struts` compares three candidate wire diameters.
 
-:::{table} Main leg candidates of music wire at the design sink rate, 0.6 m/s, camera on board. The margin of safety is at ultimate load; the deflection is at limit load against a limit of 40 mm.
+:::{table} Music-wire main-leg candidates at the 0.6 m/s design sink rate (camera installed). Margins of safety are evaluated at ultimate load; deflections are at limit load against a 40 mm maximum.
 :label: tbl-lg-struts
 
 | Wire diameter, mm | Stiffness $k$, N/m | Load factor $n_L$ | Stress at ultimate, MPa | Margin of safety | Deflection, mm | Mass of one leg, g |
@@ -407,21 +407,21 @@ with $Z$ = 12.27 mm³ and the music wire yield of 1,500 MPa. The leg deflects $\
 | 6 | 9,480 | 5.444 | 1,003 | 0.496 | 10.12 | 46.9 |
 :::
 
-The 4 mm wire takes the smallest load factor and still yields. We select the 5 mm wire, the lightest that passes both checks; its mass is computed over its full length, 211.3 mm.
+Even though the 4 mm wire produces the lowest landing load factor, it still yields under ultimate load. We select the 5 mm wire as the lightest candidate that passes both stress and deflection checks; its listed mass covers the full 211.3 mm leg length.
 
 :::{figure} figures/p83-sink-rate.svg
 :label: fig-lg-sink
 :alt: Two stacked graphs against the sink rate, for main legs of 4, 5, and 6 millimeter wire. The landing load factor rises in straight lines, steepest for the stiffest wire. Each margin of safety falls and crosses zero, at 0.43, 0.72, and 0.96 m/s from the thinnest wire to the thickest.
 :width: 85%
 
-The landing load factor and the margin of the main leg against the sink rate, computed. A stiffer wire takes a larger load factor but reaches zero margin at a higher sink rate, because its strength grows faster than its load. Filled markers on the design sink rate give the selected leg's load factor and margin; those on the line M.S. = 0, the sink rate at which each leg reaches zero margin.
+Computed landing load factor and main-leg margin of safety versus sink rate. Stiffer wire generates a higher load factor yet reaches zero margin at a higher sink rate, because section modulus grows faster than impact load. Filled markers indicate the selected leg at the design sink rate and the sink rate where each candidate reaches M.S. = 0.
 :::
 
-The 5 mm leg reaches zero margin at 0.72 m/s, only 20% above the design sink rate; the 6 mm leg at 0.96 m/s and the 4 mm leg at 0.43 m/s. If your logs show faster touchdowns, size the leg for the sink rate you measure.
+The 5 mm leg reaches zero margin at 0.72 m/s, only 20% above the design sink rate, compared with 0.96 m/s for the 6 mm wire and 0.43 m/s for the 4 mm wire. If your flight logs show harder touchdowns, size the main legs for the measured sink rate.
 
 ## The nose leg
 
-The example's nose leg is a vertical 5 mm wire, 130 mm long, with the axle trailing by the 20 mm rake. In the hard landing on three wheels the nose wheel carries 37.09 N, and its spin-up drag is 25% of that, 9.27 N, aft at the axle. The vertical load compresses the wire and bends it with the rake as the arm, 0.742 N·m. The drag bends it with the full 130 mm as the arm, 1.205 N·m, in the same plane and the same sense:
+The example aircraft uses a vertical 5 mm music-wire nose leg, 130 mm long, with a 20 mm aft axle rake. In the three-wheel hard landing, the nose wheel carries 37.09 N vertically plus 25% spin-up drag, or 9.27 N aft at the axle. The vertical load puts the wire in compression and induces a 0.742 N·m bending moment through the rake arm, while the drag load produces a 1.205 N·m bending moment over the full 130 mm leg length in the same plane and sense:
 
 :::{math}
 \begin{aligned}
@@ -430,47 +430,47 @@ The example's nose leg is a vertical 5 mm wire, 130 mm long, with the axle trail
 \end{aligned}
 :::
 
-with the wire area 19.63 mm². The margin is 5.23, and the drag takes most of it. As a column fixed at its block and free at the axle,
+using a wire cross-sectional area of 19.63 mm². The resulting margin of safety is 5.23, with spin-up drag contributing most of the bending stress. Modeled as a fixed-free Euler column clamped at the mounting block and free at the axle,
 
 :::{math}
 P_\text{cr} = \frac{\pi^2 E I}{4 L^2} = 896 \text{ N}
 :::
 
-against an ultimate load of 1.5 × 37.09 N, a margin of 15.1. A nose-first landing on rough ground loads the leg much harder, and the example does not analyze it.
+which gives a buckling margin of 15.1 against an ultimate compressive load of 1.5 × 37.09 N. A nose-first impact on rough ground would impose much higher loads and is not analyzed here.
 
 ## Wheels and the attachment
 
-- **Wheels and tires.** Size them from the static load per wheel and the surface; a soft field needs a wide, large tire (Currey, 1988). Weigh them too: the example's three wheels, 18 g each with their collars (invented), are 30% of the 181 g gear.
-- **Attachment.** Each leg reacts into a plate or block bolted to primary structure; a leg screwed into foam or a printed shell has no {term}`load path`. [Page 8.4](fuselage-and-margins.md) checks the plates of the example's main legs and collects every gear margin.
+- **Wheels and tires.** Size tires for both static wheel load and runway surface; soft fields call for larger, wider tires to prevent sinkage (Currey, 1988). Account for wheel mass as well: our three wheels weigh an estimated 18 g each including collars, representing 30% of the 181 g total gear mass.
+- **Attachment.** Every leg must transfer its loads into a mounting plate or block fastened to primary structure; screwing a leg directly into foam or a thin printed shell provides no reliable {term}`load path`. [Page 8.4](fuselage-and-margins.md) analyzes the example's main-gear mounting plates and tabulates all landing-gear margins.
 
 :::{admonition} Your RFP
 :class: rfp
 
 Assignment A8 applies the methods on this page.
 
-- Which gear layout does your team choose, and how does it suit the soft-field landing?
-- How tall is the grass of your soft field, and does your propeller tip clear it?
-- What are your tip-back, tail-down, and overturn angles at each loading, in the ground frame, and which loading governs each?
-- What nose wheel load band do you adopt, and does your aircraft rotate below the liftoff speed of your 25 m takeoff?
-- Which window of main wheel stations do your criteria leave, and where in it do you put the wheels?
-- What sink rate and landing load factor do you design for, and at what sink rate does your main leg reach zero margin?
-- How do the legs attach to primary structure, and do they come off so the aircraft fits the storage box?
+- Which gear layout does your team select, and how does it handle soft-field landings?
+- How tall is the grass on your soft field, and does your propeller tip clear it?
+- What are your tip-back, tail-down, and overturn angles at each loading in the ground frame, and which loading governs each?
+- What nose-wheel load range do you adopt, and does your aircraft rotate below the liftoff speed for the 25 m takeoff?
+- What feasible window of main-wheel stations do your criteria leave, and where within it do you place the wheels?
+- What design sink rate and landing load factor do you use, and at what sink rate does your main leg reach zero margin?
+- How do the legs tie into primary structure, and can they be removed so the aircraft fits inside the storage box?
 :::
 
 :::{important} Summary
-- Place the gear in the ground frame at both loadings, checking all criteria at once: tip-back, tail-down, nose wheel load, overturn, rotation speed, and clearances.
-- The landing load factor is $n_L = 1 + (V_\text{sink}/g)\sqrt{N_\text{legs} k/m}$, and an inclined leg has the stiffness $k = 3EI/(\ell a_y^2)$.
-- Size each main leg for the vector sum of its root moments, at ultimate against yield, with a deflection limit at limit load, and note the sink rate at which it fails.
+- Establish wheel geometry in the ground frame at both loading extremes, checking tip-back, tail-down, nose-wheel load, overturn, takeoff rotation, and clearances together.
+- The landing load factor is $n_L = 1 + (V_\text{sink}/g)\sqrt{N_\text{legs} k/m}$, where an inclined leg has vertical stiffness $k = 3EI/(\ell a_y^2)$.
+- Size each main leg for the vector sum of its root bending moments (ultimate stress against yield) and limit deflection under limit load, noting the sink rate at which margin reaches zero.
 :::
 
 :::{exercise} For discussion
 :label: ex-landing-gear
 
-1. Your team moves to wheels 20 mm larger in diameter for the soft field. Which placement check fails first?
-2. The example's window of main wheel stations is 27 mm wide. Name two changes that would widen it, and the criterion each moves.
-3. Your aircraft rotates above its liftoff speed. List three changes that lower the rotation speed and what each costs.
-4. On the soft field the nose wheel digs in during the landing roll. Which load does that put on the nose leg and its mount, and how would you estimate it?
-5. Your flight logs show touchdowns at up to 1.0 m/s. Which checks on this page and on page 8.4 do you repeat, and what wire diameter would the main leg need?
+1. Your team switches to wheels 20 mm larger in diameter for soft-field operations. Which placement check fails first?
+2. In the example aircraft, the feasible main-wheel window is 27 mm wide. Name two design changes that would widen it, and identify which criterion each affects.
+3. Suppose your aircraft's rotation speed exceeds its liftoff speed. List three changes that reduce rotation speed and note the trade-off of each.
+4. On a soft field, the nose wheel digs in during landing rollout. What additional load does this put on the nose leg and its mount, and how would you estimate it?
+5. Flight logs show touchdowns up to 1.0 m/s. Which checks on this page and on page 8.4 must be repeated, and what wire diameter would the main legs require?
 :::
 
 ## References

@@ -3,36 +3,36 @@ title: "9.3 Mission and payload"
 short_title: 9.3 Mission and payload
 ---
 
-Pages 9.1 and 9.2 found the performance of the example aircraft one flight condition at a time: level flight, the takeoff, the climb, and the turn. A survey flight strings these conditions together, and one battery has to carry all of them. [Chapter 3](../chapter-3/mission-energy.md) estimated the energy of that flight before the aircraft existed, from assumed efficiencies and lift-to-drag ratios. [Page 6.3](../chapter-6/matching.md) replaced the assumed efficiencies with the computed battery powers of the matched motor and propeller, but kept Chapter 3's segment times. Now we compute the mission segment by segment with the aircraft as it stands at the end of Chapter 8. We use the weight and center of gravity of [page 8.6](../chapter-8/mass-properties.md), the trimmed polar of [page 5.4](../chapter-5/trim.md), and the propulsion model of page 6.3. Then we ask how much payload the aircraft can carry before a requirement fails.
+Pages 9.1 and 9.2 evaluated the example aircraft's performance one flight condition at a time: level flight, takeoff, climb, and turn. An actual survey mission strings these phases together on a single battery. [Chapter 3](../chapter-3/mission-energy.md) estimated total mission energy before the aircraft was designed, relying on assumed component efficiencies and lift-to-drag ratios. [Page 6.3](../chapter-6/matching.md) replaced those assumed efficiencies with computed battery power for the matched motor and propeller, while keeping Chapter 3's segment durations. Here we simulate the mission segment by segment for the built-up aircraft from Chapter 8, using the weight and center of gravity from [page 8.6](../chapter-8/mass-properties.md), the trimmed drag polar from [page 5.4](../chapter-5/trim.md), and the propulsion model from page 6.3. We then determine how much payload the aircraft can carry before a requirement fails.
 
 :::{note} Key takeaways
-- A segment-by-segment calculation gives each part of the mission its own speed and throttle setting, and it counts the avionics draw and the heat in the pack. The example aircraft needs 31.29 Wh of the 37.12 Wh usable, 1.66 Wh more than page 6.3. The faster climb and the shorter roll save less than the descent, the circuit, and the avionics add.
-- At full throttle the battery current is above the 30 A continuous rating of the power-module leads. The warm-up, the ground roll, and a full-throttle climb together last 59.8 s against the one-minute burst rating, which leaves no usable margin. A pause before the takeoff restores it.
-- A wind along the survey lines costs energy even though half the lines are flown downwind, because the time lost upwind is larger than the time gained downwind. The 8 m/s wind of the requirement costs 4.73 Wh and leaves only 1.10 Wh.
-- With the center of gravity held, the first limit on payload is the survey in the 8 m/s wind of the requirement, at 0.903 kg, only 0.203 kg more than the camera. It rests on the computed Oswald efficiency. The 30 m ground roll on a nominal pack comes next, at 0.997 kg.
+- A segment-by-segment mission simulation assigns each phase its own airspeed and throttle setting while accounting for avionics draw and internal pack heating. The example aircraft needs 31.29 Wh of its 37.12 Wh usable energy, 1.66 Wh more than on page 6.3, because the energy saved by the faster climb and shorter ground roll is outweighed by the descent, circuit, and avionics.
+- At full throttle, battery current exceeds the 30 A continuous rating of the power-module leads. Running warm-up, ground roll, and a full-throttle climb back to back lasts 59.8 s against the one-minute burst rating, leaving virtually no margin; adding a cooling pause before takeoff restores it.
+- Wind along the survey lines always increases mission energy even when half the lines are flown downwind, because time lost upwind exceeds time gained downwind. The required 8 m/s wind adds 4.73 Wh and leaves only 1.10 Wh of usable energy.
+- Holding the center of gravity fixed, the active limit on payload is the survey in an 8 m/s wind at 0.903 kg, just 0.203 kg above the camera mass, and this limit relies on the computed Oswald efficiency. The 30 m ground roll on a nominal pack follows closely at 0.997 kg.
 :::
 
 ## The mission, segment by segment
 
-Chapter 3 described the survey mission as a {term}`mission profile` and gave each segment a fraction of the takeoff weight. A segment-by-segment simulation replaces each fraction with an operating point. In each segment we find the flight speed, the throttle setting that holds that speed, and the battery power. The energy of the segment is the power times the time. We make these assumptions:
+Chapter 3 represented the survey flight as a {term}`mission profile`, assigning each segment a fraction of takeoff weight. A segment-by-segment simulation replaces those fractions with actual flight operating points: for each segment we determine the flight speed, the throttle setting required to hold that speed, and the resulting battery power, then multiply power by segment duration to obtain energy. The simulation rests on six assumptions:
 
-- **Aircraft.** Mass 3.591 kg with the camera, so $W$ = 35.23 N. The {term}`center of gravity` of the build-up is held at 29.4% of the {term}`mean aerodynamic chord`, and the drag is the {term}`trimmed polar` of page 5.4 at that center of gravity.
-- **Air.** Sea level on a standard day ($\rho$ = 1.225 kg/m³) and no wind. The wind comes later on this page.
-- **Propulsion.** The motor, propeller, and pack of page 6.3, with 14.8 V held at the {term}`speed controller`: the reference battery state of pages 9.1 and 9.2.
-- **Battery power.** Counted at the cells: the speed controller input, the 7.2 W average avionics draw of [page 7.3](../chapter-7/power-and-wiring.md), and the heat in the pack. The 7.2 W is what the avionics draw from the outputs of their regulators; the small loss inside the regulators is not counted.
-- **Speeds.** Each segment is flown at one speed. The accelerations between segments are not modeled.
-- **Throttle closed.** In the descent and the final glide only the avionics draw power. The drag of the stopped or windmilling propeller is not modeled. It would steepen both glides, so they would cover less ground in less time: the model is optimistic in glide distance and slightly pessimistic in energy.
+- **Aircraft.** Total mass is 3.591 kg with the camera installed, giving $W$ = 35.23 N. The built-up {term}`center of gravity` is held at 29.4% of {term}`mean aerodynamic chord`, and aerodynamic drag follows the {term}`trimmed polar` from page 5.4 at that position.
+- **Atmosphere.** Sea level on a standard day ($\rho$ = 1.225 kg/m³) in calm air; wind effects are added later on this page.
+- **Propulsion.** The matched motor, propeller, and battery pack from page 6.3, holding 14.8 V at the {term}`speed controller` (the reference battery state used on pages 9.1 and 9.2).
+- **Battery power.** Evaluated at the cells as the sum of speed-controller input power, the 7.2 W average avionics draw from [page 7.3](../chapter-7/power-and-wiring.md), and internal resistive heating in the pack. The 7.2 W figure represents avionics draw at the regulator outputs and omits the small loss inside the regulators themselves.
+- **Airspeeds.** Each segment is flown at a constant airspeed, neglecting accelerations between segments.
+- **Throttle closed.** During descent and final glide, only the avionics draw power. Drag from a stopped or windmilling propeller is not modeled; including it would steepen both glides, reducing both glide distance and duration. Omitting propeller drag is slightly optimistic in glide distance and slightly pessimistic in energy.
 
-The battery power at the cells adds the avionics and the pack heat to the speed controller input $P_B$ of page 6.3:
+Total battery power at the cells combines speed-controller input $P_B$ from page 6.3 with avionics power and pack heating:
 
 :::{math}
 :label: eq-cells-power
 P_\text{bat} = P_B + P_\text{av} + I_B^2 R_\text{pack}, \qquad I_B = \frac{P_B + P_\text{av}}{V_B}
 :::
 
-Here $P_\text{av}$ = 7.2 W, $V_B$ = 14.8 V at the speed controller, and $R_\text{pack}$ = 0.028 Ω, the internal resistance of the pack. {numref}`tbl-mission-segments` lists the ten segments of the mission.
+where $P_\text{av}$ = 7.2 W, $V_B$ = 14.8 V at the speed controller, and $R_\text{pack}$ = 0.028 Ω is the pack's internal resistance. {numref}`tbl-mission-segments` lists all ten mission segments.
 
-:::{table} The survey mission of the example aircraft flown segment by segment at sea level in calm air. Battery power is counted at the cells, so it includes the avionics and the heat in the pack.
+:::{table} Segment-by-segment survey mission for the example aircraft at sea level in calm air. Battery power is evaluated at the cells, including avionics draw and internal pack heating.
 :label: tbl-mission-segments
 
 | Segment | Flight speed (m/s) | Throttle | Time (s) | Battery power (W) | Energy (Wh) |
@@ -51,55 +51,55 @@ Here $P_\text{av}$ = 7.2 W, $V_B$ = 14.8 V at the speed controller, and $R_\text
 
 :::
 
-**Warm-up and ground roll.** Chapter 3 allowed 10 equivalent full-throttle takeoffs on the ground for checks, taxiing, and aborted attempts, $10 \times 4.17 = 41.7$ s ([page 3.2](../chapter-3/mission-energy.md)). We keep that time. The ground checks do not get shorter because the computed roll did, and page 3.2 asks you to replace the 41.7 s with your own timed procedure. At full throttle at rest the cells deliver 586.0 W. The aircraft then lifts off at 1.2 times its stall speed from the build-up, $1.2 \times 11.44 = 13.73$ m/s, after 21.4 m and 3.046 s ([page 9.2](takeoff-climb-turn.md)).
+**Warm-up and ground roll.** Chapter 3 budgeted 10 equivalent full-throttle takeoff runs on the ground for preflight checks, taxiing, and aborted starts, giving $10 \times 4.17 = 41.7$ s ([page 3.2](../chapter-3/mission-energy.md)). We retain that duration here because ground checks do not become shorter simply because the computed ground roll decreased; as noted on page 3.2, your team should replace 41.7 s with your own timed procedure. At static full throttle, the cells deliver 586.0 W. The aircraft then accelerates to liftoff at 1.2 times the built-up stall speed, $1.2 \times 11.44 = 13.73$ m/s, lifting off after 21.4 m and 3.046 s ([page 9.2](takeoff-climb-turn.md)).
 
-**Climb.** The aircraft climbs at full throttle at the speed for the best rate of climb of page 9.2, 19.17 m/s. The climb angle is 20.2° and the rate of climb 6.63 m/s, so the 100 m survey height takes 15.09 s.
+**Climb.** The aircraft climbs at full throttle at the best-rate-of-climb speed from page 9.2, 19.17 m/s. With a climb angle of 20.2° and a climb rate of 6.63 m/s, reaching the 100 m survey altitude takes 15.09 s.
 
-**Cruise and survey.** The transit is 1,500 m each way at the 24 m/s cruise speed. The survey is 10 lines of 750 m at 16 m/s, joined by 9 half turns of 40 m radius. One survey line takes $750 / 16 = 46.88$ s. At 16 m/s the speed controller draws 81.41 W. With the avionics, the battery current at 14.8 V is
+**Cruise and survey.** Outbound and return transit legs each cover 1,500 m at the 24 m/s cruise speed. The survey pattern consists of 10 parallel lines of 750 m at 16 m/s, linked by 9 half turns of 40 m radius. Each survey line takes $750 / 16 = 46.88$ s. At 16 m/s, the speed controller draws 81.41 W; adding avionics draw gives a battery current at 14.8 V of
 
 $$
 I_B = \frac{81.41 + 7.2}{14.8} = 5.987\ \text{A}
 $$
 
-The heat in the pack is $5.987^2 \times 0.028 = 1.004$ W. So the cells deliver $81.41 + 7.2 + 1.004 = 89.61$ W, and one line uses $89.61 \times 46.88 / 3600 = 1.167$ Wh. A half turn of 40 m radius takes $\pi \times 40 / 16 = 7.854$ s. The turn needs the load factor 1.194 of page 9.2, so the drag rises and the cells deliver 103.31 W, 15% more than on a line. One turn uses $103.31 \times 7.854 / 3600 = 0.2254$ Wh.
+Internal pack heating is $5.987^2 \times 0.028 = 1.004$ W, so the cells supply $81.41 + 7.2 + 1.004 = 89.61$ W and each line consumes $89.61 \times 46.88 / 3600 = 1.167$ Wh. Each 40 m half turn lasts $\pi \times 40 / 16 = 7.854$ s at the load factor of 1.194 from page 9.2, increasing induced drag and raising cell power to 103.31 W (15% above level survey flight). Each turn consumes $103.31 \times 7.854 / 3600 = 0.2254$ Wh.
 
-**Descent.** With the throttle closed the aircraft glides at the {term}`best-glide speed`, the speed of the largest lift-to-drag ratio of the trimmed polar: 14.59 m/s at $L/D$ = 11.58. The rate of descent is
+**Descent.** With throttle closed, the aircraft glides at the {term}`best-glide speed`, where the trimmed polar reaches its maximum lift-to-drag ratio: 14.59 m/s at $L/D$ = 11.58. The sink rate is
 
 $$
 \frac{V}{\sqrt{1 + (L/D)^2}} = \frac{14.59}{\sqrt{1 + 11.58^2}} = 1.255\ \text{m/s}
 $$
 
-The 70 m descent from the survey height to the circuit height takes $70 / 1.255 = 55.8$ s.
+Descending 70 m from survey altitude to circuit height takes $70 / 1.255 = 55.8$ s.
 
-**Circuit and final glide.** Before landing, the aircraft flies a 600 m circuit at 30 m, level, at the approach speed of [page 5.5](../chapter-5/control-surfaces.md), $1.3 \times 11.44 = 14.87$ m/s. The 600 m and the 30 m are a typical pattern for a small field, chosen for this example. The final glide from 30 m is flown at the approach speed with the throttle closed, where the lift-to-drag ratio is 11.57, close to its largest value.
+**Circuit and final glide.** Before landing, the aircraft flies a 600 m level circuit at 30 m altitude at the approach speed from [page 5.5](../chapter-5/control-surfaces.md), $1.3 \times 11.44 = 14.87$ m/s; the 600 m path and 30 m height represent a typical small-field traffic pattern chosen for this example. The final glide from 30 m is flown power-off at approach speed, where $L/D$ is 11.57, nearly equal to the maximum value.
 
-In all, the mission takes 843.8 s, or 14.1 min, and uses 31.29 Wh. The usable energy is the stored 48.84 Wh times Chapter 3's two capacity factors:
+In total, the mission lasts 843.8 s (14.1 min) and consumes 31.29 Wh. Usable battery energy equals the stored 48.84 Wh multiplied by Chapter 3's two capacity factors:
 
 $$
 0.80 \times 0.95 \times 48.84 = 37.12\ \text{Wh}
 $$
 
-So $37.12 - 31.29 = 5.83$ Wh is left at the landing.
+leaving $37.12 - 31.29 = 5.83$ Wh remaining at landing.
 
 ## Height, power, and state of charge
 
-A table gives the totals. A time history shows when the energy goes and how close the pack comes to its floor. We track the {term}`state of charge` as the share of the stored energy still in the pack. The usable energy is spent when the state of charge falls to $1 - 0.80 \times 0.95 = 0.24$, or 24%. Some tools count the state of charge on the usable energy instead, from 100% at the start to 0 at that floor, so say which one you report.
+While {numref}`tbl-mission-segments` summarizes segment totals, a time history shows when energy is consumed and how close the battery approaches its usable floor. We define {term}`state of charge` as the fraction of total stored energy remaining in the pack, so usable energy is exhausted when state of charge drops to $1 - 0.80 \times 0.95 = 0.24$, or 24%. Because some tools instead define state of charge on usable energy alone (running from 100% down to 0 at that floor), always state which convention you report.
 
 :::{figure} figures/p93-mission.svg
 :label: fig-mission-history
 :alt: Three stacked panels against the time from the start of the warm-up, 0 to 15 minutes. Top panel, height in meters from 0 to 120: zero until 0.75 minutes, a climb, labeled climb, to 100 meters at 1.00 minutes, level at 100 meters through the parts labeled cruise out, survey lines and turns, and cruise back until 12.07 minutes, then a ramp down labeled descent to landing to 30 meters at 13.00 minutes, level at 30 meters until 13.67 minutes, and a ramp to the ground at 14.1 minutes. Middle panel, battery power in watts from 0 to 700, one solid step line: 586 watts at full throttle through the warm-up, the ground roll, and the climb until 1.00 minutes, labeled full throttle, 586 watts, 59.8 seconds; 195 watts in the cruise out to 2.04 minutes; steps between 90 and 103 watts in the survey, labeled lines 90 watts, turns 103 watts; 195 watts in the cruise back, labeled cruise, 195 watts; 7.2 watts in the descent; 82.8 watts in the circuit; and 7.2 watts in the final glide, marked throttle closed. Bottom panel, state of charge in percent from 0 to 100: a solid line falling from 100 percent, steeply in the first minute and then steadily, with a dot labeled tenth line done, 45.1 percent at 11.03 minutes and a dot labeled landed, 35.9 percent at 14.1 minutes, both above a dash-dot line at 24 percent labeled usable energy spent, 24 percent.
 :width: 80%
 
-Computed mission time history of the example aircraft at sea level in calm air. The first 59.8 s at full throttle take 31% of the mission energy, and the pack ends at 35.9%, above the 24% floor of the usable energy. The full-throttle part is drawn as one step at its mean power; its three segments differ by less than 1% ({numref}`tbl-mission-segments`).
+Computed mission time history for the example aircraft at sea level in calm air. The first 59.8 s at full throttle consume 31% of total mission energy, and the pack finishes at 35.9%, comfortably above the 24% usable-energy floor. The full-throttle portion is plotted as a single step at its mean power because its three constituent segments differ by less than 1% ({numref}`tbl-mission-segments`).
 :::
 
-Three features of {numref}`fig-mission-history` are worth reading. First, the ground segments and the climb are short but expensive. They take $6.79 + 0.50 + 2.46 = 9.75$ Wh in 59.8 s, 31% of the mission energy. Second, the survey is the cheapest flying of the mission per second: about 90 W on the lines against 195 W in cruise. It still takes the largest share, $11.67 + 2.03 = 13.70$ Wh, because the lines and turns together last $469 + 70.7 = 539.7$ s. Third, the pack ends at 35.9% after the landing and at 45.1% when the tenth line is done, both above the 24% floor. Counted on the usable energy, the pack ends at $5.83 / 37.12 \times 100 = 15.7$%.
+Three features of {numref}`fig-mission-history` merit attention. First, the ground segments and climb are brief yet energy-intensive, consuming $6.79 + 0.50 + 2.46 = 9.75$ Wh in 59.8 s, or 31% of total mission energy. Second, although survey flight draws the lowest power per second (about 90 W on the lines versus 195 W in cruise), it accounts for the largest share of mission energy, $11.67 + 2.03 = 13.70$ Wh, because lines and turns together last $469 + 70.7 = 539.7$ s. Third, the battery finishes at 35.9% after landing (and 45.1% upon completing the tenth line), staying well above the 24% floor. Expressed as a percentage of usable energy, the pack ends with $5.83 / 37.12 \times 100 = 15.7$% remaining.
 
 ## Energy against the earlier estimates
 
-The total is 1.66 Wh above page 6.3, and the segments differ more than the total does. {numref}`tbl-energy-compare` compares the three estimates. To compare like with like, this page's column splits each segment's energy at the cells into three parts: the speed controller input (what page 6.3 counted), the avionics, and the heat in the pack.
+Total mission energy is 1.66 Wh higher than on page 6.3, while individual segments shift by larger amounts. {numref}`tbl-energy-compare` compares all three estimates. For a direct comparison with page 6.3, the rightmost column splits cell energy into speed-controller input (the quantity counted on page 6.3), avionics draw, and internal pack heating.
 
-:::{table} Energy of each mission segment of the example aircraft: the Chapter 3 estimate, the page 6.3 update, and this page. The segment rows of this page are the speed controller input; the avionics and the heat in the pack have their own rows.
+:::{table} Segment-by-segment mission energy for the example aircraft across the Chapter 3 estimate, the page 6.3 update, and this page. Segment rows in the last column report speed-controller input; avionics and pack heating are listed separately.
 :label: tbl-energy-compare
 
 | Segment | Chapter 3 (Wh) | Page 6.3 (Wh) | This page (Wh) |
@@ -122,106 +122,106 @@ The total is 1.66 Wh above page 6.3, and the segments differ more than the total
 :alt: Horizontal bar chart of the change in energy from page 6.3 to this page, in watt-hours, on an axis from minus 1.0 to plus 2.0 with a vertical line at zero. Light gray bars, from top to bottom: warm-up, 0.00; ground roll, minus 0.18; climb, minus 0.79; cruise out and back, minus 0.01; survey lines, minus 0.03; turns, minus 0.01; descent to landing, new, plus 0.84; avionics, new, plus 1.69; heat in the pack, plus 0.14. Below a separating line, a black bar for the whole mission, plus 1.66.
 :width: 85%
 
-Computed change in the energy of each mission segment of the example aircraft, this page minus page 6.3. The faster climb and the shorter roll save 0.97 Wh; the descent to landing and the avionics, which page 6.3 did not count, add 2.53 Wh, and the mission needs 1.66 Wh more.
+Computed change in segment mission energy for the example aircraft (this page minus page 6.3). The faster climb and shorter ground roll save 0.97 Wh, while the newly modeled descent-to-landing and avionics rows add 2.53 Wh, increasing total mission energy by 1.66 Wh.
 :::
 
-Four rows explain the differences.
+Four items account for the differences between page 6.3 and this simulation:
 
-**The warm-up is the same.** Page 6.3 charged the 41.7 s of page 3.2 at the static full-throttle power at the speed controller, 540 W. This page holds the same time at 540.4 W, so both give 6.26 Wh.
+**Warm-up is unchanged.** Page 6.3 charged the 41.7 s warm-up from page 3.2 at the static full-throttle speed-controller power of 540 W. Holding that same duration at 540.4 W yields the same 6.26 Wh.
 
-**The ground roll is shorter.** Chapter 3 took the ground roll as a run over the full 30 m at constant acceleration to 14.4 m/s, which lasts 4.2 s, and page 6.3 kept that time. The integrated roll of page 9.2 lasts 3.05 s for two reasons. The thrust is larger than Chapter 3 assumed, and the built-up aircraft lifts off at 13.73 m/s.
+**Ground roll is shorter.** Chapter 3 modeled the ground roll over the full 30 m at constant acceleration to 14.4 m/s, lasting 4.2 s, and page 6.3 kept that duration. The integrated roll from page 9.2 finishes in 3.05 s because actual thrust exceeds Chapter 3's assumption and the built-up aircraft lifts off at 13.73 m/s.
 
-**The climb is faster.** In Chapter 3 the aircraft climbed at the liftoff speed and the 6° minimum angle, taking 66.4 s to reach 100 m; page 6.3 kept that time at partial throttle. Here it climbs at full throttle in 15.09 s. The potential energy gained is the same in both, $35.23 \times 100 / 3600 = 0.98$ Wh. The difference is the drag: a slow, shallow climb flies a longer path and works against the drag for 66.4 s. At the speed controller the climb falls from 3.05 to 2.26 Wh.
+**Climb is faster.** Chapter 3 climbed at liftoff speed along the 6° minimum climb angle, taking 66.4 s to reach 100 m, and page 6.3 retained that duration at partial throttle. Here the aircraft climbs at full throttle in 15.09 s. Both climbs gain the same potential energy, $35.23 \times 100 / 3600 = 0.98$ Wh, but a slow, shallow climb covers a much longer path and works against aerodynamic drag for 66.4 s. Speed-controller energy during climb drops from 3.05 to 2.26 Wh.
 
-**New rows appear.** The descent, the circuit, and the final glide add 0.84 Wh at the speed controller, all of it in the circuit at 82.8 W. In the two glides only the avionics draw power, and they have their own row. The avionics draw 7.2 W for the whole flight, $7.2 \times 843.8 / 3600 = 1.69$ Wh. Neither Chapter 3 nor page 6.3 carried them in the mission energy. Page 7.3 estimated 1.46 Wh over the 731 s in the air; this page counts the whole 843.8 s, the warm-up included.
+**Previously omitted rows appear.** Descent, circuit, and final glide add 0.84 Wh at the speed controller, all consumed during the 82.8 W circuit (only avionics draw power during the two glides). Avionics draw 7.2 W throughout the entire flight, adding $7.2 \times 843.8 / 3600 = 1.69$ Wh; neither Chapter 3 nor page 6.3 included avionics in mission energy. While page 7.3 estimated 1.46 Wh over 731 s airborne, this simulation counts all 843.8 s including warm-up.
 
-The cruise, the survey, and the turns agree with page 6.3 within a few hundredths of a watt-hour. They use the same speeds and times, and the weight of the build-up is almost exactly the Chapter 3 estimate ([page 9.4](validation.md)). Against page 6.3, the shorter roll and the faster climb save
+Cruise, survey lines, and turns agree with page 6.3 within a few hundredths of a watt-hour because they share the same speeds and durations and the built-up weight nearly matches Chapter 3 ([page 9.4](validation.md)). Relative to page 6.3, the shorter roll and faster climb save
 
 $$
 (0.64 - 0.46) + (3.05 - 2.26) = 0.97\ \text{Wh}
 $$
 
-The new rows add $0.84 + 1.69 = 2.53$ Wh, and the heat in the pack grows by $0.96 - 0.82 = 0.14$ Wh. The savings offset only about a third of the additions, and the total rises by $31.29 - 29.63 = 1.66$ Wh. Against Chapter 3 it falls by $34.93 - 31.29 = 3.64$ Wh, because page 6.3 had already corrected the propeller efficiencies.
+whereas the newly modeled segments add $0.84 + 1.69 = 2.53$ Wh and internal pack heating rises by $0.96 - 0.82 = 0.14$ Wh. The savings offset roughly one third of these additions, raising total energy by $31.29 - 29.63 = 1.66$ Wh. Compared with Chapter 3, total energy drops by $34.93 - 31.29 = 3.64$ Wh because page 6.3 had already replaced the low assumed propeller efficiencies.
 
 ## The energy left
 
-Report the 5.83 Wh left at the landing in three ways.
+We can express the 5.83 Wh remaining at landing in three practical ways:
 
-**As survey lines.** A further line and turn cost $1.167 + 0.2254 = 1.392$ Wh. So the usable energy would allow
+**As additional survey lines.** Each additional line-and-turn pair requires $1.167 + 0.2254 = 1.392$ Wh, so usable energy supports
 
 $$
 10 + 5.83 / 1.392 = 14.19
 $$
 
-survey lines in calm air, 14 whole lines.
+survey lines in calm air (14 whole lines).
 
-**As battery mass.** The pack of page 6.3 weighs 326 g at a {term}`specific energy` of 150 Wh/kg. The energy left is the share 5.83/37.12 of the usable energy, worth $5.83 / 37.12 \times 326 = 51$ g of battery. A smaller pack would save that mass, and the lighter aircraft would then need a little less energy again.
+**As battery mass.** The pack from page 6.3 weighs 326 g at a {term}`specific energy` of 150 Wh/kg. The remaining 5.83/37.12 fraction of usable energy corresponds to $5.83 / 37.12 \times 326 = 51$ g of battery mass. Downsizing the pack would trim that mass, and the lighter aircraft would in turn demand slightly less energy.
 
-**As a reserve for wind.** The wind section below shows that the 8 m/s wind of the requirement uses 4.73 Wh of it and leaves 1.10 Wh. The 51 g is not free to remove. The reserve below the usable energy, the 24% floor, is already counted by the capacity factors and is not part of the 5.83 Wh.
+**As a wind reserve.** As the wind analysis below shows, an 8 m/s wind consumes 4.73 Wh of this margin, leaving only 1.10 Wh. That 51 g of battery cannot simply be removed. Note that the 24% unusable floor is already protected by the capacity factors and is separate from the 5.83 Wh margin.
 
 ## The full-throttle burst
 
-Page 7.3 checked the power-module leads with their connectors, rated for 30 A continuous and 60 A for bursts under one minute. With the timing of page 6.3, full throttle on the ground was $41.7 + 4.2 = 45.9$ s, and the climb drew a partial-throttle current well under 30 A. Here the climb is at full throttle, so it joins the burst.
+Page 7.3 checked the power-module leads and connectors, which are rated for 30 A continuous and 60 A for bursts under one minute. Under page 6.3's mission timing, ground full-throttle operation lasted $41.7 + 4.2 = 45.9$ s, followed by a partial-throttle climb well below 30 A. Because this simulation climbs at full throttle, the climb now adds to the burst.
 
-At full throttle the battery current is 37.2 A in the ground roll and 37.0 A in the climb, both above the 30 A continuous rating. Counted as page 7.3 counted it, with the warm-up run back to back with the takeoff, the full-throttle burst is
+Full-throttle battery current reaches 37.2 A during the ground roll and 37.0 A during climb, both exceeding the 30 A continuous rating. Following page 7.3's convention of counting warm-up back to back with takeoff, the combined full-throttle burst lasts
 
 $$
 41.7 + 3.05 + 15.09 = 59.8\ \text{s}
 $$
 
-That is $60 - 59.8 = 0.2$ s under the one-minute rating, which leaves no usable margin: a slow start or one more run-up would exceed it. The same limit caps the climb. After the warm-up and the roll, $(60 - 41.7 - 3.05) \times 6.63 = 101$ m of climb fit inside the minute, just above the 100 m survey height.
+which sits only $60 - 59.8 = 0.2$ s below the one-minute burst rating. That leaves effectively no margin: a slightly sluggish acceleration or an extra run-up would exceed the limit. The same constraint caps climb height: after warm-up and ground roll, only $(60 - 41.7 - 3.05) \times 6.63 = 101$ m of climb fit within the minute, barely above the 100 m survey altitude.
 
-The 59.8 s is a conservative bound. Page 3.2 defines the 41.7 s of warm-up as an energy: ten takeoffs at full throttle, or a longer run at partial throttle. Only the full-throttle part of the ground checks counts toward the burst, and your timed procedure says how long it is.
+This 59.8 s figure is conservative. Page 3.2 defined the 41.7 s warm-up as an energy allowance equivalent to ten full-throttle takeoffs (or a longer run at partial throttle); only full-throttle ground runs count toward the thermal burst, and your timed preflight procedure sets their true length.
 
-Your team restores the margin in the operation, in one of two ways:
+Your team can restore burst margin operationally in two ways:
 
-- **A pause before the takeoff.** If the leads cool between the ground checks and the takeoff, the burst is the roll and the climb, $3.05 + 15.09 = 18.1$ s. A full-throttle climb could then reach $(60 - 3.05) \times 6.63 = 378$ m.
-- **A partial-throttle climb.** It draws less current and takes longer. Exercise 2 asks what it costs in energy.
+- **Add a pre-takeoff pause.** Allowing the leads to cool between ground checks and takeoff limits the burst to ground roll plus climb, $3.05 + 15.09 = 18.1$ s, enabling a full-throttle climb of up to $(60 - 3.05) \times 6.63 = 378$ m.
+- **Climb at partial throttle.** Reducing throttle lowers current below the continuous rating at the cost of a longer climb; Exercise 2 examines the energy penalty.
 
-Either one goes on the preflight checklist with the rule: full throttle for at most one minute at a time, counting the last ground run before the takeoff.
+Either operational control belongs on the preflight checklist alongside a hard rule: limit full throttle to at most one minute at a time, counting the final ground run-up before takeoff.
 
 ## The same mission in wind
 
-The wind requirement of [page 1.3](../chapter-1/requirements.md) asks for the survey to be flown in a steady wind of at least 8 m/s. We compute the mission again with an 8 m/s wind along the transit (a headwind on the way out) and along the survey lines (a headwind on every other line). The turns are flown at the same airspeed and take the same time; their drift over the ground is not modeled.
+The wind requirement on [page 1.3](../chapter-1/requirements.md) specifies flying the survey in a steady wind of at least 8 m/s. We re-run the mission with an 8 m/s wind aligned with both transit (headwind outbound) and survey lines (headwind on alternating lines). Turns remain at the same airspeed and duration, neglecting ground-track drift.
 
-A survey line flown into the wind has a ground speed of 8 m/s, and a line flown downwind has 24 m/s. One line of each takes
+Flown into an 8 m/s headwind, a survey line has a ground speed of 8 m/s; flown downwind, its ground speed is 24 m/s. Flying one upwind and one downwind line takes
 
 $$
 750 / 8 + 750 / 24 = 125.00\ \text{s}
 $$
 
-because $750 / 8 = 93.75$ s and $750 / 24 = 31.25$ s. In calm air the same two lines take $2 \times 750 / 16 = 93.75$ s. The aircraft spends longer flying into the wind than it saves flying with it, and the airspeed, the power, and therefore the energy per second are the same in both directions. The transit behaves the same way. In all, the wind adds $36.02 - 31.29 = 4.73$ Wh: the mission takes 36.02 Wh and 16.9 min, and leaves $37.12 - 36.02 = 1.10$ Wh.
+since $750 / 8 = 93.75$ s and $750 / 24 = 31.25$ s, compared with $2 \times 750 / 16 = 93.75$ s in calm air. The extra time spent battling the headwind exceeds the time saved downwind, while airspeed, battery power, and energy burn rate stay identical in both directions. Transit legs behave the same way. Overall, the 8 m/s wind adds $36.02 - 31.29 = 4.73$ Wh, bringing total mission energy to 36.02 Wh over 16.9 min and leaving $37.12 - 36.02 = 1.10$ Wh.
 
 :::{figure} figures/p93-wind.svg
 :label: fig-mission-wind
 :alt: State of charge in percent, 0 to 100, against the time from the start of the warm-up in minutes, 0 to 20. A solid black line for calm air falls from 100 percent and ends at a dot labeled calm air, 35.9 percent, at 14.1 minutes. A dashed blue line for an 8 meter per second wind lies on the black line for the first two minutes and then runs a little below it, except for a short stretch where the black line drops steeply and the blue line stays a little above it. The blue line ends at a dot labeled 8 meters per second wind, 26.2 percent, at 16.9 minutes. A dash-dot line at 24 percent is labeled usable energy spent, 24 percent.
 :width: 85%
 
-Computed state of charge of the example aircraft over the survey mission in calm air and in the 8 m/s wind of the requirement. The wind stretches every upwind line and the outbound transit, and the pack ends at 26.2%, just above the 24% floor.
+Computed state of charge for the example aircraft over the survey mission in calm air and in the required 8 m/s wind. The wind lengthens every upwind survey line and the outbound transit, leaving the pack at 26.2%, just above the 24% usable floor.
 :::
 
-In the wind, an extra line also costs more. A line averages $(93.75 + 31.25) / 2 = 62.50$ s, so it uses $62.50 \times 89.61 / 3600 = 1.556$ Wh, and a line with its turn $1.556 + 0.2254 = 1.781$ Wh. The usable energy then allows
+Wind also increases the energy required for each additional survey line. An average line lasts $(93.75 + 31.25) / 2 = 62.50$ s and consumes $62.50 \times 89.61 / 3600 = 1.556$ Wh, bringing a line-and-turn pair to $1.556 + 0.2254 = 1.781$ Wh. Usable energy then supports
 
 $$
 10 + 1.10 / 1.781 = 10.62
 $$
 
-survey lines. Counted on the usable energy, the pack ends at $1.10 / 37.12 \times 100 = 3.0$%. The highest wind in which the ten lines can still be flown on the usable energy is 8.65 m/s. The example aircraft meets the 8 m/s threshold of the requirement by a small margin, but not its 10 m/s target. That result rests on the computed drag and on the propeller data, and [page 9.4](validation.md) shows how much it depends on the Oswald efficiency and on the propeller at low rotation speed.
+survey lines, leaving $1.10 / 37.12 \times 100 = 3.0$% of usable energy remaining. The highest steady wind in which all ten lines fit within usable energy is 8.65 m/s, so the example aircraft clears the 8 m/s threshold by a narrow margin while falling short of the 10 m/s target. Because this margin depends directly on computed drag and propeller data, [page 9.4](validation.md) examines its sensitivity to Oswald efficiency and low-rpm propeller losses.
 
-The transit offers a choice. Page 9.1 found that the battery energy per meter over the ground is smallest at 15.09 m/s in calm air and at 18.50 m/s into an 8 m/s headwind. With the wind behind, the same tangent drawn from minus 8 m/s on the speed axis gives 13.82 m/s, just above the 13.73 m/s of the stall margin. In the 8 m/s wind of the requirement, the transit at 24 m/s uses 7.61 Wh in 140.6 s:
+Transit speed offers an operational trade-off. Page 9.1 showed that battery energy per meter of ground distance is minimized at 15.09 m/s in calm air and 18.50 m/s into an 8 m/s headwind. With an 8 m/s tailwind, drawing the tangent from minus 8 m/s on the speed axis gives 13.82 m/s, just above the 13.73 m/s stall-margin floor. In the required 8 m/s wind, flying the transit at 24 m/s consumes 7.61 Wh over 140.6 s:
 
-- **At 15.09 m/s both ways** it uses 6.45 Wh and saves 1.16 Wh.
-- **At the best speed of each leg**, 18.50 m/s out and 13.82 m/s back, it uses 5.92 Wh and saves 1.69 Wh, $1.69 / 1.781 = 0.95$ of a survey line in the wind.
+- **At 15.09 m/s both ways**, transit consumes 6.45 Wh, saving 1.16 Wh.
+- **At the optimal airspeed for each leg** (18.50 m/s outbound and 13.82 m/s returning), transit consumes 5.92 Wh, saving 1.69 Wh, or $1.69 / 1.781 = 0.95$ of a survey line in wind.
 
-Either saving is more than the 1.10 Wh the wind leaves, but the transit then takes 276.4 s or 211.6 s instead of 140.6 s. The 24 m/s cruise speed is a requirement of [page 2.3](../chapter-2/design-point.md). If your team needs energy more than time, the transit speed is the cheapest place to find it. Flying slower changes a requirement, so record it as a change.
+Either option saves more energy than the 1.10 Wh wind margin, though transit time increases from 140.6 s to 276.4 s or 211.6 s. Because 24 m/s cruise is a requirement from [page 2.3](../chapter-2/design-point.md), slowing the transit is the lowest-cost way to recover energy when time permits, provided you document it as a requirement change.
 
 ## The maximum payload
 
-The camera of [page 3.3](../chapter-3/takeoff-weight.md) is 0.70 kg. A customer will ask how much more the example aircraft can carry. We sweep the payload from 0 to 1.3 kg in 0.1 kg steps, 14 points, and add it to the aircraft without payload, 2.8913 kg with the battery on board. At each point we recompute every result that depends on the weight. Each one meets its limit at some payload, and the smallest of these payloads is the maximum payload.
+The baseline camera from [page 3.3](../chapter-3/takeoff-weight.md) weighs 0.70 kg, and a customer will naturally ask how much extra payload the aircraft can carry. We sweep payload mass from 0 to 1.3 kg in 0.1 kg increments (14 points), adding it to the 2.8913 kg payload-free mass (battery installed) and recomputing every weight-dependent metric at each point. Each requirement fails at a distinct payload mass, and the lowest of those crossings defines the maximum payload.
 
-The center of gravity is held at its value with the camera. That is a simplification, which we check at the end of this section. {numref}`tbl-payload-limits` lists the seven limits in the order they are reached. Each payload in it is rounded down, so that the printed payload still meets its requirement.
+We hold the center of gravity fixed at its camera-installed value during the sweep, a simplification verified at the end of this section. {numref}`tbl-payload-limits` lists all seven limits in the order encountered; each entry is rounded down so that the reported payload still satisfies its requirement.
 
-:::{table} Payload at each limit of the example aircraft, with the center of gravity held at its value with the camera, each payload rounded down. The camera of page 3.3 is 0.70 kg.
+:::{table} Payload limit for each weight-dependent requirement of the example aircraft (center of gravity held at the camera-installed position, values rounded down). Baseline camera mass from page 3.3 is 0.70 kg.
 :label: tbl-payload-limits
 
 | Limit | Payload at the limit (kg) |
@@ -236,67 +236,67 @@ The center of gravity is held at its value with the camera. That is a simplifica
 
 :::
 
-Three of the limits have a direct solution. At a fixed speed and turn radius the lift coefficient in the turn is proportional to the weight, so the turn limit is a single division. The stall speed requirement fixes the largest mass the wing can hold at 12 m/s with $C_{L_\text{max}}$ = 1.4:
+Three of these limits admit closed-form solutions. At fixed airspeed and turn radius, turn lift coefficient scales linearly with weight, so the turn limit reduces to a single division. Similarly, the 12 m/s stall-speed requirement fixes the maximum mass the wing can support at $C_{L_\text{max}}$ = 1.4:
 
 $$
 m = \frac{1.225 \times 0.314 \times 1.4 \times 12^2}{2 \times 9.81} = 3.9524\ \text{kg}
 $$
 
-so the payload at the limit is $3.9524 - 2.8913 = 1.0611$ kg, or 1.061 kg rounded down. The mass requirement of page 1.3 gives $4.0 - 2.8913 = 1.1087$ kg, or 1.108 kg rounded down. The turn lift coefficient reaches the stall-margin limit, 0.972, at 1.195 kg. The other four are found numerically. The mission is computed again in the 8 m/s wind and in calm air, the ground roll is integrated, and the climb is solved at each weight. The sweep shows where each curve meets its limit, and a bisection on the payload finds the crossing. Two of the limits lie beyond the 1.3 kg sweep: the survey lines in calm air at 1.83 kg, and the climb angle at 4.2 kg, where the aircraft would weigh more than 7 kg, far past the 4.0 kg mass limit.
+yielding a payload limit of $3.9524 - 2.8913 = 1.0611$ kg, or 1.061 kg rounded down. The total mass requirement from page 1.3 gives $4.0 - 2.8913 = 1.1087$ kg (1.108 kg rounded down), and turn lift coefficient reaches the 0.972 stall-margin cap at 1.195 kg. The remaining four limits require numerical root-finding: at each payload mass we re-run the calm-air and 8 m/s wind missions, integrate the ground roll, and solve the climb equations, then use bisection to pinpoint each crossing. Two limits lie well beyond the 1.3 kg sweep: calm-air survey lines fail at 1.83 kg, and climb angle fails at 4.2 kg (where total aircraft mass would exceed 7 kg, far above the 4.0 kg limit).
 
 :::{figure} figures/p93-payload.svg
 :label: fig-payload-limits
 :alt: Six panels against payload in kilograms, 0 to 1.3, each with a dash-dot limit line labeled with its direction and a light gold band from the camera, 0.70 kilograms, to the maximum payload, 0.903 kilograms. Survey lines possible: a solid black curve labeled calm air falls from 17 to 12, above the line labeled at least 10, and a dashed blue curve labeled 8 meters per second wind falls from 13 to 9 and meets the line at a dot labeled maximum, 0.903 kilograms; a label at the left edge of the band reads camera, 0.70 kilograms. Ground roll on a nominal pack in meters rises from 15.1 to 35.9 and meets the line labeled at most 30 meters at a dot labeled ground roll, 0.997 kilograms. Stall speed in meters per second rises from 10.26 to 12.36 and meets the line labeled at most 12 meters per second at a dot labeled stall speed, 1.061 kilograms. Mass ready for flight in kilograms rises from 2.891 to 4.191 and meets the line labeled at most 4.0 kilograms at a dot labeled mass, 1.108 kilograms. Lift coefficient in the turn rises from 0.688 to 0.997 and meets the line labeled at most 0.972 at a dot labeled turn, 1.195 kilograms. Climb angle at 1.2 times the stall speed on a nominal pack, in degrees, falls from about 29 to about 17, above the line labeled at least 6 degrees.
 :width: 85%
 
-Computed weight-dependent results of the example aircraft against payload, with the center of gravity held. The light gold band runs from the camera to the maximum payload. The survey in the 8 m/s wind reaches its limit first, at 0.903 kg, and the ground roll on a nominal pack follows at 0.997 kg.
+Weight-dependent performance of the example aircraft versus payload mass (center of gravity fixed). The light gold band spans from the baseline camera to the maximum payload. The 8 m/s wind survey hits its limit first at 0.903 kg, followed by ground roll on a nominal pack at 0.997 kg.
 :::
 
-The survey in the 8 m/s wind of the requirement sets the maximum payload at 0.903 kg. That is only 0.203 kg more than the camera. A heavier aircraft flies the survey at a higher lift coefficient, so every line and turn costs more energy, and the wind has already taken most of the reserve. The limit rests on the computed Oswald efficiency, 0.973, which page 5.2 calls optimistic. [Page 9.4](validation.md) shows that at the top of the typical range of the Oswald efficiency even the camera alone does not fit the wind requirement.
+The 8 m/s wind survey requirement sets the maximum payload at 0.903 kg, only 0.203 kg above the baseline camera. Added weight raises the survey lift coefficient and induced drag on every line and turn, quickly consuming the small remaining wind reserve. This limit also depends on the computed Oswald efficiency of 0.973, which page 5.2 flagged as optimistic; [page 9.4](validation.md) shows that even at the top of the typical Oswald efficiency range, the baseline camera itself fails the wind requirement.
 
-The ground roll on a nominal pack, the battery state page 6.3 used for the takeoff check, comes next, 0.094 kg later, at 0.997 kg. The roll grows fast with weight: 15.1 m with no payload, 24.9 m with the camera, and 28.32 m at the maximum payload. A heavier aircraft needs a higher liftoff speed and accelerates more slowly toward it. The stall speed limit follows 0.064 kg after the roll, and the mass limit soon after. Four limits within $1.108 - 0.903 = 0.205$ kg of each other leave no single weak point to fix. The first limit is energy: less drag at the survey speed, or more usable energy for the same mass, moves it. More thrust shortens the roll but soon meets the stall speed limit, and a larger wing adds mass.
+Ground roll on a nominal pack (the battery state page 6.3 used for takeoff verification) follows just 0.094 kg higher, at 0.997 kg. Roll distance climbs steeply with mass, from 15.1 m with no payload to 24.9 m with the camera and 28.32 m at maximum payload, because a heavier aircraft both requires a higher liftoff speed and accelerates more slowly. Stall speed follows 0.064 kg behind ground roll, and the total mass cap follows right behind. Having four distinct limits clustered within $1.108 - 0.903 = 0.205$ kg indicates a tightly balanced design with no single weak link to fix: raising the energy limit requires lower survey drag or higher specific energy, adding thrust shortens ground roll only until stall speed intervenes, and enlarging the wing adds structural mass.
 
-The nominal pack, 14.8 V open circuit, is a conservative bound near the end of the usable charge. On the reference battery state the roll reaches 30 m at a payload of 1.26 kg, and on a full pack at 1.50 kg. On the other battery states the stall speed limit, 1.061 kg, comes second, after the wind. That limit rests on the maximum lift coefficient of 1.4, which is still an assumption; [page 9.4](validation.md) shows what a lower value would do.
+A nominal pack (14.8 V open circuit) is a conservative check near the end of usable charge. On the reference battery state, ground roll reaches 30 m at 1.26 kg of payload, and on a full pack at 1.50 kg. Under either of those higher battery states, stall speed (1.061 kg) becomes the second-active limit after wind; because stall speed relies on the still-assumed $C_{L_\text{max}}$ of 1.4, [page 9.4](validation.md) examines how a lower maximum lift coefficient shifts that limit.
 
-The climb is far from its limit. The rate of climb at $V_y$ falls from 8.45 m/s with no payload to 6.63 m/s with the camera and 6.22 m/s at the maximum payload. There the climb to 100 m takes $100 / 6.22 = 16.1$ s. The climb angle at 1.2 times the stall speed is 21.1° with the camera on a nominal pack; on the reference battery state of page 9.2 it is 25.10°. The survey lines in calm air, at 1.83 kg, are far away too: in calm air 5.83 Wh is left for the extra weight, and in the wind only 1.10 Wh.
+Climb performance stays well clear of its constraint. Best rate of climb at $V_y$ decreases from 8.45 m/s with no payload to 6.63 m/s with the camera and 6.22 m/s at maximum payload, where climbing to 100 m takes $100 / 6.22 = 16.1$ s. Climb angle at 1.2 times stall speed with the camera is 21.1° on a nominal pack (25.10° on the reference battery state from page 9.2). Calm-air survey capacity (1.83 kg) also remains distant because 5.83 Wh remain in calm air compared with only 1.10 Wh in wind.
 
-The peak motor power does not depend on the weight. On a full pack the motor draws its peak of 638 W against its 750 W limit at full throttle, whatever the payload. A heavier payload costs performance but does not overload the motor.
+Peak motor power is independent of aircraft weight. On a full pack at full throttle, the motor draws its peak of 638 W against its 750 W rating regardless of payload; adding payload degrades flight performance without overloading the motor.
 
-**The center of gravity.** Holding the center of gravity fixed is the simplification of this sweep. The payload sits at the camera station, $x$ = 0.277 m from the nose, ahead of the center of gravity with the camera at $x$ = 0.310 m. Adding 0.203 kg there moves the center of gravity forward 0.8 percentage points of the mean aerodynamic chord, from 29.4%. A forward center of gravity needs more tail download to trim ([page 5.4](../chapter-5/trim.md)), so the trimmed drag rises. At the survey speed the rise is 0.1%, and the {term}`static margin` grows to 0.177, still inside the band of 0.10 to 0.20. The fixed center of gravity errs on the optimistic side, by an amount too small to move any limit of {numref}`tbl-payload-limits`. The error would matter for a payload far from the center of gravity. It would also matter for a payload lighter than the camera, which moves the center of gravity aft, toward the no-payload value page 8.6 checked against the aft limit.
+**Effect of center-of-gravity shift.** Holding the center of gravity fixed is an approximation. Because the payload sits at the camera station ($x$ = 0.277 m from the nose), ahead of the camera-installed center of gravity at $x$ = 0.310 m, adding 0.203 kg shifts the center of gravity forward by 0.8 percentage points of mean aerodynamic chord from 29.4%. Moving forward demands slightly more tail download to trim ([page 5.4](../chapter-5/trim.md)), raising trimmed drag by 0.1% at survey speed while increasing {term}`static margin` to 0.177, still well within the 0.10 to 0.20 band. Holding the center of gravity fixed is mildly optimistic, but the resulting drag error is too small to shift any limit in {numref}`tbl-payload-limits`. That shift would matter for a payload mounted far from the center of gravity, or for payloads lighter than the camera, which move the center of gravity aft toward the no-payload boundary checked on page 8.6.
 
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A9 asks for your mission simulation and your maximum payload.
+Assignment A9 requires your mission simulation and maximum payload analysis.
 
-- Which segments of your mission did your Chapter 3 estimate leave out, such as the descent, the circuit, or the avionics, and how much energy do they add?
-- How many laps or survey lines does your mission require, and what is the state of charge at the end of them? Say whether you count it on the stored or on the usable energy.
-- How long does your full-throttle burst last, from the last ground run through the end of the climb, and how does it compare with the burst rating of your power module, speed controller, and leads? If the margin is small, what will you change in the operation?
-- What cruise speed does your mission calculation use for the transit, and does the closure of your sizing use the same speed?
-- What is the highest wind in which your aircraft can still complete the mission on its usable energy, and does it meet the threshold and the target of your wind requirement?
-- Which limit sets your maximum payload, counted in whole payload units, and how far behind it are the next two limits? Include every requirement that depends on the weight, the wind case among them. Sweep the payload up to the mass limit of your RFP, and name the battery state and the wind of each limit.
-- Where does your payload sit relative to your center of gravity, and how far does the center of gravity move between no payload and the maximum payload?
+- Which mission segments did your Chapter 3 estimate omit (such as descent, circuit, or avionics), and how much energy do they add?
+- How many laps or survey lines does your mission require, and what is the final state of charge? State whether you express it relative to stored or usable energy.
+- How long is your combined full-throttle burst from the final ground run-up through climb completion, and how does it compare with the burst ratings of your power module, speed controller, and leads? If margin is tight, what operational change will you make?
+- What cruise airspeed does your mission simulation use for transit, and does your sizing closure use the same speed?
+- What is the highest steady wind in which your aircraft completes the mission on usable energy, and does it meet the threshold and target of your wind requirement?
+- Which requirement sets your maximum payload (in whole payload units), and how close are the next two limits? Include every weight-dependent requirement (including wind), sweep payload up to your RFP mass cap, and state the battery state and wind condition for each limit.
+- Where is your payload located relative to the center of gravity, and how far does the center of gravity shift between zero payload and maximum payload?
 :::
 
 :::{important} Summary
-- Fly the mission segment by segment: each segment at its own speed and throttle setting, the energy as power times time, the battery power counted at the cells with the avionics and the heat in the pack, $P_\text{bat} = P_B + P_\text{av} + I_B^2 R_\text{pack}$.
-- Keep the ground running time you timed or assumed. It does not shrink with the computed roll.
-- Compare the energy with the earlier estimates segment by segment. Savings in one segment can hide new costs in another.
-- Report the energy left as survey lines, as battery mass, and as a reserve for wind, and say how you count the state of charge.
-- Check the full-throttle burst against the current rating of the leads and the speed controller, counting the warm-up, the ground roll, and a full-throttle climb together. A burst at its limit is fixed in the operation, with a pause before the takeoff or a partial-throttle climb.
-- A wind along the flight path always costs energy at the same airspeed, because the time lost upwind is larger than the time gained downwind.
-- The maximum payload is the smallest payload at which any weight-dependent requirement fails, the wind case included, on a stated battery state. Round each limit down, so that the printed payload still meets its requirement. Hold the center of gravity only after checking how far the payload moves it.
+- Simulate the mission segment by segment at each segment's actual speed and throttle setting, computing energy as power times duration with battery power evaluated at the cells: $P_\text{bat} = P_B + P_\text{av} + I_B^2 R_\text{pack}$.
+- Retain your timed or budgeted ground run-up duration; it does not shrink with a shorter computed takeoff roll.
+- Compare mission energy against earlier estimates segment by segment, because savings in one segment can mask newly added costs elsewhere.
+- Report remaining energy as extra survey lines, equivalent battery mass, and wind reserve, and state clearly how state of charge is defined.
+- Check the combined full-throttle burst (warm-up, ground roll, and full-throttle climb) against lead and speed-controller current ratings; if margin is tight, resolve it operationally with a pre-takeoff pause or a partial-throttle climb.
+- Steady wind along a back-and-forth flight path always increases energy consumption at fixed airspeed because time lost upwind exceeds time gained downwind.
+- Maximum payload is set by the lowest payload at which any weight-dependent requirement fails (including wind) under a stated battery state. Round each limit down so the reported payload remains compliant, and hold the center of gravity fixed only after verifying its shift is small.
 :::
 
 :::{exercise} For discussion
 :label: ex-mission-payload
 
-1. Using {numref}`tbl-mission-segments`, find the share of the mission energy spent on the ground, before the wheels leave it. How would that share change if your team timed its preflight checks and found that it runs the motor at full throttle for 15 s in all?
-2. Your aircraft climbs at 1.2 times the stall speed at partial throttle and reaches 100 m in 60 s. Without computing, say whether its climb energy is larger or smaller than the full-throttle climb of this page, which term of the energy makes the difference, and what the slower climb does to the full-throttle burst.
-3. Show that for any wind $w$ along the lines, flying one line upwind and one downwind at airspeed $V$ takes $2LV/(V^2 - w^2)$, and that this is always longer than in calm air. What happens as $w$ approaches $V$?
-4. The best-range speed in a headwind is higher than in calm air. Explain why, using the energy per meter over the ground.
-5. A customer wants to carry a 1.0 kg camera and still meet every requirement. Which limits of {numref}`tbl-payload-limits` does that camera exceed? Name two changes to the aircraft or to the operation that would make it possible, and say which other limits each change brings closer.
-6. If the 1.0 kg camera were mounted 0.10 m ahead of the camera station of the example, would the static margin stay inside the band? Use the method of page 8.6.
+1. Using {numref}`tbl-mission-segments`, calculate the fraction of total mission energy spent on the ground before liftoff. How would that fraction change if timed preflight checks required only 15 s of full-throttle running?
+2. Suppose your aircraft climbs at 1.2 times stall speed at partial throttle, reaching 100 m in 60 s. Without calculating, determine whether climb energy is higher or lower than the full-throttle climb on this page, identify which energy term drives the difference, and state how the slower climb affects the full-throttle burst.
+3. Prove that for any steady wind $w$ aligned with the survey lines, flying one upwind and one downwind line of length $L$ at airspeed $V$ takes $2LV/(V^2 - w^2)$, which always exceeds the calm-air duration. What happens as $w$ approaches $V$?
+4. Explain, in terms of battery energy per meter over the ground, why best-range airspeed increases in a headwind compared with calm air.
+5. A customer wants to carry a 1.0 kg camera while meeting every requirement. Which limits in {numref}`tbl-payload-limits` does that camera violate? Propose two aircraft or operational changes that could meet all limits, and identify which other limits each change tightens.
+6. If that 1.0 kg camera were mounted 0.10 m forward of the example's camera station, would static margin stay within the target band? Use the method of page 8.6.
 :::
 
 ## References

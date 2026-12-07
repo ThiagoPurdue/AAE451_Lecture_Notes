@@ -3,33 +3,33 @@ title: "8.4 The fuselage, the joints, and the margins"
 short_title: 8.4 Fuselage and margins
 ---
 
-The fuselage carries everything that is not wing or tail. In flight the wing lifts it near its middle while the masses at both ends pull down, so it bends like a beam; on the ground the gear lifts it instead. We find its shear and bending moment in five cases: the pull-up at the {term}`maneuvering speed`, the pull-up at the {term}`dive speed`, full elevator at the dive speed, and the hard landing on three wheels and with the nose wheel clear. Then we size the {term}`keel`, check three joints, and collect every margin of the example aircraft. The loads come from pages [8.1](loads-and-vn-diagram.md) to [8.3](landing-gear.md) and the masses from [page 8.6](mass-properties.md).
+The fuselage connects the wing and empennage while housing the payload, propulsion, avionics, and landing gear. In flight, wing lift supports the fuselage near mid-length while inertial loads at the nose and tail pull downward, bending it like a beam; on the ground, landing-gear reactions replace wing lift. We compute fuselage shear and bending-moment distributions across five load cases: a pull-up at {term}`maneuvering speed`, a pull-up at {term}`dive speed`, full elevator deflection at dive speed, a three-wheel hard landing, and a main-gear-only hard landing (nose wheel clear). We then size the {term}`keel`, verify three primary joints, and assemble a complete margin table for the example aircraft using loads from pages [8.1](loads-and-vn-diagram.md) through [8.3](landing-gear.md) and component masses from [page 8.6](mass-properties.md).
 
 :::{note} Key takeaways
-- The fuselage is a free-free beam: the wing lift, the tail load, the gear reactions, and the inertia loads of its masses balance one another, so the shear and the bending moment must return to zero at the tail.
-- Check the pull-up at both $V_A$ and $V_D$, because the tail download grows with the dynamic pressure. Check full elevator at $V_D$ too: it pitches the aircraft and, on a small aircraft, bends the fuselage hardest.
-- Size the keel for bending at ultimate load, check it in shear, and check that it fits. A deeper section is lighter, but only if there is room for it.
-- Check each joint in the load case of the members it joins, then collect every margin of the aircraft in one table, tightest first.
+- Model the fuselage as a free-free beam: wing lift, tail loads, gear reactions, and distributed inertial loads are self-equilibrating, so both shear force and bending moment must close to zero at the tail.
+- Evaluate pull-up loads at both $V_A$ and $V_D$, because balancing tail download grows with dynamic pressure. Also check full elevator deflection at $V_D$, which induces high pitch acceleration and typically produces the largest fuselage bending moment on small aircraft.
+- Size the keel for ultimate bending moment, verify transverse shear strength, and confirm internal clearance; a deeper cross section saves mass only if it fits within the fuselage envelope.
+- Check every structural joint under the governing load cases of the members it connects, then compile all aircraft margins into a single summary table ordered from lowest to highest.
 :::
 
 ## The fuselage as a free-free beam
 
-In flight the fuselage has no support, so it is a {term}`free-free beam`, and its loads balance one another: the wing lift $L_w$ and the wing's pitching moment $M_{ac}$ at the wing mount, the tail load $L_t$ at the tail, and an {term}`inertia load <Inertia load>` $-n m_i g$ at every mass $m_i$, at the {term}`load factor` $n$, as in every flight load case (Raymer, 2018). With $x$ aft from the nose and forces positive up, the shear at a station is the sum of the forces ahead of it, and the bending moment is their moment about the station plus every couple ahead of it:
+In flight, the fuselage has no external fixed supports, so we model it as a {term}`free-free beam` in dynamic equilibrium: wing lift $L_w$ and wing pitching moment $M_{ac}$ at the wing attachment, tail load $L_t$ at the empennage, and an {term}`inertia load <Inertia load>` $-n m_i g$ at each component mass $m_i$ for {term}`load factor` $n$ (Raymer, 2018). Measuring $x$ aft from the nose with upward forces positive, shear force at any station equals the sum of all forces ahead of it, and bending moment equals their moment about that station plus any concentrated couples ahead of it:
 
 :::{math}
 :label: eq-fm-shear-moment
 V(x) = \sum_{x_i < x} F_i, \qquad M(x) = \sum_{x_i < x} F_i\, (x - x_i) + \sum_{x_j < x} C_j
 :::
 
-A positive $M$ turns the part ahead of the station nose-up. In the pull-up $M$ is negative: the ends bend down, the keel at the bottom is in compression, and the top is in tension. Both sums reach zero at the tail end; a beam that does not close has a missing load, a wrong sign, or a wrong station.
+A positive bending moment $M$ tends to rotate the forward fuselage section nose-up (sagging). During a positive pull-up, $M$ is negative (hogging): the nose and tail droop downward, placing the bottom keel in compression and the upper fuselage in tension. Both sums must return to zero at the aft end; any nonzero residual indicates a missing load, sign error, or station mismatch.
 
-The fuselage and the gear are sized for the weight build-up of [page 8.6](mass-properties.md): 3.591 kg with the camera, $W$ = 35.231 N, {term}`center of gravity` at $x_{cg}$ = 0.30983 m. The wing and tail loads of pages 8.1 and 8.2 use the Chapter 3 weight, 35.26 N, which is 0.1% heavier. Use one weight per member and say which.
+Fuselage and landing-gear loads use the detailed weight build-up from [page 8.6](mass-properties.md): 3.591 kg with the camera installed ($W$ = 35.231 N), with the {term}`center of gravity` at $x_{cg}$ = 0.30983 m. By contrast, wing and tail analyses on pages 8.1 and 8.2 used the Chapter 3 estimate of 35.26 N (0.1% heavier). Keep weight assumptions consistent for each structural member and document which value is used.
 
 ### The masses along the fuselage
 
-{numref}`tbl-fm-mass` lists the 9 heaviest items and lumps the 22 others at their combined center of gravity. An item longer than 0.3 m (the shell, the keel, the glue) is spread over 41 points along its length; the wing's own mass acts at its center of gravity, because the lift also holds up the wing itself.
+{numref}`tbl-fm-mass` lists the 9 heaviest components individually and groups the remaining 22 items at their combined center of gravity. Any component longer than 0.3 m (fuselage shell, keel, and hardware/glue) is distributed across 41 equally spaced stations along its length; wing mass acts at its own center of gravity, since wing lift supports the wing's own weight as well as the fuselage.
 
-:::{table} Masses of the example aircraft with the camera, from the weight build-up of page 8.6, and their inertia loads in newtons, positive up: in the pull-up at $n^+$, with full elevator at $V_D$, and in the hard landing on three wheels at the {term}`landing load factor` $n_L$. A range of stations means the item is spread along that length.
+:::{table} Component masses for the example aircraft (camera installed, from page 8.6) and their corresponding inertial loads in newtons (positive upward) for the pull-up at $n^+$, full elevator at $V_D$, and three-wheel hard landing at {term}`landing load factor` $n_L$. Station ranges indicate items distributed uniformly along that length.
 :label: tbl-fm-mass
 
 | Item | Mass, g | Station $x$, m | Pull-up, N | Full elevator, N | Landing, N |
@@ -50,21 +50,21 @@ The fuselage and the gear are sized for the weight build-up of [page 8.6](mass-p
 
 ## The pull-up at $V_A$ and at $V_D$
 
-The positive limit load factor, $n^+$ = 3.8, holds from $V_A$ = 22.31 m/s to $V_D$ = 42.625 m/s ([page 8.1](loads-and-vn-diagram.md)), so the inertia loads are the same at every speed on that line. What changes is the pitching moment of the wing,
+The positive limit load factor, $n^+$ = 3.8, applies across the upper flight envelope from $V_A$ = 22.31 m/s to $V_D$ = 42.625 m/s ([page 8.1](loads-and-vn-diagram.md)), so inertial loads remain identical at every speed in between. What changes with airspeed is the wing pitching moment,
 
 :::{math}
 :label: eq-fm-mac
 M_{ac} = q S \bar c\, C_{m_0}
 :::
 
-and with it the {term}`balance load` $L_t$, the tail load that holds the aircraft in pitch. Taking moments about the center of gravity, with the wing lift at the aerodynamic center $x_{ac}$ and the tail load at $x_t$ ([page 8.2](wing-and-tail.md)),
+along with the {term}`balance load` $L_t$ required at the tail to trim the aircraft in pitch. Taking moments about the center of gravity, with wing lift at aerodynamic center $x_{ac}$ and tail load at $x_t$ ([page 8.2](wing-and-tail.md)),
 
 :::{math}
 :label: eq-fm-balance
 L_t = \frac{n W (x_{cg} - x_{ac}) + M_{ac}}{x_t - x_{ac}}, \qquad L_w = n W - L_t
 :::
 
-At $V_D$, with $q$ = 1,112.85 Pa, the wing area 0.314 m², the {term}`mean aerodynamic chord` 0.224 m, and $C_{m_0}$ = −0.08:
+At $V_D$, using $q$ = 1,112.85 Pa, wing area 0.314 m², {term}`mean aerodynamic chord` 0.224 m, and $C_{m_0}$ = −0.08:
 
 :::{math}
 \begin{aligned}
@@ -75,13 +75,13 @@ L_w &= 133.88 − (−8.99) = 142.87\ \text{N}
 \end{aligned}
 :::
 
-Check the balance about the center of gravity, nose-up positive: $142.87 \times 0.00983 + 8.99 \times 0.54017 + (−6.262) = 0.00$ N·m. At $V_D$ the dynamic pressure is 3.65 times that at $V_A$ and the tail download 12.4 times ({numref}`tbl-fm-flight`). Ahead of the wing the two pull-ups are identical; at the wing the moment steps by the couple $M_{ac}$. The largest moment at $V_D$ is 1.46 times that at $V_A$, and with full elevator at $V_D$ it is 1.86 times. A fuselage checked only at $V_A$ is sized for about two thirds of the pull-up's load at $V_D$ and about half of the load that governs.
+Verifying pitch equilibrium about the center of gravity (nose-up positive): $142.87 \times 0.00983 + 8.99 \times 0.54017 + (−6.262) = 0.00$ N·m. At $V_D$, dynamic pressure is 3.65 times higher than at $V_A$, multiplying tail download by 12.4 ({numref}`tbl-fm-flight`). Forward of the wing, both pull-up distributions are identical; at the wing station, the bending moment jumps by $M_{ac}$. Peak bending moment at $V_D$ reaches 1.46 times the $V_A$ value, and full elevator at $V_D$ pushes it to 1.86 times. Checking the fuselage only at $V_A$ would capture roughly two-thirds of the $V_D$ pull-up moment and only about half of the governing bending load.
 
 ## Full elevator at $V_D$
 
-[Page 8.2](wing-and-tail.md) sized the horizontal tail for full nose-up elevator at $V_D$, where the tail stalls and its load is capped at $q_D S_t \eta\, C_{L_\text{max},t}$ = 69.21 N. The fuselage carries that load forward. The certification rules call this case a checked maneuver: a sudden aft movement of the pitch control above $V_A$, checked by a forward one before the load factor passes $n^+$. For the nose-up part they pair the pitch acceleration with $n$ = 1.0, not with $n^+$, for the horizontal tail and its supporting structure (Federal Aviation Administration [FAA], 2016, § 23.423).
+[Page 8.2](wing-and-tail.md) sized the horizontal tail for full nose-up elevator at $V_D$, where tail stall caps the aerodynamic load at $q_D S_t \eta\, C_{L_\text{max},t}$ = 69.21 N. The fuselage must react that load forward to the wing. Certification rules classify this condition as a checked maneuver: an abrupt aft pitch input above $V_A$, arrested by a forward input before load factor exceeds $n^+$. For the nose-up phase, Part 23 pairs the resulting pitch acceleration with a 1 g load factor ($n$ = 1.0) rather than $n^+$ when sizing the horizontal tail and its supporting structure (Federal Aviation Administration [FAA], 2016, § 23.423).
 
-We take the moment in the pitch-up when the wing lift, at a larger angle of attack, has made up the tail download while the tail is still stalled: then $n$ = 1.0. Earlier, with the wing lift still at its trimmed value, the fuselage is loaded less, so this pairing is conservative. The balance load at 1 g, −10.76 N, plus the elevator increment exceeds the stall cap, so $L_t$ = −69.21 N. Page 8.2 gives −10.75 N for the same balance load because it uses the Chapter 3 weight. The forces balance; the moments about the center of gravity do not (nose-up positive):
+We evaluate the instant during pitch-up when increasing wing angle of attack has raised wing lift enough to offset the tail download while the tail remains stalled, maintaining $n$ = 1.0. Earlier in the maneuver, while wing lift is still at its trimmed value, fuselage loading is lower, so this instant is conservative. Because the 1 g balance load (−10.76 N) plus the elevator increment exceeds the stall cap, we set $L_t$ = −69.21 N (page 8.2 reports −10.75 N for this balance load using the Chapter 3 weight). Vertical forces are in equilibrium, leaving a net unbalanced pitching moment about the center of gravity (nose-up positive):
 
 :::{math}
 \begin{aligned}
@@ -91,31 +91,31 @@ M_{cg} &= L_w (x_{cg} - x_{ac}) - L_t (x_t - x_{cg}) + M_{ac} \qquad \\
 \end{aligned}
 :::
 
-The unbalanced moment pitches the aircraft nose up with the acceleration
+This unbalanced moment produces a nose-up pitch acceleration of
 
 :::{math}
 :label: eq-fm-pitch
 \ddot{\theta} = \frac{M_{cg}}{I_{yy}}, \qquad I_{yy} = \sum_i m_i (x_i - x_{cg})^2
 :::
 
-where $I_{yy}$ is the {term}`moment of inertia` in pitch, taken over the beam's own point masses so that their inertia loads balance $M_{cg}$ exactly: 0.14290 kg·m². Page 8.6's $I_{yy}$, 0.1575 kg·m², is 10% larger, because it also counts the heights of the masses and each item's inertia about its own center. With the smaller value the acceleration and the fuselage moment are larger, which is conservative. Then $\ddot{\theta} = 32.15 / 0.14290 = 225.0$ rad/s². A mass ahead of the center of gravity then accelerates up and a mass behind it down, so each point carries
+where $I_{yy}$ is the pitch {term}`moment of inertia`, computed from the longitudinal beam masses alone so their inertial reactions balance $M_{cg}$ exactly, giving 0.14290 kg·m². The full three-dimensional $I_{yy}$ from page 8.6 (0.1575 kg·m²) is 10% larger because it includes vertical offsets and each component's self-inertia; using the smaller longitudinal value produces higher pitch acceleration and larger bending moments, which is conservative. With $\ddot{\theta} = 32.15 / 0.14290 = 225.0$ rad/s², components forward of the center of gravity accelerate upward while aft components accelerate downward, so each mass experiences a combined inertial force of
 
 :::{math}
 :label: eq-fm-checked
 F_i = -m_i g + m_i \ddot{\theta} (x_i - x_{cg}) = -m_i g\, n_i, \qquad n_i = 1 - \frac{\ddot{\theta} (x_i - x_{cg})}{g}
 :::
 
-The term $m_i \ddot{\theta} (x_i - x_{cg})$ is negative ahead of the center of gravity, where it adds to the weight, and positive behind it. The local load factor $n_i$ is zero at $x = 0.30983 + 9.81 / 225.0 = 0.353$ m; for the motor and the horizontal tail,
+The rotational term $m_i \ddot{\theta} (x_i - x_{cg})$ is negative forward of the center of gravity, adding to weight, and positive aft of it. Local load factor $n_i$ passes through zero at $x = 0.30983 + 9.81 / 225.0 = 0.353$ m; evaluating it at the motor and horizontal tail gives
 
 :::{math}
 n_\text{motor} = 1 - \frac{225.0 \times (0.035 - 0.30983)}{9.81} = 7.30, \qquad n_\text{tail} = 1 - \frac{225.0 \times (0.86965 - 0.30983)}{9.81} = −11.84
 :::
 
-so the motor is loaded at almost twice $n^+$, and the 50 g tail is pushed up with 5.8 N. The full-elevator column of {numref}`tbl-fm-mass` sums to −35.23 N, the weight alone, because the acceleration terms cancel about the center of gravity. The largest moment, −18.437 N·m just behind the wing, is 1.28 times that of the pull-up at $V_D$, so this case governs the keel in bending. Just ahead of the tail the shear is 48.58 N.
+As a result, the motor experiences nearly twice $n^+$, while the 50 g horizontal tail experiences an upward inertial force of 5.8 N. In {numref}`tbl-fm-mass`, the full-elevator inertial loads sum to −35.23 N (aircraft weight alone) because the pitch-acceleration terms sum to zero about the center of gravity. Peak bending moment reaches −18.437 N·m just aft of the wing, 1.28 times the $V_D$ pull-up moment, making this the governing bending case for the keel; shear just ahead of the tail is 48.58 N.
 
-The rule's formula for the acceleration gives 4.1 rad/s² at our $V_D$; the tail's design load gives 55 times more, because the aircraft is small. For the same shape, speed, and mass per unit volume, the tail's moment grows with the cube of the size. The pitch inertia, the mass times the square of the {term}`radius of gyration`, grows with the fifth power, so half the size pitches four times harder. To lower this case and the tail case of page 8.2 together, limit the elevator travel at high speed, with a dual rate on the transmitter (a switch that reduces the travel) or a limit in the flight controller.
+The Part 23 empirical formula predicts a pitch acceleration of only 4.1 rad/s² at our $V_D$, whereas the stalled tail load produces 55 times more because of scale effects. At constant geometry, airspeed, and density, aerodynamic tail moment scales with length cubed, while pitch inertia (mass times the square of the {term}`radius of gyration`) scales with the fifth power of length, so halving aircraft size quadruples pitch acceleration. To reduce both this fuselage load and the tail load on page 8.2 simultaneously, restrict elevator travel at high airspeed using a transmitter dual-rate switch or a speed-scheduled flight-controller limit.
 
-:::{table} The three flight cases of the example aircraft, in newtons and newton meters. The shear is read just ahead of and just behind the wing, at $x$ = 0.300 m.
+:::{table} Flight load cases for the example aircraft (forces in N, moments in N·m). Shear values are evaluated immediately forward and aft of the wing station at $x$ = 0.300 m.
 :label: tbl-fm-flight
 
 | Quantity | Pull-up at $V_A$ | Pull-up at $V_D$ | Full elevator at $V_D$ |
@@ -134,9 +134,9 @@ The rule's formula for the acceleration gives 4.1 rad/s² at our $V_D$; the tail
 
 ## The hard landing
 
-[Page 8.3](landing-gear.md) lands the aircraft at $n_L$ = 4.086, from a {term}`sink rate` of 0.6 m/s, in two attitudes. The reactions take no credit for wing lift, so together they carry $R = n_L W$ = 143.96 N.
+[Page 8.3](landing-gear.md) established a {term}`sink rate` of 0.6 m/s and a landing load factor of $n_L$ = 4.086 across two touchdown attitudes. Taking no credit for wing lift, the total ground reaction is $R = n_L W$ = 143.96 N.
 
-**On three wheels,** every mass pulls down at $n_L$, and the lever rule between the nose wheel at $x_n$ = 0.050 m and the main wheels at $x_m$ = 0.400 m splits $R$:
+**Three-wheel hard landing.** Every component experiences a downward inertial load at $n_L$, and static moment balance between the nose wheel ($x_n$ = 0.050 m) and main wheels ($x_m$ = 0.400 m) divides $R$:
 
 :::{math}
 \begin{aligned}
@@ -145,9 +145,9 @@ F_n &= \frac{143.96 \times (0.400 − 0.30983)}{0.400 − 0.050} = 37.1\ \text{N
 \end{aligned}
 :::
 
-Between the wheels the fuselage sags (a positive moment, 1.772 N·m near $x$ = 0.17 m). The largest moment, −6.138 N·m, is at the main wheels, and the largest shear, −78.97 N, just ahead of them, where the main reaction enters as a point load.
+Between the nose and main wheels, the fuselage sags to a positive bending moment of 1.772 N·m near $x$ = 0.17 m. Peak bending moment (−6.138 N·m) occurs at the main-wheel station, and peak shear (−78.97 N) occurs immediately forward of the main wheels where the point reaction enters.
 
-**With the nose wheel clear,** the whole reaction acts at the main wheels, behind the center of gravity, and pitches the aircraft nose down. As with full elevator, the beam's own pitch inertia takes the unbalanced moment:
+**Main-gear-only hard landing (nose wheel clear).** The full ground reaction acts at the main wheels behind the center of gravity, pitching the nose downward. As in the full-elevator case, longitudinal pitch inertia reacts this unbalanced moment:
 
 :::{math}
 \begin{aligned}
@@ -156,18 +156,18 @@ M_{cg} &= R\, (x_{cg} - x_m) = 143.96 \times (0.30983 − 0.400) = −12.98\ \te
 \end{aligned}
 :::
 
-Each mass carries $-n_L m_i g + m_i \ddot{\theta} (x_i - x_{cg})$, so the masses ahead of the center of gravity get lighter as the nose drops and those behind it heavier. The largest shear, −96.45 N, is just ahead of the main wheels, and the largest moment, −13.026 N·m, is at them; both are larger than on three wheels, and this landing sets the largest shear of the fuselage.
+Each component carries an inertial load of $-n_L m_i g + m_i \ddot{\theta} (x_i - x_{cg})$, relieving inertial loads forward of the center of gravity while increasing them aft as the nose pitches down. Peak shear reaches −96.45 N just forward of the main wheels, and peak bending moment reaches −13.026 N·m at the main-wheel station. Both exceed the three-wheel values, making this landing the governing shear case for the fuselage.
 
-The spin-up drag of page 8.3, 25% of the reaction or 35.99 N, acts at the ground, below the beam. Moved to the beam's axis, it adds a nose-down couple, and the deceleration of each mass a couple about the axis. The pitch acceleration becomes −150.3 rad/s² and the largest moment −17.47 N·m, at the main wheels, still under the −18.437 N·m of full elevator at $V_D$; the largest shear does not grow.
+Including the 25% spin-up drag from page 8.3 (35.99 N acting at ground level below the fuselage centerline) adds a nose-down pitching couple when transferred to the beam axis, along with longitudinal deceleration couples from off-axis masses. Pitch acceleration increases in magnitude to −150.3 rad/s² and peak bending moment at the main wheels reaches −17.47 N·m, which still stays below the −18.437 N·m peak from full elevator at $V_D$; peak vertical shear is unchanged.
 
-{numref}`fig-fm-loads` draws three of the load sets, and {numref}`fig-fm-shear-moment` gives the shear and the moment of four.
+{numref}`fig-fm-loads` illustrates three of these load distributions, and {numref}`fig-fm-shear-moment` compares shear and bending moment across four cases.
 
 :::{figure} figures/p84-loads.svg
 :label: fig-fm-loads
 :width: 80%
 :alt: Three horizontal bars represent the fuselage, nose on the left, with pointed blocks for the inertia loads. In the pull-up at the dive speed the blocks point down, a long wing lift pushes up, and a short tail load pushes down. With full elevator a long tail load pushes down, a curved arrow shows the nose-up pitch acceleration, and a framed inset draws the loads behind 0.353 meters ten times larger, all pointing up. In the hard landing on three wheels a short nose wheel arrow and a long main wheel arrow hold the bar up.
 
-The fuselage as a free-free beam, computed. Each pointed block is an inertia load summed over 50 mm, pointing in its direction and drawn to the scale of the reactions; the tail load of the pull-up is drawn longer than its scale. With full elevator the stalled horizontal tail pushes the tailcone down and the aircraft pitches up about its center of gravity (the quartered circle), so the inertia loads grow ahead of it and turn upward behind $x$ = 0.353 m. The gray frame draws those upward loads 10 times larger.
+Computed free-body load distributions along the fuselage. Each arrow block represents inertial loads summed over a 50 mm bin, drawn to the same scale as the external reactions (the pull-up tail load is enlarged for clarity). Under full elevator deflection, the stalled horizontal tail drives the tailcone down and pitches the aircraft nose-up about its center of gravity (quartered circle), amplifying downward inertial loads forward and reversing them upward aft of $x$ = 0.353 m (enlarged 10 times in the gray inset).
 :::
 
 :::{figure} figures/p84-shear-moment.svg
@@ -175,30 +175,30 @@ The fuselage as a free-free beam, computed. Each pointed block is an inertia loa
 :width: 85%
 :alt: Shear and bending moment against the station from nose to tail, in four load cases. The shear is largest, −96.45 newtons, just ahead of the main gear in the landing with the nose wheel clear. The moment is largest, −18.437 newton meters, just behind the wing with full elevator at the dive speed, and every curve returns to zero at the tail.
 
-Shear and bending moment along the fuselage of the example, computed. Full elevator at $V_D$ (black) bends the fuselage hardest, just behind the wing; the hard landing with the nose wheel clear (blue, dashed) gives the largest shear, just ahead of the main gear. The two cases that govern are drawn heavier. Filled markers are the values quoted in the text.
+Computed fuselage shear and bending-moment diagrams for the example aircraft. Full elevator at $V_D$ (solid black) produces the governing bending moment just aft of the wing, while the main-gear-only hard landing (dashed blue) produces the governing shear just ahead of the main gear. Governing curves are drawn heavier, with filled markers indicating the values quoted in the text.
 :::
 
-At the tail, every case leaves a residual of 0.000 in N and in N·m.
+In all cases, both shear and bending moment close to a residual of 0.000 N and 0.000 N·m at the tail.
 
 ## The keel
 
-The example's fuselage is a balsa shell, 2 mm thick, with a spruce keel along its bottom from the firewall at $x$ = 0.062 m to $x$ = 0.950 m, 0.888 m long. The keel is let into the shell: the shell is cut along its bottom centerline, the keel's flat underside forms the bottom of the fuselage, and its two lower edges lie on the outer skin. We let the keel carry all the bending and shear, which is conservative. At {term}`ultimate load`, with the {term}`factor of safety` 1.5,
+The example fuselage consists of a 2 mm thick balsa shell stiffened along its bottom by a 0.888 m long spruce keel running from the firewall ($x$ = 0.062 m) to $x$ = 0.950 m. The keel is recessed flush into the bottom of the shell: the skin is slotted along the bottom centerline so the keel's flat underside forms the lower fuselage surface and its lower corners meet the outer skin. We conservatively assume the keel alone carries all fuselage bending and shear loads, neglecting the balsa skin. At {term}`ultimate load`, with a {term}`factor of safety` of 1.5,
 
 :::{math}
 :label: eq-fm-keel
 \sigma = \frac{1.5\, M}{Z}, \qquad Z = \frac{b h^2}{6}, \qquad \tau = 1.5 \times \frac{1.5\, V}{b h}
 :::
 
-where $Z$ is the {term}`section modulus`, $b$ the width, $h$ the depth, and $1.5\,V/(bh)$ the largest shear stress of a rectangle. The estimated allowables of the spruce are 40 MPa in bending and 5 MPa in shear.
+where $Z$ is the {term}`section modulus`, $b$ is width, $h$ is depth, and $1.5\,V/(bh)$ is the peak transverse shear stress in a rectangular section. Estimated spruce allowables are 40 MPa in bending and 5 MPa in shear.
 
-The keel must also fit. At the camera, near the largest moment, the outer skin has the radius $R$ = 60 mm and the underside of the camera tray is $d_\text{tray}$ = 45 mm below the axis ({numref}`fig-fm-keel-section`). With its lower edges on the skin, a strip of width $b$ has the room
+The keel must also fit within the internal fuselage envelope. At the camera bay, near the peak bending moment, the outer skin radius is $R$ = 60 mm and the underside of the camera tray lies $d_\text{tray}$ = 45 mm below the centerline ({numref}`fig-fm-keel-section`). With its lower edges flush with the outer skin, a strip of width $b$ has an available vertical clearance of
 
 :::{math}
 :label: eq-fm-room
 h_\text{room} = \sqrt{R^2 - (b/2)^2} - d_\text{tray}
 :::
 
-for its depth, so a wider strip has less room. For the selected 30 × 12 mm strip, $h_\text{room} = \sqrt{60^2 - 15^2} - 45 = 13.1$ mm, which leaves 1.1 mm under the tray, and $Z = 30 \times 12^2 / 6 = 720$ mm³. The stresses and the {term}`margin of safety` (M.S.) are
+leaving less available depth for wider strips. For the selected 30 × 12 mm strip, $h_\text{room} = \sqrt{60^2 - 15^2} - 45 = 13.1$ mm, leaving 1.1 mm of clearance under the tray, with $Z = 30 \times 12^2 / 6 = 720$ mm³. The resulting ultimate stresses and {term}`margin of safety` (M.S.) are
 
 :::{math}
 \begin{aligned}
@@ -208,12 +208,12 @@ for its depth, so a wider strip has less room. For the selected 30 × 12 mm stri
 \end{aligned}
 :::
 
-with a shear margin of 7.29. {numref}`tbl-fm-keel` repeats the check for each candidate.
+giving a shear margin of 7.29. {numref}`tbl-fm-keel` summarizes this check across all four candidate sections.
 
-:::{table} Keel candidates of the example aircraft, spruce, at ultimate load. The room is the depth available under the camera tray, from {eq}`eq-fm-room`. The bending uses the largest moment (full elevator at $V_D$) and the shear the largest shear (the hard landing with the nose wheel clear).
+:::{table} Spruce keel candidates for the example aircraft at ultimate load. Available depth is the clearance under the camera tray from {eq}`eq-fm-room`. Bending uses the peak moment (full elevator at $V_D$) and shear uses the peak shear (main-gear-only hard landing).
 :label: tbl-fm-keel
 
-| Section, mm | Mass, g | Room, mm | $\sigma$, MPa | M.S. bending | $\tau$, MPa | M.S. shear |
+| Section, mm | Mass, g | Available depth, mm | $\sigma$, MPa | M.S. bending | $\tau$, MPa | M.S. shear |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 20 × 12 | 95.9 | 14.2 | 57.61 | −0.306 | 0.904 | 4.53 |
 | 24 × 12 | 115.1 | 13.8 | 48.01 | −0.167 | 0.753 | 5.64 |
@@ -222,36 +222,36 @@ with a shear margin of 7.29. {numref}`tbl-fm-keel` repeats the check for each ca
 
 :::
 
-Bending decides the section; every candidate passes in shear. The 2 lighter strips that fit fail in bending, so 30 × 12 is the lightest strip that passes and fits. The 12 × 20 strip has less area, so it is 48.0 g lighter, and it is stronger, because depth enters the section modulus squared: $Z = 12 \times 20^2 / 6 = 800$ mm³ and $\sigma = 1.5 \times 18.437 \times 1{,}000 / 800 = 34.57$ MPa. But it is 20 mm deep, and a 12 mm wide strip has 14.7 mm of room. The keel's 143.9 g is in the weight build-up, so a change of keel moves the center of gravity, and the beam must be rerun.
+Bending governs keel sizing, as every candidate passes easily in shear. Because the 2 lighter sections that fit fail in bending, the 30 × 12 mm strip is the lightest candidate that satisfies both strength and clearance constraints. By contrast, the 12 × 20 mm strip has a smaller cross-sectional area, saving 48.0 g while raising strength because section modulus scales with depth squared ($Z = 12 \times 20^2 / 6 = 800$ mm³ and $\sigma = 1.5 \times 18.437 \times 1{,}000 / 800 = 34.57$ MPa). However, its 20 mm depth exceeds the 14.7 mm clearance available for a 12 mm wide strip. Because the 143.9 g keel is included in the weight build-up, changing its section shifts the center of gravity and requires rerunning the beam analysis.
 
 :::{figure} figures/p84-keel-section.svg
 :label: fig-fm-keel-section
 :width: 100%
-:alt: A cross section of the round fuselage seen from behind, with the camera on a flat tray and the keel let into the bottom of the shell. To the right, four candidates sit in cuts of the shell under a dash-dot line at the underside of the tray: 20 by 12 and 24 by 12 hatched as too weak, 12 by 20 hatched and above the line, too deep, and 30 by 12 shaded as selected, with 13.1 millimeters of room.
+:alt: A cross section of the round fuselage seen from behind, with the camera on a flat tray and the keel recessed flush into the bottom of the shell. To the right, four candidates sit in slots in the shell under a dash-dot line at the underside of the tray: 20 by 12 and 24 by 12 hatched as too weak, 12 by 20 hatched and above the line, too deep, and 30 by 12 shaded as selected, with 13.1 millimeters of available depth.
 
-The keel of the example at the camera, seen from behind, and the candidates to the same scale, lightest first, computed. The lightest strip that passes in strength, 12 × 20, is too deep for the room under the camera tray. Shaded passes every check; hatched fails one.
+Computed fuselage cross section at the camera bay (rear view) alongside the four keel candidates drawn to the same scale, ordered lightest first. The lightest section that meets strength requirements (12 × 20 mm) exceeds the clearance beneath the camera tray. Shaded sections pass all checks; hatched sections fail at least one.
 :::
 
 ## The joints
 
-A joint can fail before the members it connects, so we check each joint at ultimate load in the load case of those members ({numref}`fig-fm-joints`). The allowables, the bolt spacings, and the glue-line height are invented for the example; take yours from a test of the joint as you build it.
+Because joints frequently fail before the members they connect, we verify each primary joint at ultimate load under the governing load cases of its connecting members ({numref}`fig-fm-joints`). Joint allowables, bolt spacings, and glue-line height below are representative values for the example; determine your own allowables by testing sample joints built with your actual materials and adhesives.
 
 :::{figure} figures/p84-joints.svg
 :label: fig-fm-joints
 :width: 90%
 :alt: Three schematic joints side by side. Left, the wing root from the left side with two vertical bolts, the fuselage hanging below, the wing's pitching moment, and a pull on the aft bolt. Middle, the tailcone from behind with the stabilizer through it, half the tail load on each side, and a vertical glue line on each side. Right, the fuselage from behind with a two-bolt plate on each side at the root of a main leg, the leg's moment, and a pull on one bolt.
 
-Schematic. The three joints of the example, each to its own scale: the wing bolts in tension, the tail glue lines in shear, and the bolts of each main leg's plate carrying the leg's root moment as a couple.
+Schematic of the three example joints (not to a common scale): wing-attachment bolts in tension, tailcone glue joints in shear, and main-gear mounting-plate bolts reacting root bending moment as a force couple.
 :::
 
-**Wing bolts.** The wing is held by 2 nylon bolts on the centerline, 100 mm apart along the chord. The fuselage hangs from the wing, so the bolts share $L_w - nW_\text{wing}$, and the couple $M_{ac}$ adds a pull of $M_{ac}/s$ on one bolt, where $s$ is the bolt spacing. The nose-down couple lifts the trailing edge, so the aft bolt is the worse one, and it carries
+**Wing bolts.** The wing attaches with 2 nylon bolts along the centerline, spaced 100 mm apart chordwise. Since the fuselage hangs from the wing, the bolts share the net lift transfer $L_w - nW_\text{wing}$, while the pitching-moment couple $M_{ac}$ adds a tensile force of $|M_{ac}|/s$ on one bolt, where $s$ is bolt spacing. The nose-down couple tends to lift the trailing edge, making the aft bolt critical with an ultimate tension of
 
 :::{math}
 :label: eq-fm-bolt
 P = 1.5 \left(\frac{L_w - nW_\text{wing}}{2} + \frac{|M_{ac}|}{s}\right)
 :::
 
-The wing panels and the {term}`spar <Spar>` weigh 824.7 g ($W_\text{wing}$ = 8.090 N). In the pull-up at $V_D$:
+The wing panels and {term}`spar <Spar>` have a combined mass of 824.7 g ($W_\text{wing}$ = 8.090 N). In the $V_D$ pull-up:
 
 :::{math}
 \begin{aligned}
@@ -261,9 +261,9 @@ P &= 1.5 \times \left(\frac{112.13}{2} + \frac{6.262}{0.100}\right) = 178.0\ \te
 \end{aligned}
 :::
 
-against an estimated 900 N per bolt. The wing's own weight acts behind the bolts' midpoint and pushes the trailing edge down, so leaving it out of the couple is conservative. The same bolt carries 103.6 N in the pull-up at $V_A$ and 166.2 N with full elevator at $V_D$, where $n$ = 1.0; at $V_D$ the couple is more than half of the bolt load.
+compared with an estimated tensile allowable of 900 N per bolt. Because the wing's own center of gravity lies aft of the bolt midpoint, wing weight tends to hold the trailing edge down, making it conservative to omit it from the couple term. For comparison, the same aft bolt carries 103.6 N in the $V_A$ pull-up and 166.2 N under full elevator at $V_D$ ($n$ = 1.0); at $V_D$, the pitching-moment couple accounts for over half the total bolt load.
 
-**Tail slot.** The horizontal tail passes through a slot in the tailcone on its centerline and is glued where it meets the shell. We take the two glue lines as vertical faces, each 20 mm high along the root chord of 131 mm, so the design tail load of [page 8.2](wing-and-tail.md), $L_t$ = −69.21 N for full elevator at $V_D$, loads them in shear:
+**Tail slot.** The horizontal stabilizer passes through a slot in the tailcone and is bonded where it meets the fuselage shell. Modeling the two vertical adhesive interfaces as 20 mm tall along the 131 mm root chord, the design tail load from [page 8.2](wing-and-tail.md) ($L_t$ = −69.21 N for full elevator at $V_D$) loads both glue lines in shear:
 
 :::{math}
 \begin{aligned}
@@ -272,9 +272,9 @@ against an estimated 900 N per bolt. The wing's own weight acts behind the bolts
 \end{aligned}
 :::
 
-against an estimated 1 MPa, the shear strength of the balsa beside the glue. Glue lines laid flat, on the top and bottom of the stabilizer, are loaded in peel instead, where glue is weak, and this check does not apply.
+compared with an estimated 1 MPa shear allowable for the adjacent balsa wood. Horizontal glue joints on the top and bottom surfaces of a stabilizer experience peel rather than shear; adhesives perform poorly in peel, so this calculation does not apply to that joint geometry.
 
-**Gear plates.** Each main leg is clamped to its own plywood plate on the side of the fuselage at the leg's root, 30 mm below the axis and 52 mm off the centerline, as on page 8.3. The plate's two bolts, 40 mm apart, react that leg's root moment as a couple. The moment is largest in the hard landing with the nose wheel clear and with spin-up drag, 10.638 N·m from [page 8.3](landing-gear.md):
+**Gear plates.** Each main leg clamps to a plywood mounting plate on the fuselage side at its root, 30 mm below the centerline and 52 mm outboard, matching page 8.3. Two bolts spaced 40 mm apart react the leg's root moment as a force couple. Peak root moment occurs during the main-gear-only hard landing with spin-up drag, reaching 10.638 N·m ([page 8.3](landing-gear.md)):
 
 :::{math}
 \begin{aligned}
@@ -283,13 +283,13 @@ P &= \frac{1.5 \times 10.638}{0.040} = 399\ \text{N} \qquad \\
 \end{aligned}
 :::
 
-against an estimated 1,500 N per bolt. A landing on one main wheel puts the same reaction on one leg (FAA, 2016, § 23.483), so this check covers it. Bolt shear, bearing of the bolts in the plywood, and bending of the plate are not checked here; check them on your own joint. The plate passes its load to the keel through the shell and its formers, which this page does not check. Nor does the page check the nose block, the joint that carries the nose leg into the fuselage; size yours for the nose wheel load of the hard landing on three wheels.
+compared with an estimated 1,500 N tensile allowable per bolt. Because a one-wheel landing puts the same vertical reaction on a single leg (FAA, 2016, § 23.483), this calculation covers that condition as well. Bolt shear, plywood bearing stress, plate bending, and the load path from the plate through the shell and formers into the keel are omitted here and should be checked for your design. Likewise, size your nose-gear mounting block for the nose-wheel loads from the three-wheel hard landing.
 
 ## The margins of the whole aircraft
 
-{numref}`tbl-fm-margins` collects every margin of safety of the example aircraft from pages 8.2 to 8.4: 14 rows, one per member and failure mode, each at its governing load case.
+{numref}`tbl-fm-margins` compiles all 14 margins of safety computed for the example aircraft across pages 8.2 through 8.4, listing each member and failure mode under its governing load case.
 
-:::{table} Margins of safety of the example aircraft, tightest first, at ultimate load (factor of safety 1.5). The wing and the tail use the Chapter 3 weight; the fuselage and the gear use the weight build-up of page 8.6.
+:::{table} Summary of ultimate margins of safety for the example aircraft (factor of safety 1.5), ordered from lowest to highest. Wing and tail loads use the Chapter 3 weight; fuselage and landing-gear loads use the page 8.6 weight build-up.
 :label: tbl-fm-margins
 
 | Member | Section | Load case | Failure mode | M.S. |
@@ -311,46 +311,46 @@ against an estimated 1,500 N per bolt. A landing on one main wheel puts the same
 
 :::
 
-- **Every margin is zero or more,** so the example passes in every case it analyzes.
-- **The three tightest rows are the members whose lightest passing section sits close to its limit:** the wing spar, the keel, and the main leg.
-- **A small margin on an estimated allowable needs a test.** A margin of 0.028 is smaller than the scatter of a wood or a carbon tube allowable; bend-test the spar and the keel, or choose the next section. Where stiffness, handling, or the smallest practical size sets a part, as on the nose leg and the glue lines, a large margin is expected.
+- **All margins are non-negative,** so the example aircraft satisfies every analyzed load case.
+- **The three lowest margins belong to primary load-bearing members sized to their lightest passing sections:** the wing spar, keel, and main landing-gear legs.
+- **Small margins based on estimated allowables require coupon or component testing.** A 0.028 margin is smaller than the typical property scatter in wood or off-the-shelf carbon tubing; proof-test the wing spar and keel in bending, or step up to the next standard section. Conversely, large margins are expected wherever stiffness, handling loads, or minimum practical gauge dictate dimensions, as in the nose leg and tail glue lines.
 
 ## Load cases usually missed
 
-Three cases that break model aircraft are not analyzed in the example.
+Three failure-inducing load cases commonly encountered on small aircraft are omitted from the example above:
 
-- **Rolling pull-up.** Full aileron in a pull-up at $V_A$ makes the lift unequal on the two wing halves, so one panel carries more root bending than in the symmetric pull-up; with a spar margin of 0.028, that panel needs its own check. Two bolts on the centerline cannot pass the rolling moment, so the seat of the wing mount carries it in bearing; check its edges too.
-- **Wingtip ground handling.** An aircraft carried by one wingtip, or a landing that catches a tip, loads the wing joint with a small force on a lever of half the span, in a direction the flight cases do not.
-- **One-wheel and side-load landings.** A landing on one main wheel adds a rolling moment that the fuselage carries in torsion through the shell and the gear plates (FAA, 2016, § 23.483). A landing with drift adds a side force at the wheels.
+- **Rolling pull-up.** Full aileron deflection during a pull-up at $V_A$ creates asymmetric lift across the span, increasing root bending on one wing panel above the symmetric pull-up value; with a symmetric spar margin of only 0.028, this asymmetric case deserves its own check. Because two centerline bolts cannot react rolling moment, the wing-saddle edges carry it in bearing and should also be verified.
+- **Wingtip ground handling.** Lifting the aircraft by a wingtip or catching a tip during landing applies a modest force across a half-span moment arm, loading the wing-to-fuselage joint in directions not covered by flight cases.
+- **One-wheel and side-load landings.** Touching down on a single main wheel introduces a rolling moment that the fuselage must resist in torsion through the shell and mounting plates (FAA, 2016, § 23.483), while a crosswind or crabbed touchdown adds lateral side loads at the wheels.
 
-Nor is the keel checked for buckling, though the pull-up puts it in compression.
+We also have not checked the keel for compression buckling, even though positive pull-ups load its lower edge in compression.
 
 :::{admonition} Your RFP
 :class: rfp
 
 Assignment A8 applies the methods on this page.
 
-- Which members of your fuselage carry its bending and shear in each load case, and does your beam return to zero at the tail?
-- Do the bolts and glue lines of your wing and tail carry their loads in tension and shear or in peel?
-- Which loads does the soft-field landing add to your fuselage and gear mount?
-- Which joints come apart so the aircraft fits the storage box, and does each keep its margin after many assemblies?
-- What is your margin table, tightest first, and which allowables in it are estimates you will test?
+- Which structural members in your fuselage carry bending and shear in each load case, and do your shear and moment diagrams close to zero at the tail?
+- Are your wing and tail fasteners and adhesive joints loaded in tension and shear, or are any loaded in peel?
+- What additional loads does a soft-field landing impose on your fuselage and gear mounts?
+- Which joints disassemble to fit the storage box, and does each retain its structural margin after repeated assembly?
+- What does your aircraft margin table look like (ordered lowest to highest), and which estimated allowables will your team verify by test?
 :::
 
 :::{important} Summary
-- Treat the fuselage as a free-free beam loaded by its masses and by the wing and tail or the gear; the shear and the moment must return to zero at the tail.
-- Check the pull-up at $V_A$ and $V_D$, full elevator at $V_D$, and the landing with the nose wheel clear, where a pitch acceleration adds inertia loads that grow with the distance from the center of gravity. Size the keel for the largest moment, check it in shear, and check that it fits.
-- Check every joint in the load case of the members it joins, collect every margin in one table, tightest first, and test the small margins that rest on estimates.
+- Model the fuselage as a free-free beam loaded by component inertia alongside wing, tail, or landing-gear reactions; shear and bending moment must close to zero at the tail.
+- Check pull-ups at $V_A$ and $V_D$, full elevator at $V_D$, and the main-gear-only hard landing, accounting for pitch-acceleration inertial loads that grow with distance from the center of gravity. Size the keel for peak bending moment, verify shear strength, and confirm internal clearance.
+- Verify every joint under the governing load cases of its connecting members, tabulate all margins from lowest to highest, and test any low margin that depends on estimated material allowables.
 :::
 
 :::{exercise} For discussion
 :label: ex-fuselage-margins
 
-1. Your shear curve ends at 2 N at the tail but your moment curve ends at zero (invented values). Which of the three mistakes named on this page can produce that pattern, and where along the fuselage would you look?
-2. Your team wants the lighter 12 × 20 keel. Which layout changes would make room for it, and what does each cost?
-3. How far apart must the wing bolts be for the couple term to fall below the lift share in the pull-up at $V_D$, and what limits the spacing?
-4. Your transmitter limits the elevator to half its travel above $V_A$. With that travel at $V_D$, is the tail load still capped by the stall, and which load case then governs the keel?
-5. Your stabilizer is glued with flat glue lines on its top and bottom. Sketch a change that puts the glue in shear, and say what it costs in mass and in assembly for the storage box.
+1. Suppose your fuselage shear diagram ends at 2 N at the tail while your bending-moment diagram closes to zero (assumed values). Which of the three beam-modeling errors discussed on this page can produce that pattern, and where along the fuselage would you inspect first?
+2. Suppose your team wants to switch to the lighter 12 × 20 mm keel. What internal layout changes would create enough clearance for it, and what trade-offs does each introduce?
+3. How far apart must the wing bolts be spaced for the pitching-moment couple term to drop below the lift-transfer term in the $V_D$ pull-up, and what limits maximum bolt spacing?
+4. Suppose your transmitter limits elevator deflection to half travel above $V_A$. At $V_D$, is the horizontal tail load still capped by stall, and which load case then governs keel bending?
+5. Suppose a horizontal stabilizer is bonded with flat glue joints along its top and bottom skins. Sketch a redesign that places the adhesive in shear, and identify its impact on mass and storage-box disassembly.
 :::
 
 ## References

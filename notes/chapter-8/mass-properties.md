@@ -3,13 +3,13 @@ title: "8.6 Mass properties: center of gravity and moments of inertia"
 short_title: 8.6 Mass properties
 ---
 
-Every page of this chapter has used a weight and a {term}`center of gravity`. [Chapter 3](../chapter-3/takeoff-weight.md) estimated the takeoff weight from mass fractions before any part existed. [Chapter 5](../chapter-5/static-stability.md) sized the tail for an assumed center of gravity. With the structure now sized on pages 8.2 to 8.4, the propulsion chosen in Chapter 6, and the avionics placed in Chapter 7, every item on board has a mass and a position. This page adds them up. It checks three things: whether the mass agrees with Chapter 3, whether the center of gravity keeps the {term}`static margin` inside the band Chapter 5 designed for, and what {term}`moments of inertia <Moment of inertia>` the dynamic models of Chapter 10 need.
+Every preceding page in this chapter relied on an aircraft weight and {term}`center of gravity`. [Chapter 3](../chapter-3/takeoff-weight.md) estimated takeoff weight from historical mass fractions before any parts were sized, and [Chapter 5](../chapter-5/static-stability.md) sized the tail for an assumed center-of-gravity range. Now that the primary structure is sized (pages 8.2 to 8.4), propulsion is selected (Chapter 6), and avionics are placed (Chapter 7), every onboard component has a specific mass and coordinate location. This page assembles the complete mass-properties model to answer three questions: whether total mass agrees with Chapter 3, whether the center of gravity keeps the {term}`static margin` inside the Chapter 5 target band across all loadings, and what {term}`moments of inertia <Moment of inertia>` are needed for the dynamic stability models of Chapter 10.
 
 :::{note} Key takeaways
-- The weight build-up lists every item with its mass, the position of its own center of gravity, and the source of the number; the center of gravity is the mass-weighted mean of the positions, checked in fractions of the mean aerodynamic chord against the static margin band for every loading.
-- An item moves the center of gravity in proportion to its mass error and its distance from the center of gravity, so a far, uncertain item is the one to weigh first.
-- Moments of inertia need each item's own inertia as well as its point mass; for the wing, its own inertia is most of the roll inertia.
-- The equations of motion use body axes, with the origin at the center of gravity, $x$ forward, and $z$ down; only the products of inertia $I_{xy}$ and $I_{yz}$ change sign from the layout axes.
+- A weight build-up tabulates every component's mass, individual center-of-gravity coordinates, and data source; the aircraft center of gravity is their mass-weighted mean, expressed as a fraction of mean aerodynamic chord and checked against the static-margin band for every loading.
+- Center-of-gravity sensitivity to a component's mass error scales with both the mass uncertainty and its moment arm, so distant estimated components should be weighed first.
+- Accurate moments of inertia require both each component's self-inertia and its parallel-axis point-mass term; omitting wing self-inertia severely underpredicts roll inertia.
+- Flight-dynamics equations use body axes centered at the center of gravity ($x$ forward, $z$ down); converting from layout axes reverses the sign of $I_{xy}$ and $I_{yz}$ while leaving $I_{xz}$ and all three moments of inertia unchanged.
 :::
 
 ## The weight build-up
@@ -17,18 +17,18 @@ Every page of this chapter has used a weight and a {term}`center of gravity`. [C
 :::{prf:definition} Center of gravity
 :label: def-center-of-gravity
 
-The **center of gravity** of an aircraft is the point through which its weight acts. For a list of items of mass $m_i$ whose own centers of gravity are at $(x_i, y_i, z_i)$, it is the mass-weighted mean of their positions.
+The **center of gravity** of an aircraft is the point through which its resultant weight acts. For a collection of components with masses $m_i$ and individual centers of gravity at $(x_i, y_i, z_i)$, it is the mass-weighted average of their positions.
 :::
 
-The weight build-up is the list from which the mass properties are computed (Raymer, 2018). It has one row per item, with its mass, the position of its own center of gravity in the {term}`reference datum` of [Chapter 7](../chapter-7/avionics-and-placement.md) ($x$ aft from the fuselage nose, $y$ toward the right wing, $z$ up from the fuselage centerline), and the source of the mass. There are three kinds of source.
+All mass properties derive from the component weight build-up (Raymer, 2018). Each row records one component's mass, its center-of-gravity coordinates in the [Chapter 7](../chapter-7/avionics-and-placement.md) {term}`reference datum` ($x$ positive aft from the nose, $y$ positive toward the right wing, $z$ positive upward from the fuselage centerline), and its data source, which falls into three categories:
 
-- **Datasheet.** A part bought with a published mass: the motor of Chapter 6 and the avionics of Chapter 7.
-- **Sized.** A part whose mass is computed from its size: the wing {term}`spar`, the {term}`keel`, and the landing gear, whose sections were chosen on pages 8.2 to 8.4; the battery, whose mass Chapter 6 found from its energy and an assumed specific energy; and the wiring, whose lengths and gauges Chapter 7 scheduled.
-- **Estimate.** A part not designed in detail yet, such as the foam wing panels, the fuselage shell, and the tails. Its mass is a judgment until the part is built and weighed.
+- **Datasheet.** Purchased hardware with a published manufacturer mass, such as the Chapter 6 motor and Chapter 7 avionics.
+- **Sized.** Components whose mass follows from engineering sizing: the wing {term}`spar`, {term}`keel`, and landing gear from pages 8.2 to 8.4, the Chapter 6 battery sized from mission energy and specific energy, and the Chapter 7 wiring harness.
+- **Estimate.** Subassemblies not yet detailed, such as foam wing panels, fuselage shells, and tail surfaces, whose masses remain preliminary until fabricated and weighed.
 
-The camera and its mount, 0.70 kg, are the payload of [page 3.3](../chapter-3/takeoff-weight.md). The 25 g camera tray of the list is not part of that mount: it is fuselage structure, the floor the mount bolts to, so it stays on board when the camera is removed. {numref}`tbl-mp-items` is the build-up of the example aircraft, 31 items, with the camera on board.
+The 0.70 kg camera and mount make up the removable payload from [page 3.3](../chapter-3/takeoff-weight.md). By contrast, the 25 g camera tray is permanent fuselage structure (the structural floor to which the mount bolts) and stays installed when the camera is removed. {numref}`tbl-mp-items` lists all 31 components of the example aircraft with the camera installed.
 
-:::{table} Weight build-up of the example aircraft with the camera on board. Positions are those of each item's own center of gravity in the reference datum of Chapter 7.
+:::{table} Component weight build-up for the example aircraft with the camera installed. Coordinates give each component's center of gravity in the Chapter 7 reference datum.
 :label: tbl-mp-items
 
 | Item | Group | Mass, g | Position $x$, m | Position $y$, m | Position $z$, m | Source |
@@ -67,16 +67,16 @@ The camera and its mount, 0.70 kg, are the payload of [page 3.3](../chapter-3/ta
 
 :::
 
-The mass and the center of gravity follow from the list:
+Total mass and center-of-gravity coordinates follow directly by summation:
 
 :::{math}
 :label: eq-mp-cg
 M = \sum_i m_i, \qquad x_\text{cg} = \frac{\sum_i m_i\, x_i}{M}, \qquad y_\text{cg} = \frac{\sum_i m_i\, y_i}{M}, \qquad z_\text{cg} = \frac{\sum_i m_i\, z_i}{M}
 :::
 
-A spreadsheet or a short script does this, but group the items first: a total by group shows at once where the mass is ({numref}`tbl-mp-groups`).
+Although a spreadsheet or short script computes these sums directly, grouping components by subsystem first immediately reveals how mass is distributed across the aircraft ({numref}`tbl-mp-groups`).
 
-:::{table} The weight build-up by group, camera on board.
+:::{table} Weight build-up summarized by subsystem with the camera installed.
 :label: tbl-mp-groups
 
 | Group | Mass, g | Share of the total, % | Center of gravity of the group, $x$, m |
@@ -91,19 +91,19 @@ A spreadsheet or a short script does this, but group the items first: a total by
 
 :::
 
-The structure is half the mass, and it sits aft of the center of gravity; the motor, the battery, and the speed controller in the nose balance it. The build-up gives 3.591 kg with the camera on board and 2.891 kg without it. Chapter 3 estimated 3.594 kg, so the build-up is 0.1% lighter. The wing and tail loads of pages 8.1 and 8.2 use the heavier Chapter 3 weight with the loaded center of gravity of this page, so they stand as computed and are slightly conservative. The landing gear of page 8.3 and the fuselage of page 8.4 use the build-up itself.
+Structure accounts for just over half of total mass and sits aft of the aircraft center of gravity, balanced by the motor, battery, and speed controller in the nose. The build-up totals 3.591 kg with the camera installed and 2.891 kg without it, which is 0.1% lighter than the 3.594 kg Chapter 3 estimate. Because the wing and tail loads of pages 8.1 and 8.2 used the slightly heavier Chapter 3 weight together with this page's loaded center of gravity, those analyses remain slightly conservative and do not require revision; the landing-gear (page 8.3) and fuselage (page 8.4) analyses use this weight build-up directly.
 
-Chapter 3 also assumed how much of the takeoff weight is {term}`empty weight`: everything except the battery and the payload ([page 3.1](../chapter-3/empty-weight.md)). From the groups, the empty mass is $m_e$ = 1,908.5 + 180.9 + 200.0 + 275.9 = 2,565.3 g, so the {term}`empty weight fraction` is $W_e/W_0$ = 2.565/3.591 = 0.714. Chapter 3 assumed 0.72, which is 0.72 × 3.594 = 2.588 kg. The empty weight came out 23 g under the assumption, and the battery of [Chapter 6](../chapter-6/motor-and-battery.md) slightly above its allocation, so the totals nearly agree. Keep both fractions: as page 3.1 says, the bottom-up value does not replace the assumed one.
+Chapter 3 also assumed an {term}`empty weight` (everything except battery and payload; [page 3.1](../chapter-3/empty-weight.md)). Summing the non-battery, non-payload groups gives $m_e$ = 1,908.5 + 180.9 + 200.0 + 275.9 = 2,565.3 g, yielding an {term}`empty weight fraction` of $W_e/W_0$ = 2.565/3.591 = 0.714. Chapter 3 assumed 0.72, corresponding to 0.72 × 3.594 = 2.588 kg. Empty mass came out 23 g below that target while the [Chapter 6](../chapter-6/motor-and-battery.md) battery came out slightly above its allocation, so the total weights nearly match. Record both values: as noted on page 3.1, the bottom-up build-up checks the conceptual estimate rather than retroactively overwriting it.
 
-The loads of pages 8.2 to 8.4 were computed with the center of gravity of this list, and the spar and keel they sized are rows of it. This is a loop: a heavier part moves the center of gravity, which changes the loads, which can change the part. Repeat the loads, the sizing, and the build-up until the weight and the center of gravity stop changing. In the example one pass is enough, because the loads computed with this list pick the same spar and keel.
+The structural analyses on pages 8.2 to 8.4 used the center of gravity from this build-up, and the resulting spar and keel masses appear as rows in {numref}`tbl-mp-items`. This coupling is iterative: a heavier structural member shifts the center of gravity, which alters the applied loads and can change member sizing. Repeat the load, sizing, and weight build-up cycle until total mass and center of gravity converge. In our example, one iteration suffices because recomputing loads with the updated build-up selects the same spar and keel sections.
 
 The performance analysis of [Chapter 9](../chapter-9/level-flight.md) starts from this build-up: every speed, distance, and energy there is computed at the loaded weight and center of gravity of this page, and the payload sweep of [page 9.3](../chapter-9/mission-and-payload.md) starts from the weight without payload.
 
 ## The center of gravity and the static margin
 
-The center of gravity is at $x$ = 0.3098 m with the camera on board and at $x$ = 0.3178 m with the camera removed. Sideways it is 1.1 mm and 1.3 mm right of the centerline, because the pitot probe and the airspeed sensor sit on the right wing at $y$ = 0.35 m. The offset is small, and it should not be zero, since these two items are off the centerline. Vertically it is 11.0 mm and 17.2 mm above the fuselage centerline. Removing the camera moves the center of gravity aft and up, because the camera sits forward of it and below it.
+Longitudinally, the center of gravity lies at $x$ = 0.3098 m with the camera installed and at $x$ = 0.3178 m with the camera removed. Laterally, it sits 1.1 mm and 1.3 mm right of the centerline because the pitot probe and airspeed sensor are mounted on the right wing at $y$ = 0.35 m; this small offset is expected given those asymmetric sensors. Vertically, it sits 11.0 mm and 17.2 mm above the fuselage centerline. Because the camera is mounted forward of and below the aircraft center of gravity, removing it shifts the center of gravity aft and upward.
 
-Static margin is measured along the {term}`mean aerodynamic chord`, so we convert. The mean aerodynamic chord is $\bar c$ = 0.224 m long and its leading edge is at $x_\text{LEMAC}$ = 0.244 m, so
+Because static margin is defined as a fraction of {term}`mean aerodynamic chord`, we express $x_\text{cg}$ in chord fractions. With $\bar c$ = 0.224 m and leading edge at $x_\text{LEMAC}$ = 0.244 m,
 
 :::{math}
 :label: eq-mp-xbar
@@ -124,7 +124,7 @@ Static margin is measured along the {term}`mean aerodynamic chord`, so we conver
 \end{aligned}
 :::
 
-With the {term}`neutral point` of Chapter 5 at 0.463 of the mean aerodynamic chord, the {term}`static margin` is
+With the Chapter 5 {term}`neutral point` at 0.463 of the mean aerodynamic chord, the resulting {term}`static margin` is
 
 :::{math}
 \begin{aligned}
@@ -140,14 +140,14 @@ With the {term}`neutral point` of Chapter 5 at 0.463 of the mean aerodynamic cho
 \end{aligned}
 :::
 
-Chapter 5 assumed the center of gravity at 27% and 30% of the mean aerodynamic chord, for static margins of 0.193 and 0.163. The build-up puts it 2.4 and 2.9 percentage points further aft. The band of Chapter 5 is a static margin from 0.10 to 0.20. Its forward limit is 0.20 of the mean aerodynamic chord ahead of the neutral point, at 26.3% ($x$ = 0.3029 m), and its aft limit is at 36.3% ($x$ = 0.3253 m). Both loadings are inside it ({numref}`fig-mp-limits`). The camera-on-board loading sits 3.1 percentage points behind the forward limit, and the camera-removed loading 3.4 percentage points ahead of the aft limit. Too far forward costs elevator authority at the flare; too far aft costs stability. A forward move also loads the structure: it raises the {term}`balance load`, the download on the tail of [page 8.2](wing-and-tail.md), and with it the bending of the keel of [page 8.4](fuselage-and-margins.md) and, where the tail is not stalled, of the tail spar, so a center of gravity that moves after the structure is sized sends you back to those pages.
+Chapter 5 assumed center-of-gravity locations of 27% and 30% mean aerodynamic chord (static margins of 0.193 and 0.163), so the weight build-up places the center of gravity 2.4 and 2.9 percentage points farther aft. Chapter 5 specifies a target static-margin band from 0.10 to 0.20, corresponding to a forward limit 0.20 of the mean aerodynamic chord ahead of the neutral point at 26.3% ($x$ = 0.3029 m) and an aft limit at 36.3% ($x$ = 0.3253 m). Both loadings fall inside this band ({numref}`fig-mp-limits`), with the camera-installed case 3.1 percentage points aft of the forward limit and the camera-removed case 3.4 percentage points ahead of the aft limit. Moving too far forward erodes elevator authority during landing flare, whereas moving too far aft degrades pitch stability. A forward shift also increases structural loads by raising the tail {term}`balance load` ([page 8.2](wing-and-tail.md)), which increases bending in the fuselage keel ([page 8.4](fuselage-and-margins.md)) and, for unstalled tail conditions, in the tail spar, so any late center-of-gravity shift requires revisiting those sizing pages.
 
 :::{figure} figures/p86-cg-layout.svg
 :label: fig-mp-layout
 :alt: Side view of the example aircraft, nose to the left, over a position scale from 0 to 1.0 meters from the nose, with each of the 31 items of the weight build-up drawn as a gold disc at its center of gravity, its area proportional to its mass, and a key of 100 and 500 grams. The largest discs are the wing panels above the fuselage at about 0.33 meters, the camera and the front part of the fuselage near 0.25 to 0.28 meters, the battery near 0.15 meters, and the tailcone near 0.78 meters, with the motor and propeller at the nose and the tails and the GPS unit small and aft. The horizontal tail sits on the fuselage centerline in the tailcone. The center of gravity with the camera on board is a quartered circle at 0.3098 meters, just behind the wing's leading edge, with a dash-dot station line down to its label below the wheels.
 :width: 90%
 
-The weight build-up drawn on the example aircraft, computed. Each item is a disc whose area is proportional to its mass; the heavy items cluster near the wing, and the tailcone, the one large item far aft, has the largest moment about the center of gravity, its mass times its arm.
+Mass distribution of the example aircraft from the weight build-up. Each disc has area proportional to component mass; major masses cluster near the wing, while the tailcone, as the single substantial mass far aft, exerts the largest moment (mass times arm) about the center of gravity.
 :::
 
 :::{figure} figures/p86-cg-limits.svg
@@ -155,21 +155,21 @@ The weight build-up drawn on the example aircraft, computed. Each item is a disc
 :alt: A dot plot of positions on the mean aerodynamic chord, in percent, from 20 to 50, with dash-dot lines at the forward limit, 26.3 percent and static margin 0.20, and at the aft limit, 36.3 percent and static margin 0.10, and a shaded bar between them for the band. With the camera on board, a square marks 29.4 percent from this page and 27 percent from Chapter 5. With the camera removed, a triangle marks 32.9 percent from this page and 30 percent from Chapter 5. A diamond marks the neutral point at 46.3 percent.
 :width: 85%
 
-The centers of gravity from the weight build-up against the static margin band, computed. Both loadings are inside the band, aft of the positions Chapter 5 assumed; the camera-on-board loading is the one closer to its limit.
+Computed center-of-gravity stations compared against the Chapter 5 static-margin band. Both loadings remain within the allowable band, slightly aft of the preliminary Chapter 5 assumptions, with the camera-installed configuration closer to its limit.
 :::
 
 ## Which item moves the center of gravity
 
-Before the parts are weighed, every mass in the list is uncertain. If the mass of item $i$ at $x_i$ changes by $\Delta m$, the center of gravity moves by
+Until physical hardware is weighed, every tabulated mass carries uncertainty. If component $i$ at station $x_i$ changes in mass by $\Delta m$, the aircraft center of gravity shifts by
 
 :::{math}
 :label: eq-mp-shift
 \Delta x_\text{cg} = \frac{\Delta m\, (x_i - x_\text{cg})}{M + \Delta m}
 :::
 
-The shift grows with the error and with the distance of the item from the center of gravity. An item at the center of gravity can be wrong by any amount without moving it.
+The shift scales with both the mass error and the component's moment arm from the center of gravity; a component located directly at the center of gravity causes zero shift regardless of its mass error.
 
-For the example we assume round, invented uncertainties by source: ±20% for an estimate, ±10% for a sized part, and ±3% for a datasheet part. {numref}`fig-mp-sensitivity` shows the shift each of them causes. The tailcone dominates: an estimate of 160 g at $x$ = 0.775 m, 0.465 m behind the center of gravity. If it comes out 20% light, 32 g,
+To quantify sensitivity, we assign representative uncertainty bands by source: ±20% for estimates, ±10% for sized components, and ±3% for datasheet items. {numref}`fig-mp-sensitivity` ranks the resulting center-of-gravity shifts. The tailcone dominates because it is an estimated 160 g mass located at $x$ = 0.775 m, 0.465 m aft of the center of gravity. If it comes out 20% lighter than estimated (by 32 g),
 
 :::{math}
 \begin{aligned}
@@ -178,21 +178,21 @@ For the example we assume round, invented uncertainties by source: ±20% for an 
 \end{aligned}
 :::
 
-a move of 4.2 mm forward, or $100 \times 4.2/224 = 1.9$% of the mean aerodynamic chord. That uses most of the 3.1 percentage points between the camera-on-board loading and the forward limit: the tailcone alone would have to be 52.7 g light, 33% of its estimate, to reach it. No single item reaches the limit inside its assumed uncertainty, but the errors add. The tailcone and both tails, all 20% light at once, move the center of gravity 3.2 percentage points forward, past the limit. Weigh the tailcone and the tails as soon as they are built. When a part is weighed, replace its estimate and rerun the center of gravity, the static margin, and the inertia tensor together.
+shifting the center of gravity 4.2 mm forward, or $100 \times 4.2/224 = 1.9$% of the mean aerodynamic chord. That single error consumes more than half of the 3.1 percentage-point margin to the forward limit; the tailcone alone would need to be 52.7 g light (33% below estimate) to reach that boundary. While no individual component breaches a limit within its assumed uncertainty, errors in the same direction accumulate: if the tailcone and both tails all come out 20% light together, the center of gravity shifts 3.2 percentage points forward, past the limit. Weigh the tailcone and tail surfaces as soon as they are built, replace each estimate with its measured value, and recompute center of gravity, static margin, and the inertia tensor together.
 
-The battery is the item usually moved to adjust the center of gravity. Its effect is $m_\text{batt}/M$ = 326/3,591 = 0.091 per unit of travel, so moving it 10 mm moves the center of gravity 0.91 mm. Moving the battery 76 mm forward would bring the camera-on-board loading onto the forward limit; moving it aft gains margin from that limit at the cost of the aft one.
+In practice, teams trim the center of gravity by sliding the battery. Its shift ratio is $m_\text{batt}/M$ = 326/3,591 = 0.091, so every 10 mm of battery travel shifts the aircraft center of gravity by 0.91 mm. Sliding the battery 76 mm forward would push the camera-installed configuration onto the forward limit; moving it aft opens margin from the forward limit while tightening margin against the aft limit.
 
 :::{figure} figures/p86-cg-sensitivity.svg
 :label: fig-mp-sensitivity
 :alt: A horizontal bar chart of the shift of the center of gravity, camera on board, in percent of the mean aerodynamic chord, aft positive, from minus 3.5 to 2.5, for the eight items with the largest effect, each bar spanning the shift for the item lighter and heavier by its uncertainty. The tailcone bar is by far the widest, from about minus 1.9 to plus 1.8, and stops short of a dash-dot line at about minus 3.1 labeled forward limit. Then come the horizontal tail, the front part of the fuselage, the battery, and the vertical tail, each about plus or minus 0.6 to 0.7, the wing panels, about plus or minus 0.45, and the keel and the firewall and mount, about plus or minus 0.3. A key shows a gold swatch for an estimate at plus or minus 20 percent and a white swatch for a sized part at plus or minus 10 percent; the battery and keel bars are white.
 :width: 85%
 
-Shift of the center of gravity, camera on board, for the uncertainty of each item's mass, computed. The tailcone, an estimate far aft, comes closest to the forward limit, but no single item reaches it.
+Computed center-of-gravity shift (camera installed) for each component's assumed mass uncertainty. As an estimated mass far aft, the tailcone has the largest effect, though no single component reaches the forward limit on its own.
 :::
 
 ## Moments of inertia
 
-The weight and the center of gravity settle the static questions. The dynamic questions (how fast the aircraft rolls, pitches, and yaws in response to a moment) also need the distribution of the mass.
+Total weight and center-of-gravity location govern static balance and stability. Dynamic response (how rapidly the aircraft accelerates in roll, pitch, and yaw under an applied moment) depends on how that mass is distributed.
 
 :::{prf:definition} Moments and products of inertia
 :label: def-moment-of-inertia
@@ -206,22 +206,22 @@ $$
 with the coordinates measured from the center of gravity ($I_{xx}$ in roll, $I_{yy}$ in pitch, $I_{zz}$ in yaw). The **products of inertia** are $I_{xy} = \sum m_i x_i y_i$, $I_{xz} = \sum m_i x_i z_i$, and $I_{yz} = \sum m_i y_i z_i$. A product of inertia is zero when the mass is symmetric about a plane normal to one of its two axes; left-right symmetry makes $I_{xy}$ and $I_{yz}$ zero.
 :::
 
-These sums treat each item as a point. An item also has a moment of inertia about its own center of gravity, its own inertia, and the parallel axis theorem adds the two:
+Those sums treat every component as a point mass. Each component also has a moment of inertia about its own center of gravity (its self-inertia), which the parallel-axis theorem combines with the point-mass term:
 
 :::{math}
 :label: eq-mp-parallel
 I_{xx} = \sum_i \left[ I_{xx,i}^\text{own} + m_i\left(y_i^2 + z_i^2\right) \right]
 :::
 
-and similarly for the other two axes. To find each item's own inertia, model it as a simple solid of its outer size. A slender rod of length $L$ about an axis through its middle has $m L^2/12$. A box of sides $a$ and $b$ about the axis through its center normal to both has $m(a^2 + b^2)/12$. The example models every item as a uniform box of the size in the avionics register of Chapter 7 or of its drawing.
+with analogous expressions for $I_{yy}$ and $I_{zz}$. We estimate each component's self-inertia by approximating it as a simple uniform solid matching its outer envelope: a slender rod of length $L$ about its midpoint has $m L^2/12$, and a rectangular prism of sides $a$ and $b$ about the perpendicular central axis has $m(a^2 + b^2)/12$. In this example, every component is modeled as a uniform box using its dimensions from the Chapter 7 avionics register or layout drawings.
 
-Leaving out the items' own inertia is a common error, and for roll it is a large one. With point masses alone the example has $I_{xx}$ = 0.0189 kg·m²; with each item's own inertia added it has 0.1651 kg·m², so the point masses are low by a factor of
+Omitting self-inertia is a common modeling error, and in roll the resulting error is severe. Point masses alone yield $I_{xx}$ = 0.0189 kg·m², whereas including self-inertia gives 0.1651 kg·m², meaning a point-mass model underpredicts roll inertia by a factor of
 
 :::{math}
 \frac{0.1651}{0.0189} = 8.7
 :::
 
-The reason is the wing. Its point mass sits on the centerline, almost at the height of the center of gravity, so it adds almost nothing to the roll inertia, yet its mass is spread over the whole span. Approximated as a rod of 0.760 kg over the 1.43 m span, the wing's own roll inertia in kg·m² is
+The wing drives this difference. Its centroid lies on the plane of symmetry near the height of the aircraft center of gravity, contributing almost nothing as a point mass, yet its actual mass extends across the entire span. Modeled as a uniform 0.760 kg rod spanning 1.43 m, the wing's self-inertia in roll (in kg·m²) is
 
 :::{math}
 \begin{aligned}
@@ -230,25 +230,25 @@ I_\text{wing} &= \frac{0.760 \times 1.43^2}{12} \\
 \end{aligned}
 :::
 
-which is $100 \times 0.1295/0.1651 = 78$% of the roll inertia by itself. The rod spreads the mass evenly along the span. A tapered wing with its mass in proportion to the local chord carries less of it at the tips; integrating along the span with the taper ratio $\lambda$ gives
+accounting by itself for $100 \times 0.1295/0.1651 = 78$% of the aircraft's total roll inertia. A uniform rod distributes mass evenly along the span, whereas a tapered wing whose mass per unit span scales with local chord concentrates less mass near the tips. Integrating along the span for taper ratio $\lambda$ gives
 
 :::{math}
 I_\text{wing} = m \left(\frac{b}{2}\right)^2 \frac{1/3 - (1 - \lambda)/4}{1 - (1 - \lambda)/2}
 :::
 
-which for the example's $\lambda$ = 0.6 is 0.1133 kg·m², 12.5% less than the rod. The example keeps the uniform rod, so its roll inertia is on the high side. Across all items, the items' own inertia is $100 \times 0.1463/0.1651 = 88.6$% of $I_{xx}$ ({numref}`fig-mp-split`). In pitch and yaw the long arms of the tails and the tailcone make the point-mass part larger.
+For our taper ratio $\lambda$ = 0.6, this yields 0.1133 kg·m², 12.5% below the uniform-rod estimate; retaining the uniform-rod model keeps our roll-inertia estimate slightly conservative. Across all components, self-inertia accounts for $100 \times 0.1463/0.1651 = 88.6$% of $I_{xx}$ ({numref}`fig-mp-split`). In pitch and yaw, long moment arms to the tailcone and tail surfaces make the point-mass contribution much larger.
 
 :::{figure} figures/p86-inertia-split.svg
 :label: fig-mp-split
 :alt: A horizontal stacked bar chart of the three moments of inertia about the center of gravity, camera on board, in kilogram square meters, from 0 to 0.40, each bar with a white part for the point masses and a gold part for the items' own inertia. Roll, I x x, is 0.1651 in total, own inertia 89 percent, with a short white part. Pitch, I y y, is 0.1575, own inertia 20 percent, mostly white. Yaw, I z z, is 0.3004, own inertia 58 percent.
 :width: 85%
 
-The moments of inertia split into the point-mass part and the items' own inertia, computed. Roll inertia is almost all the spanwise spread of the wing; a point-mass model would get it wrong by a factor of 8.7.
+Computed moments of inertia broken into point-mass and component self-inertia contributions. Roll inertia is dominated by the wing's spanwise mass distribution; omitting self-inertia underestimates $I_{xx}$ by a factor of 8.7.
 :::
 
-{numref}`tbl-mp-contrib` gives, for the eight items that add most to the yaw inertia, each item's share of the three moments of inertia.
+{numref}`tbl-mp-contrib` lists the percentage share of all three moments of inertia for the eight components that contribute most to yaw inertia.
 
-:::{table} The eight largest contributions to the moments of inertia about the center of gravity, camera on board, each as a percentage of its moment of inertia (point mass and own inertia together, in layout axes). The shares are rounded, so a column may not add up to exactly 100. The last row gives the moments of inertia themselves.
+:::{table} Eight largest component contributions to moments of inertia about the center of gravity with the camera installed (combined point-mass and self-inertia shares in layout axes). Rounded percentages may not sum to exactly 100; the bottom row reports total aircraft moments of inertia.
 :label: tbl-mp-contrib
 
 | Item | Mass, g | Roll, $I_{xx}$, % | Pitch, $I_{yy}$, % | Yaw, $I_{zz}$, % |
@@ -268,21 +268,21 @@ The moments of inertia split into the point-mass part and the items' own inertia
 
 ## Layout axes and body axes
 
-The weight build-up is written in the reference datum of Chapter 7, which we call the layout axes: origin at the nose, $x$ aft, $z$ up. The equations of motion of Chapter 10 are written in body axes (Etkin & Reid, 1996; Nelson, 1998): origin at the center of gravity, $x$ forward along the fuselage, $y$ toward the right wing, and $z$ down ({numref}`fig-mp-axes`). The two sets of axes differ by a shift to the center of gravity and a half turn about the $y$ axis, which changes the signs of $x$ and $z$ and leaves $y$ alone.
+The weight build-up uses the Chapter 7 reference datum, referred to here as layout axes (origin at the nose, $x$ aft, $z$ up). By contrast, the flight-dynamics equations of Chapter 10 use aircraft body axes (Etkin & Reid, 1996; Nelson, 1998): origin at the center of gravity, $x$ forward along the fuselage, $y$ toward the right wing, and $z$ downward ({numref}`fig-mp-axes`). Transforming from layout axes to body axes requires translating the origin to the center of gravity and rotating by a half-turn about the $y$ axis, which reverses the signs of $x$ and $z$ while leaving $y$ unchanged.
 
 :::{figure} figures/p86-axes.svg
 :label: fig-mp-axes
 :alt: Side view outline of the example aircraft, nose to the left. Beside the nose, a pair of axis arrows labeled layout axes, origin at the nose, drawn beside the aircraft, with x pointing aft, to the right, z pointing up, and a circle with a cross at the origin for y, into the page. At the center of gravity, marked with a quartered circle, a second pair labeled body axes, origin at the center of gravity, with x pointing forward, to the left, and z pointing down.
 :width: 85%
 
-Schematic. Layout axes and body axes; in both, $y$ points into the page, toward the right wing. A half turn about $y$ takes one into the other, so $x$ and $z$ change sign together.
+Schematic comparing layout axes and body axes; in both frames, $y$ points into the page toward the right wing. Rotating by a half-turn about $y$ reverses $x$ and $z$ simultaneously.
 :::
 
-The moments of inertia are sums of squares and do not change. Neither does $I_{xz}$, because both of its factors change sign. The products $I_{xy}$ and $I_{yz}$ each have one factor that changes sign, so they change sign. For the example, with the camera on board and in body axes, $I_{xz}$ = 0.00573 kg·m², $I_{xy}$ = 0.00039 kg·m², and $I_{yz}$ = −0.00023 kg·m². The product $I_{xz}$ is positive mainly because the vertical tail sits aft of and above the center of gravity and the nose gear forward of and below it. The keel and the main gear, aft and below, contribute with the opposite sign. The horizontal tail, on the fuselage centerline close to the height of the center of gravity, adds little. The other two products are small because the aircraft is nearly symmetric left to right.
+Because moments of inertia are sums of squares, they remain unchanged under this rotation, and $I_{xz}$ also keeps its sign because both $x$ and $z$ negate together. The products $I_{xy}$ and $I_{yz}$, however, reverse sign because only one of their coordinates changes sign. In body axes with the camera installed, the example aircraft has $I_{xz}$ = 0.00573 kg·m², $I_{xy}$ = 0.00039 kg·m², and $I_{yz}$ = −0.00023 kg·m². Here $I_{xz}$ is positive primarily because the vertical tail lies aft and above the center of gravity while the nose gear lies forward and below it; the keel and main gear (aft and below) contribute with the opposite sign, and the horizontal tail sits near the center-of-gravity vertical plane so it contributes very little. Both $I_{xy}$ and $I_{yz}$ remain small because the aircraft is nearly symmetric left to right.
 
 ## The inertia tensor
 
-The moments and products together form the inertia tensor. With the products defined as the positive sums above, as in Etkin and Reid (1996), the tensor carries them with a minus sign:
+Together, the moments and products of inertia form the inertia tensor. Using the positive-sum convention defined above (Etkin & Reid, 1996), the off-diagonal terms enter the matrix with negative signs:
 
 :::{math}
 :label: eq-mp-tensor
@@ -290,15 +290,15 @@ The moments and products together form the inertia tensor. With the products def
 = \begin{bmatrix} 0.1651 & -0.0004 & -0.0057 \\ -0.0004 & 0.1575 & 0.0002 \\ -0.0057 & 0.0002 & 0.3004 \end{bmatrix} \text{kg}{\cdot}\text{m}^2
 :::
 
-Some texts and some simulation codes define the products with the minus sign already inside. Before you hand your numbers to a simulator, find out which convention it uses; a wrong sign of $I_{xz}$ couples roll and yaw the wrong way.
+Some textbooks and flight simulators absorb the minus sign directly into the product-of-inertia definitions. Always verify your simulator's sign convention before entering inertia values; flipping the sign of $I_{xz}$ reverses roll-yaw inertial coupling.
 
 :::{prf:definition} Principal axes and radius of gyration
 :label: def-principal-axes
 
-The **principal axes** of inertia are the three perpendicular axes about which all products of inertia are zero. The moments about them, the **principal moments**, are the eigenvalues of the inertia tensor. The **radius of gyration** about an axis is $k = \sqrt{I/M}$: the distance at which the whole mass, placed at one point, would have the same moment of inertia.
+The **principal axes** of inertia are the three mutually orthogonal axes about which all products of inertia vanish; the moments of inertia about those axes, called the **principal moments**, are the eigenvalues of the inertia tensor. The **radius of gyration** about an axis is $k = \sqrt{I/M}$, representing the radial distance at which concentrating the aircraft's entire mass produces the same moment of inertia.
 :::
 
-The principal moments of the example are 0.1575, 0.1649, and 0.3007 kg·m². The $y$ axis is nearly a principal axis, so 0.1575 is $I_{yy}$ to the printed digits. In the plane of symmetry, the principal axis nearest the body $x$ axis is turned from it by the angle $\varepsilon$ with
+For the example aircraft, the principal moments of inertia are 0.1575, 0.1649, and 0.3007 kg·m². Because the $y$ axis is nearly a principal axis, 0.1575 kg·m² matches $I_{yy}$ to four decimal places. In the plane of symmetry, the principal axis closest to the body $x$ axis is inclined by an angle $\varepsilon$ given by
 
 :::{math}
 \begin{aligned}
@@ -307,17 +307,17 @@ The principal moments of the example are 0.1575, 0.1649, and 0.3007 kg·m². The
 \end{aligned}
 :::
 
-so $\varepsilon$ = 2.4°, with the forward end of the principal axis below the body $x$ axis.
+giving $\varepsilon$ = 2.4°, with the forward end of the principal axis tilted below the body $x$ axis.
 
-Three checks catch the common errors in an inertia tensor.
+Three physical consistency checks catch the most common errors in an inertia tensor:
 
-1. **All principal moments are positive.** A zero or negative one means a sign error or a missing own inertia.
-2. **Each moment is no larger than the sum of the other two.** For the example, $I_{xx} + I_{yy} - I_{zz} = 0.1651 + 0.1575 - 0.3004 = 0.0222$ kg·m², which equals $2 \sum m_i \left(z_i^2 + h_i^2/12\right)$, with $h_i$ the height of item $i$: twice the second moment of the mass about the plane of $x$ and $y$. It is small because the mass lies close to that plane: for a flat plate, $I_{zz} = I_{xx} + I_{yy}$ exactly.
-3. **Each radius of gyration is shorter than the distance from its axis to the farthest mass.** With the camera on board, $k_x = \sqrt{0.1651/3.591} = 0.214$ m, under the 0.720 m from the roll axis to the wing tips; $k_y$ = 0.209 m, under the 0.750 m to the top of the vertical tail; and $k_z$ = 0.289 m, under the 0.743 m to the aft end of the tailcone. The distances are to the corners of the boxes that model the items.
+1. **All principal moments are positive.** A zero or negative eigenvalue indicates a sign error or an omitted self-inertia term.
+2. **Triangle inequality.** No moment of inertia can exceed the sum of the other two. Here $I_{xx} + I_{yy} - I_{zz} = 0.1651 + 0.1575 - 0.3004 = 0.0222$ kg·m², which equals $2 \sum m_i \left(z_i^2 + h_i^2/12\right)$ where $h_i$ is component height (twice the vertical second moment of mass about the $xy$ plane). This residual is small because most mass lies near the horizontal plane; for a flat plate, $I_{zz} = I_{xx} + I_{yy}$ identically.
+3. **Radii of gyration stay within the airframe envelope.** Every radius of gyration must be smaller than the distance from its axis to the farthest component corner. With the camera installed, $k_x = \sqrt{0.1651/3.591} = 0.214$ m (well within the 0.720 m roll-axis distance to the wing tips), $k_y$ = 0.209 m (within 0.750 m to the vertical-tail tip), and $k_z$ = 0.289 m (within 0.743 m to the aft end of the tailcone).
 
-The two loadings are compared in {numref}`tbl-mp-loadings`. Removing the camera takes 19.5% of the mass away and almost none of the inertia, so all three radii of gyration grow.
+{numref}`tbl-mp-loadings` compares both loading configurations. Because removing the camera eliminates 19.5% of total mass while reducing the moments of inertia very little, all three radii of gyration increase.
 
-:::{table} Mass properties of the example aircraft in its two loadings. Moments and products of inertia about the center of gravity, in body axes.
+:::{table} Comparison of example-aircraft mass properties across both loading configurations (moments and products of inertia about the center of gravity in body axes).
 :label: tbl-mp-loadings
 
 <table>
@@ -343,32 +343,32 @@ The two loadings are compared in {numref}`tbl-mp-loadings`. Removing the camera 
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A8 applies the methods on this page.
+Assignment A8 applies these methods to your team's aircraft.
 
-- Does your weight build-up list every item, with its mass, its position, and its source? Which rows are still estimates?
-- How do the total and the empty weight fraction compare with your Chapter 3 estimates, and which weight did your structural loads use?
-- Did you rerun the loads, the sizing, and the build-up until the weight and the center of gravity stopped changing?
-- Where is your center of gravity, in fractions of the mean aerodynamic chord, for every loading the RFP flights require, with and without the payload?
-- Is every loading inside your static margin band, and how far is the closest one from its limit?
-- Which items of your list could move the center of gravity past a limit if their masses were wrong, alone or together, and when will you weigh them?
-- Did you include each item's own inertia, and which axes and sign convention does your simulator expect for the products of inertia?
-- Do your principal moments and radii of gyration pass the three checks?
+- Does your weight build-up include every onboard component with its mass, coordinates, and data source, and which rows remain estimates?
+- How do your built-up total mass and empty weight fraction compare with your Chapter 3 estimates, and which weight did your structural load calculations use?
+- Have you iterated loads, structural sizing, and the weight build-up until total weight and center of gravity converged?
+- Where does your center of gravity lie (in fractions of mean aerodynamic chord) for every RFP flight loading, both with and without payload?
+- Does every loading fall within your static-margin band, and how much margin remains to the nearest limit?
+- Which estimated components could shift your center of gravity past a limit if their masses deviate, individually or in combination, and when will your team weigh them?
+- Did you include component self-inertia, and which coordinate axes and product-of-inertia sign convention does your simulator require?
+- Do your principal moments and radii of gyration pass all three consistency checks?
 :::
 
 :::{important} Summary
-- The weight build-up lists every item with its mass, position, and source; $M = \sum m_i$ and $x_\text{cg} = \sum m_i x_i / M$, converted to a fraction of the mean aerodynamic chord and checked against the static margin band of Chapter 5 for every loading.
-- An error $\Delta m$ in an item at $x_i$ moves the center of gravity by $\Delta m\,(x_i - x_\text{cg})/(M + \Delta m)$; weigh the far, uncertain items first.
-- Moments of inertia need each item's own inertia as well as its point mass, most of all in roll; in body axes $I_{xy}$ and $I_{yz}$ change sign and $I_{xz}$ keeps it, and the principal moments must be positive, each no larger than the sum of the other two.
+- The weight build-up tabulates every component's mass, coordinates, and source; total mass $M = \sum m_i$ and center of gravity $x_\text{cg} = \sum m_i x_i / M$ are converted to fractions of mean aerodynamic chord and checked against the Chapter 5 static-margin band for every loading.
+- A mass error $\Delta m$ at station $x_i$ shifts the center of gravity by $\Delta m\,(x_i - x_\text{cg})/(M + \Delta m)$, so prioritize weighing distant, estimated components first.
+- Moments of inertia require both point-mass terms and component self-inertia (especially for wing roll inertia); transforming to body axes reverses the signs of $I_{xy}$ and $I_{yz}$ while preserving $I_{xz}$, and the resulting principal moments must be positive and satisfy the triangle inequality.
 :::
 
 :::{exercise} For discussion
 :label: ex-mass-properties
 
-1. Use [](#eq-mp-shift) to find the nose weight, placed at $x$ = 0, that would move the camera-removed loading to the middle of the static margin band. What does that weight do to the camera-on-board loading?
-2. The camera is the second heaviest item, yet removing it barely changes the moments of inertia. Explain why from where the camera sits, and estimate how far from the center of gravity it would have to sit to change $I_{yy}$ by 10%.
-3. A team computes $I_{xx}$ from point masses only and enters it into a simulator. Will the simulated aircraft roll faster or slower than the real one for the same aileron input?
-4. A simulator expects the products of inertia defined with the minus sign inside. Which entries of {numref}`tbl-mp-loadings` would you enter with a changed sign, and in which axes?
-5. Instead of moving the battery, a team moves the camera tray forward or aft. Which of the two loadings does that move, which does it leave in place, and how does that differ from moving the battery?
+1. Using [](#eq-mp-shift), calculate the nose ballast placed at $x$ = 0 needed to center the camera-removed loading in the middle of the static-margin band. How does adding that ballast affect the camera-installed loading?
+2. Although the camera is the second-heaviest component on board, removing it barely alters the moments of inertia. Explain why based on its location, and estimate how far from the center of gravity it would have to sit to change $I_{yy}$ by 10%.
+3. A team computes $I_{xx}$ using point masses alone and enters that value into a flight simulator. For the same aileron deflection, will the simulated aircraft roll faster or slower than the physical aircraft?
+4. Suppose a flight simulator defines products of inertia with the minus sign absorbed inside. Which entries of {numref}`tbl-mp-loadings` would require a sign flip, and in which coordinate frame?
+5. Rather than sliding the battery, a team shifts the camera tray forward or aft. Which of the two loading configurations shifts, which stays fixed, and how does that behavior differ from relocating the battery?
 :::
 
 ## Quiz

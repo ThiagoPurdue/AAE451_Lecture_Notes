@@ -3,124 +3,124 @@ title: "8.1 The load path and the V-n diagram"
 short_title: 8.1 Loads and the V-n diagram
 ---
 
-Chapters 5 to 7 fixed the shape of the example aircraft, its propulsion, and the place of every item inside it. Before it flies, we must show that the airframe carries the loads of flight and landing without breaking or bending too far. This page finds those loads. It follows each load from where it starts to where it is balanced, and it draws the {term}`V-n diagram`, the chart of the {term}`equivalent airspeeds <Equivalent airspeed>` and {term}`load factors <Load factor>` the structure must carry. [Page 8.2](wing-and-tail.md) uses the diagram to size the wing and tail {term}`spars <Spar>`.
+Chapters 5 through 7 established the geometry, propulsion system, and internal component layout of the example aircraft. Before flight testing, we must verify that the airframe can withstand flight and landing loads without failing or deflecting excessively. This page defines those loads by tracing each load from its point of application to where it reacts into the structure, then constructing the {term}`V-n diagram` of {term}`equivalent airspeeds <Equivalent airspeed>` and {term}`load factors <Load factor>` that the structure must sustain. [Page 8.2](wing-and-tail.md) uses this diagram to size the wing and tail {term}`spars <Spar>`.
 
 :::{note} Key takeaways
-- Structural design answers three questions in order: which loads act, which members and joints carry each load, and whether each member is strong and stiff enough.
-- Loads are specified at limit load, the largest load the aircraft is expected to meet in service. Members are checked at ultimate load, 1.5 times limit load, and every margin of safety in this chapter is quoted at ultimate.
-- The V-n diagram bounds the load factor against equivalent airspeed with the stall lines, the limit load factors, and the dive speed. Gust lines are drawn over it and checked at the lightest flying weight too.
-- Different corners of the envelope load different members: a high load factor bends the wing, and a high dynamic pressure twists it and loads the tails and the fuselage.
+- Structural design addresses three questions in sequence: what loads act on the aircraft, which structural members and joints carry them, and whether each member is strong and stiff enough.
+- Design loads are defined at limit load, the maximum load expected in service. Strength is verified at ultimate load (1.5 times limit load), and every margin of safety in this chapter is evaluated at ultimate load.
+- The V-n diagram bounds load factor versus equivalent airspeed using stall lines, limit load factors, and dive speed, with gust lines overlaid and checked at both takeoff weight and minimum flying weight.
+- Different envelope corners govern different components: high load factors drive wing bending, whereas high dynamic pressure drives wing torsion as well as tail and fuselage loads.
 :::
 
 ## The role of structural design
 
-Structural design answers three questions, and each depends on the one before it.
+Structural design answers three sequential questions, each building on the last:
 
-1. **Loads.** Which loads act on the aircraft, and how large they are at the worst point of the flight envelope and at touchdown. This page and [page 8.3](landing-gear.md) find them.
-2. **Load path.** Which member carries each load, through which joints, to the place where it is balanced by other loads.
-3. **Sizing.** Whether each member is strong enough at {term}`ultimate load` and stiff enough at {term}`limit load`, and which is the lightest section that does both. Pages 8.2 to 8.4 size the members, and [page 8.4](fuselage-and-margins.md) collects every margin. [Page 8.5](shear-flow.md) treats the thin-walled sections, and [page 8.6](mass-properties.md) builds the mass properties the loads use.
+1. **Loads.** Determine the aerodynamic, inertial, and ground loads acting on the aircraft at the most severe points of the flight envelope and at touchdown (covered here and on [page 8.3](landing-gear.md)).
+2. **Load path.** Trace which structural members and joints transfer each load until it is balanced by opposing loads.
+3. **Sizing.** Verify that every member has sufficient strength at {term}`ultimate load` and adequate stiffness at {term}`limit load`, selecting the lightest cross-section meeting both criteria. Pages 8.2 through 8.4 size primary members, [page 8.4](fuselage-and-margins.md) compiles all margins of safety, [page 8.5](shear-flow.md) covers thin-walled closed sections, and [page 8.6](mass-properties.md) develops the mass properties used by the load calculations.
 
 ## The load path
 
-In flight nothing holds the aircraft. The lift on the wing is balanced by the weight and the inertia of every item on board and by the load on the tails. The fuselage is the beam where these loads meet. On the ground the reaction at the wheels takes the place of the lift.
+In flight, the aircraft has no external support: wing lift is balanced by the weight and inertia of onboard components together with aerodynamic tail loads, all reacting through the fuselage beam. On the ground, landing-gear reactions replace wing lift.
 
 :::{prf:definition} Load path
 :label: def-load-path
 
-The **load path** of a load is the chain of members and joints that carries it from where it is applied to where it is balanced by other loads.
+The **load path** is the chain of structural members and joints that transfers an applied load from its origin to the point where opposing loads balance it.
 :::
 
-{numref}`fig-ld-path` traces the four sources of load in the example aircraft.
+{numref}`fig-ld-path` traces the four primary load sources in the example aircraft:
 
-- **Air on the wing.** The pressure acts on the covering, the covering passes it to the {term}`ribs <Rib>` or the foam core, and the spar collects it and carries it to the root. The wing mount, two nylon bolts in the example, passes it into the fuselage.
-- **Air on the tails.** The tail spars collect the tail loads. The horizontal tail passes through a slot in the tailcone, the fuselage shell aft of the wing, and glue lines along the slot and at the fin root pass the loads into it.
-- **Mass items.** In a maneuver at load factor $n$, every item of mass $m$ pulls on its mount with the force $n m g$. This is the {term}`inertia load` that [page 7.1](../chapter-7/avionics-and-placement.md) applied to the avionics mounts. Trays, straps, and screws carry it into the fuselage.
-- **Ground at touchdown.** The wheels and the gear legs carry the ground reaction into the plates of the main gear and the nose block.
+- **Wing aerodynamic loads.** Air pressure acts on the skin, transfers into the {term}`ribs <Rib>` or foam core, and feeds into the main spar, which carries it to the root. The wing attachment (two nylon bolts in the example) transfers these forces into the fuselage.
+- **Tail aerodynamic loads.** Tail spars collect horizontal and vertical tail loads. The horizontal tail passes through a slot in the tailcone (the fuselage shell aft of the wing), and bonded joints along that slot and at the fin root transfer loads into the tailcone.
+- **Inertial loads from mass items.** During a maneuver at load factor $n$, each component of mass $m$ applies an {term}`inertia load` $n m g$ to its mount (as applied to avionics mounts on [page 7.1](../chapter-7/avionics-and-placement.md)). Trays, straps, and fasteners carry these loads into the fuselage.
+- **Touchdown ground loads.** Wheels and gear legs transmit ground impact reactions into the main-gear mounting plates and nose-gear block.
 
 :::{figure} figures/p81-load-path.svg
 :label: fig-ld-path
 :alt: A flow diagram in four rows with the column headings source of load, member that carries it, joint, and fuselage beam. The rows are air on the wing, air on the tails, mass items, and the ground at touchdown, each with the member and the joint the text lists. An arrow runs along each row from source to member to joint. Every row ends in one tall shaded box on the right, the keel and fuselage shell, the beam where every path meets.
 :width: 90%
 
-Schematic. The {term}`load path` of the example aircraft. Every load, whether aerodynamic, inertial, or from the ground, ends in the same fuselage beam, which carries the sum of all of them.
+Schematic {term}`load path` for the example aircraft. Aerodynamic, inertial, and ground loads all terminate in the fuselage beam, which resists their combined forces and moments.
 :::
 
-The fuselage is in equilibrium with all four sources of load at once. In a pull-up, the lift at the wing mount pushes the fuselage up near its middle, while the inertia of the motor and battery in the nose and the {term}`balance load` on the tail pull it down at the ends. The fuselage bends like a beam supported near its middle and loaded at both ends. [Page 8.4](fuselage-and-margins.md) computes that bending.
+The fuselage sits in equilibrium under all four load sources simultaneously. During a pull-up, upward wing lift acts near mid-fuselage while nose-component inertia (motor and battery) and downward tail {term}`balance load` pull down at the ends, bending the fuselage like a beam supported near its center and loaded at both tips ([page 8.4](fuselage-and-margins.md)).
 
-Two rules follow from the load path.
+Two practical design rules follow directly from tracing load paths:
 
-- **Every load ends in a checked member.** Chapter 7 already asked for this: a servo glued to an unsupported skin has no checked load path. Trace each heavy item to the {term}`keel` or a {term}`frame` before you size anything.
-- **Joints are checked as members.** A strong spar with a weak mount fails at the mount. [Page 8.4](fuselage-and-margins.md) checks the wing bolts, the glue lines of the tail slot, and the plates of the main gear.
+- **Every load must terminate in an analyzed structural member.** As emphasized in Chapter 7, bonding a servo or heavy item to unsupported skin leaves an unverified load path. Trace every major mass item to the {term}`keel` or a structural {term}`frame` before sizing components.
+- **Check joints as rigorously as primary members.** A strong spar attached to a weak mount fails at the joint. [Page 8.4](fuselage-and-margins.md) checks the wing bolts, tail-slot bond lines, and main-gear mounting plates.
 
 ## The structure at this stage
 
-At the preliminary design stage, we idealize the primary structure as a few simple members, each with a section we can check by hand ({numref}`fig-ld-structure`):
+At preliminary design, we idealize the primary airframe into simple structural members amenable to hand analysis ({numref}`fig-ld-structure`):
 
-- one spar in the wing, a round carbon tube on the quarter-chord line;
-- one spar in each tail surface;
-- one keel, a spruce strip let into the bottom of the fuselage shell, from the firewall to the tail;
-- the landing gear legs of music wire.
+- a single main wing spar (round carbon tube along the quarter-chord line);
+- a single spar in each tail surface;
+- a fuselage keel (spruce strip recessed along the bottom of the fuselage from firewall to tail);
+- music-wire landing gear legs.
 
-The analysis counts a covering as structure only where it is designed and checked as structure. The film on the wing and the front fuselage shell hold the aerodynamic shape, and the analysis gives them no load. This is conservative for the members, which carry the whole load. Over the short distance from the wing mount and the plates of the main gear down to the keel, the front fuselage shell and its frames do carry load; the example does not check them, so check yours. If a later change makes the covering carry load, check it. In the example one shell is designed as structure: the balsa tailcone is the only path for the torsion of the fin into the fuselage, so [page 8.2](wing-and-tail.md) checks it. [Page 8.5](shear-flow.md) shows how a closed shell carries shear and torsion.
+Coverings and skins are credited as load-bearing structure only when explicitly designed and analyzed as such. In the example, wing film and the forward fuselage shell maintain aerodynamic contour and are assumed to carry no structural load, which is conservative for the primary members. Over the short load path connecting the wing mount and main-gear plates down to the keel, the forward fuselage shell and frames do carry local loads; although not checked in the example, your team should verify those local paths (and any covering that later takes load). One shell in the example is explicitly structural: the balsa tailcone provides the sole torsional load path from the vertical fin into the fuselage and is analyzed on [page 8.2](wing-and-tail.md), with thin-walled shear and torsion theory detailed on [page 8.5](shear-flow.md).
 
 :::{figure} figures/p81-structure.svg
 :label: fig-ld-structure
 :alt: A side view of the example aircraft to scale, nose to the left, with the fuselage shell drawn as a thin gray outline. The members that carry load are drawn heavy: the rear fuselage shell from the wing trailing edge to the tail, the fin spar, the gear legs, and a dark strip for the keel along the bottom of the fuselage from the firewall to near the tail. The wing spar and the horizontal tail spar appear end on as black dots inside their sections, with the horizontal tail on the fuselage centerline. A gray label marks the front fuselage shell, which holds the shape.
 :width: 90%
 
-Schematic. The primary structure of the example aircraft, side view to scale, spar marks enlarged. The structure is idealized as one wing spar, two tail spars, one keel, and the gear legs; of the shells, only the rear fuselage shell, the tailcone, carries load.
+Scale side view of the idealized primary structure of the example aircraft (spar markers enlarged): main wing spar, two tail spars, fuselage keel, landing-gear legs, and structural balsa tailcone.
 :::
 
 ## Limit and ultimate loads
 
-The loads of this chapter are stated at two levels.
+Structural loads are evaluated at two distinct levels:
 
 :::{prf:definition} Limit load and ultimate load
 :label: def-limit-ultimate
 
-The **limit load** is the largest load the aircraft is expected to meet in service: the load on the boundary of its V-n diagram (defined below) or at its hardest design landing. The structure must carry it without permanent deformation.
+**Limit load** is the maximum load expected in service, corresponding to the boundary of the V-n diagram (defined below) or the most severe design landing. The structure must withstand limit loads without permanent deformation.
 
-The **ultimate load** is the limit load multiplied by the {term}`factor of safety`, 1.5 for this course as in civil aircraft certification. The structure must carry it without failure.
+**Ultimate load** equals the limit load multiplied by the {term}`factor of safety` (1.5 in this course, matching civil aircraft certification). The structure must withstand ultimate loads without failure.
 :::
 
-The factor of 1.5 covers what the analysis leaves out: scatter in material strength, small errors in the loads, and workmanship. Never reduce it to make a member pass.
+The 1.5 safety factor accounts for material strength scatter, modeling approximations, and fabrication variability; never reduce it to make a marginal component pass.
 
-Every check in this chapter compares the stress at ultimate load with the allowable stress of the material. The {term}`margin of safety` is
+Every strength check in this chapter compares ultimate stress against material allowable stress using the {term}`margin of safety`:
 
 :::{math}
 :label: eq-ld-ms
 \text{M.S.} = \frac{\sigma_\text{allow}}{FS\, \sigma_\text{limit}} - 1 \ge 0
 :::
 
-where $\sigma_\text{limit}$ is the stress at limit load and $FS$ = 1.5. A margin of zero means the member just carries the ultimate load. A margin of +0.10 means 10% more than the ultimate load, not 10% more than the limit load. Stiffness is a separate check, made at limit load: [page 8.2](wing-and-tail.md) limits the deflection of the wing tip.
+where $\sigma_\text{limit}$ is the stress at limit load and $FS$ = 1.5. A margin of 0.00 means the member carries ultimate load with zero reserve; a margin of +0.10 provides 10% reserve above ultimate load (not above limit load). Stiffness is checked separately at limit load, such as the wingtip deflection limit on [page 8.2](wing-and-tail.md).
 
 ## Equivalent airspeed
 
-The air loads depend on the dynamic pressure $q = \frac{1}{2}\rho V^2$, not on the airspeed alone. The same true airspeed at a field at higher elevation, where the air is thinner, gives a smaller load. To draw one diagram that holds at every altitude, we plot it against equivalent airspeed.
+Aerodynamic forces scale with dynamic pressure $q = \frac{1}{2}\rho V^2$ rather than true airspeed alone, so flying at the same true airspeed at a higher-elevation airfield produces lower aerodynamic loads. Plotting the flight envelope against equivalent airspeed makes a single diagram valid across altitudes.
 
 :::{prf:definition} Equivalent airspeed
 :label: def-eas
 
-The **equivalent airspeed** $V_E$ is the airspeed at sea-level density $\rho_0$ that gives the same dynamic pressure as the true airspeed $V$ at the density $\rho$:
+**Equivalent airspeed** $V_E$ is the sea-level airspeed (at standard density $\rho_0$) producing the same dynamic pressure as true airspeed $V$ at ambient density $\rho$:
 
 $$
 V_E = V \sqrt{\frac{\rho}{\rho_0}}, \qquad q = \tfrac{1}{2}\rho V^2 = \tfrac{1}{2}\rho_0 V_E^2
 $$
 :::
 
-An airspeed sensor measures a pressure difference, so at the low speeds of this course it reads close to equivalent airspeed. The example flies near sea level with $\rho$ = 1.225 kg/m³, so its equivalent and true airspeeds are the same.
+Because pitot-static airspeed sensors measure dynamic pressure, they read close to equivalent airspeed at low Mach numbers. For the example aircraft operating near sea level ($\rho$ = 1.225 kg/m³), equivalent and true airspeeds are identical.
 
 ## The V-n diagram
 
 :::{prf:definition} V-n diagram
 :label: def-vn
 
-The **V-n diagram** is the plot of load factor $n$ against equivalent airspeed $V_E$ whose boundary encloses every combination the structure must carry at limit load. The region inside is the **flight envelope**, or maneuver envelope. It is bounded by the stall lines, the positive and negative limit load factors, and the dive speed.
+The **V-n diagram** plots load factor $n$ versus equivalent airspeed $V_E$, enclosing every combination the structure must withstand at limit load. The enclosed region is the **flight envelope** (or maneuver envelope), bounded by positive and negative stall lines, limit load factors, and dive speed.
 :::
 
-The construction follows the certification rules for small airplanes (Federal Aviation Administration [FAA], 2016a), as design texts present them (Raymer, 2018), with the changes this course makes for a small uncrewed aircraft. We build the diagram of the example aircraft in five steps. {numref}`fig-ld-steps` shows the first four, and {numref}`fig-ld-vn` the fifth. {numref}`tbl-ld-inputs` lists what the diagram needs.
+We construct the diagram following small-airplane certification standards (Federal Aviation Administration [FAA], 2016a; Raymer, 2018), adapted for small uncrewed aircraft. The construction proceeds in five steps ({numref}`fig-ld-steps` shows steps 1 through 4 and {numref}`fig-ld-vn` shows the completed diagram) using the inputs in {numref}`tbl-ld-inputs`.
 
-:::{table} Inputs of the V-n diagram of the example aircraft. The inverted maximum lift coefficient and the operational gusts are invented for the example.
+:::{table} V-n diagram inputs for the example aircraft (inverted maximum lift coefficient and operational gust speeds are illustrative assumptions).
 :label: tbl-ld-inputs
 
 | Quantity | Symbol | Value | Source |
@@ -138,139 +138,139 @@ The construction follows the certification rules for small airplanes (Federal Av
 
 :::
 
-The V-n diagram, and the wing and tail loads of [page 8.2](wing-and-tail.md), use the takeoff weight of page 3.3. [Page 8.6](mass-properties.md) weighs the aircraft item by item. The fuselage and gear checks use that build-up, and so does the gust check at the lightest flying weight below.
+The V-n diagram and the wing and tail analyses on [page 8.2](wing-and-tail.md) use the conceptual takeoff weight from page 3.3. The component mass buildup on [page 8.6](mass-properties.md) supplies weights for the fuselage and gear analyses as well as the minimum-weight gust check below.
 
 :::{figure} figures/p81-vn-steps.svg
 :label: fig-ld-steps
 :alt: Four graphs of load factor against equivalent airspeed from 0 to 46 m/s, on the same scales. Panel 1 draws the stall lines from V S and V S minus, dotted where the load factor is below 1 in magnitude; panel 2 adds the limit load factors n plus and n minus as level lines from the stall lines. Panel 3 closes them with a vertical at V D and marks V A, V C, V max, V N E, and V D with dotted verticals. Panel 4 adds the dashed certification gust lines, which bend at V C and lie far outside the envelope, and the green dash-dot-dot operational gust lines, which stay inside it.
 :width: 90%
 
-The V-n diagram of the example aircraft in its first four steps, computed. Each panel draws in black what its step adds to the gray lines of the steps before it; panel 4 adds the certification gust lines (steel, dashed), far outside the envelope, and the operational gust lines (green), inside it.
+First four construction steps of the example V-n diagram. Each panel highlights its new additions in black over prior lines in gray; panel 4 overlays certification gust lines (steel, dashed) outside the envelope and operational gust lines (green) inside it.
 :::
 
 ### Step 1: the stall lines
 
-A wing at speed $V_E$ can produce at most the lift $q S C_{L_\text{max}}$. The largest load factor it can pull is
+At equivalent airspeed $V_E$, maximum available wing lift is $q S C_{L_\text{max}}$, giving the parabolic stall boundary
 
 :::{math}
 :label: eq-ld-stall
 n_\text{stall} = \frac{q\, C_{L_\text{max}}}{W/S} = \frac{\rho_0 V_E^2\, C_{L_\text{max}}}{2\, W/S}
 :::
 
-a parabola in $V_E$. The inverted wing gives the same parabola, downward, with $C_{L_\text{min}}$, the most negative lift coefficient the wing reaches before it stalls inverted. A cambered airfoil reaches less lift inverted than upright. Take your value from published section data of your airfoil at negative angles of attack, with the three-dimensional correction of [page 5.1](../chapter-5/wing-design.md).
+Inverted flight produces a downward parabola governed by $C_{L_\text{min}}$, the most negative lift coefficient prior to inverted stall. Cambered airfoils achieve lower maximum lift inverted than upright; obtain $C_{L_\text{min}}$ from negative-angle-of-attack section data adjusted for finite wing aspect ratio ([page 5.1](../chapter-5/wing-design.md)).
 
-Each stall line meets $|n| = 1$ at a stall speed. We find
+Setting $|n| = 1$ yields upright and inverted stall speeds:
 
 :::{math}
 V_S = \sqrt{\frac{2 \times 112.3}{1.225 \times 1.4}} = 11.44\ \text{m/s}, \qquad V_S^- = \sqrt{\frac{2 \times 112.3}{1.225 \times 0.7}} = 16.18\ \text{m/s}
 :::
 
-The stall lines are part of the envelope only where $|n| \ge 1$. Below its stall speed the aircraft cannot fly level, so this course closes the envelope there with a vertical line from the stall line down to the axis, at $V_S$ above and at $V_S^-$ below.
+Only the portions where $|n| \ge 1$ bound level flight, so vertical lines drop from the stall curves to the horizontal axis at $V_S$ and $V_S^-$ to close the left edge of the envelope.
 
 ### Step 2: the limit load factors
 
-The positive limit load factor comes from the certification rule for normal-category airplanes (FAA, 2016a, § 23.337(a)(1)). The rule sets a minimum: $n^+$ may not be less than
+Normal-category certification rules (FAA, 2016a, § 23.337(a)(1)) set a minimum positive limit load factor of
 
 :::{math}
 :label: eq-ld-nfar
 n^+ = 2.1 + \frac{24{,}000}{W + 10{,}000}
 :::
 
-with the design takeoff weight $W$ in pounds, except that it need not be more than 3.8. The transport-category rule never goes below 2.5 (FAA, 2016b, § 25.337(b)). This course takes $n^+$ from the formula, with that cap of 3.8 and that floor of 2.5. For the example, $W = 35.26/4.448 = 7.927$ lb, and
+with design takeoff weight $W$ in pounds, capped at 3.8, while transport-category rules enforce a minimum floor of 2.5 (FAA, 2016b, § 25.337(b)). In this course, we use this relation with the 3.8 cap and 2.5 floor. For the example aircraft, $W = 35.26/4.448 = 7.927$ lb, giving
 
 :::{math}
 n^+ = 2.1 + \frac{24{,}000}{7.927 + 10{,}000} = 4.498
 :::
 
-For any aircraft of this size the formula gives more than 3.8, so the cap applies: $n^+$ = 3.8. The negative limit is $-0.4$ times the positive one (FAA, 2016a, § 23.337(b)), so $n^-$ = −0.4 × 3.8 = −1.52.
+Because any small uncrewed aircraft yields a value above 3.8, the cap governs: $n^+$ = 3.8. The negative limit load factor is $-0.4\,n^+$ (FAA, 2016a, § 23.337(b)), giving $n^-$ = −0.4 × 3.8 = −1.52.
 
-Choosing the limit load factor fixes how hard the aircraft may be flown. At the {term}`dive speed` the stall line lies far above 3.8, so a hard pull could exceed the limit, and only the pilot, the elevator travel, or the flight controller keeps the load factor below it. If your mission or your pilot needs a higher load factor, raise $n^+$ above 3.8 and record why: the rule sets a minimum, not a maximum. Otherwise, limit the elevator travel or set a load-factor limit in the flight controller so the aircraft cannot exceed $n^+$. Certification allows a limit below the formula only with design features of this kind, which make the limit impossible to exceed in flight (FAA, 2016a, § 23.337(c)).
+Selecting $n^+$ establishes the operational maneuver limit. Above maneuvering speed, the stall boundary lies well above 3.8, meaning an abrupt control input could exceed limit load unless prevented by pilot discipline, mechanical elevator stops, or flight-controller load-factor limiting. Because the regulation sets a minimum rather than a ceiling, raise $n^+$ above 3.8 (with written justification) if your mission or pilot requires harder maneuvers; otherwise, limit elevator travel or configure a controller load-factor cap. Certification permits values below the formula only when aircraft design features physically prevent exceeding the limit in flight (FAA, 2016a, § 23.337(c)).
 
-At ultimate load, the load factors are $1.5 \times 3.8 = 5.70$ and, inverted, −2.28.
+At ultimate load ($FS = 1.5$), the load factors are $1.5 \times 3.8 = 5.70$ upright and −2.28 inverted.
 
 ### Step 3: the design speeds
 
-Four speeds fix the rest of the envelope.
+Four characteristic airspeeds complete the maneuver boundary:
 
-- **{term}`Maneuvering speed` $V_A$.** The speed where the stall line meets $n^+$. Below $V_A$ the wing stalls before it reaches the limit, so a full pull cannot overload it. Above $V_A$ it can.
-- **Design cruise speed $V_C$.** The cruise speed of [Chapter 2](../chapter-2/design-point.md), 24 m/s.
-- **Dive speed $V_D$.** The highest speed the structure is designed for. Certification requires $V_D \ge 1.25\,V_C$ (FAA, 2016a, § 23.335(b)(1)). This course takes $V_D = 1.25 \max(V_C, V_\text{max})$, because a light electric aircraft can fly faster than its design cruise speed in level flight.
-- **{term}`Never-exceed speed` $V_{NE}$.** The speed the pilot must not pass. Certification sets it at no more than $0.9\,V_D$ (FAA, 2016a, § 23.1505(a)), and this course takes $V_{NE} = 0.9\,V_D$. The gap lets the aircraft recover from an upset at $V_{NE}$ before it reaches $V_D$.
+- **{term}`Maneuvering speed` $V_A$.** The speed where the upright stall parabola intersects $n^+$. Below $V_A$, the wing stalls before reaching limit load, preventing structural overload from a full pull-up; above $V_A$, full elevator can exceed $n^+$.
+- **Design cruise speed $V_C$.** The nominal cruise speed from [Chapter 2](../chapter-2/design-point.md) (24 m/s).
+- **Dive speed $V_D$.** The maximum structural design speed. Certification requires $V_D \ge 1.25\,V_C$ (FAA, 2016a, § 23.335(b)(1)); because small electric aircraft often achieve level speeds exceeding $V_C$, this course defines $V_D = 1.25 \max(V_C, V_\text{max})$.
+- **{term}`Never-exceed speed` $V_{NE}$.** The maximum operational speed the pilot must not exceed, capped at $0.9\,V_D$ (FAA, 2016a, § 23.1505(a)). Setting $V_{NE} = 0.9\,V_D$ preserves margin to recover from an upset before reaching $V_D$.
 
-For the maneuvering speed, setting [](#eq-ld-stall) equal to $n^+$ gives $V_A = V_S\sqrt{n^+}$:
+Equating [](#eq-ld-stall) to $n^+$ yields $V_A = V_S\sqrt{n^+}$:
 
 :::{math}
 V_A = \sqrt{\frac{2 \times 3.8 \times 112.3}{1.225 \times 1.4}} = 22.31\ \text{m/s}
 :::
 
-The same step on the inverted side gives $V_A^-$ = 19.95 m/s, where the inverted stall line meets $n^-$. At $V_A$ the dynamic pressure is $q_A = n^+ (W/S)/C_{L_\text{max}}$:
+On the negative side, the inverted stall parabola intersects $n^-$ at $V_A^-$ = 19.95 m/s. Dynamic pressure at $V_A$ is $q_A = n^+ (W/S)/C_{L_\text{max}}$:
 
 :::{math}
 q_A = \frac{3.8 \times 112.3}{1.4} = 304.81\ \text{Pa}
 :::
 
-For the dive speed, $1.25 \times 24 = 30$ m/s would lie below the maximum level speed of 34.1 m/s: the example would pass its dive speed at full throttle in level flight. So the maximum level speed governs:
+For dive speed, $1.25 \times 24 = 30$ m/s would fall below the 34.1 m/s maximum level speed, allowing the aircraft to exceed $V_D$ in level full-throttle flight. Maximum level speed governs:
 
 :::{math}
 V_D = 1.25 \times 34.1 = 42.625\ \text{m/s}, \qquad V_{NE} = 0.9 \times 42.625 = 38.36\ \text{m/s}
 :::
 
-The dynamic pressures at cruise and at the dive speed are
+Corresponding dynamic pressures at cruise and dive speed are
 
 :::{math}
 q_C = \frac{1}{2} \times 1.225 \times 24^2 = 352.80\ \text{Pa}, \qquad q_D = \frac{1}{2} \times 1.225 \times 42.625^2 = 1{,}112.85\ \text{Pa}
 :::
 
-$q_D$ is more than three times $q_C$, and the air loads on the tails and the twisting moment on the wing grow in proportion to $q$.
+Because $q_D$ exceeds $3\,q_C$, tail aerodynamic loads and wing pitching moments grow by more than a factor of three between cruise and dive speed.
 
-The control surfaces need a check of their own at these speeds. [Page 7.2](../chapter-7/servos-and-linkages.md) found the airspeed at which each servo's torque margin reaches zero: 38.3 m/s for the aileron, 36.5 m/s for the elevator, and 40.0 m/s for the rudder. All three lie below $V_D$, and the aileron and the elevator below $V_{NE}$ too. Past that speed a servo holds full deflection only by spending its design factor, and page 7.2 puts the stall of the elevator servo near 44.5 m/s. So full elevator at $V_D$, the design case of the horizontal tail on [page 8.2](wing-and-tail.md), is a load the example's servos cannot produce with their design factor intact. Sizing the structure for it is conservative, but the elevator servo, the first to run out, needs one of the remedies of page 7.2: a stronger servo, a higher linkage ratio, or less travel at high speed.
+Control-surface actuation should be cross-checked against these speeds. On [page 7.2](../chapter-7/servos-and-linkages.md), servo torque margins dropped to zero at 38.3 m/s (aileron), 36.5 m/s (elevator), and 40.0 m/s (rudder): all below $V_D$, with aileron and elevator also below $V_{NE}$. Above those speeds, servos can hold full deflection only by eating into their safety factor, and the elevator servo stalls near 44.5 m/s. Sizing the horizontal tail for full elevator at $V_D$ ([page 8.2](wing-and-tail.md)) is structurally conservative, while the elevator servo itself calls for one of the page 7.2 remedies: a higher-torque servo, higher mechanical advantage, or speed-scheduled travel limits.
 
 ### Step 4: the gust lines
 
-A vertical gust of speed $U$ meets the wing at speed $V$ and raises its angle of attack by about $U/V$. The lift grows by $\frac{1}{2}\rho V^2 S\, C_{L_\alpha}^{W}\, U/V$, so the load factor grows by an amount proportional to $V U$. The gust builds up over a distance, and the aircraft starts to rise before the gust reaches its peak, which relieves part of the load. Certification accounts for this with the {term}`gust alleviation factor` $K_g$ (FAA, 2016a, § 23.341(c)):
+Encountering a sharp-edged vertical gust $U$ at airspeed $V$ increases wing angle of attack by roughly $U/V$, adding lift $\frac{1}{2}\rho V^2 S\, C_{L_\alpha}^{W}\, U/V$ and shifting load factor in proportion to $V U$. Because real gusts develop over a finite distance and the aircraft begins plunging before peak gust velocity arrives, certification applies the {term}`gust alleviation factor` $K_g$ (FAA, 2016a, § 23.341(c)):
 
 :::{math}
 :label: eq-ld-gust
 n = 1 \pm \frac{K_g\, \rho_0\, U\, V_E\, C_{L_\alpha}^{W}}{2\, W/S}, \qquad K_g = \frac{0.88\,\mu}{5.3 + \mu}, \qquad \mu = \frac{2\, W/S}{\rho\, \bar c\, C_{L_\alpha}^{W}\, g}
 :::
 
-Here $\mu$ is the mass ratio of the aircraft, and $U$ and $V_E$ are equivalent airspeeds. $C_{L_\alpha}^{W}$ is the lift-curve slope of the wing alone, which the rule allows when the tail gust load is treated as a separate case. $W/S$ is the wing loading at the weight of each load case. For the example,
+where $\mu$ is aircraft mass ratio, $U$ and $V_E$ are equivalent airspeeds, $C_{L_\alpha}^{W}$ is the wing-alone lift-curve slope (permitted when tail gusts are analyzed separately), and $W/S$ is the wing loading for the load case being checked. For the example aircraft at takeoff weight:
 
 :::{math}
 \mu = \frac{2 \times 112.3}{1.225 \times 0.224 \times 4.78 \times 9.81} = 17.46, \qquad K_g = \frac{0.88 \times 17.46}{5.3 + 17.46} = 0.675
 :::
 
-The rule uses the mean geometric chord, $S/b$ = 0.2196 m, where the example uses its mean aerodynamic chord, a little longer on a tapered wing. With $S/b$, $K_g$ would be 0.678, so the example's gust loads are about 0.5% low: slightly unconservative.
+Note that the regulation uses mean geometric chord ($S/b$ = 0.2196 m) rather than mean aerodynamic chord (slightly longer on a tapered wing). Using $S/b$ gives $K_g = 0.678$, making the example gust increments about 0.5% lower (slightly unconservative).
 
-Notice the wing loading in the denominator of [](#eq-ld-gust). A low wing loading makes the same gust produce a large load factor.
+Because $W/S$ sits in the denominator of [](#eq-ld-gust), low wing loading amplifies gust load factors.
 
-**Certification gusts.** The rule asks for gusts of 50 ft/s (15.24 m/s) at $V_C$ and 25 ft/s (7.62 m/s) at $V_D$, up and down (FAA, 2016a, § 23.333(c)). At $V_C$ the up gust adds
+**Certification gusts.** Part 23 specifies vertical gusts of 50 ft/s (15.24 m/s) at $V_C$ and 25 ft/s (7.62 m/s) at $V_D$, upward and downward (FAA, 2016a, § 23.333(c)). At $V_C$, the upward gust increment is
 
 :::{math}
 \Delta n = \frac{0.675 \times 1.225 \times 15.24 \times 24 \times 4.78}{2 \times 112.3} = 6.44
 :::
 
-so the gust lines reach 7.44 and −5.44 at $V_C$. At $V_D$ the smaller gust gives 6.72 and −4.72. Between $V_C$ and $V_D$ the rule joins the two points with straight lines (FAA, 2016a, § 23.333(c)(2)(ii)).
+giving gust load factors of 7.44 and −5.44 at $V_C$, and 6.72 and −4.72 at $V_D$, connected by straight segments between $V_C$ and $V_D$ (FAA, 2016a, § 23.333(c)(2)(ii)).
 
-These gust speeds were set for crewed airplanes with wing loadings many times larger, and they lie far outside the example's envelope. Even the ultimate load factor, 5.70, is below them. A gust cannot push the wing past its stall line, though. At $V_C$ the stall line is at
+Because these gust velocities were established for crewed aircraft with much higher wing loadings, they fall far outside the example maneuver envelope and even exceed the ultimate load factor (5.70). However, a gust cannot drive wing lift past stall. At $V_C$, the stall boundary reaches
 
 :::{math}
 n_\text{stall} = \frac{352.80 \times 1.4}{112.3} = 4.40
 :::
 
-and the inverted one at −2.20, so the stall lines cap the cruise gusts above the limit load factor and below the ultimate load factor. At $V_D$ the stall line lies far above the gust, so nothing caps the 6.72, which is past the ultimate load factor. A small aircraft designed to the certification gusts would be much heavier than its maneuvers require.
+upright and −2.20 inverted, capping cruise gusts between limit and ultimate load. At $V_D$, the stall line lies well above 6.72, leaving the gust uncapped beyond ultimate load. Designing a small uncrewed aircraft to crewed certification gusts would impose severe structural weight penalties far beyond maneuver needs.
 
-**Operational gusts.** This course designs instead for the gusts of the flying field where the aircraft will fly; estimate yours from the wind and gust records near your field. The example assumes 4.5 m/s at $V_C$ and half of that, 2.25 m/s, at $V_D$. The same equation gives 2.90 and −0.90 at $V_C$, and 2.69 and −0.69 at $V_D$, inside the envelope at both speeds. Halving the gust at $V_D$ is a convention this course carries over from certification, not a property of the air: a gust at the field does not depend on how fast the aircraft flies. Held at 4.5 m/s, the gust at $V_D$ gives 4.38, above $n^+$.
+**Operational gusts.** Instead, this course evaluates realistic gusts expected at the flying field, estimated from local wind records. Using illustrative gusts of 4.5 m/s at $V_C$ and 2.25 m/s at $V_D$, [](#eq-ld-gust) gives 2.90 and −0.90 at $V_C$, and 2.69 and −0.69 at $V_D$, remaining inside the maneuver envelope at both speeds. Halving the gust at $V_D$ follows certification convention rather than atmospheric physics, since field gusts do not depend on airspeed; holding 4.5 m/s out to $V_D$ would reach 4.38, exceeding $n^+$.
 
-Carrying the 4.5 m/s gust line past $V_C$ until it reaches $n^+$ gives the operational gust limit $V_{NO}$, the speed above which that gust would exceed the limit load factor. Solving [](#eq-ld-gust) for $V_E$ with $n - 1 = 2.8$:
+Extending the 4.5 m/s gust line past $V_C$ until it intersects $n^+$ defines the operational gust speed limit $V_{NO}$, above which that gust exceeds limit load. Solving [](#eq-ld-gust) for $V_E$ at $n - 1 = 2.8$ yields
 
 :::{math}
 V_{NO} = \frac{2 \times 112.3 \times 2.8}{0.675 \times 1.225 \times 4.5 \times 4.78} = 35.36\ \text{m/s}
 :::
 
-The example's $V_{NO}$ lies above its maximum level speed and below $V_{NE}$. Above $V_{NO}$ the aircraft is flown only in smooth air. Certification uses the same symbol for the maximum structural cruising speed, which may not exceed $V_C$ (FAA, 2016a, § 23.1505(b)); this course's $V_{NO}$ is a different speed, set by the gust of your own field.
+For the loaded example, $V_{NO}$ sits between $V_\text{max}$ and $V_{NE}$, restricting flight above $V_{NO}$ to smooth air. While Part 23 uses the symbol $V_{NO}$ for maximum structural cruising speed capped at $V_C$ (FAA, 2016a, § 23.1505(b)), here it denotes the field-gust limit speed.
 
-**The lightest flying weight.** The gust load factor grows as the wing loading falls, so the gust check is repeated at the lightest weight the aircraft flies. Without its payload the example weighs 28.36 N ([page 8.6](mass-properties.md)), so $W/S = 28.36/0.314 = 90.32$ N/m², and
+**Minimum flying weight.** Because gust load factors increase as wing loading decreases, repeat the gust check at minimum flying weight. Without payload, the example weighs 28.36 N ([page 8.6](mass-properties.md)), giving $W/S = 28.36/0.314 = 90.32$ N/m² and
 
 :::{math}
 \mu = \frac{2 \times 90.32}{1.225 \times 0.224 \times 4.78 \times 9.81} = 14.04, \qquad K_g = \frac{0.88 \times 14.04}{5.3 + 14.04} = 0.639
@@ -280,29 +280,29 @@ The example's $V_{NO}$ lies above its maximum level speed and below $V_{NE}$. Ab
 n = 1 + \frac{0.639 \times 1.225 \times 4.5 \times 24 \times 4.78}{2 \times 90.32} = 3.24, \qquad V_{NO} = \frac{2 \times 90.32 \times 2.8}{0.639 \times 1.225 \times 4.5 \times 4.78} = 30.04\ \text{m/s}
 :::
 
-This $V_{NO}$ lies below the maximum level speed of 34.1 m/s. Flown without its payload at full throttle in gusty air, the example can pass $n^+$: at $V_\text{max}$ the gust gives 4.18. Its wing still lifts less than it is sized for, $4.18 \times 28.36 = 118.5$ N against $3.8 \times 35.26 = 134.0$ N, but every item on board meets the higher load factor. For the example this is a caution: without the payload, fly below 30.04 m/s in gusty air.
+At minimum weight, $V_{NO}$ drops below the 34.1 m/s maximum level speed, so full-throttle flight in gusty air without payload can reach 4.18 g. Although total wing lift remains below the sized takeoff value ($4.18 \times 28.36 = 118.5$ N vs. $3.8 \times 35.26 = 134.0$ N), every onboard component mount experiences the higher load factor, creating an operational restriction: fly below 30.04 m/s in gusty conditions when unloaded.
 
 ### Step 5: the assembled envelope
 
-{numref}`fig-ld-vn` assembles the envelope by the conventions of Assignment A8:
+{numref}`fig-ld-vn` presents the complete V-n diagram following Assignment A8 conventions:
 
-- a vertical at $V_D$ closing the envelope, and the inside shaded;
-- the operational gust lines, $V_{NO}$, and the certification gust lines drawn over the envelope, the certification lines capped by the stall line at $V_C$;
-- the design speeds named along the speed axis.
+- a shaded maneuver envelope closed vertically at $V_D$;
+- operational gust lines, $V_{NO}$, and certification gust lines overlaid (with certification gusts capped by stall at $V_C$);
+- characteristic design speeds labeled along the airspeed axis.
 
-This course holds $n^-$ out to $V_D$. The normal-category rule lets it taper to zero between $V_C$ and $V_D$ (FAA, 2016a, § 23.333(b)(3)); holding it is conservative and simpler to draw.
+Although Part 23 allows $n^-$ to taper to zero between $V_C$ and $V_D$ (FAA, 2016a, § 23.333(b)(3)), holding $n^-$ constant to $V_D$ is both conservative and simpler to construct.
 
 :::{figure} figures/p81-vn-diagram.svg
 :label: fig-ld-vn
 :alt: A graph of load factor against equivalent airspeed from 0 to 46 m/s with the shaded envelope of the example, bounded by the stall lines, n plus equal to 3.8 from V A to V D, a vertical at V D, and n minus equal to minus 1.52; its corners are listed in the table below. Dotted extensions of the stall lines run just past V C, where filled squares mark the certification gusts capped by stall, the upper one labeled 4.40. Dashed certification gust lines run from n equal to 1 at zero speed to 7.44 and minus 5.44 at V C and on to 6.72 and minus 4.72 at V D, while the green operational gust lines stay inside the envelope and a dotted extension of the upper one meets n plus at a filled green dot labeled V N O equal to 35.36 m/s. Dotted verticals name V S, V A, V C, V max, V N E, and V D along the bottom.
 :width: 85%
 
-The V-n diagram of the example aircraft, computed. The operational gusts, 4.5 m/s at $V_C$ and 2.25 m/s at $V_D$, stay inside the envelope. The certification gusts, 15.24 m/s at $V_C$ and 7.62 m/s at $V_D$, set for airplanes of much higher wing loading, lie far outside it: at $V_C$ the stall lines cap them, at 4.40 and −2.20 (filled squares); at $V_D$ nothing does.
+Completed V-n diagram for the example aircraft. Operational gusts (4.5 m/s at $V_C$, 2.25 m/s at $V_D$) remain inside the envelope, whereas Part 23 certification gusts (15.24 m/s at $V_C$, 7.62 m/s at $V_D$) lie far outside, capped by stall at $V_C$ (4.40 and −2.20, filled squares) and uncapped at $V_D$.
 :::
 
-{numref}`tbl-ld-vn` collects the corners and speeds.
+{numref}`tbl-ld-vn` summarizes all envelope corners and characteristic speeds.
 
-:::{table} Corners and speeds of the V-n diagram of the example aircraft, at limit load.
+:::{table} Limit-load corners and characteristic speeds of the example V-n diagram.
 :label: tbl-ld-vn
 
 | Point | Equivalent airspeed, m/s | Load factor |
@@ -321,52 +321,52 @@ The V-n diagram of the example aircraft, computed. The operational gusts, 4.5 m/
 
 ## Which corner loads which member
 
-Each point of the envelope is a load case. Each member is sized by the point of the envelope, the control deflection, or the landing that loads it hardest ({numref}`tbl-ld-corners`).
+Each envelope corner, control deflection, or touchdown condition defines a structural load case, and each component is sized by whichever case generates its highest loads ({numref}`tbl-ld-corners`).
 
-:::{table} The load case that sizes each member of the example aircraft, and the page that checks it.
+:::{table} Governing load cases for each primary structural member of the example aircraft.
 :label: tbl-ld-corners
 
-| Member | Load case | What it causes | Page |
+| Member | Governing load case | Primary loading | Page |
 | --- | --- | --- | --- |
-| Wing spar | the pull-up at $n^+$ at $V_D$ | bending with the largest wing lift, and the largest torsion | [8.2](wing-and-tail.md) |
+| Wing spar | pull-up at $n^+$ and $V_D$ | maximum wing lift (bending) and maximum torsion | [8.2](wing-and-tail.md) |
 | Horizontal tail spar | full elevator from level flight at $V_A$, $V_C$, and $V_D$ | bending | [8.2](wing-and-tail.md) |
-| Fin spar and tailcone | full rudder at $V_D$ | bending; torsion, shear, and lateral bending of the tailcone | [8.2](wing-and-tail.md) |
-| Landing gear | hard landing | bending of the legs | [8.3](landing-gear.md) |
-| Keel and joints | full elevator at $V_D$ (the checked maneuver, at 1 g), the pull-up at $n^+$ at $V_D$, and the hard landings on three wheels and with the nose wheel clear | bending and shear, joint loads | [8.4](fuselage-and-margins.md) |
-| Mounts of mass items | $n^+$ and $n^-$ | inertia loads | [7.1](../chapter-7/avionics-and-placement.md) |
+| Fin spar and tailcone | full rudder at $V_D$ | fin bending; tailcone torsion, shear, and lateral bending | [8.2](wing-and-tail.md) |
+| Landing gear | hard landing | gear-leg bending | [8.3](landing-gear.md) |
+| Keel and joints | full elevator at $V_D$ (checked maneuver at 1 g), pull-up at $n^+$ and $V_D$, and hard landings (three-point and main-gear-only) | fuselage bending, shear, and joint loads | [8.4](fuselage-and-margins.md) |
+| Mass-item mounts | $n^+$ and $n^-$ | inertial loads | [7.1](../chapter-7/avionics-and-placement.md) |
 
 :::
 
-A common view is that the corner at $V_A$ governs the wing, because it combines the highest load factor with the stall. Along the $n^+$ line the load factor is the same, but the balance load, a download on the tail, grows with $q$, so the wing lift, and with it the bending, is largest at $V_D$ ([page 8.2](wing-and-tail.md)). Torsion is largest at $V_D$ too, so $V_D$ governs. The negative limit loads the wing in reverse. It rarely sizes a spar, but check that your mounts and your covering can take a load in that direction. [Page 7.1](../chapter-7/avionics-and-placement.md) checked the avionics mounts with an assumed load factor larger than $n^+$, so those checks stand, for the gust at the lightest flying weight as well.
+A common misconception is that the $V_A$ corner always governs wing bending because it pairs $n^+$ with stall. Along the constant-$n^+$ boundary, however, the downward tail balance load increases with $q$, raising required wing lift and root bending moment at $V_D$ ([page 8.2](wing-and-tail.md)). Wing torsion also peaks at $V_D$, so the $V_D$ corner governs both bending and torsion. Negative load factors rarely size a symmetric spar, though mounts and wing skins should still be checked for reverse loading. Because [page 7.1](../chapter-7/avionics-and-placement.md) sized avionics mounts using an assumed load factor exceeding both $n^+$ and the unloaded gust factor, those mount checks remain valid.
 
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A8 applies the methods on this page.
+Assignment A8 applies the methods on this page:
 
-- Draw the load path of your aircraft. Does every load end in a member or a joint that your report checks?
-- Which shells or coverings of your aircraft carry load, and how do you check them?
-- What positive and negative limit load factors do you adopt, and why do they suit the way your aircraft will be flown?
-- What inverted maximum lift coefficient do you use, and where does it come from?
-- What are your $V_S$, $V_A$, $V_C$, $V_D$, and $V_{NE}$? Is your maximum level speed safely below $V_D$, and at what speed does each of your servos reach zero torque margin?
-- What operational gust do you assume at your flying field? Where does its line meet $n^+$ at your takeoff weight and at your lightest flying weight, and how do those speeds compare with your maximum level speed?
-- Which point of your envelope loads each primary member?
+- Diagram the load paths of your aircraft. Does every load terminate in a checked structural member or joint?
+- Which skins or shells carry structural load in your design, and how are they analyzed?
+- What positive and negative limit load factors do you select, and how do they reflect expected flight operations?
+- What inverted maximum lift coefficient do you use, and what is its source?
+- Compute $V_S$, $V_A$, $V_C$, $V_D$, and $V_{NE}$. Does your maximum level speed stay safely below $V_D$, and at what airspeed does each servo reach zero torque margin?
+- What operational field gust do you assume? Where does the gust line cross $n^+$ at takeoff weight and at minimum flying weight, and how do those speeds compare with $V_\text{max}$?
+- Identify which flight-envelope corner or landing case governs each primary structural member.
 :::
 
 :::{important} Summary
-- Trace every load through checked joints to a checked member; loads are stated at limit load and members checked at ultimate load, 1.5 times limit, where a margin of safety of zero or more passes.
-- The V-n diagram, in equivalent airspeed, is built from the stall lines, $n^+$ from the certification formula with its cap of 3.8 and a floor of 2.5, $n^- = -0.4\,n^+$, $V_A$, $V_C$, $V_D = 1.25 \max(V_C, V_\text{max})$, and $V_{NE} = 0.9\,V_D$, with the gust lines checked at the takeoff weight and at the lightest flying weight.
-- Bending of the wing follows $n$ and the balance load, and torsion follows $q$, so the wing is loaded most at $n^+$ at $V_D$, and the tails and the fuselage by full control deflection at $V_D$; the hard landing loads the gear and sets the largest fuselage shear.
+- Trace every load through checked joints to a checked primary member; specify loads at limit load and verify strength at ultimate load ($1.5\times$ limit) with $\text{M.S.} \ge 0$.
+- Construct the V-n diagram in equivalent airspeed from stall boundaries, $n^+$ (certification formula with 3.8 cap and 2.5 floor), $n^- = -0.4\,n^+$, $V_A$, $V_C$, $V_D = 1.25 \max(V_C, V_\text{max})$, and $V_{NE} = 0.9\,V_D$, checking gusts at both takeoff and minimum flying weights.
+- Wing bending scales with $n$ and tail balance load while torsion scales with $q$, making $n^+$ at $V_D$ critical for the wing; full control deflections at $V_D$ govern the tails and fuselage bending, while hard landing governs gear loads and peak fuselage shear.
 :::
 
 :::{exercise} For discussion
 :label: ex-loads-vn
 
-1. Two aircraft have the same wing, the same airfoil, and the same speeds, but one weighs twice as much. By what factor does its gust increment at $V_C$ change once the change of $K_g$ with the mass ratio is included? Use [](#eq-ld-gust).
-2. A team sets $V_D = 1.25\,V_C$ although its maximum level speed is above $1.25\,V_C$. What does the pilot risk at full throttle, and which members are most affected?
-3. The certification gust at $V_C$ is capped by the stall line in the example. Would it still be capped if the wing loading were twice as large? Use [](#eq-ld-stall) and [](#eq-ld-gust).
-4. Your flying field sits well above sea level. Does the stall speed in equivalent airspeed change? Does the speed over the ground at touchdown change?
-5. The analysis of the example gives the front fuselage shell no load away from the wing mount and the gear plates. Name one way a builder could make it carry load elsewhere without anyone checking it, and what could go wrong.
+1. Two aircraft share the same wing geometry, airfoil, and speeds, but one weighs twice as much as the other. Using [](#eq-ld-gust), by what factor does its gust load-factor increment at $V_C$ change once the mass-ratio effect on $K_g$ is included?
+2. A team sets $V_D = 1.25\,V_C$ even though its maximum level speed exceeds $1.25\,V_C$. What structural risk arises at full throttle, and which components are most affected?
+3. In the example, stall caps the certification gust at $V_C$. Would stall still cap it if wing loading were doubled? Check with [](#eq-ld-stall) and [](#eq-ld-gust).
+4. If your flying field sits well above sea level, does stall speed in equivalent airspeed change? Does touchdown ground speed change?
+5. The example analysis assumes the forward fuselage shell carries no load away from the wing mount and gear plates. Describe one fabrication detail that could inadvertently route load into that shell without analysis, and explain the potential failure mode.
 :::
 
 ## References

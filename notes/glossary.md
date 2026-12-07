@@ -45,19 +45,19 @@ Battery weight fraction
 : The ratio of battery weight to takeoff weight, determined from the energy required across all mission segments.
 
 Best-angle-of-climb speed
-: The airspeed, written $V_x$, at which the climb angle at full throttle is largest. It gives the least horizontal distance to a given height.
+: The airspeed, written $V_x$, at which the full-throttle climb angle is largest, giving the shortest horizontal distance to reach a given altitude.
 
 Best-glide speed
-: The airspeed of the largest lift-to-drag ratio, flown with the throttle closed. It gives the longest glide from a given height.
+: The airspeed corresponding to the maximum lift-to-drag ratio with the throttle closed, giving the longest glide distance from a given altitude.
 
 Best-rate-of-climb speed
-: The airspeed, written $V_y$, at which the rate of climb at full throttle is largest. It gives the least time to a given height.
+: The airspeed, written $V_y$, at which the full-throttle rate of climb is largest, giving the shortest time to reach a given altitude.
 
 Boom
-: In an idealized thin-walled section, a point area that stands for a stiffener together with its share of the adjacent skin. The booms carry all of the direct stress.
+: In an idealized thin-walled section, a concentrated point area representing a stiffener and its effective adjacent skin; booms carry all direct bending stress.
 
 Calibrated airspeed
-: The indicated airspeed corrected for the errors of the instrument and of the position of the probe on the aircraft.
+: Indicated airspeed corrected for instrument error and probe position error.
 
 Camber
 : The curvature of an airfoil section, measured as the maximum distance between the mean camber line and the chord line, expressed as a percentage of chord.
@@ -108,7 +108,7 @@ Datum concept
 : The baseline concept against which all other candidates are compared in a Pugh matrix.
 
 Density altitude
-: The height in the standard atmosphere at which the air density equals the density at the field. On a hot or high field the density altitude is above the field elevation, and the aircraft takes off and climbs as it would at that height.
+: The altitude in the standard atmosphere at which air density equals the local air density at the airfield. High ambient temperature or high elevation raises density altitude above field elevation, reducing aerodynamic and propulsion performance accordingly.
 
 Design point
 : The chosen combination of wing loading and power loading selected from the feasible design space.
@@ -153,7 +153,7 @@ Empty weight fraction
 : The ratio of empty weight to takeoff weight, typically estimated initially from historical data on existing aircraft.
 
 Endurance
-: The time the aircraft can fly on its usable battery energy. It is longest at the speed of least battery power.
+: The flight time an aircraft can sustain on its usable battery energy, maximized at the speed of minimum battery power.
 
 Energy margin
 : The ratio of stored battery energy to total mission energy required; it must exceed 1.
@@ -171,10 +171,10 @@ Form factor
 : A multiplier applied to flat-plate skin-friction drag to account for the pressure drag of a component with thickness.
 
 Frame
-: A ring-shaped member of a fuselage that keeps the shape of the cross section and spreads concentrated loads into the skin.
+: A ring-shaped fuselage bulkhead that maintains cross-sectional shape and distributes concentrated loads into the skin.
 
 Free-free beam
-: A beam held by no support and kept in equilibrium by its own loads alone, so its shear force and bending moment return to zero at both ends.
+: An unsupported beam in self-equilibrium under applied aerodynamic and inertial loads, so shear force and bending moment close to zero at both ends.
 
 Gate
 : A screening check applied to candidate concepts against mandatory requirements before comparative evaluation. Concepts that violate a hard limit are eliminated.
@@ -183,13 +183,13 @@ Ground control station
 : The ground-based segment of a UAS used to command and monitor the aircraft, typically consisting of the pilot, transmitter, and a computer displaying aircraft state.
 
 Ground lift coefficient
-: The lift coefficient of the aircraft while it rolls on its wheels, set by the ground attitude, the wing incidence, and the elevator.
+: The lift coefficient of the aircraft while rolling on its landing gear, determined by ground attitude, wing incidence, and elevator position.
 
 Ground roll
 : The distance an aircraft travels along the ground during takeoff, from rest to liftoff.
 
 Gust alleviation factor
-: The factor $K_g$ in the gust load formula. It accounts for the aircraft rising while the gust builds up, which keeps the load below that of a sharp-edged gust.
+: The factor $K_g$ in the gust load equation, accounting for aircraft vertical motion as a gust builds and reducing peak load below the sharp-edged gust value.
 
 Helix angle
 : The angle between the wingtip's path and the flight path during a steady roll, equal to the roll rate multiplied by the semispan and divided by airspeed.
@@ -201,7 +201,7 @@ Incidence
 : The fixed mounting angle between the chord line of a wing or tail and the fuselage reference line.
 
 Indicated airspeed
-: The airspeed the sensor reports, computed from the measured pressure difference with the sea-level air density.
+: Airspeed reported by the airspeed sensor, calculated from measured dynamic pressure using standard sea-level air density.
 
 Induced drag
 : Drag produced as a consequence of generating lift. It increases with the square of the lift coefficient and decreases as aspect ratio increases.
@@ -213,10 +213,10 @@ Interference factor
 : A multiplier applied to an isolated component's drag to account for additional drag from aerodynamic interference at junctions with adjacent parts.
 
 Keel
-: The lengthwise beam of a fuselage that carries bending and shear between the wing mount, the landing gear, the payload, and the tail.
+: The longitudinal fuselage beam carrying bending and shear between the wing mount, landing gear, payload bay, and tail.
 
 Landing load factor
-: The vertical load factor at the center of gravity at the peak of the touchdown, set by the sink rate and the stiffness of the landing gear.
+: The peak vertical load factor at the center of gravity during touchdown, governed by sink rate and landing-gear stiffness.
 
 Lift-curve slope
 : The rate of change of lift coefficient with angle of attack, per radian. A finite wing has a lower lift-curve slope than its two-dimensional airfoil section.
@@ -225,7 +225,7 @@ Lift-to-drag ratio
 : The ratio of lift to drag at a given flight condition, which equals the ratio of weight to thrust in steady level flight.
 
 Limit load
-: The largest load the aircraft is expected to meet in service. The structure must carry it without permanent deformation.
+: The maximum load expected in service, which the structure must withstand without permanent deformation.
 
 Linkage ratio
 : The ratio of control horn radius to servo arm radius. At neutral deflection, required servo torque equals the hinge moment divided by this ratio.
@@ -234,7 +234,7 @@ Load factor
 : The ratio of lift to weight. It equals 1 in steady level flight and exceeds 1 in a turn; during maneuvers or landings, each component pulls on its mount with a force equal to its weight multiplied by the load factor.
 
 Load path
-: The chain of members and joints that carries a load from where it is applied to where it is balanced by other loads.
+: The chain of structural members and joints that transfers an applied load from its origin to where opposing loads balance it.
 
 Maneuvering speed
 : The equivalent airspeed $V_A$ at which the positive stall line meets the positive limit load factor. Below it, the wing stalls before the limit load is reached.
@@ -261,7 +261,7 @@ Mission statement
 : A brief description of the system's purpose, customer value, stakeholders, operating environment, and design constraints, without prescribing a specific aircraft.
 
 Moment of inertia
-: The resistance of a body to angular acceleration about an axis: the sum of $m r^2$ over its parts, plus the inertia of each part about its own center.
+: Resistance of a body to angular acceleration about an axis, equal to the sum of $m r^2$ across components plus each component's self-inertia about its own centroid.
 
 Morphological chart
 : A table listing aircraft functions by row and alternative ways to perform each function across the columns. Selecting one option from each row forms a candidate concept.
@@ -309,10 +309,10 @@ Planform
 : The outline of a wing or tail surface as viewed from directly above.
 
 Position error
-: The airspeed error caused by where the probe sits on the aircraft, where the local flow differs from the free stream.
+: Airspeed measurement error caused by local flow distortion at the pitot-static probe mounting location relative to the free stream.
 
 Power available
-: The power the propulsion system delivers at full throttle at a given airspeed, counted as thrust times airspeed at the airframe or as power drawn from the battery.
+: Power delivered by the propulsion system at full throttle at a given airspeed, expressed either as thrust power at the airframe or as electrical power drawn from the battery.
 
 Power coefficient
 : A dimensionless measure of propeller shaft power, equal to shaft power divided by air density, the cube of rotational speed in revolutions per second, and the fifth power of propeller diameter.
@@ -324,7 +324,7 @@ Power module
 : A component installed between the battery and speed controller that powers the flight controller and measures battery voltage and current.
 
 Power required
-: The power needed for steady level flight at a given airspeed: drag times airspeed at the airframe, or the power drawn from the battery to supply that drag.
+: Power needed to maintain steady level flight at a given airspeed, expressed either as aerodynamic drag multiplied by airspeed or as the corresponding battery power draw.
 
 Preliminary design
 : The second phase of aircraft design, in which the overall layout is frozen and each engineering discipline analyzes the baseline aircraft in greater depth.
@@ -354,10 +354,10 @@ Radius of gyration
 : The distance $k$ from an axis at which the whole mass would give the same moment of inertia, $k = \sqrt{I/m}$.
 
 Range
-: The distance over the ground the aircraft can cover on its usable battery energy. In still air it is longest at the speed of most airspeed per watt of battery power.
+: The ground distance an aircraft can cover on its usable battery energy. In still air, range is maximized at the speed giving the highest ratio of airspeed to battery power.
 
 Rate of climb
-: The vertical speed of the aircraft in a climb, equal to the airspeed times the sine of the climb angle.
+: Vertical speed of an aircraft during a climb, equal to airspeed multiplied by the sine of the climb angle.
 
 Receiver
 : The onboard radio unit that receives control commands from the pilot's transmitter.
@@ -375,7 +375,7 @@ Reynolds number
 : The product of airspeed and a characteristic length divided by the kinematic viscosity of air. Because it governs boundary-layer behavior, airfoil and friction data are tied to specific Reynolds numbers.
 
 Rib
-: A chordwise member of a wing that keeps the shape of the section and passes loads between the covering and the spars.
+: A chordwise wing member that maintains airfoil cross-section and transfers aerodynamic loads between skin and spars.
 
 Roll damping
 : The aerodynamic rolling moment opposing a roll rate, which determines the steady roll rate reached for a given aileron deflection.
@@ -393,7 +393,7 @@ Scissor plot
 : A plot of required tail-to-wing area ratio versus center-of-gravity position, showing the separate boundaries set by longitudinal stability, stall recovery, and takeoff rotation.
 
 Section modulus
-: The second moment of area of a section divided by the distance from the neutral axis to the outermost fiber. The bending stress is the bending moment divided by it.
+: Second moment of area divided by the distance from the neutral axis to the outermost fiber; peak bending stress equals bending moment divided by section modulus.
 
 Service loop
 : Extra wire length left near a termination so connectors can be unplugged and components removed for service.
@@ -444,7 +444,7 @@ Stakeholder
 : Any person or organization with an interest in the system, including funders, users, maintainers, approvers, and affected parties.
 
 Stall margin
-: The margin kept between a flight speed and the stall speed at the same weight and load factor. These notes fly every quoted speed at no less than 1.2 times the stall speed, so the lift coefficient never exceeds $C_{L_\text{max}}/1.44$.
+: The speed margin maintained above stall speed at the same weight and load factor. These notes restrict quoted flight speeds to at least 1.2 times the stall speed, capping the lift coefficient at $C_{L_\text{max}}/1.44$.
 
 Stall speed
 : The lowest airspeed at which the wing can support aircraft weight in steady level flight.
@@ -453,7 +453,7 @@ Stall torque
 : The torque at which a servo stops rotating, typically specified on datasheets at one or two supply voltages.
 
 State of charge
-: The share of the energy stored in a battery that is still in it.
+: The fraction of a battery's rated capacity remaining available.
 
 Static margin
 : The distance from the center of gravity aft to the neutral point, expressed as a fraction of the mean aerodynamic chord.
@@ -465,13 +465,13 @@ Static thrust
 : The thrust produced by a propeller when the aircraft is stationary.
 
 Stringer
-: A lengthwise stiffener attached to the skin. It carries direct stress and fails as a column between ribs or frames.
+: A longitudinal stiffener bonded to the skin that carries direct bending stress and is checked for column buckling between ribs or frames.
 
 Strip theory
 : An aerodynamic method that sums the lift of chordwise wing strips, treating each strip as an independent two-dimensional section.
 
 Sustained turn
-: A level turn at constant airspeed and height, in which the thrust equals the drag at the load factor of the turn.
+: A level turn flown at constant airspeed and altitude in which thrust equals drag at the turn load factor.
 
 System
 : A set of interacting components working together to perform a function that none can accomplish alone.
@@ -498,7 +498,7 @@ Target
 : The desired performance value for a requirement, representing an improvement beyond the threshold.
 
 Tension field
-: The state of a thin web that has buckled in shear and goes on carrying the load as diagonal tension.
+: Post-buckling state of a thin shear web that continues carrying load through diagonal tension.
 
 Threshold
 : The minimum acceptable value the system must meet to satisfy a requirement.
@@ -507,7 +507,7 @@ Throttle setting
 : The fraction of battery pack voltage applied to the motor by the speed controller, from 0 to 1. It differs from transmitter stick position, as each speed controller has its own mapping between the two.
 
 Thrust available
-: The thrust the propulsion system delivers at full throttle at a given airspeed.
+: Thrust delivered by the propulsion system at full throttle at a given airspeed.
 
 Thrust coefficient
 : A dimensionless measure of propeller thrust, equal to thrust divided by air density, the square of rotational speed in revolutions per second, and the fourth power of propeller diameter.
@@ -516,7 +516,7 @@ Thrust line
 : The line of action of the thrust vector, aligned with the propeller shaft axis.
 
 Thrust required
-: The thrust needed for steady level flight at a given airspeed. It equals the drag.
+: Thrust needed to maintain steady level flight at a given airspeed, equal to aerodynamic drag.
 
 Tip-back angle
 : The angle at the main wheel contact between the vertical and the line to the center of gravity.
@@ -543,22 +543,22 @@ Trim
 : An equilibrium flight condition in which the pitching moment about the center of gravity is zero at the required lift coefficient with controls held fixed.
 
 Trim drag
-: The drag of the trimmed aircraft minus the drag given by the clean polar at the same lift coefficient.
+: Additional drag produced when trimming the aircraft in pitch, equal to trimmed aircraft drag minus clean-polar drag at the same lift coefficient.
 
 Trimmed polar
 : The aircraft drag polar computed with the pitching moment balanced to zero at each lift coefficient.
 
 True airspeed
-: The speed of the aircraft relative to the air around it. It equals the equivalent airspeed divided by the square root of the density ratio.
+: Speed of the aircraft relative to the surrounding air mass, equal to equivalent airspeed divided by the square root of the density ratio.
 
 Ultimate load
-: The limit load multiplied by the factor of safety. The structure must carry it without failure.
+: Limit load multiplied by the factor of safety, which the structure must withstand without failure.
 
 Uncrewed aircraft system
 : An uncrewed aircraft together with all supporting elements needed to fly its mission, including the ground control station, radio links, launch and recovery equipment, and support gear. Abbreviated UAS; United States regulations use the term "unmanned aircraft system."
 
 V-n diagram
-: The boundary of the combinations of equivalent airspeed and load factor that the structure must carry at limit load.
+: A plot of load factor versus equivalent airspeed enclosing all limit-load flight conditions the structure must withstand.
 
 Validation
 : Confirming that the system satisfies stakeholder needs.

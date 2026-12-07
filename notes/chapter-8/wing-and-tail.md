@@ -3,43 +3,43 @@ title: "8.2 The wing and the tail as beams"
 short_title: 8.2 Wing and tail
 ---
 
-[Page 8.1](loads-and-vn-diagram.md) found the {term}`load factors <Load factor>` and speeds at which the structure must carry its loads. This page turns them into the shear, bending moment, and torque along the wing and tail {term}`spars <Spar>`, and picks for each spar the lightest section that carries them. Each spar is a cantilever beam, fixed at its root and free at its tip.
+[Page 8.1](loads-and-vn-diagram.md) established the {term}`load factors <Load factor>` and airspeeds bounding the flight envelope. This page converts those flight conditions into shear force, bending moment, and torque distributions along the wing and tail {term}`spars <Spar>`, then selects the lightest cross-section for each spar that satisfies strength and stiffness requirements. Each spar is modeled as a cantilever beam fixed at the root and free at the tip.
 
 :::{note} Key takeaways
-- For the example, the positive limit at the dive speed governs the wing spar: the balance load on the tail, a download that raises the wing lift, and the torsion both grow with the dynamic pressure.
-- Schrenk's approximation takes the spanwise lift as proportional to the mean of the planform chord and the chord of an ellipse of the same area. Integrating from the free tip, where shear, moment, and torque are zero, gives the loads at every station.
-- A spar must be strong at ultimate load and stiff at limit load. Carbon and wood are checked in direct stress and in shear separately; choose the lightest candidate that passes every check.
-- Full elevator and full rudder at the dive speed load the tails; the stall of a tail surface caps its load when the deflection asks for more lift than the surface can give, as it does for the example's elevator.
+- For the example aircraft, the positive limit at dive speed governs the wing spar because both the downward tail balance load (which increases required wing lift) and airfoil torsion scale with dynamic pressure.
+- Schrenk's approximation models spanwise lift as proportional to the average of the planform chord and an equal-area elliptical chord distribution. Integrating inboard from the free tip, where shear, moment, and torque are zero, yields internal loads at every station.
+- Spars must pass strength checks at ultimate load and deflection limits at limit load. Anisotropic materials (carbon and wood) are checked separately in direct stress and shear; select the lightest candidate passing every check.
+- Full elevator and rudder deflections at dive speed govern tail spar loads, with aerodynamic stall capping the surface load whenever a control deflection demands more lift than the airfoil can generate (as occurs for the example elevator).
 :::
 
 ## Which point of the envelope governs
 
-The wing spar is checked at five points of the {term}`V-n diagram` ({numref}`fig-wt-points`): the corner at $V_A$ = 22.31 m/s, cruise at 1 g, the positive limit at $V_C$ = 24 m/s and at $V_D$ = 42.625 m/s, the pull-ups at those speeds, and the negative limit at $V_C$. As [page 8.1](loads-and-vn-diagram.md) showed, the load factor $n$ sets the lift and with it the bending, and the dynamic pressure $q$ sets the twisting moment of the airfoil, $q c^2 C_{m_0}$ per unit span. Points 1, 3, and 4 share the same load factor. The {term}`balance load`, a download, grows with $q$, so the wing lift, and with it the bending, is largest at point 4, which also twists the wing most. Point 4 governs.
+We evaluate the wing spar at five points on the {term}`V-n diagram` ({numref}`fig-wt-points`): the corner at $V_A$ = 22.31 m/s, 1 g cruise, positive limit pull-ups at $V_C$ = 24 m/s and $V_D$ = 42.625 m/s, and negative limit at $V_C$. As established on [page 8.1](loads-and-vn-diagram.md), load factor $n$ governs wing lift and bending while dynamic pressure $q$ governs section pitching torque ($q c^2 C_{m_0}$ per unit span). Although points 1, 3, and 4 share the same load factor, the downward tail {term}`balance load` grows with $q$, so required wing lift, bending moment, and torsional moment all peak at point 4.
 
 :::{figure} figures/p82-five-points.svg
 :label: fig-wt-points
 :alt: A graph of load factor against equivalent airspeed with the shaded envelope of page 8.1 on the same axes. Five filled dots are labeled: 1, the corner at V A on the upper limit; 2, cruise at 1 g, inside the envelope at V C; 3, n plus at V C, just right of point 1; 4, n plus at V D, the right-hand corner; and 5, n minus at V C, on the lower limit. Dotted verticals name V A, V C, and V D along the speed axis.
 :width: 85%
 
-The five points of the example envelope where the wing loads are compared, computed. Points 1, 3, and 4 have the same load factor; point 4, at the {term}`dive speed`, bends the wing a little more and twists it most.
+Five V-n envelope points evaluated for the example wing. Points 1, 3, and 4 share the same load factor, but point 4 at {term}`dive speed` produces both the highest bending moment and the highest torsion.
 :::
 
-The corner at $V_D$ and $n^-$ is not among the five. With the spar on the quarter chord, the torque does not depend on $n$, so that corner has the torque of point 4 and less bending, and point 4 covers it. A spar off the quarter chord adds a torque from the lift that changes sign with $n$, and then that corner must be checked too.
+The ($V_D$, $n^-$) corner is omitted here because placing the spar on the quarter-chord line makes torque independent of $n$, so that corner has the same torque as point 4 with lower bending. If your spar sits off the quarter chord, lift introduces a torque term that reverses sign with $n$, requiring you to check ($V_D$, $n^-$) as well.
 
-These are symmetric load cases: both halves of the wing carry the same lift. A rolling pull-up loads one half more than the other, and the deflected aileron adds a twisting moment of its own. This course checks the wing spar in the symmetric cases. If your aircraft will roll hard at high speed, check the half that carries more lift with the aileron's added torque, or hold a larger {term}`margin of safety` on the wing spar to cover it. Full aileron at $V_A$ also loads the wing attachment unequally; [page 8.4](fuselage-and-margins.md) lists it among the load cases usually missed and says what to check.
+These five cases represent symmetric flight where both wing halves carry equal lift. A rolling pull-up loads one wing more heavily and adds aileron-induced torsion. This course sizes the wing spar using symmetric cases; if your aircraft will roll aggressively at high speed, analyze the higher-loaded wing half with aileron torsion included or keep extra {term}`margin of safety` on the wing spar. Full aileron at $V_A$ also introduces asymmetric wing-root loads, addressed on [page 8.4](fuselage-and-margins.md).
 
 ## The wing lift and the balance load
 
-In flight the horizontal tail carries the load that holds the aircraft in pitch equilibrium at the load factor $n$, the balance load $L_t$, positive up. The wing then lifts $L_w = nW - L_t$. Taking moments about the {term}`center of gravity`, with the wing lift at the aerodynamic center $x_\text{ac}$, the balance load at the tail quarter chord $x_t$, and the pitching moment of the wing about its aerodynamic center, $q S \bar c\, C_{m_0}$, gives
+In pitch equilibrium at load factor $n$, the horizontal tail supplies a balance load $L_t$ (positive upward), so the wing carries $L_w = nW - L_t$. Summing moments about the {term}`center of gravity`, with wing lift acting at aerodynamic center $x_\text{ac}$, tail load at tail quarter chord $x_t$, and wing zero-lift pitching moment $q S \bar c\, C_{m_0}$, yields
 
 :::{math}
 :label: eq-wt-balance
 L_t = \frac{nW\,(x_\text{cg} - x_\text{ac}) + q S \bar c\, C_{m_0}}{x_t - x_\text{ac}}
 :::
 
-The arm is $x_t - x_\text{ac}$, not $x_t - x_\text{cg}$, because the wing lift $nW - L_t$ itself depends on $L_t$; with that wing lift the formula is exact.
+The denominator is $x_t - x_\text{ac}$ rather than $x_t - x_\text{cg}$ because wing lift $nW - L_t$ itself contains $L_t$; with that substitution, the relation is exact.
 
-The loads of this page use the takeoff weight of page 3.3, $W$ = 35.26 N, and the loaded center of gravity of [page 8.6](mass-properties.md), $x_\text{cg}$ = 0.309835 m, the forward one, which needs the larger download. The wing's aerodynamic center is at 0.3 m and the tail arm $x_t - x_\text{ac}$ is 0.55 m. The wing of [page 5.1](../chapter-5/wing-design.md) has an area of 0.314 m², a {term}`mean aerodynamic chord` of 0.224 m, and the SD7062 airfoil with $C_{m_0}$ = −0.08. At point 4, $nW = 3.8 \times 35.26 = 133.988$ N, and the two moments are
+Using the conceptual takeoff weight $W$ = 35.26 N (page 3.3) and the forward loaded CG $x_\text{cg}$ = 0.309835 m ([page 8.6](mass-properties.md), which demands the larger download), with wing aerodynamic center at 0.3 m, tail arm $x_t - x_\text{ac}$ = 0.55 m, wing area 0.314 m², {term}`mean aerodynamic chord` 0.224 m, and SD7062 pitching moment $C_{m_0}$ = −0.08 ([page 5.1](../chapter-5/wing-design.md)), point 4 gives $nW = 3.8 \times 35.26 = 133.988$ N and
 
 :::{math}
 133.988 \times (0.309835 - 0.3) = 1.3178\ \text{N}{\cdot}\text{m}, \qquad 1{,}112.85 \times 0.314 \times 0.224 \times (−0.08) = −6.2619\ \text{N}{\cdot}\text{m}
@@ -49,46 +49,46 @@ The loads of this page use the takeoff weight of page 3.3, $W$ = 35.26 N, and th
 L_t = \frac{1.3178 − 6.2619}{0.55} = −8.99\ \text{N}, \qquad L_w = 133.988 + 8.99 = 142.978\ \text{N}
 :::
 
-The tail pushes down, so at the dive speed the wing lifts 6.7% more than $nW$. The wing's own mass works the other way, and we estimate its size after the root moment below.
+Because the tail pushes downward, the wing must generate 6.7% more lift than $nW$ at dive speed. Wing self-weight acts in the opposite direction to relieve bending, as estimated after the root moment below.
 
 ## The spanwise lift
 
-To find the shear and bending moment along a beam, we need its load at every station. The lift of a wing is not uniform along its span: it falls to zero at the tip. Lifting-line theory gives the distribution, but for a straight wing without twist a simple approximation is close enough for sizing.
+Computing shear and bending distributions along a wing requires knowing lift per unit span at every station. Lift is not uniform across the span; it drops toward zero at the tips. While lifting-line theory solves this exactly, a simple geometric approximation is sufficiently accurate for straight, untwisted wings during preliminary sizing.
 
 :::{prf:definition} Schrenk's approximation
 :label: def-schrenk
 
-**Schrenk's approximation** takes the spanwise distribution of lift as proportional to the mean of the planform chord $c(y)$ and the chord of an ellipse of the same area and span:
+**Schrenk's approximation** takes spanwise lift to be proportional to the average of the local planform chord $c(y)$ and an equal-area, equal-span elliptical chord distribution:
 
 $$
 c_s(y) = \frac{1}{2}\left[c(y) + \frac{4S}{\pi b}\sqrt{1 - \left(\frac{2y}{b}\right)^2}\,\right]
 $$
 :::
 
-The planform chord alone would load the tips too much, and the ellipse would load them too little. Schrenk (1940) showed that the mean of the two comes close to the exact distribution for many planforms ({numref}`fig-wt-schrenk`). Washout moves lift inboard and lowers the root bending moment at $n^+$, so leaving it out is conservative there; at $n^-$ it raises the moment, so a wing with washout needs its negative point checked with the twist.
+Using the planform chord alone overpredicts tip loading, while an ellipse alone underpredicts it for lightly tapered wings; Schrenk (1940) showed that their average closely approximates exact spanwise lift for conventional planforms ({numref}`fig-wt-schrenk`). Because washout shifts lift inboard and reduces root bending at $n^+$, omitting twist is conservative for positive maneuvers, though wings with washout should include twist when checking $n^-$.
 
 :::{figure} figures/p82-schrenk.svg
 :label: fig-wt-schrenk
 :alt: A graph of chord against the distance from the centerline, from the root to the tip at 0.715 m. A blue dashed straight line, the planform chord, falls from 0.274 m at the root to 0.164 m at the tip, and a vermilion dotted ellipse of the same area starts slightly higher at the root, crosses the planform line outboard of mid-span, and falls to zero at the tip. A heavy black curve, the Schrenk chord c s, lies midway between the two everywhere and ends at half the tip chord.
 :width: 85%
 
-{term}`Schrenk's approximation` for the example wing, computed. The Schrenk chord lies midway between the planform chord and the ellipse, so the tip keeps some load but less than the straight taper would give it.
+{term}`Schrenk's approximation` for the example wing. Averaging the tapered planform chord and equal-area ellipse shifts lift inboard relative to a purely geometric distribution.
 :::
 
-Each half of the wing carries half the wing lift, so the running load, the lift per unit span, is
+Each wing half carries half the total wing lift, giving running load (lift per unit span)
 
 :::{math}
 :label: eq-wt-running
 w(y) = k\, c_s(y), \qquad k = \frac{L_w}{2\int_0^{s} c_s\, dy}
 :::
 
-where $s = b/2$ is the semi-span. Twice the integral of the planform chord over the semi-span is the planform area, and the ellipse has the area $S$ by its definition, so the denominator is the mean of the two areas. With the root chord $c_r$ = 0.274 m and the taper ratio $\lambda$ = 0.60 of the example, the planform area is
+where $s = b/2$ is the semi-span. Since twice the semi-span integral of $c(y)$ equals planform area and the ellipse integrates to $S$, the denominator is the average of the two areas. With root chord $c_r$ = 0.274 m and taper ratio $\lambda$ = 0.60, trapezoidal planform area is
 
 :::{math}
 c_r (1 + \lambda)\, s = 0.274 \times (1 + 0.60) \times 0.715 = 0.313456\ \text{m}^2
 :::
 
-slightly less than $S$ = 0.314 m², because page 5.1 rounds both the root chord and the area. At point 4,
+slightly below $S$ = 0.314 m² due to rounding on page 5.1. At point 4,
 
 :::{math}
 2\int_0^{s} c_s\, dy = \frac{0.313456 + 0.314}{2} = 0.313728\ \text{m}^2, \qquad k = \frac{142.978}{0.313728} = 455.74\ \text{N/m}^2
@@ -96,22 +96,22 @@ slightly less than $S$ = 0.314 m², because page 5.1 rounds both the root chord 
 
 ## The wing as a cantilever
 
-With the load known, the shear $V$, the bending moment $M$, and the torque $T$ at the station $y$ are the sums of everything outboard of it:
+Integrating the distributed loads inboard from the free tip yields shear $V$, bending moment $M$, and torque $T$ at any spanwise station $y$:
 
 :::{math}
 :label: eq-wt-cantilever
 V(y) = \int_y^{s} w\, d\eta, \qquad M(y) = \int_y^{s} V\, d\eta, \qquad T(y) = \int_y^{s} t\, d\eta
 :::
 
-where $t$ is the running torque, the torque per unit span. The integration runs from the tip, where nothing is attached: $V(s) = M(s) = T(s) = 0$. This closure condition is why we integrate from the tip: integrating from the root would need the root values, which are the unknowns.
+where $t$ is running torque per unit span. Integrating from the free tip takes advantage of the known zero boundary conditions $V(s) = M(s) = T(s) = 0$ without needing the unknown root reactions beforehand.
 
-The shear at the root is half the wing lift, $V_0 = L_w/2$:
+Root shear equals half the wing lift, $V_0 = L_w/2$:
 
 :::{math}
 V_0 = \frac{142.978}{2} = 71.49\ \text{N}
 :::
 
-The bending moment at the root is that shear times the spanwise centroid $\bar y$ of the load. Since the Schrenk load is the mean of two loads of nearly equal area, its centroid is very nearly the mean of their centroids: $s(1 + 2\lambda)/[3(1 + \lambda)]$ for the straight taper and $4s/(3\pi)$ for the ellipse. With $\lambda$ = 0.60,
+Root bending moment equals root shear multiplied by the spanwise lift centroid $\bar y$. Because the Schrenk distribution averages two nearly equal-area shapes, its centroid is closely approximated by averaging the trapezoidal centroid $s(1 + 2\lambda)/[3(1 + \lambda)]$ and elliptical centroid $4s/(3\pi)$. For $\lambda$ = 0.60,
 
 :::{math}
 \bar y_t = \frac{0.715 \times (1 + 2 \times 0.60)}{3 \times (1 + 0.60)} = 0.3277\ \text{m}, \qquad \bar y_e = \frac{4 \times 0.715}{3\pi} = 0.3035\ \text{m}
@@ -121,24 +121,24 @@ The bending moment at the root is that shear times the spanwise centroid $\bar y
 \bar y = \frac{0.3277 + 0.3035}{2} = 0.3156\ \text{m}, \qquad M_0 = 71.49 \times 0.3156 = 22.56\ \text{N}{\cdot}\text{m}
 :::
 
-Use this hand check on your own wing before you trust a numerical integration.
+Always perform this closed-form hand check to validate numerical integration on your own wing.
 
-**Inertia relief.** In a pull-up the wing's own mass pulls down on it with $n m g$ and relieves part of the bending. The wing panels of page 8.6 weigh 0.760 kg and the spar selected below 0.0647 kg, so $m_w = 0.760 + 0.0647 = 0.825$ kg. Spread along the span like the chord, half of it acts at $\bar y_t$ on each side:
+**Inertia relief.** During a pull-up, wing self-weight pulls downward with force $n m_w g$, partially relieving root bending. Combining the 0.760 kg wing panels (page 8.6) with the 0.0647 kg spar selected below gives $m_w = 0.760 + 0.0647 = 0.825$ kg. Distributed proportionally to chord, half acts at $\bar y_t$ on each wing panel:
 
 :::{math}
 \Delta M_0 = \frac{3.8 \times 0.825 \times 9.81}{2} \times 0.3277 = 5.04\ \text{N}{\cdot}\text{m}
 :::
 
-That is 22% of $M_0$. We leave the relief out, which is conservative: the wing is checked for more bending than it carries.
+Although inertia relief reduces bending by 22%, omitting it is conservative and simplifies preliminary sizing.
 
-**The torque.** The lift acts on the quarter-chord line, and the airfoil adds a pitching moment about that line. The running torque about the spar is
+**Wing torque.** Lift acts along the quarter-chord line alongside the airfoil zero-lift pitching moment, producing running torque about the spar:
 
 :::{math}
 :label: eq-wt-torque
 t(y) = w(y)\, e(y) + q\, c(y)^2\, C_{m_0}
 :::
 
-where $e$ is the chordwise distance from the quarter chord to the spar, positive when the spar is aft of the quarter chord, and torque is positive nose up. The example's spar sits on the quarter-chord line, so $e = 0$ and only the airfoil moment twists the wing, nose down since $C_{m_0}$ is negative. The integral of $c^2$ over a straight taper is $s c_r^2 (1 + \lambda + \lambda^2)/3$, so
+where $e$ is the chordwise offset from quarter chord to spar (positive when the spar is aft of quarter chord) and nose-up torque is positive. Because the example spar sits on the quarter-chord line ($e = 0$), only airfoil pitching moment twists the wing (nose down for negative $C_{m_0}$). Integrating $c^2$ over a linear taper gives $s c_r^2 (1 + \lambda + \lambda^2)/3$:
 
 :::{math}
 \int_0^{s} c^2\, dy = \frac{0.715 \times 0.274^2 \times (1 + 0.60 + {0.60}^2)}{3} = 0.03507\ \text{m}^3
@@ -148,19 +148,19 @@ where $e$ is the chordwise distance from the quarter chord to the spar, positive
 T_0 = 1{,}112.85 \times (−0.08) \times 0.03507 = −3.122\ \text{N}{\cdot}\text{m}
 :::
 
-at the dive speed. The same product gives −0.990 N·m at $V_C$ and −0.855 N·m at $V_A$. A spar aft of the quarter chord adds the term $w e$: a nose-up torque that grows with the load factor. At $n^+$ it partly cancels the airfoil moment; at $n^-$ it adds to it. Keep the spar on the quarter-chord line when the airfoil allows it, or carry the term through.
+at dive speed, compared with −0.990 N·m at $V_C$ and −0.855 N·m at $V_A$. Moving the spar aft of quarter chord introduces $w e$, a nose-up torque that partially cancels negative $C_{m_0}$ at $n^+$ but adds to it at $n^-$. Place the spar on the quarter chord where airfoil depth allows, or retain the $w e$ term across all load cases.
 
-{numref}`fig-wt-loads` plots the four quantities along the semi-span and {numref}`tbl-wt-points` lists the balance load and the root values at the five points. The root moments come from the numerical integration of [](#eq-wt-cantilever).
+{numref}`fig-wt-loads` plots spanwise distributions along the semi-span, and {numref}`tbl-wt-points` lists numerically integrated root loads across all five envelope points.
 
 :::{figure} figures/p82-wing-loads.svg
 :label: fig-wt-loads
 :alt: Four stacked graphs against the distance from the centerline, from 0 to 0.715 m: running load, shear, bending moment, and torque. In each, a black solid curve for point 4, n plus at V D, and a blue dashed curve for point 5, n minus at V C, close to zero at the tip; point 5 lies on the other side of the axis in the first three panels, and both torque curves are negative, nose down. Filled dots mark the root values of point 4 that the page checks: shear 71.49 N, bending moment 22.560 N·m, and torque minus 3.122 N·m.
 :width: 85%
 
-Running load, shear, bending moment, and torque along the semi-span of the example wing, computed. Every curve closes to zero at the free tip; bending follows the wing lift, while torque follows the dynamic pressure and is largest at the dive speed.
+Spanwise running load, shear, bending moment, and torque along the example wing semi-span. All curves close to zero at the free tip; bending peaks with wing lift and torque peaks with dynamic pressure at dive speed.
 :::
 
-:::{table} Balance load and root loads of the example wing at the five points of the envelope, at {term}`limit load`. The balance load is negative downward; torque is negative nose down.
+:::{table} Tail balance load and wing root loads at the five envelope points (limit load; negative balance load downward, negative torque nose down).
 :label: tbl-wt-points
 
 | Point | $n$ | $q$, Pa | $L_t$, N | $V_0$, N | $M_0$, N·m | $T_0$, N·m |
@@ -175,31 +175,31 @@ Running load, shear, bending moment, and torque along the semi-span of the examp
 
 ## Stresses in a round spar
 
-Three stresses act on the spar section at the root.
+Three stress components act at the spar root:
 
-- **Bending stress** at the outer fiber, $\sigma_b = M/Z$, where $Z = I/(d_o/2)$ is the {term}`section modulus` of the tube of outer diameter $d_o$.
-- **Torsional shear stress**, $\tau_T = T r/J$, where $r$ is the outer radius and $J$ the polar moment of area of the section. For a thin closed wall of thickness $t_w$ enclosing the area $A_m$, $\tau_T = T/(2 t_w A_m)$ ([page 8.5](shear-flow.md); Megson, 2017). It is nearly uniform around a thin wall.
-- **Transverse shear stress** from the shear force, about $\tau_V = 2V/A$ for a thin round tube of area $A$. It is largest at the neutral axis, where the bending stress is zero, and there it adds to the torsional shear.
+- **Bending stress** at the outer fiber: $\sigma_b = M/Z$, where $Z = I/(d_o/2)$ is the {term}`section modulus` for outer diameter $d_o$.
+- **Torsional shear stress**: $\tau_T = T r/J$, where $r$ is outer radius and $J$ is polar moment of area. For a thin-walled closed section of thickness $t_w$ enclosing area $A_m$, Bredt-Batho theory gives nearly uniform shear $\tau_T = T/(2 t_w A_m)$ ([page 8.5](shear-flow.md); Megson, 2017).
+- **Transverse shear stress**: approximately $\tau_V = 2V/A$ for a thin-walled round tube of cross-sectional area $A$, peaking at the neutral axis (where bending stress vanishes) and adding directly to torsional shear.
 
-How the stresses combine depends on the material. For an isotropic metal, such as aluminum, combine bending and torsion at the outer fiber into the von Mises stress and compare it with the allowable direct stress:
+The failure criterion depends on material isotropy. For isotropic metals such as aluminum, combine outer-fiber bending and torsional shear into von Mises stress and compare against allowable direct stress:
 
 :::{math}
 :label: eq-wt-vm
 \sigma_\text{vM} = \sqrt{\sigma_b^2 + 3\tau_T^2}
 :::
 
-A carbon tube with its fibers along its length, and wood along the grain, are not isotropic. They are strong along the fibers and much weaker in shear, which the resin or the bond between the fibers carries. Check them in direct stress and in shear separately: $\sigma_b$ against the allowable direct stress, and $\tau_T + \tau_V$ against the allowable shear stress.
+Unidirectional carbon tubes and wood are strongly anisotropic: high strength along the fibers or grain, but much lower shear strength governed by the resin matrix or inter-fiber bond. Check direct bending stress ($\sigma_b$) and combined shear stress ($\tau_T + \tau_V$) separately against their respective material allowables.
 
-For a round tube of outer diameter $d_o$ and inner diameter $d_i$ (a rod has $d_i = 0$):
+For a round tube with outer diameter $d_o$ and inner diameter $d_i$ ($d_i = 0$ for a solid rod):
 
 :::{math}
 :label: eq-wt-tube
 A = \frac{\pi}{4}\left(d_o^2 - d_i^2\right), \qquad I = \frac{\pi}{64}\left(d_o^4 - d_i^4\right), \qquad Z = \frac{2I}{d_o}, \qquad J = 2I
 :::
 
-{numref}`tbl-wt-materials` lists the material values the example uses. Take yours from your supplier's data sheet or from a test of the material you buy: carbon tubes in particular vary widely with the fiber, the layup, and the maker.
+{numref}`tbl-wt-materials` lists conservative baseline properties used in this chapter's examples. Always obtain allowables for your own aircraft from supplier datasheets or coupon tests, especially for carbon tubes whose properties vary widely with fiber type, layup, and manufacturer.
 
-:::{table} Material values of the examples of this chapter, round numbers invented for first sizing and set on the low side of typical handbook values. Wood and carbon are checked in direct stress and in shear separately; the metals with von Mises, which uses the direct stress only.
+:::{table} Illustrative conservative material properties used for preliminary sizing in Chapter 8. Wood and carbon are evaluated separately in direct stress and shear; metals use von Mises stress against allowable direct stress.
 :label: tbl-wt-materials
 
 | Material | $E$, GPa | Allowable direct stress, MPa | Allowable shear stress, MPa | Density, kg/m³ |
@@ -213,11 +213,11 @@ A = \frac{\pi}{4}\left(d_o^2 - d_i^2\right), \qquad I = \frac{\pi}{64}\left(d_o^
 
 :::
 
-Each check gives a margin of safety at {term}`ultimate load` by [](#eq-ld-ms) of page 8.1, with $FS$ = 1.5. **Choose the lightest candidate that has a margin of safety of zero or more at ultimate load in every check and meets the stiffness limit at limit load.** A thin wall loaded in compression or shear must also be checked for buckling.
+Each strength check produces an {term}`ultimate load` margin of safety via [](#eq-ld-ms) with $FS$ = 1.5. **Select the lightest candidate with $\text{M.S.} \ge 0$ at ultimate load across every strength check that also satisfies the limit-load stiffness requirement.** Thin walls in compression or shear must also be checked for local buckling.
 
 ## Selecting the wing spar
 
-We check the 10 × 8 mm carbon tube (outer and inner diameters) at point 4. Its section is
+Consider a 10 × 8 mm carbon tube (outer and inner diameters) at point 4. Its section properties are
 
 :::{math}
 A = \frac{\pi}{4}(10^2 - 8^2) = 28.27\ \text{mm}^2, \qquad I = \frac{\pi}{64}(10^4 - 8^4) = 289.81\ \text{mm}^4
@@ -227,13 +227,13 @@ A = \frac{\pi}{4}(10^2 - 8^2) = 28.27\ \text{mm}^2, \qquad I = \frac{\pi}{64}(10
 Z = \frac{2 \times 289.81}{10} = 57.962\ \text{mm}^3, \qquad J = 2 \times 289.81 = 579.62\ \text{mm}^4
 :::
 
-At ultimate load, with the moment in N·mm (the factor 1000), the bending stress and its margin are
+Converting moment to N·mm (factor of 1000), ultimate bending stress and margin of safety are
 
 :::{math}
 \sigma_b = \frac{1.5 \times 22.560 \times 1000}{57.962} = 583.8\ \text{MPa}, \qquad \text{M.S.} = \frac{600}{583.8} - 1 = 0.028
 :::
 
-With the outer radius of 5 mm, the torsional and the transverse shear at the neutral axis are
+With outer radius 5 mm, ultimate torsional and transverse shear stresses at the neutral axis are
 
 :::{math}
 \tau_T = \frac{1.5 \times 3.122 \times 1000 \times 5}{579.62} = 40.40\ \text{MPa}, \qquad \tau_V = \frac{2 \times 1.5 \times 71.49}{28.27} = 7.59\ \text{MPa}
@@ -243,17 +243,17 @@ With the outer radius of 5 mm, the torsional and the transverse shear at the neu
 \tau = 40.40 + 7.59 = 47.99\ \text{MPa}, \qquad \text{M.S.} = \frac{60}{47.99} - 1 = 0.250
 :::
 
-Bending governs. The tube's mass over the full wingspan is
+Bending is the tighter constraint. Total tube mass across the 1.43 m full wingspan is
 
 :::{math}
 m = 1{,}600 \times 28.27 \times 10^{-6} \times 1.43 = 0.0647\ \text{kg}
 :::
 
-**Stiffness.** A spar that is strong enough can still bend so far that the wing loses lift at its tips, the ailerons lose authority, or the covering wrinkles. The example limits the tip deflection at limit load to 12% of the semi-span, $0.12 \times 0.715 \times 1000 = 85.8$ mm, a value invented for the example. The deflection comes from integrating $M/EI$ twice from the root, where the slope and the deflection are zero, at the point of largest root moment, point 4. For the 10 × 8 tube, $EI = 110 \times 10^{9} \times 289.81 \times 10^{-12} = 31.88$ N·m², and the tip deflects 84.9 mm, 11.87% of the semi-span.
+**Stiffness check.** Even a sufficiently strong spar can flex enough to degrade tip lift, reduce aileron effectiveness, or wrinkle wing skins. Here we impose an illustrative limit-load tip deflection cap of 12% of semi-span ($0.12 \times 0.715 \times 1000 = 85.8$ mm). Integrating $M/EI$ twice outboard from the clamped root (zero slope and deflection) at point 4 with $EI = 110 \times 10^{9} \times 289.81 \times 10^{-12} = 31.88$ N·m² yields a tip deflection of 84.9 mm (11.87% of semi-span).
 
-{numref}`tbl-wt-spar` and {numref}`fig-wt-spar` compare four candidate tubes. Point 4 governs every one of them.
+{numref}`tbl-wt-spar` and {numref}`fig-wt-spar` compare four candidate carbon tubes, all governed by point 4.
 
-:::{table} Wing spar candidates of the example, carbon tubes over the full wingspan of 1.43 m, lightest first. Stresses and margins at ultimate load at point 4; tip deflection at limit load as a share of the semi-span, against the limit of 12%.
+:::{table} Carbon wing-spar candidates for the 1.43 m example wingspan, ordered from lightest to heaviest (ultimate stresses and margins at point 4; limit-load tip deflection as a percentage of semi-span against a 12% cap).
 :label: tbl-wt-spar
 
 | Tube, mm | Mass, g | $\sigma_b$, MPa | M.S. bending | $\tau_T + \tau_V$, MPa | M.S. shear | Tip deflection, % |
@@ -270,49 +270,49 @@ m = 1{,}600 \times 28.27 \times 10^{-6} \times 1.43 = 0.0647\ \text{kg}
 :alt: Three bar charts side by side for the four carbon tubes, listed from lightest to heaviest, with the 10 by 8 mm tube labeled selected: bending margin of safety, shear margin of safety, and tip deflection as a percentage of the semi-span. Dash-dot lines mark a margin of zero in the first two charts and the 12% limit in the third. The 8 by 6 mm tube has hatched bars and fails all three checks; the other tubes have shaded bars that pass, and the selected tube, its bars framed by a heavy outline, is close to the limit in bending and in deflection. The values are those of the table above.
 :width: 90%
 
-Selection of the example wing spar, computed. Hatched bars fail and shaded bars pass; the heavy outline marks the selected tube, the lightest that passes every check, close to the limit in bending and in stiffness.
+Comparison of carbon wing-spar candidates. Hatched bars fail and shaded bars pass; the heavy outline marks the selected 10 × 8 mm tube, the lightest section passing all checks.
 :::
 
-The 10 × 8 tube is the lightest that passes every check. The 12 × 10 tube is lighter than the 10 × 6, stiffer, and stronger in bending: diameter buys bending strength and stiffness more cheaply than wall thickness, up to the depth of the airfoil at the spar and the buckling of a thin wall. The selected tube is close to its limit in bending and in stiffness, so any growth in weight or speed needs a new check.
+The 10 × 8 mm tube is the lightest passing option. Notice that the 12 × 10 mm tube is lighter, stiffer, and stronger in bending than the thicker-walled 10 × 6 mm tube: increasing outer diameter provides bending strength and stiffness more weight-efficiently than thickening the wall, up to airfoil thickness and wall-buckling limits. Because the selected 10 × 8 mm tube sits close to both bending and deflection limits, any increase in weight or speed requires re-evaluation.
 
 ## The horizontal tail: the symmetric case
 
-The tail spars are sized by the largest control deflection at the highest speed. The example's elevator servo reaches full travel at $V_D$ only by spending its design factor ([page 8.1](loads-and-vn-diagram.md)), and the tail is sized for that case anyway. The horizontal tail carries two loads at once: the balance load $L_t$ of [](#eq-wt-balance), and the elevator increment, the lift of a full elevator deflection $\delta_e$:
+Tail spars are governed by full control deflection at dive speed. Although the example elevator servo cannot hold full travel at $V_D$ without consuming its safety factor ([page 8.1](loads-and-vn-diagram.md)), sizing the horizontal tail for full deflection remains structurally conservative. Total horizontal tail load sums the balance load $L_t$ ([](#eq-wt-balance)) and the incremental lift from full elevator deflection $\delta_e$:
 
 :::{math}
 :label: eq-wt-elevator
 \Delta L = q\, S_t\, \eta\, C_{L_\alpha}^{T}\, \tau_e\, \delta_e
 :::
 
-Full nose-up elevator is checked from two states: level flight at 1 g, the pairing certification uses for a sudden pitch-up (Federal Aviation Administration [FAA], 2016, § 23.423(b)), and the positive limit $n^+$. The larger download governs. In the example it is level flight: the center of gravity lies aft of the wing's aerodynamic center, so at $n^+$ the larger wing lift ahead of it raises the tail load. The sum cannot exceed what the tail surface can lift before it stalls, $q S_t \eta C_{L_\text{max},t}$. We take $C_{L_\text{max},t}$ = 1.0, an invented value for a tail surface with its control deflected; use section data of your tail airfoil if you have it.
+Check full nose-up elevator from both 1 g level flight (the sudden pull-up condition in Federal Aviation Administration [FAA], 2016, § 23.423(b)) and the positive maneuver limit $n^+$, taking whichever gives the larger download. Here 1 g level flight governs because the CG lies aft of the wing aerodynamic center, so increasing wing lift at $n^+$ actually makes the tail balance load less negative. Total tail load cannot exceed the aerodynamic stall limit $q S_t \eta C_{L_\text{max},t}$; we assume $C_{L_\text{max},t}$ = 1.0 for a deflected tail surface (use published section data if available).
 
-The tail of [page 5.3](../chapter-5/static-stability.md) has $S_t$ = 0.0691 m² and a span of 0.526 m; we take the tail efficiency $\eta$ = 0.90. With the tail lift-curve slope 3.88 per radian of [page 5.1](../chapter-5/wing-design.md), the elevator effectiveness 0.562 of [page 5.4](../chapter-5/trim.md#control-effectiveness), and full elevator, 25° trailing-edge up (0.4363 rad),
+From [page 5.3](../chapter-5/static-stability.md), the horizontal tail has $S_t$ = 0.0691 m² and span 0.526 m, with tail efficiency $\eta$ = 0.90, lift-curve slope 3.88 per radian ([page 5.1](../chapter-5/wing-design.md)), elevator effectiveness 0.562 ([page 5.4](../chapter-5/trim.md#control-effectiveness)), and full deflection 25° trailing-edge up (0.4363 rad):
 
 :::{math}
 C_{L_\alpha}^{T}\, \tau_e\, |\delta_e| = 3.88 \times 0.562 \times 0.4363 = 0.951
 :::
 
-At the dive speed in level flight the balance load is
+At dive speed in 1 g level flight, the balance load is
 
 :::{math}
 L_t = \frac{35.26 \times (0.309835 - 0.3) − 6.2619}{0.55} = \frac{0.3468 − 6.2619}{0.55} = −10.75\ \text{N}
 :::
 
-against −8.99 N at $n^+$, found above, and the elevator adds
+(compared with −8.99 N at $n^+$), and full elevator adds
 
 :::{math}
 \Delta L = −1{,}112.85 \times 0.0691 \times 0.90 \times 0.951 = −65.82\ \text{N}
 :::
 
-The sum, −76.57 N, is more than the tail can lift:
+Their sum (−76.57 N) exceeds the tail stall capacity:
 
 :::{math}
 q_D S_t \eta\, C_{L_\text{max},t} = 1{,}112.85 \times 0.0691 \times 0.90 \times 1.0 = 69.21\ \text{N}
 :::
 
-so the tail stalls and the design load is −69.21 N, downward. The fuselage that carries the tail must carry the same load: [page 8.4](fuselage-and-margins.md) checks the {term}`keel` for it, in level flight at $V_D$ with full elevator, the case that governs the keel. {numref}`tbl-wt-tail` repeats the steps at $V_A$ and $V_C$. Full elevator alone asks for nearly the stall lift coefficient, and the balance load adds the rest ({numref}`fig-wt-cap`). The sum asks the tail for a lift coefficient of $20.52/18.96 = 1.08$ at $V_A$ and $76.57/69.21 = 1.11$ at $V_D$, so the stall caps the tail load at every speed.
+Aerodynamic stall caps the design tail load at −69.21 N downward. That same load reacts into the fuselage and governs the {term}`keel` check on [page 8.4](fuselage-and-margins.md). {numref}`tbl-wt-tail` repeats these calculations at $V_A$ and $V_C$. Because full elevator alone demands nearly $C_{L_\text{max},t}$ before adding balance load ({numref}`fig-wt-cap`), required lift coefficients reach $20.52/18.96 = 1.08$ at $V_A$ and $76.57/69.21 = 1.11$ at $V_D$, capping the load at every speed.
 
-:::{table} Horizontal tail load of the example with full elevator (25° trailing-edge up) from level flight, the pairing that governs, in newtons, at limit load. Negative loads are downward.
+:::{table} Horizontal tail limit loads (newtons, negative downward) under full elevator (25° trailing-edge up) from 1 g level flight.
 :label: tbl-wt-tail
 
 | Speed | $q$, Pa | Balance, 1 g | Elevator | Sum | Stall cap | Design load |
@@ -328,40 +328,40 @@ so the tail stalls and the design load is −69.21 N, downward. The fuselage tha
 :alt: A graph of the magnitude of the lift coefficient each tail surface is asked for, against equivalent airspeed from 20 to 45 m/s. A dash-dot horizontal line at 1.0 marks the stall of the surface, and the band above it is shaded gray and labeled beyond the stall of the surface, the load is capped. A solid curve for full elevator from level flight, trailing-edge up, runs inside the band from a filled dot at 1.08 at V A to one at 1.11 at V D, and a blue dashed line for full rudder lies at 0.548, well below the stall line. Dotted verticals mark V A, V C, and V D.
 :width: 90%
 
-Tail lift coefficient demanded by full control deflection in the example, computed. Full elevator from level flight asks for more than the tail surface can give at every speed, so the stall caps the horizontal tail load; full rudder stays below the stall and is not capped.
+Demanded tail lift coefficients under full control deflection across airspeed. Full elevator from level flight exceeds tail stall across the speed range and is capped, whereas full rudder remains below stall.
 :::
 
-Each half of the horizontal tail carries half the load. We assume an elliptical spanwise load, whose centroid lies $4 s_h/(3\pi)$ from the root of a panel of span $s_h$, here 0.263 m. The root moment of each half is
+Each horizontal tail half carries half the total load. Modeling an elliptical spanwise distribution places the centroid at $4 s_h/(3\pi)$ outboard of the root for semi-span $s_h$ = 0.263 m, giving root bending moment
 
 :::{math}
 M_h = \frac{4}{3\pi} \times \frac{69.21}{2} \times 0.263 = 3.863\ \text{N}{\cdot}\text{m}
 :::
 
-The elevator's hinge moment and the offset of its lift from the spar also twist the tail spar; this page does not check that torsion.
+Elevator hinge moments and lift-to-spar offsets also twist the tail spar, though torsion is omitted in this preliminary check.
 
 ## The vertical tail and the tailcone: the asymmetric case
 
-Full rudder at the dive speed loads the fin sideways. With the fin of [page 5.5](../chapter-5/control-surfaces.md), area 0.0571 m², height $h_v$ = 0.293 m, lift-curve slope 2.09 per radian, and rudder effectiveness 0.601, full rudder of 25° asks for
+Full rudder deflection at dive speed applies a lateral load to the vertical fin. Using fin parameters from [page 5.5](../chapter-5/control-surfaces.md) (area 0.0571 m², height $h_v$ = 0.293 m, lift-curve slope 2.09 per radian, rudder effectiveness 0.601), full 25° rudder demands
 
 :::{math}
 C_{L_\alpha}^{V}\, \tau_r\, \delta_r = 2.09 \times 0.601 \times 0.4363 = 0.548
 :::
 
-below the stall lift coefficient of 1.0, so the cap does not bind. With the same tail efficiency $\eta$, the side load and its cap are
+which stays well below the 1.0 stall limit. With tail efficiency $\eta$ = 0.90, lateral fin load and stall cap are
 
 :::{math}
 Y_v = 1{,}112.85 \times 0.0571 \times 0.90 \times 0.548 = 31.34\ \text{N}, \qquad Y_\text{cap} = 1{,}112.85 \times 0.0571 \times 0.90 \times 1.0 = 57.19\ \text{N}
 :::
 
-With an elliptical load along the fin height, the root moment of the fin spar is
+Assuming an elliptical spanwise load along fin height gives a fin root bending moment of
 
 :::{math}
 M_v = \frac{4}{3\pi} \times 31.34 \times 0.293 = 3.897\ \text{N}{\cdot}\text{m}
 :::
 
-**Selecting the tail spars.** {numref}`tbl-wt-tailspar` checks four carbon sections against both root moments. The 6 × 4 tube is the lightest that passes, with margins of safety of 0.762 in the horizontal tail and 0.747 in the fin. At limit load its tip deflects 10.8 mm in the horizontal tail, 4.1% of the panel span, and 13.6 mm in the fin, 4.6% of its height, well inside the 12% the example allows the wing.
+**Selecting the tail spars.** {numref}`tbl-wt-tailspar` evaluates four carbon candidates against both tail root moments. The 6 × 4 mm tube is the lightest passing section, providing ultimate margins of 0.762 (horizontal tail) and 0.747 (fin), with limit-load tip deflections of 10.8 mm (4.1% of panel span) and 13.6 mm (4.6% of fin height), well within the 12% wing limit.
 
-:::{table} Tail spar candidates of the example, carbon, bending at ultimate load. Mass per meter of spar.
+:::{table} Carbon tail-spar candidates checked in ultimate bending (mass listed per meter of spar length).
 :label: tbl-wt-tailspar
 
 | Section, mm | Mass, g/m | $Z$, mm³ | $\sigma$ horizontal, MPa | M.S. horizontal | $\sigma$ fin, MPa | M.S. fin |
@@ -373,7 +373,7 @@ M_v = \frac{4}{3\pi} \times 31.34 \times 0.293 = 3.897\ \text{N}{\cdot}\text{m}
 
 :::
 
-**The tailcone.** The fin's side load passes through the fin root into the tailcone. It acts at the height $z_{cp}$ above the fuselage axis, so it twists the tailcone about that axis, shears it, and bends it sideways ({numref}`fig-wt-asym`). The centroid of an elliptical load lies $4h_v/(3\pi)$ above the fin root, which sits on the fuselage of radius 0.06 m:
+**Tailcone torsion and bending.** Because fin side load acts at height $z_{cp}$ above the fuselage centerline, it introduces torsion, transverse shear, and lateral bending into the tailcone ({numref}`fig-wt-asym`). For an elliptical distribution starting at the 0.06 m fuselage radius:
 
 :::{math}
 z_{cp} = 0.06 + \frac{4 \times 0.293}{3\pi} = 0.1844\ \text{m}, \qquad T = 31.34 \times 0.1844 = 5.779\ \text{N}{\cdot}\text{m}
@@ -384,24 +384,24 @@ z_{cp} = 0.06 + \frac{4 \times 0.293}{3\pi} = 0.1844\ \text{m}, \qquad T = 31.34
 :alt: A rear view of the tail of the example aircraft. The fuselage is a circle with a thin wall, the horizontal tail a heavy horizontal line through its center, and the fin a thin shaded plate standing on top of the circle, with six arrows under a dashed elliptical envelope pushing on its left side, longest near the root. A heavy arrow from the fin toward the right, labeled resultant side load, Y v equal to 31.34 N, sits at a height z c p equal to 0.1844 m above the horizontal tail. A curved arrow below the fuselage, turning clockwise, is labeled T equal to 5.779 N·m.
 :width: 70%
 
-Schematic. The full-rudder load on the example tail, rear view, not to scale: the wall thickness is exaggerated. The side load acts well above the fuselage axis, so the fin twists the tailcone as well as bending it.
+Rear-view schematic of the full-rudder load on the example tail (wall thickness exaggerated). Because the resultant side load acts above the fuselage centerline, it twists the tailcone while bending it laterally.
 :::
 
-We check the shell just aft of the wing, where the wing structure no longer stiffens it, at the trailing edge of the wing root, $x = 0.3 + 0.75 \times 0.274 = 0.5055$ m. The fin's quarter chord is at 0.85 m, so the arm is 0.3445 m and the lateral bending moment there is
+We check the tailcone just aft of the wing root trailing edge ($x = 0.3 + 0.75 \times 0.274 = 0.5055$ m), where wing structure no longer supports the shell. With the fin quarter chord at 0.85 m, the 0.3445 m moment arm produces lateral bending moment
 
 :::{math}
 M_l = 31.34 \times 0.3445 = 10.80\ \text{N}{\cdot}\text{m}
 :::
 
-We place the side load at the fin's quarter chord. The rudder's share acts further aft, which lengthens this arm; carry it there if your bending margin is thin.
+Placing the load at the fin quarter chord is standard for preliminary sizing; if your lateral bending margin is tight, account for the rudder's more aft center of pressure.
 
-The shell is a closed circular tube of balsa, $t_w$ = 2 mm thick, of outer radius 60 mm and mean radius 59 mm. Its enclosed area, its section modulus as a thin ring, and its wall area are
+The balsa tailcone is a closed circular shell with wall thickness $t_w$ = 2 mm, outer radius 60 mm, and mean radius 59 mm, giving enclosed area, thin-ring section modulus, and wall area
 
 :::{math}
 A_m = \pi \times 59^2 = 10{,}936\ \text{mm}^2, \qquad Z_s = \pi \times 59^2 \times 2 = 21{,}872\ \text{mm}^3, \qquad A_\text{ring} = 2\pi \times 59 \times 2 = 741.4\ \text{mm}^2
 :::
 
-Balsa is wood, so the shell is checked in shear and in direct stress separately. At ultimate load the torsional shear is uniform around the ring, and the transverse shear of the side load, largest at the top and bottom of the ring, adds to it there:
+Checking balsa separately in shear and direct stress at ultimate load, uniform torsional shear adds to peak transverse shear at the top and bottom of the ring:
 
 :::{math}
 \tau_T = \frac{1.5 \times 5.779 \times 1000}{2 \times 2 \times 10{,}936} = 0.198\ \text{MPa}, \qquad \tau_V = \frac{2 \times 1.5 \times 31.34}{741.4} = 0.127\ \text{MPa}
@@ -411,37 +411,37 @@ Balsa is wood, so the shell is checked in shear and in direct stress separately.
 \tau = 0.198 + 0.127 = 0.325\ \text{MPa}, \qquad \sigma = \frac{1.5 \times 10.80 \times 1000}{21{,}872} = 0.741\ \text{MPa}
 :::
 
-Against the balsa allowables of {numref}`tbl-wt-materials`, 8 MPa direct and 1 MPa in shear, the margin of safety is $1/0.325 - 1 = 2.08$ in shear and $8/0.741 - 1 = 9.8$ in bending. Shear governs. These checks do not cover buckling: a thin wall can buckle in shear or compression at a stress well below its material allowable. If your design relies on a shell, build a short test section and twist it to the ultimate torque.
+Against the balsa allowables in {numref}`tbl-wt-materials` (8 MPa direct, 1 MPa shear), ultimate margins are $1/0.325 - 1 = 2.08$ in shear and $8/0.741 - 1 = 9.8$ in bending, making shear the tighter check. Remember that material stress checks do not address shell buckling, which can occur well below material allowables in thin walls; for shell-based designs, build a short specimen and proof-test it to ultimate torque.
 
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A8 applies the methods on this page.
+Assignment A8 applies the methods on this page:
 
-- At which points of your V-n diagram do you check the wing, and which one governs your wing spar? Is it the same point for bending and for torsion?
-- What balance load does your horizontal tail carry at each point, and how much does it change your wing lift?
-- Where does your wing spar sit along the chord, and what torque does the lift add if it is not on the quarter chord?
-- What are the root shear, bending moment, and torque of your wing, and does your hand check of the root moment agree with your integration?
-- Which material values do you use, where do they come from, and how do you check your spar material in shear?
-- Which spar candidates did you compare, which did you select, and what are its margins of safety at ultimate load and its tip deflection at limit load?
-- What load does full elevator put on your horizontal tail at $V_D$, and is it capped by the stall of the tail?
-- What side load does full rudder put on your fin at $V_D$, and which member carries its torsion and shear into the fuselage?
+- Which V-n envelope points do you evaluate for your wing, and which point governs bending and torsion?
+- What horizontal-tail balance load occurs at each point, and by what percentage does it change required wing lift?
+- Where is your wing spar located along the chord, and what additional torque arises if it lies off the quarter chord?
+- Compute your wing root shear, bending moment, and torque, and confirm that your hand-calculated centroid check agrees with numerical integration.
+- Document your material properties, their sources, and whether your spar requires separate shear checks.
+- Compare candidate spar sections, identify your selection, and report its ultimate margins of safety and limit-load tip deflection.
+- Compute horizontal-tail load under full elevator at $V_D$, and check whether tail stall caps it.
+- Compute fin side load under full rudder at $V_D$, and identify which structure carries its torsion and shear into the fuselage.
 :::
 
 :::{important} Summary
-- The wing spar is a cantilever loaded by Schrenk's lift $w = k c_s(y)$, $k = L_w/(2\int_0^s c_s\,dy)$ with $L_w = nW - L_t$, integrated from the free tip; bending follows $n$ and the balance load, torque follows $q$, so the positive limit at $V_D$ governs.
-- Check carbon and wood in direct stress and in shear separately, with the torsional and transverse shear added at the neutral axis; von Mises is for isotropic metals. Take the lightest section with a margin of safety of zero or more at ultimate load in every check that also meets the stiffness limit at limit load.
-- The horizontal tail carries the balance load plus the full-elevator increment, from level flight or at $n^+$, whichever is the larger download, capped by the tail's stall; the fin's side load at $V_D$ bends its spar and twists and shears the tailcone.
+- Model the wing spar as a cantilever under Schrenk's spanwise load $w = k c_s(y)$ with $k = L_w/(2\int_0^s c_s\,dy)$ and $L_w = nW - L_t$, integrated inboard from the free tip; because both balance download and airfoil torsion increase with $q$, positive limit load at $V_D$ governs.
+- Check anisotropic carbon and wood separately in bending and combined shear ($\tau_T + \tau_V$ at the neutral axis), reserving von Mises stress for isotropic metals; select the lightest section achieving $\text{M.S.} \ge 0$ at ultimate load and meeting limit-load stiffness criteria.
+- Size the horizontal tail for balance load plus full elevator (from 1 g or $n^+$, whichever yields the larger download), capped by tail stall; size the fin spar and tailcone for full-rudder side load and torsion at $V_D$.
 :::
 
 :::{exercise} For discussion
 :label: ex-wing-tail
 
-1. Two wings have the same area, span, and load factor, one rectangular and one tapered. Which one has the larger root bending moment, and why?
-2. Your spar must move from the quarter chord to 35% of the chord to clear a servo. Estimate the root torque of the example wing at point 4 and at the corner at $V_D$ and $n^-$, and say which one sizes the shear check of the spar.
-3. Your wing airfoil is thinner than the example's at the spar. How does that change the choice among the candidates of {numref}`tbl-wt-spar`?
-4. The horizontal tail load of the example is capped at every speed. What would change in the tail spar sizing if a team used a tail airfoil with a higher stall lift coefficient?
-5. A team builds the tailcone from a rolled sheet of balsa with one glued seam along its length. What does the seam do to the shell's ability to carry the fin's torsion?
+1. Two wings have identical area, span, and load factor, one rectangular and one tapered. Which experiences the larger root bending moment, and why?
+2. Suppose servo clearance forces the example wing spar aft from quarter chord to 35% chord. Estimate root torque at point 4 and at ($V_D$, $n^-$), and identify which case governs spar shear.
+3. If your wing airfoil is thinner at the spar than the example's, how does that constrain selection among the candidates in {numref}`tbl-wt-spar`?
+4. In the example, tail stall caps horizontal-tail load at all speeds. How would tail-spar sizing change if a team adopted a tail airfoil with a higher stall lift coefficient?
+5. Suppose a team forms the tailcone from rolled balsa with a single longitudinal glued seam. How does that seam affect torsional stiffness and strength under fin loading?
 :::
 
 ## References
