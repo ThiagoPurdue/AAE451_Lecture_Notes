@@ -30,7 +30,7 @@
     "rfp-perf-7": "| Turn radius between two survey lines | at most 40 m | none |",
     "rfp-size-1": "| Mass of the aircraft ready for flight, with the battery and the camera | at most 4.0 kg | 3.5 kg |",
     "rfp-size-2": "| Time from the case to ready for flight, by one person | at most 12 min | 8 min |",
-    "rfp-size-3": "| Longest part, packed in its case | at most 1.2 m | none |",
+    "rfp-size-3": "| Longest part, packed in its case | at most 1.5 m | none |",
     "rfp-spacing": "80",
     "rfp-transit": "1,500",
     "takeoff_max_m": "25"

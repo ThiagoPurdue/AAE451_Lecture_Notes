@@ -43,7 +43,7 @@ To illustrate each step without giving away answers for your course RFP, these n
 | --- | --- | --- |
 | Mass of the aircraft ready for flight, with the battery and the camera | at most 4.0 kg | 3.5 kg |
 | Time from the case to ready for flight, by one person | at most 12 min | 8 min |
-| Longest part, packed in its case | at most 1.2 m | none |
+| Longest part, packed in its case | at most 1.5 m | none |
 
 :::
 

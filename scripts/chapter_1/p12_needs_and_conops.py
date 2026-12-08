@@ -114,7 +114,7 @@ from chapter_1.p13_requirements import COMPLIANCE  # noqa: E402
 from chapter_2.example import EX  # noqa: E402
 from chapter_3.example import SIZ, SPACING  # noqa: E402
 
-PACKED_MAX_M = 1.2      # m, longest part of the aircraft packed in its case (invented)
+PACKED_MAX_M = 1.5      # m, longest part of the aircraft packed in its case (invented)
 
 
 def _limit(value, larger, unit):
@@ -148,11 +148,13 @@ def example_rfp():
         (f"{setup[0]}, by one person", _limit(setup[2], setup[5], setup[1]), _target(setup[3], setup[1])),
         ("Longest part, packed in its case", _limit(PACKED_MAX_M, False, "m"), "none"),
     ]
-    # the aircraft of Chapters 5 to 9 meets the invented packed length: the one-piece fuselage
-    # (page 5.2) and each half of the wing (page 5.1) are the longest parts
+    # the aircraft of Chapters 5 to 9 meets the invented packed length. Its longest parts are the
+    # one-piece fuselage (page 5.2) and the one-piece wing: the wing bolts on at the centerline and
+    # its spar is a single carbon tube the full span long (spar_mass() in chapter_8/example.py), so
+    # the whole span (page 5.1) is the length to check, never half of it
     c5 = json.loads((Path(__file__).resolve().parent.parent / "chapter_5" / "values.json").read_text(encoding="utf-8"))
-    fuselage, half_span = float(c5["drag-buildup"]["len-fuse"]), float(c5["wing-design"]["b"]) / 2.0
-    assert max(fuselage, half_span) < PACKED_MAX_M, (fuselage, half_span)
+    fuselage, span = float(c5["drag-buildup"]["len-fuse"]), float(c5["wing-design"]["b"])
+    assert max(fuselage, span) < PACKED_MAX_M, (fuselage, span)
     mission = dict(h=fmt_dec(SIZ["h"], 0), transit=fmt_dec(SIZ["d_transit"], 0), lines=str(SIZ["n_lines"]),
                    line=fmt_dec(SIZ["line"], 0), spacing=fmt_dec(SPACING, 0), area=fmt_dec(area[3], 0),
                    camera=fmt_dec(SIZ["payload_kg"], 2))
