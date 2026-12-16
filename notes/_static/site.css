@@ -96,6 +96,13 @@ figure:has(iframe[src*="quickcheck/"]) div.relative.inline-block {
   height: 580px;
 }
 
+/* The opening animation on the About page (quickcheck/intro-video.html): a
+   16:9 video plus the height of the player's control bar, at any width. */
+figure:has(iframe[src*="quickcheck/intro-video"]) div.relative.inline-block {
+  padding-bottom: calc(56.25% + 56px) !important;
+  height: auto;
+}
+
 /* ---------- Tokens ---------- */
 
 :root {

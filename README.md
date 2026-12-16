@@ -28,7 +28,7 @@ https://thiagopurdue.github.io/AAE451_Lecture_Notes/.
 | `notes/_parts/chapters.md` | The list of chapters and pages on the About page. Written by `make_chapters.py`; do not edit |
 | `notes/_parts/sidebar-footer.md` | The line at the foot of the sidebar |
 | `notes/_static/site.css`, `logo.svg`, `favicon.ico` | The site style and marks |
-| `quickcheck/` | Self-contained HTML widgets shown in a page: the quizzes (`quiz-chapter-N.html`) |
+| `quickcheck/` | Self-contained HTML widgets shown in a page: the quizzes (`quiz-chapter-N.html`) and the opening animation of the About page (`intro-video.html`, written by hand, with `intro-video.mp4` and `intro-video-poster.png`, made by `scripts/videos/render.sh`; the video has controls, no sound and no autoplay, and the caption on `notes/index.md` is its text description) |
 | `scripts/rfp.py` | The givens of the request for proposal, the only place they are typed |
 | `scripts/make_chapters.py` | Reads the table of contents of `myst.yml` and the page titles, writes the chapter list |
 | `scripts/figkit.py`, `scripts/make_figures.py` | The figure kit every chapter shares: Arial math, number formatting, the text, arrow and dimension helpers, the layout check every figure must pass, `save_figure` and the record of printed values |
@@ -39,9 +39,10 @@ https://thiagopurdue.github.io/AAE451_Lecture_Notes/.
 | `scripts/check_values.py`, `scripts/check_chains.py` | Stop when a recorded value is missing from its page, or when a printed calculation step does not reproduce from the digits printed before it |
 | `scripts/make_quizzes.py`, `scripts/quizzes/chapter-N.json` | The quiz of each chapter, built from question data |
 | `scripts/check_pages.py` | Stops on a date, an assignment, a dash, a figure with no alt text or a figure or table with no caption |
-| `scripts/check_links.py` | Stops when an internal link of the built site opens nothing |
-| `scripts/fix_theme_a11y.py` | Post-build fix for two theme labeling issues (WCAG 2.5.3) and the iframe titles of the quizzes |
-| `scripts/check_accessibility.mjs` | Runs the axe accessibility engine on the built site, in light and dark mode, at 1280 px and at 320 px, and inside every quiz in four states |
+| `scripts/check_links.py` | Stops when an internal link of the built site opens nothing, including the video and poster of a framed page |
+| `scripts/fix_theme_a11y.py` | Post-build fix for two theme labeling issues (WCAG 2.5.3) and the iframe titles of the quizzes and of the opening animation |
+| `scripts/check_accessibility.mjs` | Runs the axe accessibility engine on the built site, in light and dark mode, at 1280 px and at 320 px, inside every quiz in four states, and once inside the player of the opening animation |
+| `scripts/videos/` | The opening animation of the About page: `intro_video.py` (the Manim scene) and `render.sh` (renders it outside OneDrive, checks 450 frames, copies the video and its last frame to `quickcheck/`); see its `README.md` |
 | `.github/workflows/deploy.yml` | Checks, builds and publishes the site to GitHub Pages on every push to `main` |
 
 ## Build and check
