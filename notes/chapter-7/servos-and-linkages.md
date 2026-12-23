@@ -50,7 +50,20 @@ C_h = C_{h_0} + C_{h_\delta}\,\delta + C_{h_\alpha}\,\alpha
 
 Both angles are expressed in radians, with positive deflection trailing-edge down (consistent with Chapter 5) and trailing-edge left for the rudder.
 
-Classical thin airfoil theory provides analytical expressions for the derivatives $C_{h_\delta}$ and $C_{h_\alpha}$ of a plain, sealed-gap control surface as functions solely of the chord ratio $c_f/c$ (Glauert, 1927; Abbott & von Doenhoff, 1959). {numref}`fig-sv-coefficients` plots both derivatives, and {numref}`tbl-sv-coefficients` tabulates them at standard chord ratios.
+Classical thin airfoil theory provides analytical expressions for the derivatives $C_{h_\delta}$ and $C_{h_\alpha}$ of a plain, sealed-gap control surface as functions solely of the chord ratio $E = c_f/c$ (Glauert, 1927; Abbott & von Doenhoff, 1959). The theory writes the chordwise position as $x = \tfrac{c}{2}(1 - \cos\theta)$ and the pressure difference across the section as a series with the coefficients $A_0, A_1, A_2, \ldots$ Taking the moment of the pressure behind the hinge, at $\cos\theta_h = 2E - 1$, gives
+
+:::{math}
+:label: eq-sv-integral
+C_h = -\frac{1}{E^2}\int_{\theta_h}^{\pi} \left(\cos\theta_h - \cos\theta\right)\left[A_0\,(1 + \cos\theta) + \sin\theta\sum_{k=1}^{\infty} A_k \sin k\theta\right] d\theta
+:::
+
+For one radian of angle of attack, $A_0 = 1$ and the other coefficients are zero. For one radian of deflection,
+
+$$
+A_0 = \frac{\pi - \theta_h}{\pi} \qquad\qquad A_k = \frac{2\sin k\theta_h}{k\,\pi}
+$$
+
+The integral is evaluated numerically, and you do not need to repeat it. {numref}`fig-sv-coefficients` plots both derivatives, and {numref}`tbl-sv-coefficients` tabulates them at standard chord ratios.
 
 :::{figure} figures/p72-hinge-coefficients.svg
 :label: fig-sv-coefficients
@@ -139,6 +152,25 @@ Camber accounts for 28% of this total. Neglecting $C_{h_0}$ would flip the gover
 
 The rudder generates the largest hinge moment by a wide margin. Even though its 0.0200 m² area nearly matches the elevator's 0.0207 m², its chord is 1.74 times larger, making its hinge moment 1.6 times greater. Whenever a single control surface forces an oversized servo, consider redesigning the surface for equal area with a higher aspect ratio (smaller chord), then re-verify control authority using Chapter 5 methods.
 
+### Narrow or wide
+
+For a given area, $H = C_h\,q\,S_f\,c_f$ is proportional to the chord. A surface with twice the span and half the chord of another has the same area and about half the hinge moment, because $C_h$ changes little.
+
+In a design, the control power has to stay the same, and that is a different comparison. A narrow surface turns the flow less, so it needs more area. {numref}`tbl-sv-narrow` compares three ailerons with the same roll control power. They end at the same station near the tip, and their inboard ends move.
+
+:::{table} Three ailerons with the roll control power of the example, at 34.1 m/s and full travel. The effectiveness $\tau$ is the one of Chapter 5.
+:label: tbl-sv-narrow
+
+| $c_f/c$ | $\tau$ | Span of one aileron (m) | Mean chord $c_f$ (mm) | $H$ (N·cm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.15 | 0.41 | 0.39 | 30 | 9.9 |
+| 0.25, present design | 0.52 | 0.29 | 48 | 20.3 |
+| 0.35 | 0.60 | 0.24 | 66 | 34.4 |
+
+:::
+
+The narrow aileron needs 0.49 of the torque of the present one, and the wide one 1.7 times as much. The narrow one also leaves more of the wing section in front of the hinge for a rear spar. It pays with length: it takes trailing edge away from the flaps, needs more hinges, and twists more between its horn and its far end. Look at this comparison before you buy a stronger servo.
+
 For comparison, hinge moments at the 24 m/s cruise speed drop roughly in half to 10.5, 12.6, and 20.8 N·cm. Always size servos at maximum level speed rather than cruise.
 
 ## The linkage
@@ -202,7 +234,7 @@ Stall current and transit time are quoted at 6.0 V and retained directly here. A
 Two common pitfalls arise when reading servo datasheets:
 
 - **Units.** Hobby servo datasheets quote torque in kgf·cm (one kilogram-force at a 1 cm moment arm), where $1\ \text{kgf}{\cdot}\text{cm} = 9.81\ \text{N}{\cdot}\text{cm}$.
-- **Supply voltage.** Available torque scales with supply voltage, and packaging typically advertises the 6.0 V rating. In our example, the speed controller's BEC regulates the {term}`servo rail` to 5.0 V ([page 7.3](power-and-wiring.md), which also accounts for lead voltage drop). Interpolating linearly between the 4.8 V and 6.0 V ratings for the small servo gives
+- **Supply voltage.** Available torque scales with supply voltage, and packaging typically advertises the 6.0 V rating. In our example, the speed controller's BEC regulates the {term}`servo rail` to 5.0 V ([page 7.3](power-and-wiring.md), which also accounts for voltage drop in the wires). Interpolating linearly between the 4.8 V and 6.0 V ratings for the small servo gives
 
 :::{math}
 T = 2.6 + (3.1 - 2.6) \times \frac{5.0 - 4.8}{6.0 - 4.8} = 2.68\ \text{kgf}{\cdot}\text{cm}
@@ -291,6 +323,7 @@ Assignment A7 applies the methods on this page.
 
 - What is your aircraft's maximum level airspeed, and which deflection limit produces the governing hinge moment for each surface?
 - Which control surface experiences the largest hinge moment, and is that driven by surface area or chord?
+- For that surface, what would a narrower one with the same control power do to the torque, the servo, and the structure in front of the hinge?
 - What servo-arm and control-horn radii do you specify for each surface, and how much of each servo's available travel is used at full deflection?
 - What is your servo-rail voltage, and what interpolated stall torque does each servo produce at that voltage?
 - What is each servo's torque margin at maximum level airspeed, and at what airspeed does that margin drop to zero?
@@ -299,6 +332,7 @@ Assignment A7 applies the methods on this page.
 
 :::{important} Summary
 - Control-surface hinge moment is $H = C_h\,q\,b_f\,c_f^{\,2}$, with $C_h$ estimated via thin airfoil theory from camber, surface deflection, and local angle of attack.
+- At the same control power, a narrow surface with a long span needs much less servo torque than a wide one.
 - Required servo torque equals $H K / (G \eta)$, where linkage ratio $G = r_h / r_s$ is bounded by servo travel through $\sin\theta = G \sin\delta$ with a travel reserve.
 - Always interpolate available servo torque at actual servo-rail voltage, check torque margins at maximum level airspeed, and record the speed where torque margin vanishes.
 :::

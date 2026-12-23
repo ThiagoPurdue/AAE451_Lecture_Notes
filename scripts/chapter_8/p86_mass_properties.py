@@ -577,9 +577,76 @@ def make_all():
 
 
 # ===================================================================== printed values
+# The lines of the budget of page 3.3 and the rows of the build-up that each one pays for
+LINES = {
+    "wing": ("Wing panels", "Wing spar", "Wing mount"),
+    "tail": ("Horizontal tail", "Vertical tail"),
+    "fuselage": ("Fuselage, front", "Fuselage, tailcone", "Keel", "Firewall and motor mount", "Battery tray and strap",
+                 "Hatch", "Camera tray"),
+    "gear": ("Nose gear", "Main gear"),
+    "propulsion": ("Motor", "Propeller"),
+    "avionics": ("Speed controller", "Power module", "Flight controller", "Receiver", "GPS unit", "Airspeed sensor",
+                 "Pitot probe", "Right aileron servo", "Left aileron servo", "Elevator servo", "Rudder servo"),
+    "wiring": ("Wiring",),
+    "hardware": ("Hardware and glue",),
+}
+PRICE = dict(tube=30, wood=8)                   # dollars (invented)
+PLAN = dict(A=(7, ""), B=(3, "A"), C=(4, "A"), D=(2, "C"), E=(3, "D"), F=(1, "BE"))    # days, what must be ready first (invented)
+SAMPLE = 0.40                                   # m between the supports of the bending test
+
+
+def _budget():
+    """The build-up against the budget of Chapter 3, line by line; the two spar concepts by price; the
+    longest chain of the building plan; the force of the bending test."""
+    import json
+    base = Path(X.__file__).resolve().parents[1]
+    c3 = json.loads((base / "chapter_3" / "values.json").read_text(encoding="utf-8"))["takeoff-weight"]
+    c82 = json.loads((base / "chapter_8" / "values.json").read_text(encoding="utf-8"))["wing-and-tail"]
+    rows = {r["name"]: r for r in X.mass_properties()["rows"]}
+    v, used, over = {}, 0.0, 0.0
+    names = [n for line in LINES.values() for n in line]
+    assert sorted(names) == sorted(n for n, r in rows.items() if r["group"] not in EMPTY_OUT), "each row is in one line"
+    for k, line in LINES.items():
+        m = sum(rows[n]["m"] for n in line)
+        used += m
+        b = num(c3[f"budget-{k}"])
+        v[f"bu-b-{k}"] = c3[f"budget-{k}"]
+        v[f"bu-m-{k}"] = fmt_dec(m, 1)
+        d = num(v[f"bu-m-{k}"]) - b
+        over += d
+        v[f"bu-d-{k}"] = ("+" if d > 0 else "−") + fmt_dec(abs(d), 1)
+    v["bu-over"] = fmt_dec(over, 0)
+    v["bu-reserve"] = c3["budget-reserve"]
+    v["bu-left"] = fmt_dec(num(c3["budget-reserve"]) - num(v["bu-over"]), 0)
+    assert v["bu-left"] == _printed()["We-diff-g"], "the reserve that is left is the difference to the empty mass of Chapter 3"
+    est = sum(r["m"] for r in rows.values() if r["group"] not in EMPTY_OUT and source_kind(r) == "estimate")
+    v["bu-est"] = fmt_dec(est, 0)
+    v["bu-left-pct"] = fmt_dec(100.0 * num(v["bu-left"]) / est, 1)
+    # the two spars of page 8.2
+    v["pr-tube"], v["pr-wood"] = str(PRICE["tube"]), str(PRICE["wood"])
+    v["pr-m-tube"], v["pr-m-wood"] = fmt_dec(rows["Wing spar"]["m"], 0), c82["cc-m"]
+    v["pr-dm"] = fmt_dec(num(v["pr-m-wood"]) - num(v["pr-m-tube"]), 0)
+    v["pr-d"] = str(PRICE["tube"] - PRICE["wood"])
+    v["pr-per-g"] = fmt_dec(num(v["pr-d"]) / num(v["pr-dm"]), 0)
+    # the plan
+    end = {}
+    for k, (d, need) in PLAN.items():
+        end[k] = d + max([end[n] for n in need], default=0)
+        v[f"pl-{k}"] = str(d)
+    v["pl-total"] = str(end["F"])
+    v["pl-wing"] = str(end["B"] + PLAN["F"][0])
+    v["pl-slack"] = str(end["E"] - end["B"])
+    # the bending test of a sample of the spar on two supports
+    v["bt-L"] = fmt_dec(SAMPLE, 2)
+    v["bt-M"] = fmt_dec(1.5 * num(c82["M0-4"]), 2)
+    v["bt-F"] = fmt_dec(4.0 * num(v["bt-M"]) / SAMPLE, 0)
+    v["bt-kg"] = fmt_dec(num(v["bt-F"]) / 9.81, 0)
+    return v
+
+
 def values():
     """Every number page 8.6 prints."""
-    v = _printed()
+    v = {**_printed(), **_budget()}
     for k, val in v.items():
         record(TAG, k, val)
     if os.environ.get("TABLES"):

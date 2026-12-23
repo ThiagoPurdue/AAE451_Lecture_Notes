@@ -70,18 +70,20 @@ pages.unshift("/");
 const WIDTHS = [{ width: 1280, height: 900 }, { width: 320, height: 640 }];
 const RULES = { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } };
 
-// Run axe in one document (the page or a frame) and print its result.
+let total = 0;
+
+// Run axe in one document (the page or a frame), print its result, and add it to the total.
 async function audit(target, label, opts) {
   if (!(await target.evaluate(() => typeof window.axe !== "undefined"))) await target.evaluate(axeSource);
   const result = await target.evaluate(async (o) => await window.axe.run(document, o), opts);
   const n = result.violations.reduce((s, v) => s + v.nodes.length, 0);
+  total += n;
   console.log(`${label} violations: ${n}` +
     `  (passed rules: ${result.passes.length}, needs review: ${result.incomplete.length})`);
   for (const v of result.violations) {
     console.log(`   - ${v.id} [${v.impact}] ${v.help}`);
     for (const node of v.nodes.slice(0, 5)) console.log(`       ${node.target.join(" ")}`);
   }
-  return n;
 }
 
 // Drive a quiz frame one step: answer the question shown, with a wrong option
@@ -133,63 +135,66 @@ async function fullPageShot(browser, page, width, file) {
   fs.writeFileSync(file, Buffer.from(png, "base64"));
 }
 
-// Chrome can take more than the default 30 s to start on a busy GitHub runner.
-const browser = await puppeteer.launch({ executablePath: chrome, headless: true,
-  args: ["--no-sandbox"], timeout: 120000 });
-let total = 0;
-for (const scheme of ["light", "dark"]) {
-  for (const size of WIDTHS) {
-    const tag = size.width === 1280 ? "" : ` @${size.width}px`;
-    for (const p of pages) {
-      const page = await browser.newPage();
-      await page.setViewport(size);
-      await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: scheme }]);
-      await page.goto(base + baseUrl + p, { waitUntil: "load", timeout: 120000 });
-      await new Promise((r) => setTimeout(r, 1500));   // let the page hydrate; the site is static
-      const label = `${scheme.padEnd(5)} ${(p + tag).padEnd(30)}`;
-      // The page itself; its frames are checked on their own below, in each state.
-      total += await audit(page, label, { ...RULES, iframes: false });
-      if (size.width < 1280) {
-        const wide = await page.evaluate(() => document.documentElement.scrollWidth);
-        if (wide > size.width) {
-          total += 1;
-          console.log(`   - reflow: the page is ${wide} px wide in a ${size.width} px window (scrolls sideways)`);
-        }
+// One color scheme at one width, in its own browser.
+async function pass({ scheme, size }) {
+  // Chrome can take more than the default 30 s to start on a busy GitHub runner.
+  const browser = await puppeteer.launch({ executablePath: chrome, headless: true,
+    args: ["--no-sandbox"], timeout: 120000 });
+  const tag = size.width === 1280 ? "" : ` @${size.width}px`;
+  for (const p of pages) {
+    const page = await browser.newPage();
+    await page.setViewport(size);
+    await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: scheme }]);
+    await page.goto(base + baseUrl + p, { waitUntil: "load", timeout: 120000 });
+    await new Promise((r) => setTimeout(r, 1500));   // let the page hydrate; the site is static
+    const label = `${scheme.padEnd(5)} ${(p + tag).padEnd(30)}`;
+    // The page itself; its frames are checked on their own below, in each state.
+    await audit(page, label, { ...RULES, iframes: false });
+    if (size.width < 1280) {
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (wide > size.width) {
+        total += 1;
+        console.log(`   - reflow: ${label.trim()} is ${wide} px wide in a ${size.width} px window (scrolls sideways)`);
       }
-      for (const frame of page.frames()) {
-        if (frame === page.mainFrame() || !frame.url().startsWith(base)) continue;
-        const name = path.basename(new URL(frame.url()).pathname);
-        const flabel = `${scheme.padEnd(5)}   ${name} in ${p}${tag}`;
-        if (!name.startsWith("quiz-")) {                             // not a quiz: one state
-          total += await audit(frame, flabel.padEnd(36), RULES);
-          continue;
-        }
-        total += await audit(frame, `${flabel}, question`.padEnd(36), RULES);
-        let state = await step(frame, false);                       // question 1, wrong
-        const shows = (sel) => frame.evaluate((sel) => !!document.querySelector(sel), sel);
-        if (state === "answered" && await shows(".verdict.bad")) total += await audit(frame, `${flabel}, answered (wrong)`.padEnd(36), RULES);
-        else { total += 1; console.log(`   - ${name}: question 1 could not be answered`); }
-        state = await step(frame, true);                            // on to question 2
-        state = await step(frame, true);                            // question 2, right
-        if (state === "answered" && await shows(".verdict.ok")) total += await audit(frame, `${flabel}, answered (right)`.padEnd(36), RULES);
-        else { total += 1; console.log(`   - ${name}: question 2 could not be answered`); }
-        for (let k = 0; k < 60 && state !== "score" && state !== "none"; k++) state = await step(frame, k % 4 === 0);
-        if (state === "score") total += await audit(frame, `${flabel}, score`.padEnd(36), RULES);
-        else { total += 1; console.log(`   - ${name}: could not reach the score screen`); }
-      }
-      if (shots) {
-        fs.mkdirSync(shots, { recursive: true });
-        const name = (p === "/" ? "index" : p.replaceAll("/", "")) + `-${scheme}` +
-          (size.width === 1280 ? "" : `-${size.width}`) + ".png";
-        await page.reload({ waitUntil: "load" });           // the quiz back at its first question
-        await new Promise((r) => setTimeout(r, 1000));
-        await fullPageShot(browser, page, size.width, path.join(shots, name));
-      }
-      await page.close();
     }
+    for (const frame of page.frames()) {
+      if (frame === page.mainFrame() || !frame.url().startsWith(base)) continue;
+      const name = path.basename(new URL(frame.url()).pathname);
+      const flabel = `${scheme.padEnd(5)}   ${name} in ${p}${tag}`;
+      if (!name.startsWith("quiz-")) {                             // not a quiz: one state
+        await audit(frame, flabel.padEnd(36), RULES);
+        continue;
+      }
+      await audit(frame, `${flabel}, question`.padEnd(36), RULES);
+      let state = await step(frame, false);                       // question 1, wrong
+      const shows = (sel) => frame.evaluate((sel) => !!document.querySelector(sel), sel);
+      if (state === "answered" && await shows(".verdict.bad")) await audit(frame, `${flabel}, answered (wrong)`.padEnd(36), RULES);
+      else { total += 1; console.log(`   - ${name}: question 1 could not be answered`); }
+      state = await step(frame, true);                            // on to question 2
+      state = await step(frame, true);                            // question 2, right
+      if (state === "answered" && await shows(".verdict.ok")) await audit(frame, `${flabel}, answered (right)`.padEnd(36), RULES);
+      else { total += 1; console.log(`   - ${name}: question 2 could not be answered`); }
+      for (let k = 0; k < 60 && state !== "score" && state !== "none"; k++) state = await step(frame, k % 4 === 0);
+      if (state === "score") await audit(frame, `${flabel}, score`.padEnd(36), RULES);
+      else { total += 1; console.log(`   - ${name}: could not reach the score screen`); }
+    }
+    if (shots) {
+      fs.mkdirSync(shots, { recursive: true });
+      const name = (p === "/" ? "index" : p.replaceAll("/", "")) + `-${scheme}` +
+        (size.width === 1280 ? "" : `-${size.width}`) + ".png";
+      await page.reload({ waitUntil: "load" });           // the quiz back at its first question
+      await new Promise((r) => setTimeout(r, 1000));
+      await fullPageShot(browser, page, size.width, path.join(shots, name));
+    }
+    await page.close();
   }
+  await browser.close();
 }
-await browser.close();
+
+// PARALLEL=4 runs the four passes side by side; without it they run one after the other.
+const queue = ["light", "dark"].flatMap((scheme) => WIDTHS.map((size) => ({ scheme, size })));
+const worker = async () => { while (queue.length) await pass(queue.shift()); };
+await Promise.all(Array.from({ length: Number(process.env.PARALLEL || 1) }, worker));
 server.close();
 console.log(total === 0 ? "No WCAG 2.1 A/AA violations found." : `${total} violations found.`);
 process.exit(total === 0 ? 0 : 1);

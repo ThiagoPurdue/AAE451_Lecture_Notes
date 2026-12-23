@@ -179,6 +179,17 @@ def _printed():
     close_to(num(v["Vmd-cf"]), cf["Vmd"], 0.006, "the closed-form speed of least drag")
     v["Vmp-cf"] = fmt_dec(3.0 ** -0.25 * num(v["Vmd-cf"]), 2)
     close_to(num(v["Vmp-cf"]), cf["Vmp"], 0.006, "the closed-form speed of least power")
+    v["CL-range"] = fmt_dec(math.sqrt(num(v["CD0"]) / num(v["K"])), 3)
+    v["CL-end"] = fmt_dec(math.sqrt(3.0) * num(v["CL-range"]), 2)
+    assert num(v["CL-end"]) > num(v["CLmax"]), "the wing stalls before the speed of least power"
+    # the same flight with fuel: the logarithm against the share of the weight
+    v["m-pack"] = fmt_dec(1000.0 * E.E_PACK / E.E_SPECIFIC, 0)
+    v["M-g"] = fmt_dec(1000.0 * E.M, 0)
+    v["f-pack"] = fmt_dec(num(v["m-pack"]) / num(v["M-g"]), 3)
+    v["ln-pack"] = fmt_dec(math.log(1.0 / (1.0 - num(v["f-pack"]))), 3)
+    v["fuel-more"] = fmt_dec(100.0 * (math.log(1.0 / (1.0 - E.E_PACK / E.E_SPECIFIC / E.M)) / (E.E_PACK / E.E_SPECIFIC / E.M) - 1.0), 0)
+    v["f-high"] = fmt_dec(0.40, 2)
+    v["fuel-more-high"] = fmt_dec(100.0 * (math.log(1.0 / (1.0 - num(v["f-high"]))) / num(v["f-high"]) - 1.0), 0)
     assert num(v["Vmp-cf"]) < num(v["Vs"]), "the closed-form speed of least power is below the stall speed"
     v["Vmd"] = fmt_dec(o["rng_air"], 2)
     Dmd = E.drag(o["rng_air"])[0]

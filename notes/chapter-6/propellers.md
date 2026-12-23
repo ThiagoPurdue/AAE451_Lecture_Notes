@@ -231,6 +231,37 @@ Diameter and pitch serve distinct roles in sizing:
 - **Diameter.** A larger propeller accelerates a greater mass flow of air by a smaller velocity increment, reducing induced power losses for a given thrust. In general, choose the largest diameter permitted by three practical constraints: clearance to the ground and airframe, the propeller's maximum rpm limit, and the motor's current limit (covered on [page 6.2](motor-and-battery.md)).
 - **Pitch.** Pitch sets the advance ratio for peak efficiency and the zero-thrust speed. Higher cruise speeds call for higher pitch, while short takeoffs favor lower pitch. Identify the advance ratio of the mission segment consuming the most energy, pick a pitch whose efficiency peak lies near that value, and then verify that takeoff thrust remains adequate.
 
+### A larger diameter at the same power
+
+At rest, thrust and shaft power follow from the two coefficients and the rotation speed:
+
+$$
+T = C_T\,\rho\,n^2 D^4 \qquad\qquad P = C_P\,\rho\,n^3 D^5
+$$
+
+To compare two propellers that receive the same power, eliminate $n$. The second relation gives $n = \left[P/(C_P\,\rho\,D^5)\right]^{1/3}$, and the first becomes
+
+:::{math}
+:label: eq-static-thrust-power
+T = C_T\,\rho^{1/3}\left(\frac{P\,D}{C_P}\right)^{2/3}
+:::
+
+For the same power and similar blades, static thrust grows with $D^{2/3}$. We can check the relation with the static point of [page 6.3](matching.md), where the shaft of the example propeller receives 449 W:
+
+$$
+\frac{P\,D}{C_P} = \frac{449 \times 0.2794}{0.0564} = 2{,}224
+\qquad
+T = 0.1083 \times 1.070 \times 170.4 = 19.7\ \text{N}
+$$
+
+where 1.070 is ${1.225}^{1/3}$ and 170.4 is ${2{,}224}^{2/3}$. A similar propeller of 13 inches would give $(13/11)^{2/3} = 1.12$ times this thrust from the same power. The rotation speed falls as $D^{-5/3}$, to 0.76 of its value, and the torque rises to $1/0.76 = 1.32$ times.
+
+Large and slow gives more thrust for the takeoff, and three parts of the aircraft pay for it:
+
+- **The motor** has to deliver more torque at a lower speed. Torque needs current, so the same motor runs hotter. A motor with a lower speed constant fits better, and it is usually heavier for the same current.
+- **The landing gear** must keep the clearance. Two inches more diameter take 25 mm from it, and a longer leg is heavier.
+- **The cruise** happens at another advance ratio. At the same flight speed, the change of $n\,D$ moves the propeller along its efficiency curve, so the pitch must be chosen again.
+
 Always compare candidate propellers using measured data. Two propellers with the same nominal diameter and pitch from different manufacturers often have different planforms, airfoils, and coefficients.
 
 :::{admonition} Your RFP
@@ -247,6 +278,7 @@ Assignment A6 applies the methods on this page.
 :::{important} Summary
 - Blade section angle of attack equals geometric pitch angle minus the angle of the air, causing thrust at fixed rpm to decrease as flight speed increases.
 - Advance ratio, thrust coefficient, and power coefficient determine thrust, shaft power, torque, and efficiency at any flight speed and rpm.
+- At the same shaft power and similar blades, static thrust grows with $D^{2/3}$ and the torque with $D^{5/3}$.
 - Rely on measured wind-tunnel data, stay within the tested advance-ratio range, and match blade pitch to the highest-energy mission segment.
 :::
 
@@ -254,7 +286,7 @@ Assignment A6 applies the methods on this page.
 :label: ex-propellers
 
 1. The example propeller turns at 6,000 rpm. At what flight speed does it achieve peak efficiency?
-2. A static propeller doubles its rotation speed. By what factors do thrust and shaft power change, and what happens to thrust per watt?
+2. A static propeller doubles its rotation speed. By what factors do thrust and shaft power change, and what happens to thrust per watt? Then keep the power and halve the diameter: what happens to the thrust?
 3. Suppose a propeller blade is built with no twist. Describe the angle of attack near the hub and near the tip during cruise.
 4. Your cruise point falls at $J = 0.95$, while your propeller's test data end at $J = 0.87$. What does this tell you about your propeller choice before running any further calculations?
 :::

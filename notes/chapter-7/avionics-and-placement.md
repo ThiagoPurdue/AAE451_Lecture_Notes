@@ -123,10 +123,10 @@ Avionics placement is governed by four physical constraints beyond raw volume:
 
 1. **Propeller wash and wing flowfield.** Immediately aft of the propeller, accelerated flow forms a cylindrical {term}`propeller wash` roughly equal to the disk diameter; a pitot probe placed inside it reads artificially high airspeed. Mount the probe outboard of the slipstream, far enough ahead of the wing leading edge to clear local upwash and stagnation effects, and well inboard of the wingtip to avoid tip vortices and ground contact during wing-low landings.
 2. **Sky visibility.** Satellite signals reaching the GPS unit are weak. Mount it on the upper surface of the aircraft with an unobstructed view of the sky, free of overhead wings or carbon structure.
-3. **High-current propulsion wiring.** The battery, speed controller, motor, and connecting leads carry tens of amperes, generating magnetic fields that bias the GPS compass and switching noise that degrades receiver sensitivity. Keep both the GPS unit and receiver well separated from high-current components.
+3. **High-current propulsion wiring.** The battery, speed controller, motor, and connecting wires carry tens of amperes, generating magnetic fields that bias the GPS compass and switching noise that degrades receiver sensitivity. Keep both the GPS unit and receiver well separated from high-current components.
 4. **Structural interference and RF shielding.** Spars, wing mounts, and landing gear bulkheads claim fixed structural volume, while carbon fiber and metal attenuate radio signals and must stay clear of receiver and GPS antennas.
 
-Three additional rules apply specifically to the flight controller. First, mount it near the center of gravity so its accelerometers are minimally affected by rotational accelerations; if a payload occupies the CG bay, enter the exact offset in the flight-controller firmware so it can compensate mathematically. Second, align the forward reference arrow on the case with the nose (or program the exact mounting rotation in firmware). Third, isolate the case on vibration-damping foam pads to attenuate motor and propeller vibrations.
+Three additional rules apply specifically to the flight controller. First, mount it near the center of gravity so its accelerometers are minimally affected by rotational accelerations; if a payload occupies the CG bay, enter the exact offset in the flight-controller firmware so it can compensate mathematically. ArduPilot takes the offset in the parameters `INS_POS1_X`, `INS_POS1_Y`, and `INS_POS1_Z`, and that of the GPS antenna in `GPS1_POS_X`, `GPS1_POS_Y`, and `GPS1_POS_Z`, in meters from the center of gravity (ArduPilot, n.d.). Watch the axes: there $x$ is positive forward and $z$ positive down, both opposite to the register of this page. The flight controller of the example, 0.096 m behind the center of gravity, has `INS_POS1_X` = −0.096. The same page notes that offsets bring little when all the sensors are within about 15 cm of each other. Second, align the forward reference arrow on the case with the nose (or program the exact mounting rotation in firmware). Third, isolate the case on vibration-damping foam pads to attenuate motor and propeller vibrations.
 
 Finally, design for physical access. Batteries come out for charging, wings detach for transport, and flight controllers need USB access during preflight setup. Position every frequently disconnected plug and service port where hands can reach them easily through a hatch.
 
@@ -139,6 +139,27 @@ Finally, design for physical access. Batteries come out for charging, wings deta
 
 Scale top-view exclusion zones for the example aircraft along the same $x$-axis as {numref}`fig-av-layout`. The GPS unit (5) and receiver (4) clear the dash-dot high-current zone, while the pitot probe (7) sits well outside the propeller wash. Thin dashed lines indicate aileron and elevator hinge lines.
 :::
+
+### Where each discipline wants the same item
+
+Most positions are a compromise, because the disciplines want the same box in different places. Write the conflicts down before you draw a layout. {numref}`tbl-av-conflicts` does it for the items that cause most of the discussion.
+
+:::{table} Where the disciplines want the same item, for the invented survey aircraft.
+:label: tbl-av-conflicts
+
+| Item | One side | The other side | What the example does |
+| --- | --- | --- | --- |
+| Battery | Balance: as far forward as needed, with room to slide | Operation: behind a hatch that a hand reaches from behind the propeller | In the nose, above the speed controller, with a hatch on top |
+| Speed controller | Wiring: next to the battery and the motor | Compass and receiver: far from the high current | Under the battery, 232 mm or more from both |
+| Flight controller | Sensors: at the center of gravity | Payload: the same place, so that its removal does not move the balance | 0.096 m behind, with the offset in the firmware |
+| Pitot probe | Airspeed: far out on the wing, ahead of it | Assembly: no cable or tube across the wing joint | On the wing, with one more connector to mate |
+| Tail servos | Control: close to the surface, with a short stiff pushrod | Balance and wiring: forward, where they do not pull the center of gravity aft | Ahead of the tail, with long cables |
+
+:::
+
+Items with a wide gap between the two sides deserve a second layout. A battery far aft of the motor, for example, asks for longer heavy cables and gives them back as a hatch that is easy to reach.
+
+Put a number on the balance side of each conflict. When an item of mass $m$ moves by a distance $d$, the center of gravity of an aircraft of mass $M$ moves by $m\,d/M$ in the same direction, and the static margin changes by that shift divided by the mean aerodynamic chord. [Page 8.6](../chapter-8/mass-properties.md) works it out for the battery of the example.
 
 ## Each rule is a check with a number
 
@@ -282,11 +303,43 @@ For both servos, stall-torque loading exceeds inertial loading by more than a fa
 
 Always compute margins of safety for the exact fastener size actually installed; if hardware changes during fabrication, re-run the check.
 
+## Access and time
+
+No check of the layout knows how large a hand is. An aircraft can pass every clearance and still take half an hour to prepare, because the battery plug sits behind the payload. The time to assemble an aircraft and to load it is a requirement like the others, and the layout decides most of it.
+
+Write the sequence from the closed case to an aircraft ready for takeoff, one line for each action, with the tool and the time. {numref}`tbl-av-setup` does it for the survey aircraft, which has to be ready in 12 minutes with one person and no tools ([page 1.3](../chapter-1/requirements.md)).
+
+:::{table} Assembly sequence of the invented survey aircraft, timed on a mockup by one person without tools.
+:label: tbl-av-setup
+
+| Step | Action | Time (s) |
+| ---: | --- | ---: |
+| 1 | Take the fuselage and the wing panels out of the case, look for damage | 75 |
+| 2 | Slide the spar in, join the wing panels, seat and lock the wing | 140 |
+| 3 | Mate the three connectors that cross the wing joint | 110 |
+| 4 | Strap the battery in its tray, check the center of gravity | 100 |
+| 5 | Switch on the transmitter, plug the battery in from behind the propeller, close the hatch | 45 |
+| 6 | Check the direction of every surface, the airspeed, and the GPS position | 130 |
+| | **Total** | **600** |
+
+:::
+
+The total is 10 minutes, 2 minutes under the limit. The table also says where the time goes: the wing joint and its connectors take 250 of the 600 seconds, 42% of the total. To reach the 8 minutes of the objective, the team has to change the wing joint, and moving boxes inside the fuselage would not help.
+
+Three rules make the sequence short and safe:
+
+- **What comes out most often is reached first.** Nothing should have to come out to reach the battery or the payload.
+- **The battery is connected last, and no hand crosses the propeller arc.** From that moment the motor can start. Draw the path of the hand from outside the hatch to the plug, and keep the whole path behind the propeller.
+- **A hatch is a hole in the structure.** Size it for a hand that holds a plug, and give the loads of the missing skin to a frame around the opening or to a member inside.
+
+Test the sequence before you build. Make the bay at full size from cardboard or foam, with blocks of the real dimensions, real plugs, and cables of the real stiffness. A person who did not draw the layout does the steps while another one takes the time. Whatever that person has to turn, remove twice, or do by feel goes back to the drawing.
+
 :::{admonition} Your RFP
 :class: rfp
 
 Assignment A7 applies the methods on this page.
 
+- How much time does the RFP allow for assembly and for the installation of the payload and the battery, and which steps of your sequence use most of it?
 - Which avionics items are RFP-supplied and which does your team procure? What sources back every mass and dimension in your register?
 - What is your reference datum, and what point on each component do your coordinates represent? Do your layout, weight build-up, and CAD model pull from a single set of coordinates?
 - Where does your propeller slipstream lie, and does your pitot probe clear it?
@@ -299,6 +352,7 @@ Assignment A7 applies the methods on this page.
 :::{important} Summary
 - Record every avionics item's mass, installed envelope, and coordinates relative to a single reference datum in an avionics register backed by manufacturer datasheets.
 - Express every placement guideline as a numerical check (value, limit, result), and verify pairwise 3D clearances so that every box pair maintains at least one positive axis gap.
+- Write the assembly sequence with a time for each step, rehearse it on a full-size mockup, and connect the battery last, from behind the propeller.
 - Size mounts for inertial loads and, on servos, stall-torque shear and overturning reactions; verify positive margins of safety for the actual installed fasteners.
 :::
 
@@ -313,6 +367,7 @@ Assignment A7 applies the methods on this page.
 
 ## References
 
+- ArduPilot. (n.d.). *Sensor position offset compensation*. https://ardupilot.org/plane/docs/common-sensor-offset-compensation.html
 - Holybro. (n.d.-a). *Pixhawk 6C: Technical specification*. https://docs.holybro.com/autopilot/pixhawk-6c/technical-specification
 - Holybro. (n.d.-b). *Power module comparison*. https://docs.holybro.com/power-module-and-pdb/power-module-comparison
 - Holybro. (n.d.-c). *M9N GPS*. https://holybro.com/products/m9n-gps

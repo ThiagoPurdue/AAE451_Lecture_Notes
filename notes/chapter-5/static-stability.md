@@ -475,6 +475,38 @@ The rotation and stability boundaries intersect at $S_t/S = 0.11$ and $\bar x_\t
 
 Because the scissor plot only maps constraint boundaries, you can also size the tail from another criterion, such as low-speed trim authority at forward CG ([page 5.4](trim.md)), and verify compliance on the scissor plot afterward.
 
+## Area or arm
+
+The scissor plot gives an area for one tail arm. The arm is also a choice, and several pairs of area and arm hold the same neutral point. Writing $V_H = (S_t/S)(l_t/\bar c)$ in [](#eq-neutral-point) and solving for the area ratio gives
+
+:::{math}
+:label: eq-area-or-arm
+\frac{S_t}{S} = \frac{C_{L_\alpha}^{W}\,\Delta\bar x}{C_{L_\alpha}^{T}\left(1 - \dfrac{d\varepsilon}{d\alpha}\right)\left(\dfrac{l_t}{\bar c} - \Delta\bar x\right)}
+\qquad\text{with}\qquad \Delta\bar x = \bar x_n - \bar x_\text{ac}
+:::
+
+For the sample aircraft $\Delta\bar x$ is 0.213, small next to $l_t/\bar c$. The area is then nearly proportional to $1/l_t$, and the product $S_t\,l_t$ stays almost the same. {numref}`tbl-area-or-arm` compares three pairs.
+
+:::{table} Three horizontal tails that give the sample aircraft the same neutral point, 0.463. The fuselage grows or shrinks with the arm.
+:label: tbl-area-or-arm
+
+| Tail arm $l_t$ (m) | $S_t/S$ | $V_H$ | Wetted area of the tail (m²) | Fuselage length (m) | Pitch damping, $C_{M_q}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.45 | 0.27 | 0.55 | 0.18 | 0.95 | −8.6 |
+| 0.55, present design | 0.22 | 0.54 | 0.14 | 1.05 | −10.3 |
+| 0.70 | 0.17 | 0.53 | 0.11 | 1.20 | −12.8 |
+
+:::
+
+The static margin is the same in the three rows. The choice depends on everything else:
+
+- **Wetted area.** The tail with the longer arm is smaller, and so are its drag and its mass. The fuselage takes some of that back: 0.15 m more length at the full diameter of 0.12 m adds 0.06 m² of surface, almost twice what the tail saves. A long arm pays on a slender tail boom and does not pay on a wide fuselage.
+- **Bending of the fuselage.** In steady flight the balance of moments fixes the load of the tail times its arm ([page 5.4](trim.md)), so a longer arm needs a smaller load. In a maneuver the load is proportional to $S_t$, and its moment at the wing to $S_t\,l_t$. In both cases the moment at the wing stays nearly the same. A longer boom carries it over a longer distance, and for a boom of the same section the tail deflects with $l_t^2$ under that moment.
+- **Damping in pitch.** The tail arm acts twice, because a rotation at the rate $q$ moves the tail at the speed $q\,l_t$ and the force that this creates acts at the arm $l_t$: $C_{M_q} = -2\,V_H\,(l_t/\bar c)\,C_{L_\alpha}^{T}$ ([page 5.5](control-surfaces.md)). At the same static margin, the aircraft with the longer arm has more aerodynamic damping in pitch. How fast an oscillation dies also depends on the pitch inertia, which grows with a longer fuselage ([page 8.6](../chapter-8/mass-properties.md)).
+- **Mass and storage.** The mass of the tail falls with its area while its arm grows, so its own moment about the center of gravity changes little. The extra length of the fuselage and of the servo cables is new mass far aft. The complete fuselage must also fit in the storage box, assembled or in pieces.
+
+Do not hold only $V_H$ and expect everything else to follow. Put each pair in your analysis with its own areas, masses, and lengths before you compare.
+
 :::{admonition} Your RFP
 :class: rfp
 
@@ -485,12 +517,14 @@ The RFP payload consists of 520 g cubes, with at least 1 cube carried in flight.
 - What flight loading conditions will your aircraft experience, and what is the static margin of each?
 - Which target static-margin band has your team selected, and why?
 - On your scissor plot, which constraints establish your forward and aft CG limits, and do all loading conditions fall safely inside them?
+- Which combinations of tail area and tail arm give your aircraft the same static margin, and how long can the fuselage be before it no longer fits in the storage volume of the RFP?
 :::
 
 :::{important} Summary
 - The horizontal tail generates the negative $C_{M_\alpha}$ required for pitch stability, though wing downwash reduces its effective angle of attack (by nearly half in the sample aircraft).
 - The neutral point is determined by wing, tail, and tail-arm geometry; static margin is the nondimensional distance from the CG aft to the neutral point and must be rechecked across all loadings after any mass or layout change.
 - On the scissor plot, takeoff rotation bounds the forward CG limit and minimum static margin bounds the aft limit; choose a tail area large enough to accommodate all loadings (and verify the low-speed elevator trim limit from [page 5.4](trim.md)).
+- At the same static margin, a longer arm needs a smaller tail and gives more damping in pitch, at the cost of a longer fuselage.
 :::
 
 :::{exercise} For discussion

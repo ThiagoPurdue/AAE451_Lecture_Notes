@@ -319,6 +319,30 @@ Completed V-n diagram for the example aircraft. Operational gusts (4.5 m/s at $V
 
 :::
 
+## Choosing the limit load factor
+
+The formula of step 2 gives the least value that a rule accepts for a crewed airplane. The value you design to is your decision, and it has a price: the bending moment of the wing grows with $n^+$, and at the same depth so does the mass of the spar. {numref}`tbl-ld-choice` compares three values for the survey aircraft. The bank angle is the one of a level turn, $\phi = \arccos(1/n^+)$, and the gust is the one that brings the aircraft to $n^+$ at $V_C$, from [](#eq-ld-gust) solved for $U$.
+
+:::{table} What a limit load factor allows the survey aircraft to do at takeoff weight, and what it costs.
+:label: tbl-ld-choice
+
+| $n^+$ | $V_A$ (m/s) | Bank angle in a level turn (°) | Gust at $V_C$ (m/s) | Spar mass relative to 3.8 |
+| ---: | ---: | ---: | ---: | ---: |
+| 2.8 | 19.15 | 69 | 4.3 | 0.74 |
+| 3.8 | 22.31 | 75 | 6.6 | 1.00 |
+| 5.0 | 25.59 | 78 | 9.5 | 1.32 |
+
+:::
+
+The bank angle hardly decides anything, because all three values allow a steeper turn than this aircraft needs. The gust decides. With 2.8, a gust of 4.3 m/s at cruise already uses the whole limit, and the flying field of the example expects 4.5 m/s. With 5.0, the spar is a third heavier and protects against a gust that would keep the aircraft on the ground.
+
+**Pull-up or gust.** Both load factors at a given airspeed grow when the wing loading falls, for different reasons:
+
+- In a pull-up at $C_{L_\text{max}}$, the wing gives its largest lift, $q\,S\,C_{L_\text{max}}$, whatever the weight is. The load factor is that lift over the weight, $q\,C_{L_\text{max}}/(W/S)$. At 24 m/s, going from 112.3 to 80 N/m² raises it from 4.40 to 6.17, a factor of 1.40.
+- A gust adds a lift proportional to $U\,V\,S$. The increment of the load factor is that lift over the weight. For the operational gust of 4.5 m/s at 24 m/s, the same change raises it from 1.90 to 2.44, a factor of 1.28. The factor is smaller because a lighter aircraft follows the gust sooner, which is what $K_g$ describes.
+
+The pilot or the flight controller can limit a pull-up. Nobody limits a gust. A large wing for a low stall speed therefore gives an aircraft that feels the wind more, and it asks for a higher $n^+$ or a lower speed in rough air.
+
 ## Which corner loads which member
 
 Each envelope corner, control deflection, or touchdown condition defines a structural load case, and each component is sized by whichever case generates its highest loads ({numref}`tbl-ld-corners`).
@@ -346,7 +370,7 @@ Assignment A8 applies the methods on this page:
 
 - Diagram the load paths of your aircraft. Does every load terminate in a checked structural member or joint?
 - Which skins or shells carry structural load in your design, and how are they analyzed?
-- What positive and negative limit load factors do you select, and how do they reflect expected flight operations?
+- What positive and negative limit load factors do you select, which gust and which maneuver do they cover, and what does the next higher value cost in spar mass?
 - What inverted maximum lift coefficient do you use, and what is its source?
 - Compute $V_S$, $V_A$, $V_C$, $V_D$, and $V_{NE}$. Does your maximum level speed stay safely below $V_D$, and at what airspeed does each servo reach zero torque margin?
 - What operational field gust do you assume? Where does the gust line cross $n^+$ at takeoff weight and at minimum flying weight, and how do those speeds compare with $V_\text{max}$?
@@ -356,6 +380,7 @@ Assignment A8 applies the methods on this page:
 :::{important} Summary
 - Trace every load through checked joints to a checked primary member; specify loads at limit load and verify strength at ultimate load ($1.5\times$ limit) with $\text{M.S.} \ge 0$.
 - Construct the V-n diagram in equivalent airspeed from stall boundaries, $n^+$ (certification formula with 3.8 cap and 2.5 floor), $n^- = -0.4\,n^+$, $V_A$, $V_C$, $V_D = 1.25 \max(V_C, V_\text{max})$, and $V_{NE} = 0.9\,V_D$, checking gusts at both takeoff and minimum flying weights.
+- The limit load factor is a decision: it buys gust and maneuver, and the spar pays in proportion. A lower wing loading raises both the pull-up and the gust load factor at a given airspeed.
 - Wing bending scales with $n$ and tail balance load while torsion scales with $q$, making $n^+$ at $V_D$ critical for the wing; full control deflections at $V_D$ govern the tails and fuselage bending, while hard landing governs gear loads and peak fuselage shear.
 :::
 

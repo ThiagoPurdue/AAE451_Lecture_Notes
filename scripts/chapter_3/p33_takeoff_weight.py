@@ -98,6 +98,68 @@ def _printed():
     return v
 
 
+# The empty weight as a budget with one line for each owner: (key, line, owner, share of the empty mass
+# in percent). Invented shares; page 8.6 compares each line with the build-up of the same aircraft.
+BUDGET = [
+    ("wing", "Wing, spar and mount included", "Structures", 31.0),
+    ("tail", "Horizontal and vertical tail", "Stability and control", 3.5),
+    ("fuselage", "Fuselage, keel, trays, and hatches", "Structures", 33.0),
+    ("gear", "Landing gear", "Structures", 6.0),
+    ("propulsion", "Motor, mount excluded, and propeller", "Propulsion", 8.0),
+    ("avionics", "Avionics, servos, and speed controller", "Avionics", 8.0),
+    ("wiring", "Cables and connectors", "Avionics", 2.0),
+    ("hardware", "Screws, glue, and tape", "Manufacturing", 3.5),
+    ("reserve", "Reserve", "Weight and balance", 5.0),
+]
+RATE, RATE_LOW = 30, 10        # 1/h, discharge rate of the pack of Chapter 6, and of a pack with a low rate
+
+
+def budget():
+    """Mass in grams of each line of BUDGET, rounded to the gram, for the printed empty mass."""
+    m_e = 1000.0 * num(_printed()["kg-empty"])
+    out = {k: float(fmt_dec(0.01 * pct * m_e, 0).replace(",", "")) for k, _, _, pct in BUDGET}
+    assert abs(sum(p for *_, p in BUDGET) - 100.0) < 1e-9 and sum(out.values()) == m_e, "the budget adds up"
+    return out
+
+
+def energy_or_current():
+    """The smallest pack that delivers the full-throttle current, beside the pack of the mission; each
+    step from the printed digits before it."""
+    v = _printed()
+    w = dict(I=fmt_dec(num(v["P-el"]) / 14.8, 1), rate=str(RATE), rate_low=str(RATE_LOW))
+    w["C-min"] = fmt_dec(num(w["I"]) / RATE, 2)
+    w["rate-need"] = fmt_dec(num(v["P-el"]) / num(v["E-B"]), 1)
+    w["C-low"] = fmt_dec(num(w["I"]) / RATE_LOW, 2)
+    w["E-low"] = fmt_dec(num(w["C-low"]) * 14.8, 1)
+    w["m-low"] = fmt_dec(num(w["E-low"]) / SIZ["e_B"], 3)
+    w["f-low"] = fmt_dec(num(w["m-low"]) / num(v["m0"]), 3)
+    w["W0-low"] = fmt_dec(num(v["W-P"]) / (1.0 - SIZ["WeW0"] - num(w["f-low"])), 1)
+    w["W0-low-pct"] = fmt_dec(100.0 * (num(w["W0-low"]) / num(v["W0"]) - 1.0), 0)
+    assert num(w["C-min"]) < num(v["pack-C"]) < num(w["C-low"]), "energy sizes the first pack, current the second"
+    assert RATE_LOW < num(w["rate-need"]) < RATE
+    return w
+
+
+CELLS = (3, 4, 6)              # packs compared in "How many cells"
+
+
+def cells():
+    """Packs of the same stored energy with a different number of cells: voltage, capacity, current at full
+    throttle, and heat in the same cables and speed constant relative to four cells."""
+    v, w = _printed(), {}
+    for n in CELLS:
+        U = fmt_dec(3.7 * n, 1)
+        w[f"U-{n}"] = U
+        w[f"C-{n}"] = fmt_dec(num(v["E-B"]) / num(U), 2)
+        w[f"I-{n}"] = fmt_dec(num(v["P-el"]) / num(U), 1)
+        w[f"heat-{n}"] = fmt_dec((4.0 / n) ** 2, 2)
+        w[f"Kv-{n}"] = fmt_dec(4.0 / n, 2)
+    assert w["C-4"] == v["pack-C"] and w["I-4"] == energy_or_current()["I"], "four cells are the pack of the page"
+    w["ratio"] = fmt_dec(6.0 / 4.0, 1)
+    w["power"] = fmt_dec(num(w["ratio"]) ** 3, 1)
+    return w
+
+
 def _case(change, ld_factor):
     """Battery weight fraction, takeoff mass and battery mass of the example with one change."""
     s = dict(SIZ, **change)
@@ -242,3 +304,13 @@ def values():
     assert m["we-hi"] == max(m.values()), "the empty weight fraction moves the weight the most"
     for key in ("mtow_max_kg", "span_max_cm", "power_max_W"):
         record(TAG, key, str(RFP[key]))
+    # the budget of the empty mass and the battery sized by the current
+    for k, g_ in budget().items():
+        record(TAG, f"budget-{k}", fmt_dec(g_, 0))
+    for k, _, _, pct in BUDGET:
+        record(TAG, f"budget-pct-{k}", fmt_dec(pct, 1))
+    record(TAG, "budget-total", fmt_dec(sum(budget().values()), 0))
+    for k, val in energy_or_current().items():
+        record(TAG, f"current-{k}", val)
+    for k, val in cells().items():
+        record(TAG, f"cells-{k}", val)

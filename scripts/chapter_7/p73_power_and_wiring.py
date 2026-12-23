@@ -27,11 +27,11 @@ DROP_RUNS = ("R9", "R12", "R8")                 # the three runs of the voltage 
 SUPPLY_V = {"battery": PROP["U_nom"], "servo": RAIL["servo_V"], "controller": RAIL["controller_V"]}
 SUPPLY_WORD = {"battery": "battery supply", "servo": "servo rail", "controller": "controller rail"}
 PORTS = {                                       # run: port at each end (an example assignment of the outputs)
-    "R1": ("main lead", "input"), "R2": ("output", "battery leads"), "R3": ("motor leads", "three leads"),
+    "R1": ("main cable", "input"), "R2": ("output", "battery wires"), "R3": ("motor wires", "three wires"),
     "R4": ("six-pin cable", "power port 1"), "R5": ("GPS port 1", "ten-pin cable"), "R6": ("I2C port", "four-pin cable"),
-    "R7": ("receiver input", "signal lead"), "R8": ("throttle lead with the BEC", "servo output 3"),
-    "R9": ("servo output 1", "servo lead"), "R10": ("servo output 5", "servo lead"),
-    "R11": ("servo output 2", "servo lead"), "R12": ("servo output 4", "servo lead"),
+    "R7": ("receiver input", "signal cable"), "R8": ("throttle cable with the BEC", "servo output 3"),
+    "R9": ("servo output 1", "servo cable"), "R10": ("servo output 5", "servo cable"),
+    "R11": ("servo output 2", "servo cable"), "R12": ("servo output 4", "servo cable"),
 }
 FC_PORT_LIMIT_A = 1.5                           # A, the current limiter of the ports of the flight controller (published)
 FC_ASSUMED_A = item("Flight controller")["current"]
@@ -161,7 +161,7 @@ def _printed():
     v["m-wire"] = fmt_dec(m_wire, 1)
     close_to(total, m_wire, 0.3, "the printed masses add up to the mass of the wiring")
     short = [r["name"] for r in runs if r["short"]]
-    assert short == ["R6", "R9", "R10", "R11", "R12"], "the airspeed sensor cable and the four servo leads are too short"
+    assert short == ["R6", "R9", "R10", "R11", "R12"], "the airspeed sensor cable and the four servo cables are too short"
     assert not next(r for r in runs if r["name"] == "R5")["short"], "the cable of the GPS unit is long enough"
     v["n-short"] = str(len(short))
     v["n-undone"] = str(sum(1 for r in runs if r["undone"]))
@@ -222,10 +222,10 @@ def _printed():
     r1 = next(r for r in runs if r["name"] == "R1")
     v["r1-heat"] = fmt_dec(PROP["I_peak"] ** 2 * awg_r(12), 1)
     v["R-12-ohm"] = fmt_dec(awg_r(12), 5)       # the resistance of 12 AWG in ohm per meter, as the worked heat prints it
-    close_to(num(v["I-peak"]) ** 2 * num(v["R-12-ohm"]), num(v["r1-heat"]), 0.05, "the worked heat of the battery lead")
+    close_to(num(v["I-peak"]) ** 2 * num(v["R-12-ohm"]), num(v["r1-heat"]), 0.05, "the worked heat of the battery wire")
     v["r1-heat-20"] = fmt_dec(PROP["I_peak"] ** 2 * awg_r(20), 0)
     v["r1-drop-20"] = fmt_dec(100.0 * PROP["I_peak"] * awg_r(20) * 2.0 * r1["L"] / PROP["U_nom"], 1)
-    assert num(v["r1-drop-20"]) < 100.0 * WIRE["drop"], "a thin battery lead would still pass the voltage drop"
+    assert num(v["r1-drop-20"]) < 100.0 * WIRE["drop"], "a thin battery wire would still pass the voltage drop"
     # ---- the build-up
     items = sum(item(n)["mass"] for n in NAMES)
     v["m-items"] = fmt_dec(items, 1)
@@ -570,7 +570,7 @@ def routing():
     for name, a, b, supply, *_ in RUNS:
         (xa, ya), (xb, yb) = xy(a), xy(b)
         if name == "R1":
-            continue                              # the battery lead goes down to the power module: a point in this view
+            continue                              # the battery cable goes down to the power module: a point in this view
         if name in WING_RUN:
             x0, yt = WING_RUN[name]
             sg = 1.0 if yb > 0 else -1.0
@@ -658,9 +658,35 @@ def make_all():
 
 
 # ===================================================================== printed values
+V_CUT_CELL = 3.0          # V per cell: the cutoff setting of the speed controller of the example (invented)
+FAR = 0.10                # m, the extra distance between the battery and the speed controller in the text
+
+
+def _extra():
+    """The area and the mass of a wire from the voltage drop, and the cutoff of the speed controller."""
+    p, v = _printed(), {}
+    L, I, Vr = num(p["L-R9"]), num(p["I-R9"]), num(fmt_dec(RAIL["servo_V"], 1))
+    v["wm-dV"] = fmt_dec(0.03 * Vr, 2)
+    v["wm-A"] = fmt_dec(2.0 * WIRE["rho"] * L * I / num(v["wm-dV"]) * 1e6, 3)
+    assert 1e6 * awg_area(28) < num(v["wm-A"]) < 1e6 * awg_area(26), "the next standard gauge is 26 AWG"
+    v["wm-A-twice"] = fmt_dec(2.0 * num(v["wm-A"]), 3)
+    v["wm-far"] = fmt_dec(1000.0 * FAR, 0)
+    v["wm-far-g"] = fmt_dec(1000.0 * run_mass(2, 12, FAR), 1)
+    # the low-voltage cutoff: the resting voltage of the pack at which full throttle reaches it
+    from chapter_6 import example as E6
+    v["cut-cell"] = fmt_dec(V_CUT_CELL, 1)
+    v["cut-V"] = fmt_dec(V_CUT_CELL * PROP["cells"], 1)
+    v["cut-I"] = fmt_dec(E6.operate(0.0, 1.0, num(v["cut-V"]))["I"], 0)
+    v["cut-R"] = fmt_dec(E6.PACK["R"], 3)
+    v["cut-sag"] = fmt_dec(num(v["cut-I"]) * num(v["cut-R"]), 1)
+    v["cut-rest"] = fmt_dec(num(v["cut-V"]) + num(v["cut-sag"]), 1)
+    v["cut-rest-cell"] = fmt_dec(num(v["cut-rest"]) / PROP["cells"], 1)
+    return v
+
+
 def values():
     """Every number page 7.3 prints."""
-    v = _printed()
+    v = {**_printed(), **_extra()}
     # computed for a check or for a figure, and not printed on the page
     skip = {"d12-exp", "d12", "dens-cu", "I-asp-mA", "I-gps-mA", "servo-margin", "xcg-fwd", "n-short", "n-undone"}
     for k, val in v.items():
@@ -671,7 +697,7 @@ def values():
             k = r[0]
             pa, pb = PORTS[k]
             print(f"| {k} | {r[1]}, {pa} | {r[2]}, {pb} | {SUPPLY_WORD[r[3]]} | {v[f'cores-{k}']} | {v[f'g-{k}']} | {v[f'I-{k}']} | "
-                  f"{v[f'L-{k}']} | {v.get(f'sup-{k}', 'leads of the module' if k in ('R1', 'R2') else 'made to length')} | {v.get(f'drop-{k}', '')} | {v[f'm-{k}']} |")
+                  f"{v[f'L-{k}']} | {v.get(f'sup-{k}', 'wires of the module' if k in ('R1', 'R2') else 'made to length')} | {v.get(f'drop-{k}', '')} | {v[f'm-{k}']} |")
         for g in GAUGE_TABLE:
             print(f"| {g} | {v[f'd-{g}']} | {v[f'A-{g}']} | {v[f'R-{g}']} | {v[f'gm-{g}']} |")
         print({k: val for k, val in v.items() if not k[:2] in ("L-", "g-", "I-R", "m-R", "d-", "A-", "R-") and

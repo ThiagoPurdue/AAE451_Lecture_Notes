@@ -17,19 +17,6 @@
   {
    "id": "C4-q2",
    "page": "generating-concepts",
-   "section": "The morphological chart",
-   "question": "A morphological chart has four rows containing 3, 4, 2, and 3 options. How many total combinations of one option per row does it allow?",
-   "options": [
-    "72",
-    "12",
-    "4",
-    "81"
-   ],
-   "explanation": "Total combinations equal the product of the option counts in each row: 3 times 4 times 2 times 3 equals 72. Adding the counts gives 12, which is merely the total number of individual options. Many of the 72 combinations will be incompatible, so the team selects only the viable ones."
-  },
-  {
-   "id": "C4-q3",
-   "page": "generating-concepts",
    "section": "From the chart to concepts",
    "question": "A team submits three concepts. All three use a high wing, single fuselage, nose tractor propeller, and conventional tail. They differ only in paint scheme and wingtip shape. What is the problem?",
    "options": [
@@ -41,7 +28,7 @@
    "explanation": "Concepts are distinct only when they differ in ways that affect engineering performance, such as load paths, mass distribution, assembly, or takeoff behavior. These three sketches represent the same concept drawn three times. Every candidate should also be drawn to the same scale for a fair comparison."
   },
   {
-   "id": "C4-q4",
+   "id": "C4-q3",
    "page": "configuration-options",
    "section": "Landing gear",
    "question": "Which landing gear configuration places the center of gravity behind the main wheels, and what ground-handling tendency results?",
@@ -54,7 +41,7 @@
    "explanation": "A tail-dragger places the main wheels ahead of the center of gravity, so once a swerve begins, inertia at the aft center of gravity swings the tail further out and amplifies the swerve. Tricycle gear puts the center of gravity ahead of the main wheels, making the aircraft directionally stable on the ground."
   },
   {
-   "id": "C4-q5",
+   "id": "C4-q4",
    "page": "configuration-options",
    "section": "Propeller position",
    "question": "A team moves the propeller from the nose to a pusher position behind the wing so a camera can view forward from the nose. Which drawback comes with this change?",
@@ -67,7 +54,7 @@
    "explanation": "A pusher propeller runs in the turbulent wake shed by the wing and fuselage, making it louder and somewhat less efficient. Conversely, the forward fuselage remains in clean freestream air, and placing the motor behind the wing shifts the center of gravity aft."
   },
   {
-   "id": "C4-q6",
+   "id": "C4-q5",
    "page": "selecting-a-concept",
    "section": "The gate comes first",
    "question": "A candidate concept exceeds the RFP wingspan limit, even though the team expects it to score highest on every evaluation criterion. How should the team handle it?",
@@ -80,7 +67,7 @@
    "explanation": "A hard requirement is pass-fail, so any noncompliant concept is eliminated at the gate. Including a hard limit inside a weighted matrix allows strong scores on other criteria to mask a disqualifying violation. Documenting the required fix can still yield a compliant revised concept."
   },
   {
-   "id": "C4-q7",
+   "id": "C4-q6",
    "page": "selecting-a-concept",
    "section": "Pugh's method",
    "question": "In a six-criterion Pugh matrix, concept X earns three + and three − ratings against the datum, while concept Y earns six S ratings. Why does Pugh's method keep the three tallies separate instead of computing a single net score?",
@@ -93,7 +80,7 @@
    "explanation": "Summing +1 for better and −1 for worse would give both X and Y a net score of zero, hiding the fact that X has distinct strengths and clear weaknesses. Separate tallies preserve that contrast and point directly to the three negatives on X that can be engineered out in the next iteration."
   },
   {
-   "id": "C4-q8",
+   "id": "C4-q7",
    "page": "selecting-a-concept",
    "section": "The weighted decision matrix",
    "question": "A decision matrix has two criteria with importance ratings of 6 and 4. A concept scores 5 on the first criterion and 2 on the second (on a 1 to 5 scale). What is its normalized weighted score?",
@@ -104,6 +91,19 @@
     "7"
    ],
    "explanation": "The normalized weights are 6/10 = 0.6 and 4/10 = 0.4, giving a weighted score of 0.6 times 5 plus 0.4 times 2, or 3.8. The value 38 is the unnormalized sum before dividing by the total importance of 10, while 3.5 is simply the unweighted average of the two scores."
+  },
+  {
+   "id": "C4-q8",
+   "page": "comparing-designs",
+   "section": "Completing the change",
+   "question": "A team raises the aspect ratio of its wing in the sizing code and changes nothing else. The takeoff mass falls by 90 g. What does this result show?",
+   "options": [
+    "How heavy the aircraft would be if a longer spar weighed nothing, because the mass of the spar was not changed",
+    "That the higher aspect ratio should be adopted, because the aircraft is lighter",
+    "That the code has an error, because a longer wing can never save weight",
+    "That the wing loading must have been changed at the same time"
+   ],
+   "explanation": "The code changes only what it is told to change. A higher aspect ratio lowers induced drag, so the battery shrinks, but the longer and thinner wing also needs a heavier spar. In the example of page 4.4, the complete change makes the aircraft 31 g heavier instead of 90 g lighter. Enter the consequences first, and then compare."
   }
  ]
 }

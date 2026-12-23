@@ -103,7 +103,7 @@
         "Lower mass, because wiring schedules exclude connector hardware",
         "Run current draw, which the weight build-up requires directly"
       ],
-      "explanation": "Wiring affects both empty mass and center of gravity. Because heavy battery and motor leads concentrate near the nose, a routed wiring schedule captures the true wiring CG rather than misplacing all harness mass at the flight controller."
+      "explanation": "Wiring affects both empty mass and center of gravity. Because heavy battery and motor wires concentrate near the nose, a routed wiring schedule captures the true wiring CG rather than misplacing all harness mass at the flight controller."
     }
   ]
 }

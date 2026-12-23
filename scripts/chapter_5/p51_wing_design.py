@@ -16,7 +16,7 @@ from matplotlib.patches import Polygon
 
 from chapter_5.style import *
 from chapter_5.example import (AIRFOILS, AIRFOIL_COLS, AIRFOIL_RE, GEO, SEC, B, N, num, chord, slope_lifting_line,
-                               slope_helmbold)
+                               slope_helmbold, tail_lift)
 from chapter_5.drawing5 import wing_points
 from chapter_2.drawing2 import naca4
 from chapter_2.example import EX
@@ -119,6 +119,55 @@ def _printed():
     v["alt-aV"] = fmt_dec(slope_helmbold(a0, g["AR_v"]), 1)
     v["alt-aT"] = fmt_dec(slope_helmbold(a0, g["AR_t"]), 1)
     v["alt-aW"] = fmt_dec(N("aW"), 1)
+    return v
+
+
+SPAN_AR = (5.0, EX["AR"], 8.0)      # the aspect ratios of the span table, at the wing area of the example
+WASHOUT, SWEEP = 2.0, 5.0           # deg, examples of twist and sweep (invented)
+
+
+def _span():
+    """What the span costs the spar, the lift of the tail at the maximum lift, and the shift that twist
+    and sweep make: each step from the printed digits before it."""
+    v, g = {}, GEO
+    S, lam, tc = N("S"), g["taper"], g["tc"]
+    b0, cr0 = N("b"), N("cr")
+    for ar in SPAN_AR:
+        k = fmt_dec(ar, 1)
+        v[f"span-b-{k}"] = fmt_dec(math.sqrt(ar * S), 2)
+        v[f"span-cr-{k}"] = fmt_dec(2.0 * S / (num(v[f"span-b-{k}"]) * (1.0 + lam)), 3)
+        v[f"span-h-{k}"] = fmt_dec(1000.0 * tc * num(v[f"span-cr-{k}"]), 0)
+        v[f"span-k-{k}"] = fmt_dec(1.0 / (math.pi * N("e") * ar), 4)
+        v[f"span-m-{k}"] = fmt_dec((ar / EX["AR"]) ** 1.5, 2)
+        v[f"span-tube-{k}"] = fmt_dec(ar / EX["AR"], 2)
+    assert v["span-b-6.5"] == B["b"] and v["span-cr-6.5"] == B["cr"], "the middle row is the example"
+    # b^3 at a fixed area is AR^1.5: from the geometry itself
+    for ar in SPAN_AR:
+        b, cr = math.sqrt(ar * S), 2.0 * S / (math.sqrt(ar * S) * (1.0 + lam))
+        close_to((b / b0) ** 2 / (cr / cr0), (ar / EX["AR"]) ** 1.5, 0.01, "b^2/h follows AR^1.5", rel=True)
+    # the moment arm of the lift of one half wing with an elliptical distribution, share of the half-span
+    y = np.linspace(0.0, 1.0, 200001)
+    l = np.sqrt(1.0 - y ** 2)
+    arm = float(np.trapezoid(l * y, y) / np.trapezoid(l, y))
+    close_to(arm, 4.0 / (3.0 * math.pi), 1e-4, "centroid of an elliptical load")
+    v["arm"] = fmt_dec(arm, 2)
+    # from the wing to the aircraft: the tail download at the maximum lift (page 5.4)
+    clt = abs(float(tail_lift(EX["CLmax"], GEO["x_cg"][0])))
+    v["CLT-max"] = fmt_dec(clt, 3)
+    v["St_S"] = fmt_dec(g["St_S"], 2)
+    v["dCL-tail"] = fmt_dec(num(v["St_S"]) * num(v["CLT-max"]), 3)
+    v["CLmax-ac"] = fmt_dec(num(fmt_dec(K_3D * SEC["Clmax"], 2)) - num(v["dCL-tail"]), 2)
+    assert num(v["CLmax-ac"]) >= EX["CLmax"]
+    # twist and sweep, both at the mean aerodynamic chord
+    v["washout"], v["sweep"] = fmt_dec(WASHOUT, 0), fmt_dec(SWEEP, 0)
+    v["y-share"] = fmt_dec((1.0 + 2.0 * lam) / (3.0 * (1.0 + lam)), 2)
+    eta = np.linspace(0.0, 1.0, 20001)
+    c = 1.0 - (1.0 - lam) * eta
+    close_to(float(np.trapezoid(eta * c, eta) / np.trapezoid(c, eta)), (1.0 + 2.0 * lam) / (3.0 * (1.0 + lam)), 1e-6,
+             "the area-weighted mean of a linear twist is the twist at the mean aerodynamic chord")
+    v["washout-mean"] = fmt_dec(WASHOUT * num(v["y-share"]), 1)
+    v["sweep-shift"] = fmt_dec(N("y_mac") * math.tan(math.radians(SWEEP)), 3)
+    v["sweep-pct"] = fmt_dec(100.0 * num(v["sweep-shift"]) / N("mac"), 0)
     return v
 
 
@@ -277,6 +326,8 @@ def values():
     for k, val in v.items():
         if k not in ("first", "second", "first-4"):
             record(TAG, k, val)
+    for k, val in _span().items():
+        record(TAG, k, val)
     # the published section data, as the table prints it
     for i, a in enumerate(AIRFOILS):
         for col, val in zip(AIRFOIL_COLS, AIRFOILS[a]):

@@ -554,7 +554,7 @@ def overturn():
               extension=False, fs=FS_SMALL)
     for y in (0.0, ht):
         ax.plot([xm + X.WHEEL_D / 2.0 + 0.004 if y else xm + 0.004, xm + 0.052], [y, y], color=INK, lw=0.7, zorder=2.5)
-    yb, yc = -ht - 0.075, -ht - 0.145
+    yb, yc = -ht - 0.075, -ht - 0.15
     for x, y0, y1 in ((xn, -0.0125 - 0.004, yc - 0.002), (xm, -ht - 0.0125 - 0.004, yc - 0.002),
                       (xcg, -pt(ax, 6.0), yb - 0.008)):
         ax.plot([x, x], [y0, y1], color=INK, lw=0.7, zorder=2.5)
@@ -885,8 +885,32 @@ SKIP = {"r-t", "h-cg-on-3", "x-cg-on-3", "x-cg-off-3", "cg-n-on", "nose-off", "x
         "alt-vs-lo", "alt-vs-hi", "alt-xm-lo", "alt-xm-hi"}   # computed, not printed
 
 
+def _attitudes():
+    """The attitude of the fuselage at the liftoff speed and at the largest lift coefficient (page 5.4), against
+    the tail-down angle, and the product of the spring deflection and the load factor increment."""
+    from chapter_5.example import trim
+    v, xcg = {}, X.mass_properties()["Loaded"]["cg_mac"]
+    a_lo = float(trim(EX["CLmax"] / EX["k_TO"] ** 2, xcg)[0])
+    a_max = float(trim(EX["CLmax"], xcg)[0])
+    td = X.gear()["crit"]["alpha_td"]
+    v["at-CL"] = fmt_dec(EX["CLmax"] / EX["k_TO"] ** 2, 3)
+    v["at-lo"], v["at-max"] = fmt_dec(a_lo, 1), fmt_dec(a_max, 1)
+    v["at-room"] = fmt_dec(td - num(v["at-lo"]), 1)
+    v["at-room-max"] = fmt_dec(td - num(v["at-max"]), 1)
+    assert num(v["at-room-max"]) > 0.0
+    sink = X.GEAR["sink"] if "sink" in X.GEAR else 0.6
+    v["stiff-Vsink"] = fmt_dec(sink, 1)
+    v["stiff-product"] = fmt_dec(1000.0 * sink ** 2 / 9.81, 1)
+    for i, n in enumerate((3.0, 2.0)):
+        v[f"stiff-dn-{i}"] = fmt_dec(n, 0)
+        v[f"stiff-d-{i}"] = fmt_dec(num(v["stiff-product"]) / n, 0)
+    return v
+
+
 def values():
     """Every number page 8.3 prints."""
+    for k, val in _attitudes().items():
+        record(TAG, k, val)
     for k, val in _printed().items():
         if k not in SKIP:
             record(TAG, k, val)

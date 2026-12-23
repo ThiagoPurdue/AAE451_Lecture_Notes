@@ -411,7 +411,7 @@ def scissor_plot():
          color=text_color(4), ha="left", va="top")
     text(ax, (0.36, float(np.interp(0.36, x, band))), f"static margin {v['SM-hi']}", direction=135, dist=8, fs=FS_SMALL,
          color=STEEL, ha="right", va="bottom", backing=HIGHLIGHT)
-    text(ax, (0.145, r), f"chosen tail, {v['St_S']}", direction=90, dist=6, fs=FS_SMALL, backing=HIGHLIGHT)
+    text(ax, (0.144, r), f"chosen tail, {v['St_S']}", direction=90, dist=6, fs=FS_SMALL, backing=HIGHLIGHT)
     text(ax, (0.045, 0.345), "tail large enough\nfor the three limits", fs=FS_SMALL, backing=HIGHLIGHT)
     callout(ax, (xs, rs), f"smallest tail:\n{v['small-r']} at {v['small-x']}", at=(0.105, 0.078), ha="right", fs=FS_SMALL, gap=6)
     # the two loadings, named in a key
@@ -442,8 +442,37 @@ def make_all():
     scissor_plot()
 
 
+ARMS = (0.45, 0.55, 0.70)                         # m, the tail arms compared at the same neutral point
+
+
+def tail_pairs():
+    """The section on area or arm: the tail area that keeps the neutral point of the page at each tail
+    arm of ARMS, from the printed values of the example."""
+    v, d = {}, N("x_np") - GEO["x_ac"]
+    k, aW, mac, S = N("aT-eff"), N("aW"), N("mac"), N("S")
+    v["pair-d"] = fmt_dec(d, 3)
+    for i, l in enumerate(ARMS):
+        f = num(fmt_dec(l / mac, 2))
+        r = d * aW / (k * (f - d))                                  # neutral point equation solved for St/S
+        v[f"pair-l-{i}"] = fmt_dec(l, 2)
+        v[f"pair-r-{i}"] = fmt_dec(r, 2)
+        wet = 2.0 * 1.02 * r * S                                    # both sides, as in the drag build-up
+        v[f"pair-wet-{i}"] = fmt_dec(wet, 2)
+        v[f"pair-VH-{i}"] = fmt_dec(r * f, 2)
+        v[f"pair-lf-{i}"] = fmt_dec(GEO["l_f"] + l - GEO["l_t"], 2)
+        v[f"pair-cmq-{i}"] = fmt_dec(2.0 * r * f * f * N("aT"), 1)  # magnitude; the derivative is negative
+    assert v["pair-r-1"] == fmt_dec(GEO["St_S"], 2), "the middle pair is the tail of the example"
+    # the longest arm against the present one: what the fuselage adds and what the tail saves
+    dl = ARMS[2] - ARMS[1]
+    more, less = math.pi * GEO["d_f"] * dl, num(v["pair-wet-1"]) - num(v["pair-wet-2"])
+    v["pair-dl"], v["pair-df"], v["pair-wetf"] = fmt_dec(dl, 2), fmt_dec(GEO["d_f"], 2), fmt_dec(more, 2)
+    assert 1.6 < more / less < 2.0, "the fuselage adds almost twice what the tail saves"
+    return v
+
+
 def values():
     """Every number page 5.3 prints."""
     record_all(TAG, _printed())
+    record_all(TAG, tail_pairs())
     for key in ("cube_mass_g", "payload_cubes_min"):                # the RFP box
         record(TAG, key, str(RFP[key]))

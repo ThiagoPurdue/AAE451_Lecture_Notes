@@ -118,6 +118,8 @@ giving a tip-back angle of $\arctan(0.08222/0.24224)$ = 18.7°. With the camera 
 Computed tip-back geometry at the most aft center of gravity (camera removed). The example aircraft clears the minimum tip-back angle by about one degree. Here $h_{cg}$ is the center-of-gravity height above the ground, and the vertical fin is cropped.
 :::
 
+The tail-down angle must also be larger than the attitude of the aircraft at liftoff, or the tail strikes the ground during rotation. At the liftoff lift coefficient of 0.972, the trim solution of [page 5.4](../chapter-5/trim.md) gives an angle of attack of 7.9° at the fuselage reference line. The runway is level and the aircraft has not started to climb, so the attitude is the same 7.9°, and 7.7° of clearance remain. A landing at the maximum lift coefficient needs 13.0° on the straight lift curve of page 5.4, which would leave 2.6°. The real curve bends over before the stall. The airfoil of the example reaches its maximum lift at 15.8° ([page 5.1](../chapter-5/wing-design.md)), and a wing needs a larger angle than its airfoil. The attitude at the stall is then at or above the tail-down angle of 15.62°, and a landing held to the full stall can put the tail on the ground first. The landing flare decides the clearance of the tail here, and the takeoff does not.
+
 Longer gear legs penalize tip-back margin in two ways: they increase $h_{cg}$, which lowers $\alpha_{tb}$, and they elevate the tail, which raises $\alpha_{td}$ and pushes up the required $\alpha_{tb}$.
 
 ## The nose wheel load
@@ -312,6 +314,14 @@ n_L = 1 + \frac{N_\text{legs}\, k\,\delta}{m g} = 1 + \frac{V_\text{sink}}{g}\sq
 
 This energy-balance model assumes undamped linear-spring legs, a rigid airframe, and purely vertical descent, while neglecting tire compliance and gear mass. Because a stiffer leg deflects less and increases $n_L$, any stiffness increase required to meet a deflection limit requires recomputing the landing load.
 
+**Stiff or soft.** The two lines of [](#eq-lg-nl) show the trade. The load factor above 1 grows with $\sqrt{k}$, and the deflection $\delta = V_\text{sink}\sqrt{m/(N_\text{legs} k)}$ falls with $\sqrt{k}$. Their product does not contain the stiffness:
+
+:::{math}
+(n_L - 1)\,\delta = \frac{V_\text{sink}^2}{g} = \frac{0.6^2}{9.81} = 0.0367\ \text{m}
+:::
+
+A gear that adds only 3 g has to deflect $36.7/3 = 12$ mm, and one that adds 2 g has to deflect $36.7/2 = 18$ mm. The static deflection under the weight comes on top. Every millimeter of it comes out of the clearance of the propeller and of the belly. A soft gear protects the wing mount, the battery tray, and the avionics, and asks for longer legs. A stiff gear keeps the clearance and sends the load into the structure. The sink rate enters squared, so a gentler approach is worth more than either.
+
 Certification standards for crewed airplanes set the design descent velocity (sink rate) at $4.4\,(W/S)^{1/4}$ ft/s (with $W/S$ in lb/ft²), bounded between 7 and 10 ft/s (2.1 to 3.0 m/s), with a minimum inertia {term}`load factor` of 2.67 (Federal Aviation Administration [FAA], 2016, § 23.473). A small uncrewed aircraft on grass lands more gently; our example uses an assumed design sink rate of 0.6 m/s. Whenever possible, determine your team's design sink rate from flight-test logs.
 
 ### The stiffness of an inclined leg
@@ -417,7 +427,7 @@ Even though the 4 mm wire produces the lowest landing load factor, it still yiel
 Computed landing load factor and main-leg margin of safety versus sink rate. Stiffer wire generates a higher load factor yet reaches zero margin at a higher sink rate, because section modulus grows faster than impact load. Filled markers indicate the selected leg at the design sink rate and the sink rate where each candidate reaches M.S. = 0.
 :::
 
-The 5 mm leg reaches zero margin at 0.72 m/s, only 20% above the design sink rate, compared with 0.96 m/s for the 6 mm wire and 0.43 m/s for the 4 mm wire. If your flight logs show harder touchdowns, size the main legs for the measured sink rate.
+The 5 mm leg reaches zero margin at 0.72 m/s, only 20% above the design sink rate, compared with 0.96 m/s for the 6 mm wire and 0.43 m/s for the 4 mm wire. If your flight logs show harder touchdowns, size the main legs for the measured sink rate ([page 11.2](../chapter-11/from-log-to-value.md#the-landing) shows how to read it).
 
 ## The nose leg
 
@@ -446,20 +456,21 @@ which gives a buckling margin of 15.1 against an ultimate compressive load of 1.
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A8 applies the methods on this page.
+Assignment A7 asks for the position of the landing gear, and Assignment A8 for the strength of its legs.
 
 - Which gear layout does your team select, and how does it handle soft-field landings?
 - How tall is the grass on your soft field, and does your propeller tip clear it?
 - What are your tip-back, tail-down, and overturn angles at each loading in the ground frame, and which loading governs each?
 - What nose-wheel load range do you adopt, and does your aircraft rotate below the liftoff speed for the 25 m takeoff?
 - What feasible window of main-wheel stations do your criteria leave, and where within it do you place the wheels?
+- At which attitude does your aircraft lift off and land, and how much clearance does the tail keep?
 - What design sink rate and landing load factor do you use, and at what sink rate does your main leg reach zero margin?
 - How do the legs tie into primary structure, and can they be removed so the aircraft fits inside the storage box?
 :::
 
 :::{important} Summary
 - Establish wheel geometry in the ground frame at both loading extremes, checking tip-back, tail-down, nose-wheel load, overturn, takeoff rotation, and clearances together.
-- The landing load factor is $n_L = 1 + (V_\text{sink}/g)\sqrt{N_\text{legs} k/m}$, where an inclined leg has vertical stiffness $k = 3EI/(\ell a_y^2)$.
+- The landing load factor is $n_L = 1 + (V_\text{sink}/g)\sqrt{N_\text{legs} k/m}$, where an inclined leg has vertical stiffness $k = 3EI/(\ell a_y^2)$. The product of the load factor above 1 and the deflection is $V_\text{sink}^2/g$, whatever the stiffness is.
 - Size each main leg for the vector sum of its root bending moments (ultimate stress against yield) and limit deflection under limit load, noting the sink rate at which margin reaches zero.
 :::
 

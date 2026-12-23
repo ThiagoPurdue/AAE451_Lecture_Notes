@@ -554,9 +554,28 @@ def make_all():
 
 
 # ===================================================================== printed values
+# The rehearsal of the assembly on the full-size mockup (invented times, s)
+SETUP = [("out of the case", 75), ("wing joined and seated", 140), ("wing connectors", 110),
+         ("battery and center of gravity", 100), ("battery plug and hatch", 45), ("checks", 130)]
+
+
+def _setup():
+    """The assembly sequence against the setup time of the example's requirement (page 1.3)."""
+    from chapter_1.p13_requirements import COMPLIANCE
+    row = next(r for r in COMPLIANCE if r[0].startswith("Time from the case"))
+    v = {f"su-{i}": str(t) for i, (_, t) in enumerate(SETUP, 1)}
+    total = sum(t for _, t in SETUP)
+    v["su-total"] = str(total)
+    v["su-min"], v["su-limit"], v["su-objective"] = fmt_dec(total / 60.0, 0), str(row[2]), str(row[3])
+    assert total / 60.0 == row[4], "the rehearsed time is the current value of the compliance matrix"
+    v["su-wing"] = str(SETUP[1][1] + SETUP[2][1])
+    v["su-wing-share"] = fmt_dec(100.0 * num(v["su-wing"]) / total, 0)
+    return v
+
+
 def values():
     """Every number page 7.1 prints."""
-    v = _printed()
+    v = {**_printed(), **_setup()}
     skip = {"pair-dy", "shelf-need", "fc-cg-mid", "mt-m-1", "mt-m-3", "mt-T-3",
             "fc1-mount", "shelf", "fc-thick", "mt-F-1", "mt-F-3", "mt-Fn-3", "mt-Fs-3"}   # computed, not printed
     for k, val in v.items():

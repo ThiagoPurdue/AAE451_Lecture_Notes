@@ -21,6 +21,7 @@
 - [4.1 Generating concepts](chapter-4/generating-concepts.md)
 - [4.2 Configuration options](chapter-4/configuration-options.md)
 - [4.3 Selecting a concept](chapter-4/selecting-a-concept.md)
+- [4.4 Comparing designs with numbers](chapter-4/comparing-designs.md)
 
 **Chapter 5: Wing and tail design, stability and control**
 
@@ -57,3 +58,19 @@
 - [9.2 Takeoff, climb, and turns](chapter-9/takeoff-climb-turn.md)
 - [9.3 Mission and payload](chapter-9/mission-and-payload.md)
 - [9.4 Validation and verification](chapter-9/validation.md)
+- [9.5 Sensitivity and the day of the flight](chapter-9/sensitivity.md)
+
+**Chapter 10: Flight simulation**
+
+- [10.1 The linear aerodynamic model](chapter-10/aerodynamic-model.md)
+- [10.2 Estimating the derivatives](chapter-10/estimating-derivatives.md)
+- [10.3 The theory of the motion](chapter-10/motion-theory.md)
+- [10.4 The five modes and how to measure them](chapter-10/modes-and-records.md)
+- [10.5 Building, checking, and using a simulator](chapter-10/using-a-simulator.md)
+
+**Chapter 11: Flight test data**
+
+- [11.1 Before the flight](chapter-11/before-the-flight.md)
+- [11.2 From the log to a measured value](chapter-11/from-log-to-value.md)
+- [11.3 Comparing and deciding](chapter-11/comparing-and-learning.md)
+- [11.4 Accidents and the design review](chapter-11/accidents-and-design-review.md)

@@ -127,7 +127,7 @@ Before flight testing begins, every selected component must be commercially avai
 - **Propeller rpm limit.** On a fully charged pack, no-load motor speed is 12,768 rpm against the propeller's 13,636 rpm structural limit (94% of the limit). This check intentionally uses the manufacturer's 760 rpm/V datasheet constant rather than the fitted 740 rpm/V value from page 6.2 used in performance calculations, giving a conservative upper bound. With the propeller mounted, peak loaded speed reaches 10,500 rpm.
 - **Motor current and power.** At full throttle on a full pack, the motor draws 40.7 A against its 50 A rating and 638 W against its 750 W rating.
 - **Speed controller.** Applying a 1.2 safety factor to peak current yields 48.8 A against the 60 A controller rating.
-- **Power-module leads.** Ground-roll battery current reaches 37.2 A, exceeding the 30 A continuous rating of the leads on [page 7.3](../chapter-7/power-and-wiring.md) (rated to 60 A for bursts under one minute). Full-throttle operation must be treated as a burst; as [page 9.3](mission-and-payload.md#the-full-throttle-burst) showed, running warm-up, ground roll, and climb back to back leaves no usable burst margin.
+- **Power-module wires.** Ground-roll battery current reaches 37.2 A, exceeding the 30 A continuous rating of the wires on [page 7.3](../chapter-7/power-and-wiring.md) (rated to 60 A for bursts under one minute). Full-throttle operation must be treated as a burst; as [page 9.3](mission-and-payload.md#the-full-throttle-burst) showed, running warm-up, ground roll, and climb back to back leaves no usable burst margin.
 
 Check 1 on page 9.1 relied on these four limits. Chapter 7 placed the avionics and sized the wiring for these currents, and Chapter 8 sized the primary structure for the loads at this weight, confirming that every component analyzed in this chapter can be purchased or fabricated.
 
@@ -190,7 +190,7 @@ $$
 3.60^2 / (2 \times 16.70) = 0.39\ \text{m/s}
 $$
 
-as large as the calibration error itself. Always align calibration legs into and with the wind, keep runs brief, repeat each pair, and fly a third perpendicular leg to check for crosswind.
+as large as the calibration error itself. Always align calibration legs into and with the wind, keep runs brief, repeat each pair, and fly a third perpendicular leg to check for crosswind. [Page 11.2](../chapter-11/from-log-to-value.md#ft-wind) finds the wind and the true airspeed from complete laps and corrects the setting of the sensor.
 
 ## The requirements
 
@@ -246,7 +246,7 @@ The turn requirement involves two checks. Turn lift coefficient at 40 m radius i
 
 Both takeoff rows evaluate ground roll from rest to liftoff. Nominal-pack ground roll is 24.9 m (29.7 m at the worst corner of all three ranges), meeting the 30 m requirement in both rows. Flight testing must measure the same ground-roll distance rather than total distance to clear an obstacle.
 
-Each Open requirement has a verification plan ordered by the flight-test schedule:
+Each Open requirement has a verification plan ordered by the flight-test schedule. [Page 11.1](../chapter-11/before-the-flight.md) turns these plans into test points, and [page 11.3](../chapter-11/comparing-and-learning.md#met-not-met-or-not-shown-yet) updates the matrix after a flight.
 
 - **Mass.** Weigh the ready-to-fly aircraft with battery and camera installed against page 8.6's 3.591 kg build-up at weigh-in prior to first flight.
 - **Setup time.** Time a single operator assembling the aircraft from its transport case to flight-ready status at the first field session, and repeat once the crew has practiced. Because Chapters 2 through 9 do not model assembly time, page 1.3's 10 min estimate stands until demonstrated.
@@ -261,7 +261,11 @@ At sea level on a standard day, nominal-pack ground roll is 24.9 m, comfortably 
 
 Page 2.3's analysis remains valid for the conditions it assumed: sea level, standard day, calm air, dry short grass, and page 6.3's nominal battery state. The problem lies in the requirement itself, which specified surface and wind while omitting field elevation, ambient temperature, and battery state, just as page 1.3 highlighted a mass requirement that omitted whether battery and camera were installed. Without stated operating conditions, a takeoff requirement can pass verification under textbook assumptions while failing in real customer service.
 
-Identifying that gap is validation. If the customer operates from farms at 500 m elevation during hot weather, the written requirement does not match the actual need. Rewriting it is a joint decision for your team and the customer, and it carries a real design cost: specifying a 1,300 m density altitude causes the example aircraft to fail a requirement it currently meets, demanding higher thrust, a larger wing, or lower mass. Exercise 1 walks through rewriting that requirement.
+Identifying that gap is validation. If the customer operates from farms at 500 m elevation during hot weather, the written requirement does not match the actual need. Rewriting it is a joint decision for your team and the customer, and it carries a real design cost: specifying a 1,300 m density altitude causes the example aircraft to fail a requirement it currently meets, demanding higher thrust, a larger wing, or lower mass. Exercise 1 walks through rewriting that requirement. [Page 9.5](sensitivity.md) shows how far the results move with each input, and what happens when several of these conditions meet on one day.
+
+:::{seealso}
+[Chapter 10](../chapter-10/aerodynamic-model.md) puts the aircraft of this chapter into a flight simulator, and [page 10.5](../chapter-10/using-a-simulator.md) gives each prediction a tolerance before the flight test.
+:::
 
 :::{admonition} Your RFP
 :class: rfp
@@ -295,16 +299,6 @@ Assignment A9 requires comparing your performance results against your earlier a
 4. The example aircraft stalls at 11.44 m/s at sea level. At the hot field, at what indicated airspeed reading and what true airspeed will it stall? Which of the two sets the takeoff ground roll?
 5. A requirement states that the aircraft "shall fly the survey in winds up to 8 m/s." Using {numref}`tbl-oswald` and the low-rpm propeller penalty, write the pre-test prediction you would enter in the compliance matrix, including all conditions.
 6. Suppose stall flight testing measures a maximum lift coefficient of 1.2, below the range evaluated on this page. Which rows of {numref}`tbl-requirements-9` change, and which limit then sets the example aircraft's maximum payload?
-:::
-
-## Quiz
-
-:::{iframe} ../quickcheck/quiz-chapter-9.html
-:label: quiz-chapter-9
-:width: 100%
-:enumerated: false
-
-Quiz on Chapter 9: eight questions, one at a time, with the explanation after each answer. It is not graded and nothing is recorded.
 :::
 
 ## References

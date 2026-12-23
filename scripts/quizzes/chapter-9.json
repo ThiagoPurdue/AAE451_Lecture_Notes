@@ -30,19 +30,6 @@
     {
       "id": "C9-q3",
       "page": "takeoff-climb-turn",
-      "section": "The ground roll",
-      "question": "Ground roll is integrated numerically with a fixed time step. Halving the step from 0.2 s to 0.1 s increases the computed roll by 0.086 m, and halving again to 0.05 s increases it by 0.042 m. What does this indicate?",
-      "options": [
-        "The integration scheme is first order and converging, with each halving reducing the step change by half as the roll approaches its limit from below",
-        "The integration scheme is second order, dividing the error by four at each halving so that 0.05 s is already exact",
-        "The integration scheme is diverging because computed roll keeps increasing as the step size shrinks",
-        "The acceleration calculation contains an error because a valid integration gives identical results for all time steps"
-      ],
-      "explanation": "Reducing the step from 0.2 s to 0.1 s lengthens the roll by 21.354 - 21.268 = 0.086 m, and from 0.1 s to 0.05 s by 21.396 - 21.354 = 0.042 m. Halving the change when the time step halves is the characteristic behavior of a first-order scheme. Because each step holds the higher starting acceleration constant while actual acceleration decreases with speed, coarser steps reach liftoff early and converge from below. Between 2 ms and 1 ms the change is just 1 mm. This convergence test requires no exact solution to compare against."
-    },
-    {
-      "id": "C9-q4",
-      "page": "takeoff-climb-turn",
       "section": "The conditions that move the roll",
       "question": "On a 35 &deg;C afternoon, an airfield at 500 m elevation has a density ratio of 0.881, matching the standard atmosphere at 1,300 m. How does this affect the takeoff of the example aircraft?",
       "options": [
@@ -54,7 +41,7 @@
       "explanation": "Density altitude is the standard-atmosphere altitude having the same air density as the field, here 1,300 m. Lift, drag, and propeller thrust all scale with air density rather than geometric elevation. Although indicated airspeed at liftoff stays the same, true airspeed increases as density drops, and the propeller produces less thrust. On a nominal pack, ground roll increases from 24.88 m to 31.83 m, exceeding the 30 m threshold, which is reached at a density altitude of 995 m."
     },
     {
-      "id": "C9-q5",
+      "id": "C9-q4",
       "page": "mission-and-payload",
       "section": "The same mission in wind",
       "question": "Two 750 m survey lines are flown at 16 m/s airspeed, one directly into an 8 m/s wind and one directly with it. Compared with 93.75 s in calm air, how long does the pair take?",
@@ -67,7 +54,7 @@
       "explanation": "Ground speeds are 8 m/s upwind and 24 m/s downwind, giving leg times of 750/8 = 93.75 s and 750/24 = 31.25 s, for a total of 125.00 s. Because airspeed and battery power remain identical on both legs, energy increases in direct proportion to flight time. Time lost into the headwind always exceeds time gained with an equal tailwind."
     },
     {
-      "id": "C9-q6",
+      "id": "C9-q5",
       "page": "mission-and-payload",
       "section": "The maximum payload",
       "question": "With the center of gravity held fixed and takeoff evaluated on a nominal battery pack, which constraint sets the maximum payload of the example aircraft?",
@@ -80,7 +67,7 @@
       "explanation": "Maximum payload is set by the lowest payload that reaches any active constraint. In the required 8 m/s wind, usable battery energy runs out after ten survey lines at 0.903 kg payload, only 0.203 kg above the camera mass, and that margin depends on the computed Oswald efficiency. The nominal-pack ground roll limit follows at 0.997 kg. At higher battery voltages the takeoff limit moves higher, making the 1.061 kg stall-speed limit the second active constraint after the windy survey."
     },
     {
-      "id": "C9-q7",
+      "id": "C9-q6",
       "page": "validation",
       "section": "The Oswald efficiency",
       "question": "The baseline analysis uses a computed Oswald efficiency of 0.973. If flight testing measures 0.70, at the lower end of the typical range, how are the survey requirements affected?",
@@ -93,7 +80,7 @@
       "explanation": "At <i>e</i> = 0.70, the calm-air mission consumes 33.77 Wh and still supports 12.10 survey lines. In an 8 m/s wind, however, remaining usable energy covers only 9.04 lines. Meeting the windy survey requirement demands <i>e</i> of at least 0.853, near the upper end of the typical 0.70 to 0.85 range, and up to 0.920 when including the low-rpm propeller efficiency penalty from page 6.1. Flight-test drag measurements are needed to resolve this margin. Stall speed depends on maximum lift coefficient rather than induced drag."
     },
     {
-      "id": "C9-q8",
+      "id": "C9-q7",
       "page": "validation",
       "section": "The requirements",
       "question": "The takeoff distance requirement on page 1.3 specifies verification by test. Analysis predicts a 24.9 m ground roll against the 30 m threshold. What status does the compliance matrix record now?",
@@ -104,6 +91,19 @@
         "Verified for the threshold and Failed for the 20 m target"
       ],
       "explanation": "Compliance status follows the specified verification method. A requirement verified by analysis is marked Verified once it holds across the plausible range of every assumed input; for the 30 m constraint of page 2.3, the worst-case roll is 29.7 m at a maximum lift coefficient of 1.3, an Oswald efficiency of 0.70, and a rolling friction coefficient of 0.12. A requirement verified by test remains Open with its predicted value and test plan until measured in flight test. The hot-field case is a validation issue because the requirement specifies surface and wind but omits field elevation, temperature, and battery state."
+    },
+    {
+      "id": "C9-q8",
+      "page": "sensitivity",
+      "section": "How the results scale",
+      "question": "The finished structure is heavier than planned, and the aircraft weighs 5% more. With the wing, the propulsion system, and the day unchanged, what do the exponents predict for the ground roll?",
+      "options": [
+        "About 10% longer, because the weight raises both the mass to accelerate and the square of the liftoff speed",
+        "About 5% longer, because only the mass to accelerate grows",
+        "About 2.5% longer, because the ground roll grows in proportion to the stall speed",
+        "Unchanged, because the thrust of the propeller is the same"
+      ],
+      "explanation": "The work of the mean net force equals the kinetic energy at liftoff, so the roll is proportional to the mass times the square of the liftoff speed. The square of the stall speed is itself proportional to the weight, which gives an exponent of 2 for the weight. The full model gives slightly more than that, because a heavier aircraft also has more rolling friction and lifts off at a speed where the thrust is lower."
     }
   ]
 }

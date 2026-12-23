@@ -279,7 +279,13 @@ $$
 
 The resulting {term}`clean polar` is $C_D = 0.0369 + 0.0503\, C_L^2$ ({numref}`fig-clean-polar`). In these notes, "clean" means excluding {term}`trim drag`: the tail's parasite drag is already counted, while the extra drag from tail balancing loads is added on [page 5.4](trim.md). (In full-scale textbooks, "clean" typically denotes retracted gear and flaps; here the fixed landing gear is already included in the clean polar.)
 
-Two operating points on the polar are central to performance analysis. The first is maximum {term}`lift-to-drag ratio` and its corresponding lift coefficient:
+Two operating points on the polar are central to performance analysis. The first is maximum {term}`lift-to-drag ratio` and its corresponding lift coefficient. Drag over lift is $C_D/C_L = C_{D_0}/C_L + k C_L$. The first part falls with $C_L$ and the second part grows, so there is a minimum where the derivative $-C_{D_0}/C_L^2 + k$ is zero:
+
+$$
+C_L = \sqrt{\frac{C_{D_0}}{k}} = \sqrt{\pi\, e\, \text{AR}\, C_{D_0}}, \qquad \left(\frac{L}{D}\right)_\text{max} = \frac{1}{2\sqrt{k\,C_{D_0}}} = \frac{1}{2}\sqrt{\frac{\pi\, e\, \text{AR}}{C_{D_0}}}
+$$
+
+For the sample aircraft,
 
 $$
 \left(\frac{L}{D}\right)_\text{max} = \frac{1}{2\sqrt{0.0503 \times 0.0369}} = 11.61

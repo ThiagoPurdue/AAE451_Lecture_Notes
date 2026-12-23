@@ -162,7 +162,7 @@ The example motor used in these notes is a representative synthetic design whose
 Four items on a motor datasheet warrant careful attention:
 
 - **Maximum power depends on cell count.** Always use the rating specified for your actual battery configuration.
-- **Published resistance covers the motor windings alone**, excluding the speed controller, leads, and connectors.
+- **Published resistance covers the motor windings alone**, excluding the speed controller, wires, and connectors.
 - **No-load current is measured at a single test voltage.** In our first-order model, we treat it as constant.
 - **Published $K_v$ is measured unloaded.** When loaded bench data yield a different effective value, use the bench-fitted value for performance predictions.
 
@@ -204,7 +204,7 @@ $$
 with a root-mean-square voltage residual of 0.02 V across the four fitted rows and a maximum residual of 0.03 V. Comparing these fitted constants against the datasheet provides a sanity check:
 
 - **Speed constant.** $K_t = 0.01291$ N·m/A corresponds to 740 rpm/V, 2.6% lower than the datasheet value of 760 rpm/V ($60 / (2\pi \times 760) = 0.01256$ N·m/A). Differences of a few percent in either direction are typical because datasheet $K_v$ is measured unloaded and with a different controller.
-- **Drive resistance.** The fitted 0.0582 Ω is 1.4 times the 0.042 Ω bare winding resistance, reflecting added resistance in the speed controller, leads, and connectors. A fitted value lower than the published winding resistance would signal a measurement or fitting error.
+- **Drive resistance.** The fitted 0.0582 Ω is 1.4 times the 0.042 Ω bare winding resistance, reflecting added resistance in the speed controller, wires, and connectors. A fitted value lower than the published winding resistance would signal a measurement or fitting error.
 
 Because input voltage and current were measured ahead of the speed controller, the fitted resistance $R$ already captures controller losses. Do not apply an additional speed-controller efficiency factor on top of this model, or you will double-count those losses.
 
@@ -299,7 +299,7 @@ The battery pack must meet voltage, energy, and discharge-current requirements s
 
 **Current.** Pack {term}`discharge rate` is current divided by capacity (expressed in C, or h⁻¹). Our example pack carries a 30C continuous rating (30 per hour), allowing up to $30 \times 3.3 = 99$ A. The estimated peak current of 41.1 A corresponds to a comfortable $41.1 / 3.3 = 12.5$ per hour.
 
-**Voltage under load.** Internal battery and lead resistance cause terminal voltage to sag under current draw. With 0.028 Ω between the cells and speed controller, 41.1 A produces a voltage drop of $41.1 \times 0.028 = 1.15$ V. Consequently, a fully charged pack delivers $16.8 - 1.15 = 15.65$ V at the controller input, while a pack discharged to nominal open-circuit voltage delivers $14.8 - 1.15 = 13.65$ V.
+**Voltage under load.** The resistance of the battery and of the wires causes the terminal voltage to sag under current draw. With 0.028 Ω between the cells and speed controller, 41.1 A produces a voltage drop of $41.1 \times 0.028 = 1.15$ V. Consequently, a fully charged pack delivers $16.8 - 1.15 = 15.65$ V at the controller input, while a pack discharged to nominal open-circuit voltage delivers $14.8 - 1.15 = 13.65$ V.
 
 As a result, controller input voltage varies continuously with both state of charge and current ({numref}`fig-pack-voltage`). Throughout this chapter, baseline performance calculations use 14.8 V at the controller input, while component limit checks use a fully charged pack where current and rpm reach their maxima.
 

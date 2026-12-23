@@ -422,7 +422,7 @@ def pack_voltage():
     numbers of the chapter."""
     v = _printed()
     fig, ax = plot_axes(6.5, 3.9, "Battery current, A", "Voltage at the speed controller, $V_B$, V", (0.0, 60.0), (0.0, 18.0),
-                        [0, 10, 20, 30, 40, 50, 60], [0, 3, 6, 9, 12, 15, 18], left=0.095, right=0.975, bottom=0.145,
+                        [0, 10, 20, 30, 40, 50, 60], [0, 3, 6, 9, 12, 15, 18], left=0.095, right=0.975, bottom=0.144,
                         top=0.955)
     I = np.linspace(0.0, 60.0, 50)
     for Voc, name, x_at, off in ((V_FULL, f"full pack, {v['V-full']} V with no load", 14.0, (0, 14)),

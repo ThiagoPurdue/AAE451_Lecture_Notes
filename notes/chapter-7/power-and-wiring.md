@@ -9,7 +9,7 @@ short_title: 7.3 Power and wiring
 - Propulsion battery voltage exceeds avionics ratings, so two separate regulated rails step it down: one dedicated to servos, and one for the flight controller and sensors.
 - Verify every power rail under worst-case current draw, assuming all servos stall simultaneously on the servo rail.
 - A wiring diagram maps every component, wire run, and power rail; a wiring schedule adds port assignments, gauges, lengths, voltage drops, and masses.
-- Thermal current ratings size short, high-current battery leads, whereas allowable voltage drop sizes long, small-gauge avionics runs.
+- Thermal current ratings size short, high-current battery wires, whereas allowable voltage drop sizes long, small-gauge avionics runs.
 :::
 
 ## Two supplies from one battery
@@ -72,13 +72,13 @@ representing just 27% of the power module's 3.0 A rating.
 
 :::
 
-**Source voltage compatibility.** At the regulator outputs, both rails fall within every connected device's rating. Note that the GPS unit accepts 4.7 to 5.2 V, placing the 5.2 V controller rail right at its upper limit (Holybro sells the flight controller, power module, and GPS as a matched kit, though this boundary should still be noted in your report). Actual terminal voltage at each component is slightly lower due to resistive lead loss, which we verify in the wiring schedule below.
+**Source voltage compatibility.** At the regulator outputs, both rails fall within every connected device's rating. Note that the GPS unit accepts 4.7 to 5.2 V, placing the 5.2 V controller rail right at its upper limit (Holybro sells the flight controller, power module, and GPS as a matched kit, though this boundary should still be noted in your report). Actual terminal voltage at each component is slightly lower due to losses in the wires, which we verify in the wiring schedule below.
 
 **Flight-controller port current limits.** Peripheral devices draw power through internal current limiters on the flight controller board. The Pixhawk 6C uses two 1.5 A limiters: one serving TELEM1 and GPS2 jointly, and a second serving all remaining peripheral ports (Holybro, n.d.-a). Our three peripherals share the second limiter at 0.30 A (20% of its rating). Adding a telemetry radio or extra payload sensor requires re-checking the relevant limiter.
 
 ## The total power and the average
 
-The RFP caps propulsion electrical power at 1,000 W. Adopting the conservative interpretation, we compare total battery power (propulsion plus avionics) against that 1,000 W ceiling under the worst case: full throttle on a fully charged pack with all servos stalled. From [page 6.3](../chapter-6/matching.md), peak full-pack propulsion draw is 638 W at 40.7 A (the same worst case used below for battery lead ratings). Adding $5.0 \times 3.0 = 15.0$ W for the servo rail and $5.2 \times 0.80 = 4.2$ W for the controller rail gives
+The RFP caps propulsion electrical power at 1,000 W. Adopting the conservative interpretation, we compare total battery power (propulsion plus avionics) against that 1,000 W ceiling under the worst case: full throttle on a fully charged pack with all servos stalled. From [page 6.3](../chapter-6/matching.md), peak full-pack propulsion draw is 638 W at 40.7 A (the same worst case used below for battery wire ratings). Adding $5.0 \times 3.0 = 15.0$ W for the servo rail and $5.2 \times 0.80 = 4.2$ W for the controller rail gives
 
 :::{math}
 P = 638 + 15.0 + 4.2 = 657\ \text{W}
@@ -123,6 +123,22 @@ and $(16.8 - 5.0) \times 0.6 = 7.1$ W even during steady cruise, shedding more h
 
 The second option adds a dedicated small receiver battery solely for the servo rail. This preserves flight control authority if the main propulsion pack depletes or fails, at the cost of extra battery mass, an additional switch, and another pack to charge and inspect before flight. Relying on a BEC means control power ends if the propulsion battery runs dry, reinforcing the importance of the Chapter 3 energy margin.
 
+## When a supply fails
+
+Ask of each supply what the aircraft does when it is gone. Two cases need an answer in your report.
+
+**The BEC fails.** The servo rail falls to zero. The flight controller has its own supply and goes on computing and recording, but no surface moves, and the air pushes each one toward its floating angle. No procedure recovers the aircraft from that point, so the whole protection is in the design: a BEC with a margin over the stall current of all servos, connectors that cannot shake loose, a horn and linkage with no servo stalled at the end of its travel, and a separate pack if the margin is small.
+
+**The speed controller reaches its cutoff.** Lithium polymer cells are damaged when they are discharged too far. The speed controller measures the voltage of the pack and cuts the motor when it falls to a set value, the {term}`low-voltage cutoff`. One controller of 40 A offers 9 V for three cells and 12 V for four, and warns by pulsing the motor (Horizon Hobby, n.d.). The BEC in the controller goes on feeding the servos. The aircraft has control and no thrust, and it has to glide to the field.
+
+The cutoff compares the voltage *under load*. The example sets 3.0 V per cell, 12.0 V in total. At that voltage the motor draws about 25 A at full throttle, which takes $25 \times 0.028 = 0.7$ V inside the pack. Full throttle reaches the cutoff when the pack at rest still has $12.0 + 0.7 = 12.7$ V, or 3.2 V per cell. The pilot who applies full power for a second attempt at the landing is the one who finds the cutoff.
+
+The design and the procedure answer together:
+
+- Give the flight controller its own battery limits, above the cutoff. In ArduPilot, `BATT_LOW_VOLT` acts when the voltage stays below a value for a set time, `BATT_LOW_MAH` acts on the capacity that is left, and `BATT_FS_LOW_ACT` chooses the action, such as a return to the launch point (ArduPilot, n.d.). Both need a power module that measures correctly.
+- Land by time, with the energy margin of [Chapter 3](../chapter-3/mission-energy.md) still in the pack, and write the voltage and the time on the flight card.
+- Charge fully before a flight. Some controllers set the cutoff as a share of the voltage at power-up, and a partly charged pack then moves the cutoff down.
+
 ## The wiring diagram
 
 A {term}`wiring diagram` depicts every electrical item from the avionics register as a labeled block and every wire bundle between components as a numbered run ({numref}`fig-pw-wiring`).
@@ -143,9 +159,9 @@ A clean wiring diagram observes five conventions:
 - **Port names are identified at both ends** (on the diagram or in the schedule), preventing misconnection among identical connectors on the flight controller.
 - **Pneumatic tubing is included.** Although the pitot probe is unpowered, its twin pressure tubes require routing and length tracking.
 
-To keep terminology unambiguous: a *run* is one logical connection on the diagram, a *lead* is wiring permanently attached to a component, a *cable* is a detachable harness with connectors at both ends, and a *wire* is an individual conductor.
+To keep terminology unambiguous: a *run* is one logical connection on the diagram, a *cable* is a group of wires, either permanently attached to a component or detachable with connectors at both ends, and a *wire* is an individual conductor.
 
-Note that run R8 is bidirectional: this three-wire speed-controller throttle lead sends the PWM throttle command from the flight controller to the speed controller on its signal wire while carrying 5.0 V BEC power back to the flight controller's servo rail on its power and ground wires.
+Note that run R8 is bidirectional: this three-wire speed-controller throttle cable sends the PWM throttle command from the flight controller to the speed controller on its signal wire while carrying 5.0 V BEC power back to the flight controller's servo rail on its power and ground wires.
 
 ## The wire gauge
 
@@ -175,7 +191,7 @@ where copper resistivity is $\rho = 1.724 \times 10^{-8}$ Ω·m. {numref}`tbl-pw
 
 Undersized wire fails in two distinct ways, each governing a different class of runs.
 
-**Overheating.** Carrying current $I$ dissipates $I^2 R'$ watts per meter of conductor. Thermal limits govern short, high-current runs connecting the battery, power module, speed controller, and motor. At our 40.7 A full-pack peak ([page 6.3](../chapter-6/matching.md)), 12 AWG wire dissipates $40.7^2 \times 0.00521 = 8.6$ W/m, whereas 20 AWG wire would dissipate a destructive 55 W/m. Because allowable current depends on insulation temperature rating and airflow, rely on manufacturer ratings. Our power module uses 12 AWG leads rated with its connectors for 30 A continuous and 60 A for bursts under one minute (Holybro, n.d.-e). In our mission profile (page 6.3), full-power warm-up (41.7 s) plus takeoff (4.2 s) totals $41.7 + 4.2 = 45.9$ s, clearing the one-minute burst limit, while climb draws only 11.2 A continuously. [Page 9.3](../chapter-9/mission-and-payload.md#the-full-throttle-burst) computes the climb at full throttle instead, and the burst then uses almost all of the one-minute limit. Continuous full-throttle level flight would exceed the continuous rating, however: even at the 34.1 m/s full-pack maximum speed, battery current remains 30.2 A (above 30 A). Accordingly, our aircraft restricts full throttle to bursts under one minute, an operational limit that belongs on the preflight checklist.
+**Overheating.** Carrying current $I$ dissipates $I^2 R'$ watts per meter of conductor. Thermal limits govern short, high-current runs connecting the battery, power module, speed controller, and motor. At our 40.7 A full-pack peak ([page 6.3](../chapter-6/matching.md)), 12 AWG wire dissipates $40.7^2 \times 0.00521 = 8.6$ W/m, whereas 20 AWG wire would dissipate a destructive 55 W/m. Because allowable current depends on insulation temperature rating and airflow, rely on manufacturer ratings. Our power module uses 12 AWG wires rated with its connectors for 30 A continuous and 60 A for bursts under one minute (Holybro, n.d.-e). In our mission profile (page 6.3), full-power warm-up (41.7 s) plus takeoff (4.2 s) totals $41.7 + 4.2 = 45.9$ s, clearing the one-minute burst limit, while climb draws only 11.2 A continuously. [Page 9.3](../chapter-9/mission-and-payload.md#the-full-throttle-burst) computes the climb at full throttle instead, and the burst then uses almost all of the one-minute limit. Continuous full-throttle level flight would exceed the continuous rating, however: even at the 34.1 m/s full-pack maximum speed, battery current remains 30.2 A (above 30 A). Accordingly, our aircraft restricts full throttle to bursts under one minute, an operational limit that belongs on the preflight checklist.
 
 **Excessive voltage drop.** Because current travels out along the supply conductor and returns along ground, a run of length $L$ introduces resistance across $2L$ of wire.
 
@@ -185,7 +201,28 @@ Undersized wire fails in two distinct ways, each governing a different class of 
 The {term}`voltage drop` across a two-conductor power run of length $L$ is $\Delta V = I\,R'\,2L$. The downstream component receives supply voltage minus $\Delta V$.
 :::
 
-Voltage drop sizes long, low-current servo and sensor runs. Our example enforces an illustrative 3% per-run voltage-drop limit. By contrast, voltage drop rarely sizes short battery leads: a 20 AWG battery-to-power-module lead would experience only a 1.8% drop yet fail thermally long before voltage loss mattered.
+### How the mass of a wire grows with its length
+
+Suppose that a run may lose $\Delta V$. The definition of the voltage drop with [](#eq-pw-resistance) gives the area that the wire needs, and the area times the length gives the mass of the copper:
+
+:::{math}
+:label: eq-pw-wire-mass
+A = \frac{2\,\rho\,L\,I}{\Delta V} \qquad\qquad m = N\,\rho_\text{Cu}\,A\,L = \frac{2\,N\,\rho\,\rho_\text{Cu}\,I\,L^2}{\Delta V}
+:::
+
+where $N$ is the number of conductors and $\rho_\text{Cu}$ the density of copper. The mass grows with the *square* of the length, because a longer wire is also a thicker wire. Run R9 below has a length of 0.710 m, carries 0.7 A, and may lose 3% of 5.0 V, or 0.15 V:
+
+:::{math}
+A = \frac{2 \times 1.724 \times 10^{-8} \times 0.710 \times 0.7}{0.15} \times {10}^{6} = 0.114\ \text{mm}^2
+:::
+
+The next standard gauge is 26 AWG. A run of twice the length would need 0.228 mm² and four times the copper.
+
+When heating sets the wire, the area depends only on the current and the mass grows with $L$. Those are the heaviest wires of the aircraft. Moving the speed controller 100 mm farther from the battery adds 9.4 g of 12 AWG cable. For these reasons the battery, the power module, the speed controller, and the motor sit close together, and a long distance is given to the signals. A pack with more cells helps every power cable: for the same power the current falls with the voltage, and the allowed drop, a share of the voltage, grows with it.
+
+### Which limit sizes which run
+
+Voltage drop sizes long, low-current servo and sensor runs. Our example enforces an illustrative 3% per-run voltage-drop limit. By contrast, voltage drop rarely sizes short battery wires: a 20 AWG battery-to-power-module wire would experience only a 1.8% drop yet fail thermally long before voltage loss mattered.
 
 ## Every run has a length and a mass
 
@@ -213,7 +250,7 @@ L = 0.050 + 0.536 + 0.074 + 0.05 = 0.710\ \text{m}
 :alt: The example aircraft from above, to scale, with the runs of the schedule drawn in the line styles of the wiring diagram. Thick solid lines for the battery supply join the motor, the speed controller, the power module, and the battery in the nose, and a dotted line, run R4, and a dashed line, run R8, go aft from there to the flight controller; four more runs go on aft to the receiver, the GPS unit, and the two tail servos. Run R9 leaves the flight controller, goes 0.050 meters forward and 0.536 meters out along the right wing to the aileron servo, with a note that adds 0.074 meters up and 0.05 meters of service loop to give 0.710 meters, and run R6 goes the same way to the airspeed sensor. Small squares mark the four connections undone at each assembly, at the battery and where R6, R9, and R10 cross the wing joint. Two markers on the position axis show the center of gravity of the wiring at 0.230 meters and of the items at 0.374 meters.
 :width: 100%
 
-Scale top-view wiring routing on the {numref}`fig-av-zones` layout using orthogonal paths from [](#eq-pw-length). Parallel fuselage runs are offset visually for clarity. Three runs cross the removable wing joint, and heavy nose propulsion leads pull the wiring CG well forward of the avionics-components CG.
+Scale top-view wiring routing on the {numref}`fig-av-zones` layout using orthogonal paths from [](#eq-pw-length). Parallel fuselage runs are offset visually for clarity. Three runs cross the removable wing joint, and heavy nose propulsion wires pull the wiring CG well forward of the avionics-components CG.
 :::
 
 **Step 2: Voltage drop.** Under the 0.7 A stall current, 26 AWG wire (0.1339 Ω/m) drops
@@ -224,7 +261,7 @@ Scale top-view wiring routing on the {numref}`fig-av-zones` layout using orthogo
 
 or 2.7% of the 5.0 V rail, satisfying our 3% limit. Dropping to 28 AWG would lose 4.2%, making 26 AWG the lightest acceptable gauge.
 
-**Step 3: Mass.** A servo lead contains three conductors (power, ground, and signal). Multiplying bare copper mass by an illustrative factor of 1.6 for insulation and connectors (replace this factor by weighing a sample length of your actual cable) gives, with area in mm², length in m, and copper density in g/cm³:
+**Step 3: Mass.** A servo cable contains three conductors (power, ground, and signal). Multiplying bare copper mass by an illustrative factor of 1.6 for insulation and connectors (replace this factor by weighing a sample length of your actual cable) gives, with area in mm², length in m, and copper density in g/cm³:
 
 :::{math}
 m = 3 \times 0.129 \times 0.710 \times 8.89 \times 1.6 = 3.9\ \text{g}
@@ -237,28 +274,28 @@ m = 3 \times 0.129 \times 0.710 \times 8.89 \times 1.6 = 3.9\ \text{g}
 
 | Run | From, port | To, port | Supply | Wires |
 | --- | --- | --- | --- | ---: |
-| R1 | Battery, main lead | Power module, input | battery supply | 2 |
-| R2 | Power module, output | Speed controller, battery leads | battery supply | 2 |
-| R3 | Speed controller, motor leads | Motor, three leads | battery supply | 3 |
+| R1 | Battery, main cable | Power module, input | battery supply | 2 |
+| R2 | Power module, output | Speed controller, battery wires | battery supply | 2 |
+| R3 | Speed controller, motor wires | Motor, three wires | battery supply | 3 |
 | R4 | Power module, six-pin cable | Flight controller, power port 1 | controller rail | 6 |
 | R5 | Flight controller, GPS port 1 | GPS unit, ten-pin cable | controller rail | 10 |
 | R6 | Flight controller, I2C port | Airspeed sensor, four-pin cable | controller rail | 4 |
-| R7 | Flight controller, receiver input | Receiver, signal lead | controller rail | 3 |
-| R8 | Speed controller, throttle lead with the BEC | Flight controller, servo output 3 | servo rail | 3 |
-| R9 | Flight controller, servo output 1 | Right aileron servo, servo lead | servo rail | 3 |
-| R10 | Flight controller, servo output 5 | Left aileron servo, servo lead | servo rail | 3 |
-| R11 | Flight controller, servo output 2 | Elevator servo, servo lead | servo rail | 3 |
-| R12 | Flight controller, servo output 4 | Rudder servo, servo lead | servo rail | 3 |
+| R7 | Flight controller, receiver input | Receiver, signal cable | controller rail | 3 |
+| R8 | Speed controller, throttle cable with the BEC | Flight controller, servo output 3 | servo rail | 3 |
+| R9 | Flight controller, servo output 1 | Right aileron servo, servo cable | servo rail | 3 |
+| R10 | Flight controller, servo output 5 | Left aileron servo, servo cable | servo rail | 3 |
+| R11 | Flight controller, servo output 2 | Elevator servo, servo cable | servo rail | 3 |
+| R12 | Flight controller, servo output 4 | Rudder servo, servo cable | servo rail | 3 |
 
 :::
 
-:::{table} Wiring schedule for the example aircraft, Part 2: wire sizing, lengths, voltage drops, and masses. Required lengths derive from register coordinates plus a 0.05 m service loop; "Supplied" lists stock lead lengths; voltage drop is expressed as a percentage of rail voltage at the tabulated current.
+:::{table} Wiring schedule for the example aircraft, Part 2: wire sizing, lengths, voltage drops, and masses. Required lengths derive from register coordinates plus a 0.05 m service loop; "Supplied" lists stock cable lengths; voltage drop is expressed as a percentage of rail voltage at the tabulated current.
 :label: tbl-pw-schedule-wire
 
 | Run | Gauge, AWG | Current, A | Length, m | Supplied, m | Drop, % | Mass, g |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| R1 | 12 | 40.7 | 0.099 | leads of the module | 0.3 | 9.3 |
-| R2 | 12 | 40.7 | 0.112 | leads of the module | 0.3 | 10.5 |
+| R1 | 12 | 40.7 | 0.099 | wires of the module | 0.3 | 9.3 |
+| R2 | 12 | 40.7 | 0.112 | wires of the module | 0.3 | 10.5 |
 | R3 | 14 | 40.7 | 0.141 | made to length | not computed | 12.5 |
 | R4 | 26 | 0.8 | 0.330 | 0.35 | 1.4 | 3.6 |
 | R5 | 28 | 0.2 | 0.262 | 0.27 | 0.4 | 3.0 |
@@ -272,22 +309,22 @@ m = 3 \times 0.129 \times 0.710 \times 8.89 \times 1.6 = 3.9\ \text{g}
 
 :::
 
-Note two accounting details. First, R1 and R2 represent the power module's built-in 12 AWG leads; if your datasheet module mass already includes leads, do not double-count them in the weight build-up. Second, R3 carries three-phase switched current to the brushless motor, so standard DC voltage drop does not apply; choose at least the factory motor-lead gauge of your speed controller (14 AWG here as an illustrative value). Stock cable lengths in the table are representative except for the published 0.27 m GPS cable (Holybro, n.d.-c); measure the actual harnesses in your kit.
+Note two accounting details. First, R1 and R2 represent the power module's built-in 12 AWG wires; if your datasheet module mass already includes them, do not double-count them in the weight build-up. Second, R3 carries three-phase switched current to the brushless motor, so standard DC voltage drop does not apply; choose at least the factory motor wire gauge of your speed controller (14 AWG here as an illustrative value). Stock cable lengths in the table are representative except for the published 0.27 m GPS cable (Holybro, n.d.-c); measure the actual harnesses in your kit.
 
 Beyond establishing total wiring mass (59.7 g), the completed schedule reveals four practical integration findings that a schematic diagram alone misses:
 
-**Short stock cables requiring extensions.** Five runs exceed their stock lengths: the airspeed sensor cable (0.537 m required versus 0.30 m supplied) and all four servo leads (0.25 m supplied). Each requires procuring an extension harness and adds an inline connector that must be secured against unplugging. By contrast, pitot tubing T1 needs only 0.165 m of the 0.40 m kit supply (Holybro, n.d.-d).
+**Short stock cables requiring extensions.** Five runs exceed their stock lengths: the airspeed sensor cable (0.537 m required versus 0.30 m supplied) and all four servo cables (0.25 m supplied). Each requires procuring an extension harness and adds an inline connector that must be secured against unplugging. By contrast, pitot tubing T1 needs only 0.165 m of the 0.40 m kit supply (Holybro, n.d.-d).
 
 Run R6 warrants particular care: although its tiny current makes DC voltage drop negligible, the I2C data bus was designed for short board-to-board runs, and long extensions can introduce noise or communication errors. Bench-test the airspeed sensor with the full extension installed, or mount the sensor beside the flight controller and route longer pneumatic tubing from the pitot probe instead.
 
-**Gauge sizing on shared supply runs.** {numref}`fig-pw-drop` compares voltage drop versus wire gauge across three servo-rail runs. Because R8 feeds all four servos jointly, it requires 22 AWG to stay below 3% (24 AWG would drop 4.0%), whereas individual servo leads pass with 26 AWG.
+**Gauge sizing on shared supply runs.** {numref}`fig-pw-drop` compares voltage drop versus wire gauge across three servo-rail runs. Because R8 feeds all four servos jointly, it requires 22 AWG to stay below 3% (24 AWG would drop 4.0%), whereas individual servo cables pass with 26 AWG.
 
 :::{figure} figures/p73-voltage-drop.svg
 :label: fig-pw-drop
 :alt: A graph of the voltage drop in percent of the rail voltage against the wire gauge, with five gauges from 20 to 28 AWG and thinner wire to the right. Three curves rise to the right: a gray dash-dot curve with diamonds for run R8, the supply of the servo rail, from 1.6 percent to 10.0 percent, a black solid curve with circles for the aileron servo, run R9, from 0.7 to 4.2 percent, and a dotted curve with triangles for the rudder servo, run R12, from 0.5 to 3.3 percent. A horizontal dashed line marks the limit of 3 percent. A filled marker on each curve shows the gauge of the schedule, the thinnest one below the limit: 22 AWG for R8 and 26 AWG for R9 and R12.
 :width: 85%
 
-Worst-case voltage drop versus wire gauge across three servo-rail runs, with filled markers indicating the selected schedule gauges. Shared feed run R8 requires 22 AWG to hold combined four-servo drop below 3%, whereas individual servo leads pass at 26 AWG.
+Worst-case voltage drop versus wire gauge across three servo-rail runs, with filled markers indicating the selected schedule gauges. Shared feed run R8 requires 22 AWG to hold combined four-servo drop below 3%, whereas individual servo cables pass at 26 AWG.
 :::
 
 **Cumulative end-to-end voltage at each servo.** Even when individual runs clear their 3% limit, losses accumulate in series. Under simultaneous four-servo stall, R8 drops 0.125 V and R9 drops 0.133 V (0.258 V combined), leaving only $5.0 - 0.258 = 4.74$ V at the right aileron servo, slightly below its 4.8 V datasheet minimum. {numref}`tbl-pw-path` repeats the page 7.2 torque check at these reduced terminal voltages (extrapolating the linear torque-voltage curve slightly below 4.8 V).
@@ -306,7 +343,7 @@ Worst-case voltage drop versus wire gauge across three servo-rail runs, with fil
 
 Every torque margin tightens compared with the nominal 5.0 V check: the elevator drops to 11%, and under the page 7.2 5 m/s lateral gust (45.3 N·cm required), rudder margin drops to 8%. All margins remain positive. Although normal cruise currents cause negligible drop, worst-case sizing must always check complete end-to-end power paths rather than isolated runs.
 
-**Field assembly disconnects.** Because the wing detaches for transport and the battery comes out for charging, four connections are mated and unmated every flight day: battery lead R1, plus wing-joint runs R6, R9, and R10 ({numref}`fig-pw-routing`). Each requires an accessible connector, clear physical labeling, and an explicit preflight checklist verification, since swapping two servo leads reverses or misroutes control surfaces.
+**Field assembly disconnects.** Because the wing detaches for transport and the battery comes out for charging, four connections are mated and unmated every flight day: battery run R1, plus wing-joint runs R6, R9, and R10 ({numref}`fig-pw-routing`). Each requires an accessible connector, clear physical labeling, and an explicit preflight checklist verification, since swapping two servo cables reverses or misroutes control surfaces.
 
 ## The wiring in the weight build-up
 
@@ -330,7 +367,7 @@ m = 216.2 + 59.7 = 275.9\ \text{g}
 
 or 7.7% of the 3.594 kg takeoff mass. Wiring alone represents 22% of the avionics group; omitting it underestimates empty mass by 59.7 g.
 
-Location matters equally. While avionics components alone have a combined CG at $x$ = 0.374 m, heavy 12 AWG and 14 AWG propulsion leads in the nose pull the overall avionics CG forward to 0.343 m. A single lumped "wiring" allowance might approximate total mass while misplacing its CG. Using the wiring schedule supplies both mass and station directly to the [weight build-up of Chapter 8](../chapter-8/mass-properties.md).
+Location matters equally. While avionics components alone have a combined CG at $x$ = 0.374 m, heavy 12 AWG and 14 AWG propulsion wires in the nose pull the overall avionics CG forward to 0.343 m. A single lumped "wiring" allowance might approximate total mass while misplacing its CG. Using the wiring schedule supplies both mass and station directly to the [weight build-up of Chapter 8](../chapter-8/mass-properties.md).
 
 :::{admonition} Your RFP
 :class: rfp
@@ -340,6 +377,7 @@ Assignment A7 applies the methods on this page.
 - Which regulator powers each avionics component and at what voltage? Does every rail stay inside every connected component's voltage rating?
 - What is the combined stall current of all servos, and how does it compare with your servo-rail regulator rating?
 - Is your BEC linear or switching? If linear, how much heat must it dissipate on a full battery?
+- What does your aircraft do when the BEC fails, and at what resting voltage of the pack does full throttle reach the cutoff of your speed controller?
 - What is total worst-case electrical power draw, and how much margin remains below the RFP power limit?
 - Which stock cables fall short of your routed lengths, and what extensions must your team procure?
 - Which run suffers the largest voltage drop, what terminal voltage reaches each servo under worst-case load, and what torque margin remains?
@@ -349,15 +387,16 @@ Assignment A7 applies the methods on this page.
 
 :::{important} Summary
 - Verify both regulated rails (servo and controller) under worst-case current draw, checking current ratings, voltage compatibility, port limiters, and the overall RFP power cap.
+- Know what each failure does: without the BEC no surface moves, and at the low-voltage cutoff the motor stops while the servos still work.
 - Document every connection in a wiring diagram and wiring schedule specifying ports, wire gauges, currents, lengths, voltage drops, and masses.
-- Size short high-current battery leads by thermal rating and long avionics runs by cumulative voltage drop, then feed the resulting harness mass and CG directly into the weight build-up.
+- Size short high-current battery wires by thermal rating and long avionics runs by cumulative voltage drop, then feed the resulting harness mass and CG directly into the weight build-up.
 :::
 
 :::{exercise} For discussion
 :label: ex-power-wiring
 
 1. A team upgrades its four servos to higher-torque units that stall at 1.5 A each while retaining a 5 A BEC. What design issue arises, and how should they resolve it?
-2. Doubling the length of an aileron servo lead changes both its voltage drop and mass. By what factors do they change, and how many AWG steps thicker are needed to restore roughly the original voltage drop?
+2. Doubling the length of an aileron servo cable changes both its voltage drop and mass. By what factors do they change, and how many AWG steps thicker are needed to restore roughly the original voltage drop?
 3. A linear 5 V BEC works reliably on a 2-cell (2S) battery. Using [](#eq-pw-linear), explain why moving that same BEC to a 6-cell (6S) battery causes thermal failure.
 4. For the example aircraft's removable wing, identify every run crossing the wing-fuselage joint and specify the mechanical and operational provisions each connection requires.
 :::
@@ -374,7 +413,9 @@ Quiz on Chapter 7: eight questions, one at a time, with the explanation after ea
 
 ## References
 
+- ArduPilot. (n.d.). *Plane failsafe function*. https://ardupilot.org/plane/docs/apms-failsafe-function.html
 - ASTM International. (2018). *Standard specification for standard nominal diameters and cross-sectional areas of AWG sizes of solid round wires used as electrical conductors* (ASTM B258-18).
+- Horizon Hobby. (n.d.). *40-Amp Pro switch-mode BEC brushless ESC (EFLA1040B): Instruction manual*. https://assets.horizonhobby.com/on/demandware.static/-/Sites-horizon-master/default/dw098b94d7/Manuals/EFLA1040B_Manual.pdf
 - Holybro. (n.d.-a). *Pixhawk 6C: Technical specification*. https://docs.holybro.com/autopilot/pixhawk-6c/technical-specification
 - Holybro. (n.d.-b). *Power module comparison*. https://docs.holybro.com/power-module-and-pdb/power-module-comparison
 - Holybro. (n.d.-c). *M9N GPS*. https://holybro.com/products/m9n-gps

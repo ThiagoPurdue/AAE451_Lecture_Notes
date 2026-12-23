@@ -504,6 +504,10 @@ def values():
             record(TAG, key, val)
     for key in TEXT_MINUS:
         record(TAG, key + "-text", _uni(v[key]))
+    # the center of gravity at which the tail carries no load in cruise
+    x0 = GEO["x_ac"] - SEC["Cm0"] / N("CL_cr")
+    assert x0 > N("x_np"), "the boundary lies behind the neutral point"
+    record(TAG, "xcg-no-tail-load-cruise", fmt_dec(x0, 2))
     # the printed coefficients against the equations of the example
     full, c = aircraft_coeffs(XF), _coeffs(v)
     for k, tol in (("CL0", 0.0006), ("CLa", 0.006), ("CLde", 0.0006), ("CM0", 0.0002), ("CMa", 0.0006), ("CMde", 0.001)):

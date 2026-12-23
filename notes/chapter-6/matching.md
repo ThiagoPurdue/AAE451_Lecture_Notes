@@ -93,6 +93,28 @@ Combined motor-and-controller efficiency is $449 / 540 = 0.83$, and static thrus
 Motor-propeller torque matching for the example survey aircraft using UIUC propeller coefficients (Brandt et al., n.d.). Forward flight reduces propeller torque at a given rpm, while reducing throttle shifts the motor torque line to the left.
 :::
 
+### What moves the operating point
+
+Before you change a part, sketch the two torque curves and move one of them. {numref}`tbl-point-moves` does it for the example with one change at a time.
+
+:::{table} Full-throttle operating point of the example after one change at a time. The larger propeller has the same coefficients.
+:label: tbl-point-moves
+
+| Change | Speed (rpm) | Shaft torque (N·m) | Motor current (A) | Thrust (N) |
+| --- | ---: | ---: | ---: | ---: |
+| None: at rest, 14.8 V, 11 in | 9,375 | 0.457 | 36.5 | 19.7 |
+| Flight speed 24 m/s | 9,428 | 0.441 | 35.3 | 13.2 |
+| 13.3 V at the speed controller | 8,529 | 0.378 | 30.4 | 16.3 |
+| Diameter 12 in | 8,817 | 0.625 | 49.5 | 24.7 |
+
+:::
+
+- **Flight speed** lowers the curve of the propeller a little, because $C_P$ falls slowly with the advance ratio. The motor turns slightly faster. The thrust falls by a third all the same, because $C_T$ falls much faster than $C_P$.
+- **A lower voltage** shifts the line of the motor toward lower speed. Speed, current, and thrust all fall. This is the same aircraft late in the flight, or in cold weather.
+- **A larger diameter** raises the curve of the propeller with $D^5$. The motor slows down, the torque and the current rise, and the thrust rises too. One inch adds 25% of thrust here and 36% of current, which brings this motor to its limit of 50 A.
+
+The last row is different from the comparison at the same power on [page 6.1](propellers.md). When you change only the propeller, the power also changes, and most of the gain in thrust is paid with current.
+
 ## The cost of assuming the rotation speed
 
 A frequent shortcut estimates propeller rpm simply as $K_v V_B$. For our example, that yields $760 \times 14.8 = 11{,}248$ rpm, or
@@ -165,7 +187,7 @@ $$
 
 :::
 
-Notice the two distinct currents in {numref}`tbl-flight-powers`. Motor current flows through the windings and governs motor heating and motor-lead wire gauge. Battery current equals battery power divided by pack voltage ($183.3 / 14.8 = 12.4$ A in cruise); it governs battery-lead sizing and depletes pack capacity. The two currents are equal only at full throttle.
+Notice the two distinct currents in {numref}`tbl-flight-powers`. Motor current flows through the windings and governs motor heating and motor wire gauge. Battery current equals battery power divided by pack voltage ($183.3 / 14.8 = 12.4$ A in cruise); it governs battery wire sizing and depletes pack capacity. The two currents are equal only at full throttle.
 
 Two additional flight-envelope metrics follow from {numref}`fig-thrust-map`. At 14.8 V, full-throttle thrust intersects drag at 31.8 m/s. Accounting for pack internal resistance from page 6.2, maximum level speed reaches 34.1 m/s on a freshly charged pack and drops to 30.4 m/s on a pack at nominal open-circuit voltage. Whenever downstream chapters require maximum level speed (for example, structural or control-surface hinge loads), use the full-pack figure of 34.1 m/s. Note that both maximum speeds occur well above the wind-tunnel test rpm and thus extrapolate the propeller data.
 

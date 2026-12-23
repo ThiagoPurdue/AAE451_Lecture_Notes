@@ -7,6 +7,7 @@ Chapters 2 and 3 established a design wing loading and takeoff weight, which tog
 
 :::{note} Key takeaways
 - Wing area and aspect ratio determine wingspan; adding the taper ratio then fixes root chord, tip chord, and mean aerodynamic chord.
+- At a fixed wing area, the mass of the spar grows with the aspect ratio to the power 1.5, because the span grows while the wing gets thinner.
 - Airfoil data apply to a 2D section at a specific Reynolds number. Compute your wing's Reynolds number before consulting published polars.
 - Greater airfoil camber increases lift at the cost of a stronger nose-down pitching moment that the horizontal tail must balance.
 - A finite wing has a lower lift-curve slope than its 2D airfoil section. We use lifting-line theory for high-aspect-ratio wings and Helmbold's relation for low-aspect-ratio surfaces.
@@ -195,7 +196,17 @@ $$
 C_{L_\text{max}} \approx 0.9\; C_{l_\text{max}}
 $$
 
-This relation links airfoil selection back to Chapter 2: the chosen section must deliver the aircraft maximum lift coefficient assumed in the constraint diagram.
+### From the wing to the aircraft
+
+The lift that holds the aircraft up is the lift of the wing and the lift of the tail. When the tail pushes down at high lift, as it does on the survey aircraft ([page 5.4](trim.md)), the aircraft has less lift than its wing:
+
+$$
+C_{L_\text{max}} \approx C_{L_\text{max}}^{W} + \frac{S_t}{S}\,C_L^{T}
+$$
+
+$C_L^{T}$ is the lift coefficient of the tail that trims the aircraft at that condition, negative for a download. [Page 5.4](trim.md) computes it. For the survey aircraft with the camera on board it is −0.096, and the tail has 0.22 of the wing area, so the download takes away $0.22 \times 0.096 = 0.021$. The maximum lift coefficient of the aircraft is then $1.43 - 0.021 = 1.41$, which still covers the 1.4 assumed in Chapter 2.
+
+Work in this order: take the section value at the Reynolds number of the stall, multiply by 0.9, and subtract the tail download. Then compare the result with the value assumed in the constraint diagram. The estimate stays uncertain until a flight test measures the stall speed, and [page 9.4](../chapter-9/validation.md) shows how much depends on it.
 
 ### A weighted matrix for the example
 
@@ -291,17 +302,66 @@ With $e = 1$, lifting-line theory would overpredict this tail slope at 4.19 per 
 
 A lower lift-curve slope brings an important benefit: a low-aspect-ratio surface requires a larger angle of attack to reach its maximum lift coefficient, so it stalls later. Horizontal tails are deliberately given lower aspect ratios than main wings so that the tail remains unstalled and retains pitch control after the wing stalls.
 
+### What the span costs the spar
+
+A higher aspect ratio makes the wing longer and thinner at the same time, and the spar pays for both. We can find how much without knowing any detail of the structure.
+
+The bending moment at the root is a force times an arm. Each half of the wing carries half of the lift, $n W/2$, where $n$ is the {term}`load factor`. With an elliptical distribution, that force acts at 0.42 of the half-span $b/2$ from the root. The number does not matter here, only that the arm is a fixed share of the span:
+
+$$
+M \propto n\,W\,b
+$$
+
+The spar resists the moment with two caps, one at the top and one at the bottom of the airfoil, a distance $h$ apart. Each cap carries the force $M/h$. If $\sigma$ is the highest stress we accept in the material, the area of the caps is
+
+$$
+A \propto \frac{M}{\sigma\,h}
+$$
+
+The caps run along the whole span, so their mass is proportional to $A\,b$:
+
+$$
+m_\text{spar} \propto \frac{n\,W\,b^2}{\sigma\,h}
+$$ (eq-spar-mass)
+
+The depth $h$ is the thickness ratio of the airfoil times the root chord, and the root chord is proportional to $S/b$. At a fixed wing area and airfoil, $h$ falls as the span grows, and the mass of the spar follows
+
+$$
+m_\text{spar} \propto \frac{n\,W\,b^3}{\sigma\,S} \propto \text{AR}^{1.5}
+$$
+
+{numref}`tbl-span-cost` applies this to the survey aircraft.
+
+:::{table} Three aspect ratios for the survey aircraft at the same wing area of 0.314 m², taper ratio, and airfoil. The mass of the spar is relative to the present design, with a load that stays the same.
+:label: tbl-span-cost
+
+| Aspect ratio | Span (m) | Root chord (m) | Depth at the root (mm) | Induced drag factor, $k$ | Relative spar mass |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5.0 | 1.25 | 0.314 | 44 | 0.0654 | 0.67 |
+| 6.5, present design | 1.43 | 0.274 | 38 | 0.0503 | 1.00 |
+| 8.0 | 1.58 | 0.248 | 35 | 0.0409 | 1.37 |
+
+:::
+
+Going from 6.5 to 8 lowers induced drag by a fifth and makes the spar 37% heavier. Three points matter when you use this relation:
+
+- **Scale only the spar.** The skin, the ribs, and the glue follow the wing area more than the span. State which share of the wing mass is spar, and scale that share.
+- **The relation assumes that the spar uses the depth.** A tube with a fixed outer diameter does not get thinner with the chord. Its mass follows $b^2$, which is 1.23 in the last row in place of 1.37. A tube much smaller than the airfoil is not using the depth you paid for with a thick section.
+- **The load rises with the weight.** A heavier spar makes a heavier aircraft, which bends the spar more. [Page 4.4](../chapter-4/comparing-designs.md) closes that loop for the survey aircraft and finds the aspect ratio of the lightest one.
+
+A thicker airfoil gives the depth back at the cost of profile drag, and a lower taper ratio does the same with a longer root chord. If a span limit sets your wing, read the table from the bottom to the top: the shorter wing costs induced drag and returns spar mass.
+
 ## Taper, twist, dihedral, incidence, and sweep
 
 **Taper.** An elliptical spanwise lift distribution minimizes induced drag. A straight-tapered planform with a taper ratio near 0.45 comes within about 1% of that minimum without requiring curved edges (Raymer, 2018, Chapter 4). Taper also shifts structural mass inboard toward the root, lowering wing weight and roll inertia. On small aircraft, however, strong taper narrows the tip chord, lowering the local Reynolds number at the tips and encouraging tip stall, while also requiring every rib to have a different size. A rectangular wing (taper ratio 1) is simplest to build at the cost of roughly 7% higher induced drag than an elliptical wing. The example uses 0.60.
 
-**Twist.** {term}`Washout` twists the wing so the tips sit at a lower angle of attack than the root, ensuring the root stalls first. Keeping the outboard wing unstalled preserves aileron authority through stall entry and prevents abrupt wing drop. A few degrees of washout are usually sufficient (Raymer, 2018, Chapter 4), at the cost of a slight reduction in peak lift. Tapered wings benefit more from washout than rectangular wings.
+**Twist.** {term}`Washout` twists the wing so the tips sit at a lower angle of attack than the root, ensuring the root stalls first. Keeping the outboard wing unstalled preserves aileron authority through stall entry and prevents abrupt wing drop. A few degrees of washout are usually sufficient (Raymer, 2018, Chapter 4), at the cost of a slight reduction in peak lift. Tapered wings benefit more from washout than rectangular wings. In a model with one wing incidence, a twist that grows linearly from the root to the tip acts as the twist at the mean aerodynamic chord. On the example wing that chord lies at 0.46 of the half-span, so 2° of washout has the effect of an incidence $2 \times 0.46 = 0.9$° lower.
 
 **Dihedral.** Positive {term}`dihedral` angles the wingtips upward relative to the root so that sideslip generates a restoring rolling moment. [Page 5.5](control-surfaces.md) quantifies this effect and gives target design ranges. Wing vertical placement interacts with dihedral: a high wing adds effective dihedral while a low wing subtracts from it, as summarized on [page 4.2](../chapter-4/configuration-options.md).
 
 **Incidence.** Wing {term}`incidence` is the angle between the root chord and the fuselage reference line, typically chosen so the fuselage flies level in cruise for minimum drag. Together, wing and tail incidence determine the trim elevator deflection across the speed range ([page 5.4](trim.md)).
 
-**Sweep.** At small-aircraft airspeeds, sweep provides no drag reduction. Keep the quarter-chord line unswept unless center-of-gravity placement requires shifting the wing aerodynamic center.
+**Sweep.** At small-aircraft airspeeds, sweep provides no drag reduction. Keep the quarter-chord line unswept unless center-of-gravity placement requires shifting the wing aerodynamic center. A sweep angle $\Lambda$ of the quarter-chord line moves the aerodynamic center aft of the root quarter chord by $\bar{y} \tan \Lambda$. On the example wing, 5° of sweep moves it by $0.328 \times \tan {5}^\circ = 0.029$ m, or 13% of the mean aerodynamic chord, a large part of the static margin that [page 5.3](static-stability.md) works for. Give the stability analysis the station of the quarter chord of the mean aerodynamic chord, not that of the root chord.
 
 :::{admonition} Your RFP
 :class: rfp
@@ -310,6 +370,7 @@ The RFP caps wingspan at 150 cm. Assignment A5 applies the methods on this page.
 
 - What wing area do your design point and takeoff weight yield, and what is the maximum aspect ratio allowed by the span limit?
 - If the span limit constrains your design, would you reduce aspect ratio or increase wing loading, and what are the penalties of each choice?
+- What share of your wing mass is spar, and which aspect ratio is best once that share follows the span?
 - What are your wing Reynolds numbers at stall, cruise, and maximum speed, and how do they compare with 200,000?
 - Which criteria govern your airfoil trade study, and which requirement supports each criterion?
 - Does your selected airfoil achieve the aircraft maximum lift coefficient assumed in your constraint diagram?
@@ -319,6 +380,7 @@ The RFP caps wingspan at 150 cm. Assignment A5 applies the methods on this page.
 - Wing area, aspect ratio, and taper ratio define a straight-tapered planform; the mean aerodynamic chord provides the reference length for Reynolds number and longitudinal station measurements.
 - Select the airfoil via a weighted matrix using data matched to your Reynolds number, and verify that the 3D wing meets the constraint-diagram maximum lift coefficient.
 - Compute finite-wing lift-curve slope from lifting-line theory for the main wing and from Helmbold's equation for low-aspect-ratio tail surfaces.
+- Let the spar mass follow the span when you compare aspect ratios, and subtract the tail download when you go from the wing to the aircraft.
 :::
 
 :::{exercise} For discussion
@@ -328,6 +390,7 @@ The RFP caps wingspan at 150 cm. Assignment A5 applies the methods on this page.
 2. Two candidate airfoils have maximum lift coefficients of 1.6 and 2.0, but the second has three times the nose-down pitching moment of the first. Identify two additional quantities you need before determining which yields the lighter aircraft.
 3. Your airfoil polars are computed at Re = 200,000, while your wing stalls at Re = 120,000. Is your predicted stall speed optimistic or conservative?
 4. Explain why a horizontal tail with aspect ratio 3 stalls at a higher angle of attack than a wing with aspect ratio 7 using the same airfoil section.
+5. A team is held to a span of 1.5 m. It can keep the wing area and accept the aspect ratio that results, or raise the aspect ratio by making the wing smaller. For each choice, say what happens to the stall speed, the depth of the root, and the mass of the spar.
 :::
 
 ## References

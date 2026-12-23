@@ -278,7 +278,7 @@ Each iteration should leave the design space stronger than before.
 Decision matrices organize engineering judgment so the whole team can inspect and challenge it, but they never substitute for quantitative analysis.
 
 - Evaluate how subsystems interact as a whole; a matrix inspects criteria one row at a time and can miss coupling effects.
-- Follow up the surviving concepts with engineering analysis: update the weight buildup for each candidate and incorporate the aerodynamic and performance calculations developed in subsequent chapters.
+- Follow up the surviving concepts with engineering analysis: update the weight buildup for each candidate and incorporate the aerodynamic and performance calculations developed in subsequent chapters. [Page 4.4](comparing-designs.md) shows how to compare them fairly.
 
 :::{admonition} Your RFP
 :class: rfp
@@ -305,16 +305,6 @@ Assignment A4 asks your team to compare candidate configurations using an evalua
 1. A team enters "meets the wingspan limit" as a criterion in its weighted decision matrix with an importance of 10. What can go wrong?
 2. In {numref}`tbl-pugh-2`, concepts B and E differ in only one row. What follow-up investigation does that row point to, and what key difference between B and E does the table fail to capture?
 3. Suppose the survey aircraft customer states that low noise is just as important as protecting the camera lens. Recompute the three weighted scores in {numref}`tbl-weighted` with an importance of 9 for propeller noise. Does the ranking change?
-:::
-
-## Quiz
-
-:::{iframe} ../quickcheck/quiz-chapter-4.html
-:label: quiz-chapter-4
-:width: 100%
-:enumerated: false
-
-Quiz on Chapter 4: eight questions, one at a time, with the explanation after each answer. It is not graded and nothing is recorded.
 :::
 
 ## References

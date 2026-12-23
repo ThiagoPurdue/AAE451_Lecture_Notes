@@ -19,6 +19,11 @@
   }
 }
 
+/* The theme cuts the bottom of a numbered equation that ends in a fraction. */
+.katex-display {
+  padding-bottom: 0.5em;
+}
+
 /* Reflow at 320 px (WCAG 1.4.10). KaTeX keeps a visually hidden MathML copy
    of each equation for screen readers; without a positioned parent it is laid
    out against a distant block and widens the page, so a phone scrolls sideways

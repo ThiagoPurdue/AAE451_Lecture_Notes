@@ -454,9 +454,32 @@ def make_all():
     thrust_speed()
 
 # ===================================================================== printed values
+D_LARGER = 13                 # inches: the larger propeller of the comparison at the same power
+
+
+def _same_power():
+    """The static thrust from the shaft power and the diameter, and a larger propeller of the same
+    coefficients at the same shaft power."""
+    v, rho, P = {}, N("rho"), N("P-0")
+    c = _printed()
+    v["sp-P"] = B["P-0"]
+    v["sp-rho13"] = fmt_dec(rho ** (1.0 / 3.0), 3)
+    v["sp-x"] = fmt_dec(P * N("D") / num(c["CP0-hi"]), 0)
+    v["sp-x23"] = fmt_dec(num(v["sp-x"]) ** (2.0 / 3.0), 1)
+    v["sp-T"] = fmt_dec(num(c["CT0-hi"]) * num(v["sp-rho13"]) * num(v["sp-x23"]), 1)
+    assert v["sp-T"] == B["T-0"], "the thrust of page 6.3 at the same shaft power"
+    r = D_LARGER / N("D-in")
+    v["sp-D"] = str(D_LARGER)
+    v["sp-T-ratio"] = fmt_dec(r ** (2.0 / 3.0), 2)
+    v["sp-n-ratio"] = fmt_dec(r ** (-5.0 / 3.0), 2)
+    v["sp-Q-ratio"] = fmt_dec(1.0 / num(v["sp-n-ratio"]), 2)
+    v["sp-clear"] = fmt_dec((D_LARGER - N("D-in")) / 2.0 * 25.4, 0)
+    return v
+
+
 def values():
     """Every number page 6.1 prints."""
-    v = _printed()
+    v = {**_printed(), **_same_power()}
     for k, val in v.items():
         if k not in UNPRINTED:
             record(TAG, k, val)

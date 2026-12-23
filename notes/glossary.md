@@ -23,6 +23,9 @@ Aileron power
 Angle of the air
 : The angle between a propeller's plane of rotation and the relative wind at a blade section. It increases with airspeed, and the local section angle of attack equals the blade pitch angle minus this angle. Many textbooks call it the advance angle or helix angle.
 
+As-built aircraft
+: The analysis model of an aircraft with the measured mass, center of gravity, and geometry of the finished aircraft and the air density of the test day. Every other input stays as it was in the prediction.
+
 Aspect ratio
 : The square of the wingspan divided by the reference wing area. Long, narrow wings have a high aspect ratio.
 
@@ -53,6 +56,12 @@ Best-glide speed
 Best-rate-of-climb speed
 : The airspeed, written $V_y$, at which the full-throttle rate of climb is largest, giving the shortest time to reach a given altitude.
 
+Bill of materials
+: The list of every part and material of the aircraft with its supplier, quantity, mass, and cost.
+
+Body axes
+: Axes that are fixed to the aircraft, with the origin at its center of gravity, x forward, y toward the right wing, and z down.
+
 Boom
 : In an idealized thin-walled section, a concentrated point area representing a stiffener and its effective adjacent skin; booms carry all direct bending stress.
 
@@ -71,6 +80,9 @@ Clean polar
 Compliance matrix
 : A table with a row for each requirement showing its threshold, target, current design value, and compliance status, maintained from initial sizing through flight testing.
 
+Component build-up
+: A way to estimate a derivative of the whole aircraft by adding the contributions of the wing, the fuselage, and the tails.
+
 Concept
 : A candidate aircraft layout defining its general geometry and the placement of major components and subsystems. Design teams typically generate multiple concepts before selecting a baseline.
 
@@ -85,6 +97,9 @@ Configuration
 
 Constraint diagram
 : A plot of power loading versus wing loading containing a boundary curve for each performance requirement, showing which combinations satisfy all requirements simultaneously.
+
+Contributing factor
+: A condition that made an accident more likely or its result worse. Removing it alone would not have prevented the accident.
 
 Control derivative
 : The rate of change of an aerodynamic force or moment coefficient with respect to a control surface deflection.
@@ -101,14 +116,23 @@ Controlled convergence
 Controller rail
 : The power supply rail feeding the flight controller and peripherals powered through its ports, such as the receiver, GPS unit, and airspeed sensor.
 
+Cooper-Harper rating
+: A number from 1, excellent, to 10, control will be lost, that a pilot gives an aircraft for one defined task.
+
 Criterion
 : An evaluation attribute, derived from a stakeholder need or requirement, used to compare concepts that pass the screening gate.
+
+Damping ratio
+: A number that says how quickly an oscillation dies out. With zero it never does, and with one or more there is no oscillation.
 
 Datum concept
 : The baseline concept against which all other candidates are compared in a Pugh matrix.
 
 Density altitude
 : The altitude in the standard atmosphere at which air density equals the local air density at the airfield. High ambient temperature or high elevation raises density altitude above field elevation, reducing aerodynamic and propulsion performance accordingly.
+
+Design driver
+: A requirement that shapes the aircraft: changing its limit changes the best design, not only its margin.
 
 Design point
 : The chosen combination of wing loading and power loading selected from the feasible design space.
@@ -131,6 +155,9 @@ Discharge rate
 Dive speed
 : The highest equivalent airspeed for which the structure is designed, $V_D$. It closes the V-n diagram on the right.
 
+Doublet
+: A control input to one side and then, for the same time, to the other side, after which the control returns to where it started.
+
 Downwash
 : The downward deflection of airflow behind a lift-producing wing, which reduces the effective angle of attack at the horizontal tail.
 
@@ -139,6 +166,9 @@ Drag polar
 
 Drive resistance
 : The combined electrical resistance of the motor windings, speed controller, wiring, and connectors, determined from bench measurements taken at the speed controller input.
+
+Dutch roll
+: An oscillation of an aircraft in yaw, sideslip, and roll at the same time. The nose swings from side to side while the wings rock.
 
 Elevator
 : A hinged control surface at the trailing edge of the horizontal tail used to control pitching moment.
@@ -164,8 +194,14 @@ Equivalent airspeed
 Factor of safety
 : A multiplier applied to expected loads before comparing them against a component's allowable strength.
 
+Flare
+: The last part of the landing, in which the pilot raises the nose to reduce the rate of descent before touchdown.
+
 Flight controller
 : An onboard computer that reads receiver inputs and sensor data and sends commands to the servos and speed controller. Also called an autopilot.
+
+Flight dynamics model
+: The part of a flight simulator that computes the motion of the aircraft from its forces, moments, mass, and inertia.
 
 Form factor
 : A multiplier applied to flat-plate skin-friction drag to account for the pressure drag of a component with thickness.
@@ -179,8 +215,14 @@ Free-free beam
 Gate
 : A screening check applied to candidate concepts against mandatory requirements before comparative evaluation. Concepts that violate a hard limit are eliminated.
 
+Go/no-go limit
+: A value of a measured condition, written down before the test day. Outside it, the flight does not start or it ends.
+
 Ground control station
 : The ground-based segment of a UAS used to command and monitor the aircraft, typically consisting of the pilot, transmitter, and a computer displaying aircraft state.
+
+Ground effect
+: The change of the flow around an aircraft near the ground. The ground stops part of the downwash, so the induced drag falls and the tail meets the air at a higher angle.
 
 Ground lift coefficient
 : The lift coefficient of the aircraft while rolling on its landing gear, determined by ground attitude, wing incidence, and elevator position.
@@ -227,6 +269,12 @@ Lift-to-drag ratio
 Limit load
 : The maximum load expected in service, which the structure must withstand without permanent deformation.
 
+Linear aerodynamic model
+: A description of the aerodynamic coefficients of an aircraft as a sum of terms, each a derivative times one angle, rate, or control deflection.
+
+Linearization
+: The replacement of the equations of motion by simpler ones that hold for small changes about a steady flight condition.
+
 Linkage ratio
 : The ratio of control horn radius to servo arm radius. At neutral deflection, required servo torque equals the hinge moment divided by this ratio.
 
@@ -235,6 +283,12 @@ Load factor
 
 Load path
 : The chain of structural members and joints that transfers an applied load from its origin to where opposing loads balance it.
+
+Logarithmic decrement
+: The natural logarithm of the ratio of two peaks of an oscillation on the same side and one cycle apart. It gives the damping ratio.
+
+Low-voltage cutoff
+: A function of the speed controller that reduces or stops the motor when the battery voltage falls to a set value, to protect the battery and to keep power for the servos.
 
 Maneuvering speed
 : The equivalent airspeed $V_A$ at which the positive stall line meets the positive limit load factor. Below it, the wing stalls before the limit load is reached.
@@ -266,6 +320,9 @@ Moment of inertia
 Morphological chart
 : A table listing aircraft functions by row and alternative ways to perform each function across the columns. Selecting one option from each row forms a candidate concept.
 
+Natural frequency
+: The frequency, in radians per second, at which an oscillator would swing if it had no damping.
+
 Need
 : A statement of a capability desired by a stakeholder, expressed without naming a specific solution or requiring a numerical value.
 
@@ -295,6 +352,9 @@ Panel
 
 Parasite drag
 : All drag independent of lift, consisting of skin-friction drag on exposed surfaces, pressure drag of thick and blunt bodies, and interference drag at junctions.
+
+Phugoid
+: The slow oscillation of speed, pitch angle, and height of an aircraft, during which the angle of attack hardly changes.
 
 Pitch (propeller)
 : The theoretical distance a propeller would advance in one revolution if moving through air like a screw without slip. It is the second number in a propeller's designation, following the diameter.
@@ -380,11 +440,20 @@ Rib
 Roll damping
 : The aerodynamic rolling moment opposing a roll rate, which determines the steady roll rate reached for a given aileron deflection.
 
+Roll mode
+: The motion of an aircraft that starts or stops rolling. It does not oscillate and is described by a time constant.
+
+Root cause
+: The earliest condition in the chain of an accident that the team could have changed and that, if changed, would have prevented the accident.
+
 Rotation speed
 : The lowest ground-roll speed at which full nose-up elevator lifts the nose wheel off the ground.
 
 Rudder
 : A hinged control surface at the trailing edge of the vertical tail used to yaw the aircraft.
+
+Sample rate
+: The number of times per second at which a signal is recorded, in hertz.
 
 Schrenk's approximation
 : An estimate of the spanwise lift distribution of a straight wing: the average of the planform chord distribution and an elliptical distribution of the same area.
@@ -404,6 +473,9 @@ Servo
 Servo rail
 : The power supply rail feeding the servos through the flight controller's servo output pins.
 
+Settling time
+: The time after which a motion stays within a small band, here 5%, around its final value.
+
 Shaft power
 : The mechanical power delivered by a motor to the propeller, equal to shaft torque multiplied by rotational speed.
 
@@ -412,6 +484,9 @@ Shear center
 
 Shear flow
 : The shear force per unit length along a thin wall, $q = \tau t$: the shear stress times the wall thickness.
+
+Short period
+: The fast oscillation of the angle of attack and the pitch rate of an aircraft at nearly constant speed.
 
 Sideslip angle
 : The angle between the aircraft's velocity vector and its plane of symmetry.
@@ -425,6 +500,9 @@ Sink rate
 Skin friction coefficient
 : A dimensionless measure of viscous surface drag, equal to the skin-friction force divided by dynamic pressure and wetted area.
 
+Software in the loop
+: A simulation in which the software of the flight controller runs on a computer and receives the simulated motion of the aircraft in place of sensor signals.
+
 Spar
 : The spanwise beam of a wing or tail that carries its bending moment and shear force.
 
@@ -436,6 +514,9 @@ Speed constant
 
 Speed controller
 : An electronic unit between the battery and motor that modulates the fraction of pack voltage applied to the motor (the throttle setting) in response to pilot or autopilot throttle commands. Also called an electronic speed controller, or ESC.
+
+Spiral mode
+: The slow change of the bank angle after a disturbance with the controls held still. If it is unstable, the bank grows and the turn tightens.
 
 Stability derivative
 : The rate of change of an aerodynamic force or moment coefficient with respect to a motion variable, such as an angle or angular rate.
@@ -463,6 +544,9 @@ Static stability
 
 Static thrust
 : The thrust produced by a propeller when the aircraft is stationary.
+
+Step input
+: A control input that moves quickly to a new position and stays there.
 
 Stringer
 : A longitudinal stiffener bonded to the skin that carries direct bending stress and is checked for column buckling between ribs or frames.
@@ -494,11 +578,20 @@ Takeoff weight
 Taper ratio
 : The ratio of wingtip chord to wing root chord.
 
+Tare
+: The mass of the blocks, chocks, or containers that sit on a scale together with the aircraft. It is subtracted from the scale reading.
+
 Target
 : The desired performance value for a requirement, representing an improvement beyond the threshold.
 
 Tension field
 : Post-buckling state of a thin shear web that continues carrying load through diagonal tension.
+
+Test card
+: The sheet the crew carries for one flight. It lists the test points in the order they are flown and the limits that end the test.
+
+Test point
+: One condition at which one quantity is measured in flight: the configuration, speed, height, wind allowed, and the way the aircraft is flown.
 
 Threshold
 : The minimum acceptable value the system must meet to satisfy a requirement.
@@ -518,8 +611,17 @@ Thrust line
 Thrust required
 : Thrust needed to maintain steady level flight at a given airspeed, equal to aerodynamic drag.
 
+Time constant
+: The time after which a motion that does not oscillate has covered 63% of the way to its final value.
+
+Timeline
+: The events before, during, and after an accident in the order in which they happened, each with a time and the evidence that supports it.
+
 Tip-back angle
 : The angle at the main wheel contact between the vertical and the line to the center of gravity.
+
+Tolerance
+: The largest difference between a predicted and a measured value that the team accepts as agreement. It is written down with its reason before the flight.
 
 Torque constant
 : The motor torque produced per ampere of current above the no-load current, in N·m/A. In consistent units, it is the reciprocal of the speed constant.
@@ -535,6 +637,9 @@ Traceability matrix
 
 Tractor
 : A propeller mounted ahead of its driving motor so that it pulls the aircraft forward, typically positioned on the nose.
+
+Trade study
+: A comparison of several designs that could meet the same requirements, on the same results, that ends with the selection of one of them.
 
 Tricycle landing gear
 : A landing gear arrangement with a single nose wheel and two main wheels aft of the center of gravity.
@@ -601,5 +706,4 @@ Yaw stiffness
 
 Zero-lift drag coefficient
 : The drag coefficient of the complete aircraft at zero lift, covering the skin-friction and pressure drag of all components.
-
 :::

@@ -575,9 +575,61 @@ def make_all():
 
 
 # ===================================================================== printed values
+CAP = dict(b=8.0, t=6.0, web=4.0, depth=34.0)       # mm: spruce caps and balsa web of the one-spar concept, depth at the root (invented)
+BOX = dict(cap_b=6.0, cap_t=3.0, web=3.0, stringer=4.0, depth=(35.0, 25.4), Iyy=22782.0, ms="0.11")    # the box of page 8.5
+
+
+def _concepts():
+    """Three structures for the same wing loads at point 4: the tube of the page, one spruce and balsa spar
+    whose depth follows the chord, and the two-spar box of page 8.5. Mass over the span, margin of the
+    direct stress at the root at ultimate load, tip deflection at limit load."""
+    import json
+    w, v = X.wing(), {}
+    c = next(k for k in w["cases"] if k["name"] == "Positive limit at V_D")
+    M = c["M"] if "M" in c else X.wing_loads(X.vn()["npos"], X.vn()["qD"], c["Lt"])["M"]
+    y = X.y_grid()
+    ratio = X.chord_y(y) / X.CR                      # the depth of a built-up spar follows the chord
+    mean = float(np.sum(0.5 * (ratio[1:] + ratio[:-1]) * np.diff(y))) / X.SEMI
+    sp, ba = X.MAT["spruce"], X.MAT["balsa"]
+    span = X.B
+    # one spar: two caps and a web between them
+    h = CAP["depth"] * ratio                         # mm
+    d = h - CAP["t"]                                 # mm, between the centroids of the caps
+    I = 2.0 * CAP["b"] * CAP["t"] * (d / 2.0) ** 2 + 2.0 * CAP["b"] * CAP["t"] ** 3 / 12     # mm^4, caps only
+    sig = 1.5 * M * 1000.0 * (h / 2.0) / I           # MPa
+    V0 = 71.49
+    v["cc-A"] = fmt_dec(1.5 * M[0] * 1000.0 / (40.0 * d[0]), 1)
+    v["cc-d"] = fmt_dec(d[0], 0)
+    v["cc-I"] = fmt_dec(I[0], 0)
+    v["cc-sig"] = fmt_dec(sig[0], 1)
+    assert sig.max() <= sig[0] * 1.0001, "the root governs"
+    v["cc-ms"] = fmt_dec(sp["sig"] / 1e6 / num(v["cc-sig"]) - 1.0, 2)
+    v["cc-tau"] = fmt_dec(1.5 * V0 / (d[0] * CAP["web"]), 2)
+    assert num(v["cc-tau"]) < 1.0
+    m = 2.0 * CAP["b"] * CAP["t"] * 1e-6 * span * sp["rho"] + CAP["web"] * (CAP["depth"] * mean - 2 * CAP["t"]) * 1e-6 * span * ba["rho"]
+    v["cc-m"] = fmt_dec(1000.0 * m, 0)
+    v["cc-tip"] = fmt_dec(100.0 * float(X.deflection(M / (sp["E"] * I * 1e-12), 1.0, y)[-1]) / X.SEMI, 1)
+    # the box of page 8.5
+    p85 = json.loads((Path(X.__file__).parent / "values.json").read_text())["shear-flow"]
+    assert num(p85["Iyy"]) == BOX["Iyy"], "the second moment page 8.5 prints"
+    a_wood = 4 * BOX["cap_b"] * BOX["cap_t"] + 2 * BOX["stringer"] ** 2
+    a_web = sum(BOX["web"] * (k * mean - 2 * BOX["cap_t"]) for k in BOX["depth"])
+    v["cb-m"] = fmt_dec(1e-3 * span * (a_wood * sp["rho"] + a_web * ba["rho"]), 0)
+    v["cb-ms"] = BOX["ms"]
+    v["cb-tip"] = fmt_dec(100.0 * float(X.deflection(M / (sp["E"] * BOX["Iyy"] * ratio ** 2 * 1e-12), 1.0, y)[-1]) / X.SEMI, 1)
+    # a thin tube of the same strength: wall and mass of three diameters
+    Mu, sg, rho = 1.5 * num(_printed()["M0-4"] if "M0-4" in _printed() else "22.560"), 600e6, X.MAT["carbon tube"]["rho"]
+    for i, dm in enumerate((9.0, 14.0, 20.0)):
+        t = 4.0 * Mu / (math.pi * sg * (dm / 1000.0) ** 2)
+        v[f"ct-d-{i}"] = fmt_dec(dm, 0)
+        v[f"ct-t-{i}"] = fmt_dec(1000.0 * t, 2)
+        v[f"ct-m-{i}"] = fmt_dec(1000.0 * rho * math.pi * dm / 1000.0 * t * span, 0)
+    return v
+
+
 def values():
     """Every number page 8.2 prints."""
-    v = _printed()
+    v = {**_printed(), **_concepts()}
     skip = {"Mac-A", "Mac-C"}          # intermediate steps of the table rows at V_A and V_C
     for k, val in v.items():
         if k not in skip:

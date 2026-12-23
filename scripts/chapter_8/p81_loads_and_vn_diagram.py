@@ -500,9 +500,36 @@ def make_all():
 
 
 # ===================================================================== printed values
+N_CHOICES = (2.8, 3.8, 5.0)      # limit load factors compared on the page
+WS_LOW = 80.0                    # N/m^2, a lower wing loading for the comparison of a pull-up and a gust
+
+
+def _choice():
+    """What a limit load factor allows (bank angle, gust at the cruise speed) and what it costs (spar mass),
+    and the pull-up and the gust at the cruise speed at two wing loadings."""
+    p, v = _printed(), {}
+    vn = X.vn()
+    ws, VC = num(p["WS"]) if "WS" in p else num(fmt_dec(X.WS, 1)), X.V_CRUISE
+    for i, n in enumerate(N_CHOICES):
+        v[f"nc-n-{i}"] = fmt_dec(n, 1)
+        v[f"nc-VA-{i}"] = fmt_dec(vn["VS"] * math.sqrt(n), 2)
+        v[f"nc-bank-{i}"] = fmt_dec(math.degrees(math.acos(1.0 / n)), 0)
+        v[f"nc-U-{i}"] = fmt_dec(2.0 * ws * (n - 1.0) / (vn["Kg"] * X.RHO * VC * X.AW), 1)
+        v[f"nc-spar-{i}"] = fmt_dec(n / vn["npos"], 2)
+    mu = X.gust_mass_ratio(WS_LOW)
+    v["wl-ws"] = fmt_dec(WS_LOW, 0)
+    v["wl-pull-now"], v["wl-pull-low"] = fmt_dec(float(X.n_stall(VC)), 2), fmt_dec(float(X.n_stall(VC, ws=WS_LOW)), 2)
+    U = X.VN["U_site"][0]
+    v["wl-gust-now"] = fmt_dec(float(X.n_gust(VC, U)) - 1.0, 2)
+    v["wl-gust-low"] = fmt_dec(X.k_gust(mu) * U * VC * X.AW * X.RHO / (2.0 * WS_LOW), 2)
+    v["wl-factor-pull"] = fmt_dec(num(v["wl-pull-low"]) / num(v["wl-pull-now"]), 2)
+    v["wl-factor-gust"] = fmt_dec(num(v["wl-gust-low"]) / num(v["wl-gust-now"]), 2)
+    return v
+
+
 def values():
     """Every number page 8.1 prints."""
-    v = _printed()
+    v = {**_printed(), **_choice()}
     skip = {"CLmin-abs", "nneg-abs", "VD-short", "Uc-ft", "Ud-ft"}
     for k, val in v.items():
         if k not in skip:

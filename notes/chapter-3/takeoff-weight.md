@@ -64,7 +64,33 @@ Multiplying takeoff weight by each fraction yields $W_e = 0.72 \times 35.26 = 25
 Weight budget for the example survey aircraft. Empty weight accounts for nearly three-quarters of takeoff weight.
 :::
 
-This budget gives each subsystem lead a concrete mass allocation: wing, fuselage, tail, landing gear, motor, and electronics share 2.588 kg, while the battery is allocated 0.306 kg.
+This budget gives the member responsible for each subsystem a concrete mass allocation: wing, fuselage, tail, landing gear, motor, and electronics share 2.588 kg, while the battery is allocated 0.306 kg.
+
+### One line for each owner
+
+A budget works only when every line has one person who answers for it. Divide the empty mass into lines, name the owner of each one, and keep a reserve. {numref}`tbl-owner-budget` does this for the survey aircraft.
+
+:::{table} Budget of the empty mass of the example survey aircraft. The shares are invented.
+:label: tbl-owner-budget
+
+| Line | Owner | Share of the empty mass (%) | Mass (g) |
+| --- | --- | ---: | ---: |
+| Wing, with its spar and mount | Structures | 31.0 | 802 |
+| Horizontal and vertical tail | Stability and control | 3.5 | 91 |
+| Fuselage, keel, trays, and hatches | Structures | 33.0 | 854 |
+| Landing gear | Structures | 6.0 | 155 |
+| Motor and propeller | Propulsion | 8.0 | 207 |
+| Avionics, servos, and speed controller | Avionics | 8.0 | 207 |
+| Cables and connectors | Avionics | 2.0 | 52 |
+| Screws, glue, and tape | Manufacturing | 3.5 | 91 |
+| Reserve | Weight and balance | 5.0 | 129 |
+| **Empty mass** | | **100** | **2,588** |
+
+:::
+
+Choose each share from the best source you have at this point: a datasheet for the parts you can already name, a similar part from an earlier aircraft, or the area of the part times the mass per square meter of its material.
+
+The mass of an aircraft grows during a project, because parts are forgotten and joints are made stronger. The reserve pays for that growth. One person controls it, and an owner who needs more than the line allows has to ask for it. Without a reserve, the first line that grows takes the aircraft above its takeoff weight. [Page 8.6](../chapter-8/mass-properties.md#the-budget-of-chapter-3) compares this budget with the finished build-up.
 
 ## What a newton of payload costs
 
@@ -104,7 +130,7 @@ At flight-day temperature, the pack delivers $45.96 \times 0.95 = 43.66$ Wh, and
 
 The {term}`energy margin` is the ratio of stored battery energy to mission energy consumption. Here it equals $45.96 / 34.93 = 1.32$, coming entirely from the two capacity factors. State your energy margin and its source; if you add an explicit reserve for headwinds or a go-around, document that value separately.
 
-At 150 Wh/kg, the pack weighs $45.96 / 150 = 0.306$ kg (matching the budget), and at 14.8 V its capacity is $45.96 / 14.8 = 3.11$ Ah. Because commercial packs are sold in discrete capacities, the pack you purchase will be somewhat larger; rerun the sizing estimate with the actual pack weight. The battery must also support full-throttle motor current, which is verified during propulsion sizing.
+At 150 Wh/kg, the pack weighs $45.96 / 150 = 0.306$ kg (matching the budget), and at 14.8 V its capacity is $45.96 / 14.8 = 3.11$ Ah. Because commercial packs are sold in discrete capacities, the pack you purchase will be somewhat larger; rerun the sizing estimate with the actual pack weight. The battery must also deliver the current of the motor at full throttle, which we check below once the power is known.
 
 ## The first size of the wing and of the motor
 
@@ -129,6 +155,55 @@ Chapter 2 assumed an initial mass of 3.8 kg; {numref}`tbl-first-size` compares b
 | Chapter 3 weight estimate | 35.26 | 0.314 | 487 | 609 |
 
 :::
+
+## Energy or current
+
+The mission sets the energy that the battery must store. The motor sets the current that the battery must deliver. These are two different sizes, and the larger one decides the pack.
+
+At full throttle the battery delivers 609 W. At 14.8 V that is a current of $609 / 14.8 = 41.1$ A. A battery label gives the highest continuous current as a multiple of the capacity, the {term}`discharge rate`. A pack labeled 30C can deliver a current in amperes up to 30 times its capacity in ampere-hours. The smallest pack that can deliver the current has a capacity of
+
+$$
+\frac{41.1}{30} = 1.37\ \text{Ah}
+$$
+
+The mission needs 3.11 Ah, so the energy sizes this battery and the current does not.
+
+The result can turn around. A pack rated at 10C would need $41.1 / 10 = 4.11$ Ah. That pack stores $4.11 \times 14.8 = 60.8$ Wh and has a mass of $60.8 / 150 = 0.405$ kg, more than the mission asks for. Its weight fraction is $0.405 / 3.594 = 0.113$, and the takeoff weight becomes
+
+$$
+W_0 = \frac{6.867}{1 - 0.72 - 0.113} = 41.1\ \text{N}
+$$
+
+which is 17% more than before. The higher discharge rate of the first pack is worth more than half a kilogram of aircraft.
+
+You can see which case applies before you look at any pack. The discharge rate that the aircraft needs is its full-throttle power divided by its stored energy, here $609 / 45.96 = 13.3$ per hour. A pack with a higher rate is sized by energy, and a pack with a lower one by current. A short mission with a powerful motor raises this number. The voltage does not enter it: with more cells the current falls, and the capacity in ampere-hours falls by the same factor.
+
+### How many cells
+
+Packs with the same stored energy have nearly the same mass, whatever their number of cells. The current is what changes. For a power $P_B$ and a stored energy $E_B$, a pack of $N$ cells of 3.7 V has the capacity and the current
+
+$$
+C = \frac{E_B}{3.7\,N} \qquad\qquad I = \frac{P_B}{3.7\,N}
+$$
+
+{numref}`tbl-cells` compares three packs that store the 45.96 Wh of the example and deliver 609 W.
+
+:::{table} Three packs with the same stored energy for the example survey aircraft. The last two columns are relative to four cells.
+:label: tbl-cells
+
+| Cells | Nominal voltage (V) | Capacity (Ah) | Current at full throttle (A) | Heat in the same cables | Speed constant for the same rotation speed |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 11.1 | 4.14 | 54.9 | 1.78 | 1.33 |
+| 4 | 14.8 | 3.11 | 41.1 | 1.00 | 1.00 |
+| 6 | 22.2 | 2.07 | 27.4 | 0.44 | 0.67 |
+
+:::
+
+**What more cells give.** The cables, the connectors, and the speed controller are sized by the current, so they become lighter. The heat in a given cable is $I^2 R$ and falls with the square of the number of cells. The pack itself gains nothing, because its cells are smaller and their resistance is higher.
+
+**What more cells ask for.** The motor must change with the voltage. To turn the same propeller at the same rotation speed, its {term}`speed constant` must fall as the voltage rises. A team that keeps the motor and the propeller gets a faster propeller, and the power of a propeller grows with the cube of the rotation speed. From four to six cells the power can rise by a factor of up to $1.5^3 = 3.4$, and that can exceed the limits of the motor, of the speed controller, and of the RFP. The speed controller and the power module must also accept the higher voltage, and a regulator that turns the extra voltage into heat runs hotter ([page 7.3](../chapter-7/power-and-wiring.md)).
+
+Before you choose, look for the motors and the propellers that exist for each number of cells. Chapter 6 matches them.
 
 ## Three checks
 
@@ -193,12 +268,16 @@ The RFP caps maximum takeoff weight at 6 kg, wingspan at 150 cm, and propulsion 
 - Combining your takeoff weight with your design point, what wing area, wingspan (at your chosen aspect ratio), and electrical power result? Do all three stay within RFP limits?
 - What is your growth factor, and how much takeoff weight does one additional payload cube add?
 - What is your battery energy margin, and where does it come from?
+- What discharge rate does your aircraft need at full throttle, and does energy or current size your battery?
+- How many cells do you use, and what do the cables, the speed controller, and the motor gain or lose with one cell more?
+- Who owns each line of your empty mass budget, and who can release the reserve?
 - Which assumption shifts your takeoff weight the most, and at what empty weight fraction does your design reach an RFP limit?
 :::
 
 :::{important} Summary
 - Solve for takeoff weight, allocate it across empty weight, battery, and payload, and compute wing area and shaft power from the design point.
 - Document battery energy margin and check takeoff weight against both mission requirements and the historical data range.
+- Compare the pack that the mission energy needs with the one that the full-throttle current needs, and compare numbers of cells at the same energy.
 - Vary key assumptions one at a time (starting with empty weight fraction), and retain this initial estimate for comparison against the built aircraft.
 :::
 

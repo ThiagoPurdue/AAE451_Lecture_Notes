@@ -456,9 +456,41 @@ def make_all():
 
 
 # ===================================================================== printed values
+E_NARROW, E_WIDE = 0.15, 0.35                # chord fractions of the two other ailerons
+
+
+def _narrow_wide():
+    """Three ailerons of the same roll control power that end at the same station near the tip: the chord
+    fraction is chosen, the inboard end moves until tau times the integral of c y dy is the one of
+    the example, and the hinge moment follows at the maximum level speed."""
+    from chapter_5.example import tau, aileron_integral, chord
+    v, half = {}, N5("b") / 2.0
+    y1, y2 = (f * half for f in GEO["y_a"])
+    power = tau(GEO["ca_c"]) * aileron_integral(y1, y2)
+    out = {}
+    for name, E in (("narrow", E_NARROW), ("now", GEO["ca_c"]), ("wide", E_WIDE)):
+        lo, hi = 0.0, y2
+        for _ in range(60):
+            m = 0.5 * (lo + hi)
+            lo, hi = (m, hi) if tau(E) * aileron_integral(m, y2) > power else (lo, m)
+        span, cf = y2 - lo, E * float(chord(0.5 * (lo + y2)))
+        c0 = X.ch_camber(E, lambda x: X._mean_line_slope(x, X.M_CAMBER, X.CAMBER_AT))
+        geo = dict(Aileron=dict(E=E, span=span, cf=cf, lim=(-GEO["da"], GEO["da"]), c0=c0))
+        H = 100.0 * X.hinge_moment("Aileron", PROP["V_max"], geo)[0]
+        out[name] = H
+        v[f"nw-E-{name}"] = fmt_dec(E, 2)
+        v[f"nw-tau-{name}"] = fmt_dec(tau(E), 2)
+        v[f"nw-b-{name}"] = fmt_dec(span, 2)
+        v[f"nw-c-{name}"] = fmt_dec(1000.0 * cf, 0)
+        v[f"nw-H-{name}"] = fmt_dec(H, 1)
+    v["nw-ratio-narrow"] = fmt_dec(out["narrow"] / out["now"], 2)
+    v["nw-ratio-wide"] = fmt_dec(out["wide"] / out["now"], 1)
+    return v
+
+
 def values():
     """Every number page 7.2 prints."""
-    v = _printed()
+    v = {**_printed(), **_narrow_wide()}
     skip = {"d-rad-r", "alpha-rad-r", "alpha-r", "cf-a", "cf-r", "rate-a", "rate-e", "rate-r",
             "Vout-min", "Vout-ratio-min", "H-ratio-r-a", "cf-ratio-r-a", "CL",
             "turn-a", "turn-e", "turn-r"}                                                        # computed, not printed

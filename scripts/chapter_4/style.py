@@ -29,6 +29,7 @@ PAGES = {
     "p41": "generating-concepts",
     "p42": "configuration-options",
     "p43": "selecting-a-concept",
+    "p44": "comparing-designs",
 }
 CHAPTER = Chapter(4, PAGES, Path(__file__).resolve().parent)
 VALUES, VALUES_FILE, WRITTEN = CHAPTER.VALUES, CHAPTER.VALUES_FILE, CHAPTER.WRITTEN

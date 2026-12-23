@@ -41,6 +41,7 @@ PAGES = {
     "p92": "takeoff-climb-turn",
     "p93": "mission-and-payload",
     "p94": "validation",
+    "p95": "sensitivity",
 }
 CHAPTER = Chapter(9, PAGES, Path(__file__).resolve().parent)
 VALUES, VALUES_FILE, WRITTEN = CHAPTER.VALUES, CHAPTER.VALUES_FILE, CHAPTER.WRITTEN

@@ -12,7 +12,7 @@ This page computes level-flight speeds, {term}`endurance`, and {term}`range`. [P
 - Performance must be evaluated using battery power rather than airframe power. At cruise speed, the cells deliver 1.73 times the aerodynamic power required by the airframe, and that ratio varies with airspeed.
 - The stall margin sets the endurance speed. Because the minimum-power speed falls below 1.2 times the stall speed, the aircraft flies at the stall-margin boundary instead.
 - Maximum range occurs where a tangent ray from the origin touches the battery power curve. In a headwind, that tangent originates at the wind speed on the horizontal axis.
-- Full throttle is restricted to bursts of under one minute by the power-module leads rather than the motor.
+- Full throttle is restricted to bursts of under one minute by the power-module wires rather than the motor.
 :::
 
 ## The aircraft analyzed
@@ -132,7 +132,30 @@ On a parabolic drag polar, induced and parasite drag are equal at the minimum-dr
 
 ## Closed-form and computed speeds
 
-Standard closed-form expressions for minimum-drag and minimum-power speeds come from the clean parabolic polar $C_D = C_{D_0} + k C_L^2$ without trim drag:
+In level flight the lift equals the weight, so the airspeed follows from the lift coefficient, $V = \sqrt{2W/(\rho S C_L)}$. The drag and the power $DV$ are then
+
+:::{math}
+:label: eq-lf-power-level
+D = W\,\frac{C_D}{C_L}, \qquad DV = W\sqrt{\frac{2W}{\rho S}}\;\frac{C_D}{C_L^{3/2}}
+:::
+
+If the propulsion efficiency is constant, range is longest at the least drag and endurance is longest at the least power. On the clean parabolic polar $C_D = C_{D_0} + k C_L^2$, without trim drag, [page 5.2](../chapter-5/drag-buildup.md#the-clean-polar) found the smallest $C_D/C_L$ at $k C_L^2 = C_{D_0}$. The same step for $C_D/C_L^{3/2}$ gives
+
+:::{math}
+:label: eq-lf-best-cl
+\frac{d}{dC_L}\left(\frac{C_{D_0}}{C_L^{3/2}} + k\, C_L^{1/2}\right) = -\frac{3}{2}\frac{C_{D_0}}{C_L^{5/2}} + \frac{1}{2}\frac{k}{C_L^{1/2}} = 0 \quad \Rightarrow \quad k C_L^2 = 3\,C_{D_0}
+:::
+
+At best range, induced drag equals parasite drag. At best endurance it is three times as large, so the lift coefficient is $\sqrt{3}$ times higher and the airspeed $3^{1/4}$ times lower. For the example aircraft the two lift coefficients are
+
+:::{math}
+\begin{aligned}
+C_{L,\text{range}} &= \sqrt{\frac{0.0369}{0.0503}} = 0.857 \quad \\
+C_{L,\text{endurance}} &= \sqrt{3} \times 0.857 = 1.48
+\end{aligned}
+:::
+
+The second one is above the $C_{L_\text{max}}$ of 1.4: the wing would stall before it reached that speed. The minimum-drag and minimum-power speeds are
 
 :::{math}
 :label: eq-lf-closed
@@ -296,6 +319,15 @@ This reproduces the 24.0 km result from the tangent construction. As Hepperle no
 
 The equation also identifies the three primary design levers for range: battery specific energy, overall propulsion efficiency, and airframe aerodynamic efficiency. Weight enters directly in the denominator: adding non-battery mass increases weight without adding energy, reducing range in inverse proportion to weight.
 
+**The same flight with fuel.** A battery has the same mass empty as full, so $W$ in [](#eq-lf-range-eq) is constant. An aircraft that burns fuel gets lighter on the way. Let $f$ be the share of the takeoff weight that is battery or fuel, and $e_B$ the usable energy per unit of its mass. Over a short distance the fuel aircraft gains $dR = -(e_B/g)\,\eta\,(L/D)\,dW/W$. Adding these steps from the takeoff weight to the weight without fuel gives
+
+:::{math}
+:label: eq-lf-fuel
+R_\text{battery} = \frac{e_B}{g}\,\eta\,\frac{L}{D}\,f, \qquad R_\text{fuel} = \frac{e_B}{g}\,\eta\,\frac{L}{D}\,\ln\frac{1}{1 - f}
+:::
+
+The logarithm is always larger than $f$. For the battery share of the example, $326 / 3{,}591 = 0.091$, the logarithm is 0.095, so an aircraft that burned its battery would fly 5% farther. At a share of 0.40 it would fly 28% farther. The electric aircraft also lands as heavy as it took off, so the landing speed and the landing loads are those of the full takeoff weight.
+
 ### Range in a headwind
 
 The survey requirement from Chapter 1 must be satisfied in an 8 m/s wind. Into a headwind $w$, ground speed drops to $V - w$, so range becomes
@@ -340,7 +372,7 @@ Computed battery power required in level flight for the example aircraft, showin
 
 All three values match page 6.3 within 0.1 m/s. Aircraft weight changed little between Chapter 3 and the final build-up, and high-speed drag is almost entirely parasite drag, which is independent of weight. The full-pack value of 34.1 m/s was used on [page 8.1](../chapter-8/loads-and-vn-diagram.md) to establish the dive speed, which is appropriate for structural loads because the aircraft reaches its highest speed early in flight on a fresh pack.
 
-On a full pack, maximum level speed is a burst condition: it draws 30.2 A against the 30 A continuous limit of the power-module leads (check 1). At the reference battery state, current drops to 26.5 A, within the continuous rating.
+On a full pack, maximum level speed is a burst condition: it draws 30.2 A against the 30 A continuous limit of the power-module wires (check 1). At the reference battery state, current drops to 26.5 A, within the continuous rating.
 
 Maximum level speed also marks the upper end of the level-flight battery power curves. Above this speed, full-throttle thrust falls short of drag, no steady operating point exists, and the model returns no value, consistent with check 3.
 
@@ -351,7 +383,7 @@ Assignment A9 applies these methods to your team's aircraft.
 
 - Which weight, center of gravity, and drag polar does your performance analysis use, and do they match your weight build-up and trimmed polar?
 - Which battery state applies to each performance calculation, and which state does each requirement specify?
-- Have you verified full-throttle current and power against every component limit, including the power-module leads, and determined the allowable burst duration?
+- Have you verified full-throttle current and power against every component limit, including the power-module wires, and determined the allowable burst duration?
 - Where do your propeller data end, and how does your analysis handle speeds or throttle settings outside that range? At what rpm and throttle were your propeller and motor data measured, and how far from those conditions does your aircraft operate?
 - What is the ratio of battery power to airframe thrust power at your cruise speed and at your minimum operating speed?
 - Does your minimum-power speed lie above 1.2 times your stall speed, or does the stall margin govern your endurance speed?
@@ -367,7 +399,7 @@ Assignment A9 applies these methods to your team's aircraft.
 - Endurance is $E_\text{usable}/P_\text{bat}$ at minimum battery power, and range is $E_\text{usable}V/P_\text{bat}$ at the tangent ray from the origin. In a headwind $w$, the tangent originates at $(w, 0)$.
 - The electric range equation $R = (E_\text{usable}/W)\,\eta\,(L/D)$ shows the three main design levers: battery energy per unit weight, overall propulsion efficiency, and lift-to-drag ratio.
 - No operating speed is quoted below $1.2V_s$; for this aircraft, that stall margin sets the endurance speed.
-- Full throttle is restricted to bursts of under one minute by the 30 A continuous rating of the power-module leads.
+- Full throttle is restricted to bursts of under one minute by the 30 A continuous rating of the power-module wires.
 :::
 
 :::{exercise} For discussion

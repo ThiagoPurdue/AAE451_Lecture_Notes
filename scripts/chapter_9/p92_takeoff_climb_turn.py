@@ -30,6 +30,11 @@ TAG = "p92"
 FIG_W = 6.5
 DA_GRID = np.arange(0.0, 3001.0, 250.0)          # m, density altitudes of the takeoff chart
 CLG_GRID = np.r_[np.round(np.arange(0.0, 0.951, 0.05), 2), 0.97]
+TAILWIND = 2.0                                   # m/s, invented for the example
+MU_HIGH = 0.12                                   # the high end of the range of page 9.4
+# Published rolling friction: Marchman (2004), Table 7.1 (M), and Wetmore (1937), NACA Report 583 (W)
+FRICTION = {"M-paved": (0.02, 0.05), "M-hard": (0.04, 0.05), "M-long": (0.07, 0.10), "M-soft": (0.10, 0.30),
+            "W-paved": (0.009, 0.035), "W-firm": (0.023, 0.054), "W-soft": (0.064, 0.077)}
 PACKS = (("ref", "reference battery state"), ("full", "full pack"), ("nominal", "nominal pack"))
 
 
@@ -238,6 +243,14 @@ def _printed():
     v["wind-ratio"] = fmt_dec(((num(v["VLO"]) - num(v["w-TO"])) / num(v["VLO"])) ** 2, 3)
     v["s-wind-est"] = fmt_dec(num(v["wind-ratio"]) * num(v["s-ref"]), 1)
     close_to(num(v["s-wind-est"]), num(v["s-wind-ref"]), 0.4, "the square of the ground speed to gain")
+    # a tailwind, and a surface with more friction (page 9.5 combines them)
+    v["w-tail"] = fmt_dec(TAILWIND, 0)
+    v["s-tail"] = fmt_dec(E.takeoff(pack="nominal", wind=-TAILWIND)["s"], 2)
+    assert num(v["s-tail"]) > num(v["s-req"]), "the tailwind breaks the takeoff requirement"
+    v["mu-high"] = fmt_dec(MU_HIGH, 2)
+    v["s-mu"] = fmt_dec(E.takeoff(pack="nominal", mu=MU_HIGH)["s"], 2)
+    for key, (lo_mu, hi_mu) in FRICTION.items():
+        v[f"mu-{key}"] = f"{lo_mu:.2f} to {hi_mu:.2f}" if key.startswith("M") else f"{lo_mu:g} to {hi_mu:g}"
     # ---- the climb
     c = E.climb()
     v["Vy"] = fmt_dec(c["Vy"], 2)

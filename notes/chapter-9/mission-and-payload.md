@@ -7,7 +7,7 @@ Pages 9.1 and 9.2 evaluated the [example aircraft](../chapter-1/needs-and-conops
 
 :::{note} Key takeaways
 - A segment-by-segment mission simulation assigns each phase its own airspeed and throttle setting while accounting for avionics draw and internal pack heating. The example aircraft needs 31.29 Wh of its 37.12 Wh usable energy, 1.66 Wh more than on page 6.3, because the energy saved by the faster climb and shorter ground roll is outweighed by the descent, circuit, and avionics.
-- At full throttle, battery current exceeds the 30 A continuous rating of the power-module leads. Running warm-up, ground roll, and a full-throttle climb back to back lasts 59.8 s against the one-minute burst rating, leaving virtually no margin; adding a cooling pause before takeoff restores it.
+- At full throttle, battery current exceeds the 30 A continuous rating of the power-module wires. Running warm-up, ground roll, and a full-throttle climb back to back lasts 59.8 s against the one-minute burst rating, leaving virtually no margin; adding a cooling pause before takeoff restores it.
 - Wind along the survey lines always increases mission energy even when half the lines are flown downwind, because time lost upwind exceeds time gained downwind. The required 8 m/s wind adds 4.73 Wh and leaves only 1.10 Wh of usable energy.
 - Holding the center of gravity fixed, the active limit on payload is the survey in an 8 m/s wind at 0.903 kg, just 0.203 kg above the camera mass, and this limit relies on the computed Oswald efficiency. The 30 m ground roll on a nominal pack follows closely at 0.997 kg.
 :::
@@ -161,7 +161,7 @@ survey lines in calm air (14 whole lines).
 
 ## The full-throttle burst
 
-Page 7.3 checked the power-module leads and connectors, which are rated for 30 A continuous and 60 A for bursts under one minute. Under page 6.3's mission timing, ground full-throttle operation lasted $41.7 + 4.2 = 45.9$ s, followed by a partial-throttle climb well below 30 A. Because this simulation climbs at full throttle, the climb now adds to the burst.
+Page 7.3 checked the power-module wires and connectors, which are rated for 30 A continuous and 60 A for bursts under one minute. Under page 6.3's mission timing, ground full-throttle operation lasted $41.7 + 4.2 = 45.9$ s, followed by a partial-throttle climb well below 30 A. Because this simulation climbs at full throttle, the climb now adds to the burst.
 
 Full-throttle battery current reaches 37.2 A during the ground roll and 37.0 A during climb, both exceeding the 30 A continuous rating. Following page 7.3's convention of counting warm-up back to back with takeoff, the combined full-throttle burst lasts
 
@@ -175,7 +175,7 @@ This 59.8 s figure is conservative. Page 3.2 defined the 41.7 s warm-up as an en
 
 Your team can restore burst margin operationally in two ways:
 
-- **Add a pre-takeoff pause.** Allowing the leads to cool between ground checks and takeoff limits the burst to ground roll plus climb, $3.05 + 15.09 = 18.1$ s, enabling a full-throttle climb of up to $(60 - 3.05) \times 6.63 = 378$ m.
+- **Add a pre-takeoff pause.** Allowing the wires to cool between ground checks and takeoff limits the burst to ground roll plus climb, $3.05 + 15.09 = 18.1$ s, enabling a full-throttle climb of up to $(60 - 3.05) \times 6.63 = 378$ m.
 - **Climb at partial throttle.** Reducing throttle lowers current below the continuous rating at the cost of a longer climb; Exercise 2 examines the energy penalty.
 
 Either operational control belongs on the preflight checklist alongside a hard rule: limit full throttle to at most one minute at a time, counting the final ground run-up before takeoff.
@@ -271,7 +271,7 @@ Assignment A9 requires your mission simulation and maximum payload analysis.
 
 - Which mission segments did your Chapter 3 estimate omit (such as descent, circuit, or avionics), and how much energy do they add?
 - How many laps or survey lines does your mission require, and what is the final state of charge? State whether you express it relative to stored or usable energy.
-- How long is your combined full-throttle burst from the final ground run-up through climb completion, and how does it compare with the burst ratings of your power module, speed controller, and leads? If margin is tight, what operational change will you make?
+- How long is your combined full-throttle burst from the final ground run-up through climb completion, and how does it compare with the burst ratings of your power module, speed controller, and wires? If margin is tight, what operational change will you make?
 - What cruise airspeed does your mission simulation use for transit, and does your sizing closure use the same speed?
 - What is the highest steady wind in which your aircraft completes the mission on usable energy, and does it meet the threshold and target of your wind requirement?
 - Which requirement sets your maximum payload (in whole payload units), and how close are the next two limits? Include every weight-dependent requirement (including wind), sweep payload up to your RFP mass cap, and state the battery state and wind condition for each limit.
@@ -283,7 +283,7 @@ Assignment A9 requires your mission simulation and maximum payload analysis.
 - Retain your timed or budgeted ground run-up duration; it does not shrink with a shorter computed takeoff roll.
 - Compare mission energy against earlier estimates segment by segment, because savings in one segment can mask newly added costs elsewhere.
 - Report remaining energy as extra survey lines, equivalent battery mass, and wind reserve, and state clearly how state of charge is defined.
-- Check the combined full-throttle burst (warm-up, ground roll, and full-throttle climb) against lead and speed-controller current ratings; if margin is tight, resolve it operationally with a pre-takeoff pause or a partial-throttle climb.
+- Check the combined full-throttle burst (warm-up, ground roll, and full-throttle climb) against the current ratings of the wires and the speed controller; if margin is tight, resolve it operationally with a pre-takeoff pause or a partial-throttle climb.
 - Steady wind along a back-and-forth flight path always increases energy consumption at fixed airspeed because time lost upwind exceeds time gained downwind.
 - Maximum payload is set by the lowest payload at which any weight-dependent requirement fails (including wind) under a stated battery state. Round each limit down so the reported payload remains compliant, and hold the center of gravity fixed only after verifying its shift is small.
 :::

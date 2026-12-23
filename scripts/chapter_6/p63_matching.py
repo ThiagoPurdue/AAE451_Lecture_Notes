@@ -601,9 +601,38 @@ def make_all():
 
 
 # ===================================================================== printed values
+def _static_with(D_in):
+    """The operating point at rest and full throttle with a propeller of another diameter (inches) and
+    the coefficients of the example's propeller."""
+    d0 = E.D
+    E.D = D_in * E.INCH
+    try:
+        return E.operate(0.0)
+    finally:
+        E.D = d0
+
+
+V_LOWER = 13.3               # V at the speed controller: about 10% below the nominal voltage
+D_ONE_MORE = 12              # inches
+
+
+def _moves():
+    """The operating point at full throttle after one change at a time."""
+    v = {"mv-V": fmt_dec(EX["V_cr"], 0), "mv-Vb": fmt_dec(V_LOWER, 1), "mv-D": str(D_ONE_MORE)}
+    pts = dict(ref=E.operate(0.0), air=E.operate(EX["V_cr"]), volt=E.operate(0.0, 1.0, V_LOWER), diam=_static_with(D_ONE_MORE))
+    for k, o in pts.items():
+        for name, nd in (("rpm", 0), ("Q", 3), ("I", 1), ("T", 1)):
+            v[f"mv-{name}-{k}"] = fmt_dec(o[name], nd)
+    a, b = pts["ref"], pts["diam"]
+    assert b["rpm"] < a["rpm"] and b["I"] > a["I"] and b["T"] > a["T"]
+    v["mv-dT"] = fmt_dec(100.0 * (num(v["mv-T-diam"]) / num(v["mv-T-ref"]) - 1.0), 0)
+    v["mv-dI"] = fmt_dec(100.0 * (num(v["mv-I-diam"]) / num(v["mv-I-ref"]) - 1.0), 0)
+    return v
+
+
 def values():
     """Every number page 6.3 prints."""
-    v = _printed()
+    v = {**_printed(), **_moves()}
     for k, val in v.items():
         if k not in UNPRINTED:
             record(TAG, k, val)

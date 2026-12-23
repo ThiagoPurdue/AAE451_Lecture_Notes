@@ -97,7 +97,32 @@ Chapter 3 also assumed an {term}`empty weight` (everything except battery and pa
 
 The structural analyses on pages 8.2 to 8.4 used the center of gravity from this build-up, and the resulting spar and keel masses appear as rows in {numref}`tbl-mp-items`. This coupling is iterative: a heavier structural member shifts the center of gravity, which alters the applied loads and can change member sizing. Repeat the load, sizing, and weight build-up cycle until total mass and center of gravity converge. In our example, one iteration suffices because recomputing loads with the updated build-up selects the same spar and keel sections.
 
-The performance analysis of [Chapter 9](../chapter-9/level-flight.md) starts from this build-up: every speed, distance, and energy there is computed at the loaded weight and center of gravity of this page, and the payload sweep of [page 9.3](../chapter-9/mission-and-payload.md) starts from the weight without payload.
+The performance analysis of [Chapter 9](../chapter-9/level-flight.md) starts from this build-up: every speed, distance, and energy there is computed at the loaded weight and center of gravity of this page, and the payload sweep of [page 9.3](../chapter-9/mission-and-payload.md) starts from the weight without payload. Once the aircraft is finished, the scales of [page 11.1](../chapter-11/before-the-flight.md#the-finished-aircraft-on-the-scales) replace these estimates.
+
+## The budget of Chapter 3
+
+[Page 3.3](../chapter-3/takeoff-weight.md#one-line-for-each-owner) divided the empty mass into lines, one for each owner, and kept a reserve. Now each owner answers for the line ({numref}`tbl-mp-budget`).
+
+:::{table} The empty mass of the example aircraft against the budget of page 3.3.
+:label: tbl-mp-budget
+
+| Line | Budget (g) | Build-up (g) | Difference (g) |
+| --- | ---: | ---: | ---: |
+| Wing, with its spar and mount | 802 | 849.7 | +47.7 |
+| Horizontal and vertical tail | 91 | 90.0 | −1.0 |
+| Fuselage, keel, trays, and hatches | 854 | 868.9 | +14.9 |
+| Landing gear | 155 | 180.9 | +25.9 |
+| Motor and propeller | 207 | 200.0 | −7.0 |
+| Avionics, servos, and speed controller | 207 | 216.2 | +9.2 |
+| Cables and connectors | 52 | 59.7 | +7.7 |
+| Screws, glue, and tape | 91 | 100.0 | +9.0 |
+| Reserve | 129 | | 106 used, 23 left |
+
+:::
+
+The empty mass is under its target, and the table still carries a warning. The lines together went 106 g over, and the reserve paid for all of it. What is left, 23 g, is 1.3% of the 1,730 g that are still estimates in {numref}`tbl-mp-items`. A build rarely comes that close to its estimates.
+
+An overrun is paid in one of three ways, and the owner of the line has to say which: from the reserve, by another line that gives up the same mass, or by a requirement that the team decides to relax. The wing took the largest part here, so the first question goes to its owner, who says whether a lighter panel exists or whether the aircraft accepts the 48 g.
 
 ## The center of gravity and the static margin
 
@@ -268,7 +293,7 @@ Computed moments of inertia broken into point-mass and component self-inertia co
 
 ## Layout axes and body axes
 
-The weight build-up uses the Chapter 7 reference datum, referred to here as layout axes (origin at the nose, $x$ aft, $z$ up). By contrast, the flight-dynamics equations of Chapter 10 use aircraft body axes (Etkin & Reid, 1996; Nelson, 1998): origin at the center of gravity, $x$ forward along the fuselage, $y$ toward the right wing, and $z$ downward ({numref}`fig-mp-axes`). Transforming from layout axes to body axes requires translating the origin to the center of gravity and rotating by a half-turn about the $y$ axis, which reverses the signs of $x$ and $z$ while leaving $y$ unchanged.
+The weight build-up uses the Chapter 7 reference datum, referred to here as layout axes (origin at the nose, $x$ aft, $z$ up). By contrast, the flight-dynamics equations of [Chapter 10](../chapter-10/motion-theory.md) use aircraft body axes (Etkin & Reid, 1996; Nelson, 1998): origin at the center of gravity, $x$ forward along the fuselage, $y$ toward the right wing, and $z$ downward ({numref}`fig-mp-axes`). Transforming from layout axes to body axes requires translating the origin to the center of gravity and rotating by a half-turn about the $y$ axis, which reverses the signs of $x$ and $z$ while leaving $y$ unchanged.
 
 :::{figure} figures/p86-axes.svg
 :label: fig-mp-axes
@@ -290,7 +315,7 @@ Together, the moments and products of inertia form the inertia tensor. Using the
 = \begin{bmatrix} 0.1651 & -0.0004 & -0.0057 \\ -0.0004 & 0.1575 & 0.0002 \\ -0.0057 & 0.0002 & 0.3004 \end{bmatrix} \text{kg}{\cdot}\text{m}^2
 :::
 
-Some textbooks and flight simulators absorb the minus sign directly into the product-of-inertia definitions. Always verify your simulator's sign convention before entering inertia values; flipping the sign of $I_{xz}$ reverses roll-yaw inertial coupling.
+Some textbooks and flight simulators absorb the minus sign directly into the product-of-inertia definitions. Always verify your simulator's sign convention before entering inertia values; flipping the sign of $I_{xz}$ reverses roll-yaw inertial coupling. [Page 10.5](../chapter-10/using-a-simulator.md) shows the signs that the course simulator reads.
 
 :::{prf:definition} Principal axes and radius of gyration
 :label: def-principal-axes
@@ -340,11 +365,46 @@ Three physical consistency checks catch the most common errors in an inertia ten
 
 :::
 
+## From the mass table to a parts list and a plan
+
+The rows of the mass table are the parts you have to buy or make. Extending each row turns it into a **{term}`bill of materials`**: the material and size, the quantity in the aircraft, the quantity you have to buy, the supplier with the address of the page, the price, and the owner. Two totals come out of it. The cost of what flies is lower than the cost of what you buy, because glue, film, and screws come in whole packs and propellers need spares. State which of the two you compare with the limit of the RFP.
+
+**Cost against mass.** The two spars of [page 8.2](wing-and-tail.md#comparing-concepts-for-the-wing-structure) are a good example. Suppose that the carbon tube costs 30 dollars and the wood for the other spar 8 dollars (invented prices). The tube weighs 65 g and the wood spar 76 g, so 22 dollars buy 11 g, and each gram saved costs $22/11 = 2$ dollars. Compare that number with the other places where the same money saves mass, and with the hours that the wood spar needs. With a price per gram, two owners can compare their proposals on the same scale.
+
+**The step that delays the others.** Write each step of the construction with its duration and with what must be finished before it starts ({numref}`tbl-mp-plan`), then add the times along each chain.
+
+:::{table} Building plan of the example aircraft, simplified, with invented durations.
+:label: tbl-mp-plan
+
+| Step | Duration (days) | Can start after |
+| --- | ---: | --- |
+| A. Order the parts and wait for them | 7 | |
+| B. Build the wing panels on the spar | 3 | A |
+| C. Build the fuselage with its keel | 4 | A |
+| D. Fit the landing gear, the motor, and the tails | 2 | C |
+| E. Install the avionics and the wiring | 3 | D |
+| F. Join the wing, balance, check the controls | 1 | B and E |
+
+:::
+
+The chain A, C, D, E, F takes $7 + 4 + 2 + 3 + 1 = 17$ days, and the chain A, B, F takes $7 + 3 + 1 = 11$. The aircraft is ready after 17 days, and a delay of the fuselage moves that day while the wing can be 6 days late without any effect. The order of the parts is in both chains. It is the first thing to do, and the reason to finish the sizing of long-delivery parts first.
+
+**A small test before the final parts.** An allowable from a table is an assumption about your material and your glue. Choose the joint or the member with the smallest margin and test a sample of it. For the spar, a piece of tube on two supports 0.40 m apart, loaded in the middle, sees the moment $F L/4$. It reaches the ultimate moment of the wing root at
+
+:::{math}
+F = \frac{4 \times 33.84}{0.40} = 338\ \text{N}
+:::
+
+which is the weight of 34 kg. Load it in steps to the limit load first, take the load away, and look for a permanent bend. Then go on to the ultimate load, and never fly the piece you tested.
+
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A8 applies these methods to your team's aircraft.
+Assignment A8 asks for the weight build-up and the center of gravity of your aircraft, Assignment A9 for the cost and the building plan, and Assignment A10 for the moments of inertia.
 
+- Which lines of your Chapter 3 budget are over, who pays for each one, and how much reserve is left for the parts you have not weighed?
+- What do the parts of your aircraft cost against the limit of the RFP, and which step of your building plan delays all the others?
+- Which sample will you test before you cut the final parts, and what load must it carry?
 - Does your weight build-up include every onboard component with its mass, coordinates, and data source, and which rows remain estimates?
 - How do your built-up total mass and empty weight fraction compare with your Chapter 3 estimates, and which weight did your structural load calculations use?
 - Have you iterated loads, structural sizing, and the weight build-up until total weight and center of gravity converged?
@@ -358,6 +418,7 @@ Assignment A8 applies these methods to your team's aircraft.
 :::{important} Summary
 - The weight build-up tabulates every component's mass, coordinates, and source; total mass $M = \sum m_i$ and center of gravity $x_\text{cg} = \sum m_i x_i / M$ are converted to fractions of mean aerodynamic chord and checked against the Chapter 5 static-margin band for every loading.
 - A mass error $\Delta m$ at station $x_i$ shifts the center of gravity by $\Delta m\,(x_i - x_\text{cg})/(M + \Delta m)$, so prioritize weighing distant, estimated components first.
+- Compare each line with the budget of Chapter 3 and name who pays for an overrun. The same table becomes the bill of materials, and the longest chain of steps sets the day the aircraft is ready.
 - Moments of inertia require both point-mass terms and component self-inertia (especially for wing roll inertia); transforming to body axes reverses the signs of $I_{xy}$ and $I_{yz}$ while preserving $I_{xz}$, and the resulting principal moments must be positive and satisfy the triangle inequality.
 :::
 

@@ -150,7 +150,7 @@ Sketch cards, a morphological chart, and a written record of each concept help p
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A4 requires a morphological chart and distinct configurations drawn from it, each modeled in the course parametric CAD template. The RFP defines the mission, payload, operating field, and limits on size, weight, and power.
+Assignment A4 asks for a morphological chart and for distinct concepts taken from it, each drawn to scale. The RFP defines the mission, payload, operating field, and limits on size, weight, and power.
 
 - Which functions must your aircraft perform according to your requirements and CONOPS, and what rows do they produce in your chart?
 - Where can the payload, battery, and avionics be located in each concept, and how will your team access them?

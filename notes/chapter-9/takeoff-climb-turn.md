@@ -127,7 +127,7 @@ Shifting to the optimal coefficient saves 1.44 N of rolling friction at the cost
 
 ## The conditions that move the roll
 
-Ground roll changes significantly when operating conditions alter thrust or liftoff speed by more than a few percent. Three factors dominate: battery state, air density, and wind. {numref}`tbl-tc-cases` and {numref}`fig-tc-cases` summarize the results.
+Ground roll changes significantly when operating conditions alter thrust or liftoff speed by more than a few percent. Four factors matter most: battery state, air density, wind, and the surface of the field. {numref}`tbl-tc-cases` and {numref}`fig-tc-cases` summarize the first three.
 
 :::{prf:definition} Density altitude
 :label: def-density-altitude
@@ -158,6 +158,26 @@ The lower panel of {numref}`fig-tc-cases` plots ground roll versus density altit
 :::
 
 which agrees closely with the integrated 13.26 m. On a nominal pack, the same 3 m/s headwind reduces the roll to 15.43 m.
+
+A tailwind works the other way: the wheels have to reach the liftoff airspeed plus the wind. A tailwind of only 2 m/s lengthens the roll on a nominal pack from 24.88 m to 32.39 m, past the threshold. Take off into the wind.
+
+**Surface.** Rolling friction depends mostly on the ground. {numref}`tbl-tc-friction` lists published values for the wheels of full-size aircraft. Wetmore measured them, and Marchman gives typical values.
+
+:::{table} Published rolling friction coefficients for the wheels of full-size aircraft (Marchman, 2004; Wetmore, 1937).
+:label: tbl-tc-friction
+
+| Surface | Marchman, typical | Wetmore, measured |
+| --- | --- | --- |
+| Concrete or asphalt | 0.02 to 0.05 | 0.009 to 0.035 |
+| Hard or firm turf | 0.04 to 0.05 | 0.023 to 0.054 |
+| Moderately soft turf | | 0.064 to 0.077 |
+| Turf with short grass | 0.05 | |
+| Turf with long grass | 0.07 to 0.10 | |
+| Soft ground | 0.10 to 0.30 | |
+
+:::
+
+A small wheel has to roll over the same grass and the same holes as a large one, so we expect a small aircraft at the upper end of these ranges or above it. Page 2.3 therefore took 0.08 for short grass. With 0.12, as after rain or in longer grass, the roll on a nominal pack grows from 24.88 m to 27.24 m. You can measure your own value before the first flight: pull the loaded aircraft slowly across the field with a spring scale and divide the force by the weight. [Page 9.5](sensitivity.md) combines the surface with the other conditions of a bad day.
 
 :::{table} Computed ground roll of the example aircraft across operating conditions, compared against the 30 m threshold.
 :label: tbl-tc-cases
@@ -232,7 +252,7 @@ t = \frac{100}{6.63} = 15.1\ \text{s}, \qquad x = \frac{100}{\tan\gamma} = \frac
 
 over the ground, with the battery delivering 586 W continuously. That high power draw explains why climbing at $V_y$ is preferred: minimizing time spent at full throttle minimizes climb energy. [Page 9.3](mission-and-payload.md) includes this segment in the mission energy budget.
 
-Full throttle remains a burst condition ([page 9.1](level-flight.md), check 1). At $V_y$, motor current is 36.5 A, exceeding the 30 A continuous limit of the power-module leads. Combined ground roll and climb last about 18 s, well within the one-minute burst limit; page 9.3 adds ground warm-up time to verify the full takeoff sequence.
+Full throttle remains a burst condition ([page 9.1](level-flight.md), check 1). At $V_y$, motor current is 36.5 A, exceeding the 30 A continuous limit of the power-module wires. Combined ground roll and climb last about 18 s, well within the one-minute burst limit; page 9.3 adds ground warm-up time to verify the full takeoff sequence.
 
 ## Turns
 
@@ -311,7 +331,7 @@ Assignment A9 applies these methods to your team's aircraft.
 - How did you determine your ground lift coefficient, and how much does ground roll change between that value and $\mu/(2k)$?
 - Which battery state, field elevation, ambient temperature, and wind conditions does your takeoff requirement specify, and does your aircraft meet the threshold under the most demanding operating combination?
 - At what density altitude does your ground roll reach its limit for each battery state?
-- How long does your aircraft operate at full throttle from takeoff through the top of climb, and does that duration stay within the burst rating of your power-module leads?
+- How long does your aircraft operate at full throttle from takeoff through the top of climb, and does that duration stay within the burst rating of your power-module wires?
 - Does your climb analysis use the exact equations or the small-angle approximation, and how large is the difference at your climb speed?
 - Does your best-angle-of-climb speed exceed your stall margin, and does your climb angle meet the requirement?
 - Which limit governs your minimum sustained turn radius at survey speed, and how much margin exists relative to the required turn radius?
@@ -324,7 +344,7 @@ Assignment A9 applies these methods to your team's aircraft.
 - Battery state, density altitude, and wind dominate takeoff distance, so takeoff requirements should state their operating conditions explicitly.
 - The small-angle climb approximation is slightly conservative; for this aircraft, the stall margin sets the best-angle-of-climb speed.
 - Sustained turn load factor is the minimum of stall-margin, thrust, and structural bounds, with the tightest sustained turn occurring where the stall-margin and thrust curves intersect.
-- Ground roll, full-throttle climb, and thrust-limited turns are burst conditions that must stay within the one-minute rating of the power-module leads.
+- Ground roll, full-throttle climb, and thrust-limited turns are burst conditions that must stay within the one-minute rating of the power-module wires.
 :::
 
 :::{exercise} For discussion
@@ -336,3 +356,8 @@ Assignment A9 applies these methods to your team's aircraft.
 4. A pilot climbs at $1.2V_s$ to clear trees at the end of the field. How much altitude does the aircraft gain per meter of horizontal travel at $1.2V_s$ compared with $V_y$, and how much extra battery energy does climbing to 100 m require?
 5. The tightest sustained turn of this aircraft occurs at 26.57 m/s, faster than cruise speed. Explain why a turn at 26.57 m/s is tighter than one at 16 m/s even though turn radius scales with $V^2$.
 :::
+
+## References
+
+- Marchman, J. F. III (2004). *Aerodynamics and Aircraft Performance* (3rd ed.). University Libraries at Virginia Tech. Chapter 7, table of typical friction coefficients. http://hdl.handle.net/10919/96525
+- Wetmore, J. W. (1937). *The rolling friction of several airplane wheels and tires and the effect of rolling friction on take-off* (NACA Report No. 583). National Advisory Committee for Aeronautics. https://ntrs.nasa.gov/citations/19930091658

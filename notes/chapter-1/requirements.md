@@ -110,6 +110,27 @@ Record the rationale immediately. Later, when a requirement conflicts with an ot
 
 When requirements conflict, run a trade study: vary a design parameter, evaluate how each metric responds, and select the best compromise. For the survey aircraft, increasing wing area shortens takeoff distance at the expense of added weight, a trade highlighted by the compliance matrix below.
 
+## Requirements that pull in opposite directions
+
+Read the requirements together before you choose any value. A table with one row for each requirement and one column for each discipline makes this search systematic: mark the disciplines that a requirement drives, and write the reason. Then write which design quantity each requirement pushes, and in which direction. Two requirements that push the same quantity in opposite directions are in conflict. {numref}`tbl-conflicts` lists five pairs for the survey aircraft. The limit on the longest packed part comes from the needs of [page 1.2](needs-and-conops.md).
+
+:::{table} Pairs of requirements of the survey aircraft that disagree on one design quantity.
+:label: tbl-conflicts
+
+| Quantity | One requirement pushes it up | Another one pushes it down | Disciplines that have to agree |
+| --- | --- | --- | --- |
+| Wing area | Takeoff within 30 m | Mass of at most 4.0 kg | Aerodynamics, structures, weight |
+| Wing loading | Survey in a wind of 8 m/s, which needs speed | Takeoff within 30 m | Performance, aerodynamics |
+| Wingspan | At least 40 ha per flight, which needs low drag | Longest packed part of at most 1.5 m | Aerodynamics, structures, operation |
+| Battery mass | At least 40 ha per flight, which needs energy | Mass of at most 4.0 kg | Propulsion, weight and balance |
+| Joints in the wing | Longest packed part of at most 1.5 m | Ready to fly within 12 min | Structures, operation |
+
+:::
+
+A conflict does not mean that a requirement is wrong. It tells you which disciplines have to talk to each other before a value is fixed. [Page 4.4](../chapter-4/comparing-designs.md) shows how to settle such a conflict with numbers.
+
+Most requirements are met by almost any reasonable aircraft of the class. A few of them shape it. A {term}`design driver` is a requirement that would change the best design if its limit changed. To find yours, ask what you would build differently if a limit were 20% easier to meet. If the answer is nothing, that requirement is not a driver. For the survey aircraft the takeoff distance is a driver, because it sets the power of the motor ([page 2.3](../chapter-2/design-point.md)). Write your list of drivers now, and compare it with the results when the performance is known.
+
 ## Traceability
 
 Maintaining explicit links between needs, requirements, and verification evidence is just as important as writing the lists themselves.
@@ -200,16 +221,17 @@ Of the 5 requirements, 4 meet their threshold and 1 fails: predicted takeoff dis
 
 The matrix also directs the next iteration. Takeoff distance must drop by at least 4 m. Enlarging the wing would shorten takeoff roll, but mass already has little margin remaining, so a wing-area trade study is needed before changing the layout.
 
-Maintain this matrix throughout the project, updating current values from initial estimates to preliminary calculations and finally to physical measurements. Adding a column recording the source of each current value keeps the table auditable.
+Maintain this matrix throughout the project, updating current values from initial estimates to preliminary calculations and finally to physical measurements. Adding a column recording the source of each current value keeps the table auditable. [Page 11.3](../chapter-11/comparing-and-learning.md#met-not-met-or-not-shown-yet) shows this matrix after the first flights.
 
 :::{admonition} Your RFP
 :class: rfp
 
-Assignment A1 asks for requirements addressing your stakeholder needs along with bidirectional traceability between both sets.
+Assignment A1 asks for the requirements your aircraft must meet, with the need behind each one, and for the conflicts between them.
 
 - Which RFP statements include numerical values and units, and which do not? For qualitative statements, what observable evidence will verify compliance?
 - Which RFP limits are strict thresholds? Where might your team set an ambitious target, and what design penalty would it carry?
 - Pick a single stakeholder need: how many separate requirements are needed to cover it completely?
+- Which pairs of your requirements push one design quantity in opposite directions, and which three requirements do you expect to shape the aircraft most?
 - For each requirement, identify the appropriate verification method and project phase.
 :::
 

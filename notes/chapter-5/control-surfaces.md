@@ -426,7 +426,7 @@ $$
 C_{l_\beta} = -0.0383 - 0.0197 = -0.058\ \text{per rad}
 $$
 
-which lies inside the target band near the gentle end, with geometric dihedral supplying 66% of the total and the high-wing mount contributing the equivalent of about 1.0° of dihedral. For this fuselage geometry, any geometric dihedral between 1.6° and 6.8° keeps $C_{l_\beta}$ within bounds.
+for the wing alone, which lies inside the target band near the gentle end, with geometric dihedral supplying 66% of the total and the high-wing mount contributing the equivalent of about 1.0° of dihedral. For this fuselage geometry, any geometric dihedral between 1.6° and 6.8° keeps $C_{l_\beta}$ within bounds. The side force of the vertical tail acts above the center of gravity and adds a third, stabilizing term, which [page 10.2](../chapter-10/estimating-derivatives.md) computes for the flight simulator.
 
 **Crosswind aileron check.** During the steady crosswind sideslip analyzed earlier, the dihedral effect tries to roll the aircraft away from the wind, so the ailerons must hold the wings level:
 
@@ -445,7 +445,7 @@ Positive deflection pushes the upwind (right) wing down against the dihedral eff
 
 ## The derivatives as a set
 
-Every stability and control check in this chapter relied on a rate of change of an aerodynamic coefficient with respect to an angle, rotation rate, or surface deflection: the aircraft's stability and control derivatives.
+Every stability and control check in this chapter relied on a rate of change of an aerodynamic coefficient with respect to an angle, rotation rate, or surface deflection: the aircraft's stability and control derivatives. [Chapter 10](../chapter-10/aerodynamic-model.md) completes the set and uses it to predict how the aircraft moves.
 
 :::{prf:definition} Stability derivative and control derivative
 :label: def-stability-derivative
