@@ -3,7 +3,7 @@ title: "10.3 The theory of the motion"
 short_title: 10.3 Theory of the motion
 ---
 
-The derivatives of [page 10.2](estimating-derivatives.md) are springs, dampers, and commands. On this page we connect them to the mass and the inertia of the aircraft and find out how it moves: how fast the nose returns after a gust, how long a phugoid takes, how quickly a roll builds up. We do this with formulas that fit on one sheet of paper.
+The derivatives of [page 10.2](estimating-derivatives.md) act like springs, dampers, and commands. On this page we connect them to the mass and the inertia of the aircraft and find out how it moves: how fast the nose returns after a gust, how long a phugoid takes, and how quickly a roll builds up. We do this with short formulas.
 
 Do this before you fly the simulator. A simulator always gives you a motion. If you computed the frequency and the damping first, you can tell whether the motion is right.
 
@@ -16,7 +16,7 @@ Do this before you fly the simulator. A simulator always gives you a motion. If 
 
 ## The six equations of motion
 
-The aircraft is a rigid body with six degrees of freedom: it moves along three axes and turns about three axes. Newton's second law gives one equation for each. In words, for the forces: mass times acceleration equals aerodynamic force, plus thrust, plus weight. The body axes turn with the aircraft, so the acceleration has extra terms, such as $q\,w$, that come from the turning of the axes:
+The aircraft is a rigid body with six degrees of freedom: it moves along three axes and turns about three axes. Newton's second law gives one equation for each. For the forces, mass times acceleration equals the aerodynamic force plus the thrust plus the weight. The body axes turn with the aircraft, so the acceleration has extra terms, such as $q\,w$, that come from the turning of the axes:
 
 :::{math}
 :label: eq-mt-forces
@@ -59,13 +59,13 @@ With the pitching moments moved to the centers of gravity of page 8.6, the two t
 
 :::
 
-Write down the same five numbers for your aircraft. When you put your model in a simulator and set these values, it must keep flying level. If it does not, stop there, because nothing you measure later will be right.
+Write down the same five numbers for your aircraft. When you put your model in a simulator and set these values, it must keep flying level. If it does not, correct it before you measure anything else.
 
 ## Small motions about the trim
 
-The full equations need a computer. Close to the trimmed flight they become much simpler. We keep the first power of each small change and drop every product of two small changes. This is called {term}`linearization`. The longitudinal and the lateral-directional motions then separate, as page 10.1 said.
+The full equations need a computer. Close to the trimmed flight they become much simpler. We keep the first power of each small change and drop every product of two small changes. This is called {term}`linearization`. The longitudinal and the lateral-directional motions then separate, as on page 10.1.
 
-It also helps to divide each force derivative by the mass and each moment derivative by the inertia, once and for all. The result is called a dimensional derivative. For example,
+We also divide each force derivative by the mass and each moment derivative by the inertia. The result is called a dimensional derivative. For example,
 
 :::{math}
 :label: eq-mt-dimensional
@@ -105,7 +105,7 @@ Schematic of a mass on a spring and of the aircraft in pitch, with the angle exa
 
 :::
 
-The minus signs make sense. $C_{M_\alpha}$ is negative for a stable aircraft, so the spring constant is positive. If the center of gravity goes behind the neutral point, the spring constant becomes negative and pushes the nose away from trim.
+$C_{M_\alpha}$ is negative for a stable aircraft, so with the minus sign the spring constant is positive. If the center of gravity goes behind the neutral point, the spring constant becomes negative and pushes the nose away from trim.
 
 :::{prf:definition} Natural frequency and damping ratio
 :label: def-frequency-damping
@@ -143,7 +143,7 @@ Without the camera the spring is weaker. The same steps give $-M_\alpha$ = 112.0
 
 ## The short period
 
-One thing is missing. When the nose rises, the wing lifts more and the aircraft climbs. The flight path bends upward and follows the nose, which takes away part of the angle of attack. This acts as extra damping, and it comes from the wing. Its size is
+The oscillator above leaves out the lift of the wing. When the nose rises, the wing lifts more and the aircraft climbs. The flight path bends upward and follows the nose, which takes away part of the angle of attack. This acts as extra damping. Its size is
 
 $$
 \frac{Z_\alpha}{V} = -\frac{\bar q S\,(C_{L_\alpha} + C_D)}{m V}
@@ -190,11 +190,11 @@ $$
 \omega_n = \sqrt{112.0 + 7.70 \times 8.42} = 13.30\ \text{rad/s} \qquad\qquad \zeta = \frac{11.30 + 8.42}{2 \times 13.30} = 0.741
 $$
 
-and the period is 0.70 s. Notice what the wing did. The frequency rose by about 17% with the camera on board, and the damping ratio went from 0.47 to 0.648. If you stop at the simple oscillator, you will underestimate both.
+and the period is 0.70 s. With the camera on board, the lift of the wing raised the frequency by about 17% and the damping ratio from 0.47 to 0.648. If you stop at the simple oscillator, you will underestimate both.
 
 ## The phugoid
 
-After the short period has died out, the aircraft can still trade height for speed. It dives a little, gains speed, gains lift, climbs, loses speed, and dives again.
+After the short period has died out, the aircraft can still exchange height for speed. It dives a little, gains speed, gains lift, climbs, loses speed, and dives again.
 
 :::{prf:definition} Phugoid
 :label: def-phugoid
@@ -215,14 +215,14 @@ $$
 T = \frac{\sqrt{2} \times \pi \times 24}{9.81} = 10.9\ \text{s}
 $$
 
-for any aircraft of any size and weight. For small aircraft it is too short. Their pitch damping is large compared with their pitch stiffness, so the nose does not follow the curved path freely and the angle of attack does change a little. A correction puts the ratio of the two frequencies we already have into the formula:
+for any aircraft of any size and weight. For small aircraft this period is too short. Their pitch damping is large compared with their pitch stiffness, so the nose does not follow the curved path freely and the angle of attack does change a little. A correction puts the ratio of the two frequencies we already have into the formula:
 
 :::{math}
 :label: eq-mt-phugoid
 \omega_{n,\text{ph}} = \sqrt{2}\,\frac{g}{V}\;\frac{\sqrt{-M_\alpha}}{\omega_{n,\text{sp}}}
 :::
 
-It comes from the full longitudinal model of [page 10.4](modes-and-records.md) with the fast terms dropped. For the two loadings
+The correction comes from the complete longitudinal model of [page 10.4](modes-and-records.md) with the fast terms dropped. For the two loadings
 
 $$
 \omega_{n,\text{ph}} = \sqrt{2} \times \frac{9.81}{24} \times \frac{11.82}{13.83} = 0.494\ \text{rad/s}
@@ -315,7 +315,7 @@ $$
 
 The period is 0.99 s. Without the camera $I_{zz}$ = 0.2988 kg·m² and the three numbers are 41.0, 1.78, and 0.78, which give 6.51 rad/s, a damping ratio of 0.20, and again 0.99 s.
 
-This formula leaves out the roll. The frequency comes out within 6% of the full model. The damping ratio comes out too high, because the rolling motion takes damping away from the Dutch roll. For our example the full model gives 0.15 in place of 0.19. When you use the formula, say that the damping is optimistic.
+This formula leaves out the roll. The frequency comes out within 6% of the complete linear model. The damping ratio comes out too high, because the rolling motion takes damping away from the Dutch roll. For our example the full model gives 0.15 in place of 0.19. When you use the formula, say that it overestimates the damping.
 
 ## The stability of the spiral
 
@@ -332,13 +332,13 @@ Two effects compete. In a bank the aircraft slips toward the low wing, and the d
 C_{l_\beta}\,C_{n_r} > C_{n_\beta}\,C_{l_r}
 :::
 
-With the camera on board the left side is $0.104 \times 0.1125 = 0.0117$ and the right side $0.0774 \times 0.119 = 0.0092$. The spiral is stable. Without the camera, $0.102 \times 0.1125 = 0.0115$ against $0.0774 \times 0.103 = 0.0080$, stable as well. The two sides are close, and the answer depends on derivatives we do not trust much. With the wing term of $C_{l_\beta}$ alone, the left side would be only $0.058 \times 0.1125 = 0.0065$, and the test would say unstable. Report the result as "near neutral" and let a flight decide.
+With the camera on board the left side is $0.104 \times 0.1125 = 0.0117$ and the right side $0.0774 \times 0.119 = 0.0092$. The spiral is stable. Without the camera the two sides are $0.102 \times 0.1125 = 0.0115$ and $0.0774 \times 0.103 = 0.0080$, so the spiral is stable as well. The two sides are close, and the result depends on derivatives we do not trust much. With the wing term of $C_{l_\beta}$ alone, the left side would be only $0.058 \times 0.1125 = 0.0065$, and the test would give an unstable spiral. Report the result as "near neutral" and check it in flight.
 
 ## All the modes together
 
-{numref}`tbl-mt-modes` puts the results side by side with the full model of page 10.4, which has no approximations beyond the linear one.
+{numref}`tbl-mt-modes` compares the results with the complete linear model of page 10.4, which has no approximations beyond the linear one.
 
-:::{table} Modes of the example aircraft in cruise at 24 m/s, from the formulas of this page and from the full linear model.
+:::{table} Modes of the example aircraft in cruise at 24 m/s, from the formulas of this page and from the complete linear model.
 :label: tbl-mt-modes
 
 <table>
@@ -361,11 +361,11 @@ With the camera on board the left side is $0.104 \times 0.1125 = 0.0117$ and the
 
 :::
 
-The short period, the phugoid, and the roll come out within a few percent. Only the Dutch roll needs more care.
+The short period, the phugoid, and the roll come out within a few percent. The Dutch roll formula is less accurate, mainly in damping.
 
 ## How a design change moves the short period
 
-This is the reason to know the formulas. Look again at [](#eq-mt-short) and ask what each design change does to the spring, the damper, and the mass.
+The formulas show what a design change does to the motion. Look again at [](#eq-mt-short) and ask what each change does to the spring, the damper, and the mass.
 
 **The center of gravity moves aft.** The spring gets weaker, because $C_{M_\alpha}$ is minus the static margin times the lift-curve slope. The damper and the mass hardly change. The frequency falls and the damping ratio rises. The nose returns more slowly after a gust.
 
@@ -380,9 +380,9 @@ What the pilot feels most is the elevator needed to change the flight path. In a
 \frac{\delta_e}{\Delta n} = \frac{g}{M_{\delta_e}}\left(\frac{M_\alpha}{Z_\alpha} - \frac{M_q}{V}\right)
 :::
 
-with $M_{\delta_e} = \bar q S \bar c\,C_{M_{\delta_e}}/I_{yy}$, which is −183 s⁻² for the example. With the camera on board it needs 3.6° of up elevator per g. The formula leaves out the lift that the raised elevator takes away from the tail, which adds about 8%.
+with $M_{\delta_e} = \bar q S \bar c\,C_{M_{\delta_e}}/I_{yy}$, which is −183 s⁻² for the example. With the camera on board the aircraft needs 3.6° of up elevator per g. The formula leaves out the lift that the raised elevator takes away from the tail, which adds about 8%.
 
-{numref}`tbl-mt-changes` applies the three changes to the example, one at a time, and {numref}`fig-mt-steps` shows the response to one degree of up elevator.
+{numref}`tbl-mt-changes` gives the short period after each of the three changes, one at a time, and {numref}`fig-mt-steps` shows the response to one degree of up elevator.
 
 :::{table} The short period of the example aircraft with the camera on board after one change at a time, from the formulas of this page.
 :label: tbl-mt-changes
@@ -406,7 +406,7 @@ To make the pitch inertia 20% larger you would need, for example, two items of 1
 Computed change of load factor after one degree of up elevator, for the example aircraft with the camera on board and for the three changes. The center of gravity and the tail arm change how much the aircraft responds. The inertia changes only how it gets there.
 :::
 
-In the words of a pilot: with the center of gravity aft the elevator is touchy and the nose wanders, with a longer tail the pitch is solid, and with more inertia the nose feels heavy, slow to start and slow to stop. When you hear one of these comments on [page 10.5](using-a-simulator.md), you know where to look.
+In the words of a pilot, with the center of gravity aft the elevator is touchy and the nose wanders. With a longer tail the pitch is solid. With more inertia the nose feels heavy, slow to start and slow to stop. When you hear one of these comments on [page 10.5](using-a-simulator.md), you know where to look.
 
 :::{admonition} Your RFP
 :class: rfp
@@ -418,7 +418,7 @@ In the words of a pilot: with the center of gravity aft the elevator is touchy a
 :::
 
 :::{important} Summary
-- In pitch the aircraft is an oscillator: spring $-\bar q S\bar c\,C_{M_\alpha}$, damper from $C_{M_q} + C_{M_{\dot\alpha}}$, mass $I_{yy}$. The lift of the wing adds damping and stiffness, and [](#eq-mt-short) includes it.
+- In pitch the aircraft is an oscillator with the spring $-\bar q S\bar c\,C_{M_\alpha}$, the damper from $C_{M_q} + C_{M_{\dot\alpha}}$, and the mass $I_{yy}$. The lift of the wing adds damping and stiffness, and [](#eq-mt-short) includes it.
 - The phugoid is an exchange of height and speed, the roll is damping against inertia, and the Dutch roll is a yaw oscillator that loses damping to the roll.
 - Center of gravity, tail arm, and inertia change the spring, the damper, and the mass. Predict the change with the formulas before you try it in the simulator.
 :::

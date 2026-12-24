@@ -109,11 +109,11 @@ Before you change a part, sketch the two torque curves and move one of them. {nu
 
 :::
 
-- **Flight speed** lowers the curve of the propeller a little, because $C_P$ falls slowly with the advance ratio. The motor turns slightly faster. The thrust falls by a third all the same, because $C_T$ falls much faster than $C_P$.
-- **A lower voltage** shifts the line of the motor toward lower speed. Speed, current, and thrust all fall. This is the same aircraft late in the flight, or in cold weather.
+- **Flight speed** lowers the curve of the propeller a little, because $C_P$ falls slowly with the advance ratio. The motor turns slightly faster. The thrust still falls by a third, because $C_T$ falls much faster than $C_P$.
+- **A lower voltage** shifts the line of the motor toward lower speed. Speed, current, and thrust all fall. This happens late in the flight or in cold weather.
 - **A larger diameter** raises the curve of the propeller with $D^5$. The motor slows down, the torque and the current rise, and the thrust rises too. One inch adds 25% of thrust here and 36% of current, which brings this motor to its limit of 50 A.
 
-The last row is different from the comparison at the same power on [page 6.1](propellers.md). When you change only the propeller, the power also changes, and most of the gain in thrust is paid with current.
+The last row is different from the comparison at the same power on [page 6.1](propellers.md). When you change only the propeller, the power also changes, and most of the gain in thrust comes with more current.
 
 ## The cost of assuming the rotation speed
 

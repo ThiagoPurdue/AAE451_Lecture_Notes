@@ -5,13 +5,13 @@ short_title: 11.1 Before the flight
 
 The compliance matrix of [page 9.4](../chapter-9/validation.md#the-requirements) ended with rows marked Open. Each of them has a prediction, and each needs a weighing, a demonstration, or a flight before it can close. Whether a flight gives a usable number is mostly decided on the ground. The mass has to be known, the sensors have to read correctly, and the log has to contain the signal at a high enough rate. After the landing it is too late to fix any of the three.
 
-On this page we turn requirements into test points, weigh the finished aircraft, bring the input file up to date, check the instruments, and set the limits that say whether we fly. We continue with the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft). **Its weighing, its readings, and its flight in this chapter are invented.** No aircraft was flown. The flight log of page 11.2 was made by a simulation.
+On this page we turn requirements into test points, weigh the finished aircraft, bring the input file up to date, check the instruments, and set the limits within which we fly. We continue with the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft). **Its weighing, its readings, and its flight in this chapter are invented.** No aircraft was flown. The flight log of page 11.2 was made by a simulation.
 
 :::{note} Key takeaways
 - A test point fixes the quantity, the conditions, the sensor, and the limits before the flight. A test card puts one or a few test points on one sheet for the crew.
 - Write a tolerance and its reason beside every prediction before you fly, and do not change either afterward.
 - Weigh the finished aircraft on a scale under each wheel, in level attitude. The mass is the sum of the readings, and the center of gravity is the sum of the moments divided by the mass.
-- The aircraft as built has the measured mass, center of gravity, and air density in the same input file. Comparing it with the design shows what building changed.
+- The aircraft as built is the same input file with the measured mass, center of gravity, and air density. Comparing it with the design shows what building changed.
 - Check that the log records each quantity fast enough. A touchdown lasts a few hundredths of a second, and a signal logged 25 times per second can miss almost half of its peak.
 :::
 
@@ -35,7 +35,7 @@ A **{term}`test point`** is one condition at which one quantity is measured: the
 A **{term}`test card`** is the sheet the crew carries for one flight. It lists the test points in the order they are flown, with the limits that end the test.
 :::
 
-{numref}`tbl-ft-points` does this for the open rows of the example. Notice the third column. If no sensor on the aircraft or on the ground can measure the quantity, the requirement cannot close, and you want to find that out now.
+{numref}`tbl-ft-points` lists the test points for the open rows of the example. The third column names the sensor. If no sensor on the aircraft or on the ground can measure the quantity, the requirement cannot close, and you need to find that out now.
 
 :::{table} Test points for the open requirements of the example aircraft. The two rows at the end measure inputs that page 9.4 could not verify.
 :label: tbl-ft-points
@@ -64,11 +64,11 @@ A **{term}`test card`** is the sheet the crew carries for one flight. It lists t
 
 This order is called a build-up. The FAA guide for the flight testing of amateur-built aircraft follows the same idea, from ground tests to the first flight and then to stalls and performance (FAA, 2023).
 
-**Plan to repeat.** One takeoff gives one number, and you cannot tell from it how much the next one would differ. Page 11.3 uses five.
+**Plan to repeat.** One takeoff gives one number, and you cannot tell from it how much the next one would differ. Page 11.3 uses five takeoffs.
 
 ## The prediction and its tolerance
 
-A comparison is only honest if you decide in advance what counts as agreement. If the tolerance is chosen after the flight, it tends to be as wide as the difference.
+Decide in advance what counts as agreement. If the tolerance is chosen after the flight, it tends to be as wide as the difference.
 
 :::{prf:definition} Tolerance of a prediction
 :label: def-tolerance
@@ -109,7 +109,7 @@ Once the file is submitted, it does not change. If you find an error in it befor
 
 ## The finished aircraft on the scales
 
-Page 8.6 computed the mass and the {term}`center of gravity` from a list of parts. Glue, tape, and paint are hard to estimate, so the finished aircraft is almost always heavier than the list. The scales settle it. The FAA describes the method for crewed aircraft (FAA, 2016, Chapter 3), and it carries over with kitchen or luggage scales.
+Page 8.6 computed the mass and the {term}`center of gravity` from a list of parts. Glue, tape, and paint are hard to estimate, so the finished aircraft is almost always heavier than the list. The scales give the mass it flies with. The FAA describes the method for crewed aircraft (FAA, 2016, Chapter 3), and it works the same way with kitchen or luggage scales.
 
 1. Complete the aircraft: battery, payload, propeller, hatches, and every screw it flies with. An item added later has to be weighed and added to the table.
 2. Work indoors. A light wind on the wing changes the reading.
@@ -119,7 +119,7 @@ Page 8.6 computed the mass and the {term}`center of gravity` from a list of part
 6. Mark the point on the floor below the reference datum and below each wheel contact, using a plumb line. Remove the aircraft and measure the stations on the floor.
 7. Lift the aircraft off, put it back, and repeat twice.
 
-{numref}`fig-ft-weighing` shows the example on three scales. The aircraft is at rest, so the scale readings carry its weight, and their moments about the nose balance the moment of the weight:
+{numref}`fig-ft-weighing` shows the example on three scales. The aircraft is at rest, so the scale readings add up to its mass, and their moments about the nose balance the moment of the weight:
 
 :::{math}
 :label: eq-ft-cg
@@ -172,12 +172,12 @@ $$
 y_\text{cg} = \frac{-0.024 \times 0.19}{3.720} \times 1000 = -1.2\ \text{mm}
 $$
 
-a small amount to the left. A larger offset asks for aileron in every flight. Move the battery sideways, or add mass to the light wingtip.
+a small amount to the left. A larger offset needs aileron in every flight. Move the battery sideways, or add mass to the light wingtip.
 
-**The other loading.** Weigh again without the payload, or subtract the payload and its moment. The aircraft has to be inside the static-margin band in both.
+**The other loading.** Weigh again without the payload, or subtract the payload and its moment. The aircraft has to be inside the static-margin band in both loadings.
 
 :::{warning}
-Do not balance the aircraft on your fingertips under the wing and call it a measurement. It is a good check before a flight, with marks at the forward and aft limits, but it does not give a mass, and it is hard to read within a few millimeters.
+Balancing the aircraft on your fingertips under the wing does not replace the scales. It is a good check before a flight, with marks at the forward and aft limits, but it does not give a mass, and it is hard to read within a few millimeters.
 :::
 
 ## The aircraft as built and the aircraft as designed
@@ -210,7 +210,7 @@ The **{term}`aircraft as built <As-built aircraft>`** is the analysis model with
 
 :::
 
-The mass grew by 3.6%, and the center of gravity moved aft by 7.8 mm. We can check that both changes tell the same story. The design had a moment of $3.591 \times 0.3098 = 1.1125$ kg m, so the added 0.129 kg sits at a mean station of
+The mass grew by 3.6%, and the center of gravity moved aft by 7.8 mm. We can check that the two changes are consistent. The design had a moment of $3.591 \times 0.3098 = 1.1125$ kg m, so the added 0.129 kg sits at a mean station of
 
 $$
 \frac{1.1815 - 1.1125}{0.129} = 0.53\ \text{m}
@@ -240,7 +240,7 @@ $$
 \rho = \frac{98{,}500}{287.05 \times 297.15} = 1.155\ \text{kg/m}^3
 $$
 
-The density ratio is $\sigma = 1.155 / 1.225 = 0.943$. Do not use the temperature of the flight controller itself. It sits in a closed fuselage and reads several degrees warmer than the air.
+The density ratio is $\sigma = 1.155 / 1.225 = 0.943$. Do not use the temperature of the flight controller itself, because it sits in a closed fuselage and reads several degrees warmer than the air.
 
 {numref}`tbl-ft-inputs` shows where these values go in the course code. Copy your input file, change the copy, and keep both. There is no entry for the measured center of gravity, because the code computes it from the list of parts.
 
@@ -265,20 +265,20 @@ After the run, check that the code returns the wing area you built and the mass 
 
 ## The instruments
 
-A wrong sensor gives a smooth, believable, wrong curve. So each sensor is compared with something else before the flight. The procedures below follow the documentation of ArduPilot, the software of the flight controller.
+A wrong sensor still gives a smooth and believable curve. So each sensor is compared with something else before the flight. The procedures below follow the documentation of ArduPilot, the software of the flight controller.
 
-**Airspeed.** The {term}`pitot probe` measures a pressure difference, and the sensor needs to know its zero.
+**Airspeed.** The {term}`pitot probe` measures a pressure difference, and the zero of the sensor has to be set.
 
 1. Cover the probe loosely before you power the aircraft, so that no wind enters it. The sensor takes its zero when the power comes on. Wait at least one minute for the electronics to warm up, and take the zero again with the preflight calibration of the ground station.
 2. Remove the cover. The reading stays near zero in calm air.
 3. Blow gently toward the probe from the front. The reading rises. If it falls or does not move, the two tubes are swapped, blocked, or loose.
 4. Confirm that the probe is straight, ahead of the propeller wash, and tight.
 
-This shows that the sensor works. It does not show that it reads the right speed. For that we need the flight, on page 11.2.
+This shows that the sensor works, but not that it reads the right speed. For that we need the flight, on page 11.2.
 
 **Current and voltage.** Energy is measured with these two, so an error here goes directly into every power and energy. Compare the voltage in the log with a voltmeter on the battery. Then run the motor on the ground, with the aircraft held down, and compare the current with a clamp meter. Most current sensors are not accurate below about 3 A, so ArduPilot recommends about 10 A for this comparison.
 
-In the example the meter reads 10.2 A and the log says 9.6 A, which is 6% low. The scale of the sensor was 24.0 A per volt. It has to grow in the same proportion:
+In the example the meter reads 10.2 A and the log shows 9.6 A, which is 6% low. The scale of the sensor was 24.0 A per volt. It has to grow in the same proportion:
 
 $$
 24.0 \times \frac{10.2}{9.6} = 25.5\ \text{A/V}
@@ -290,7 +290,7 @@ The voltmeter reads 16.12 V and the log 16.05 V. That difference is well below t
 Take the propeller off for every check that does not need it. For the current check the propeller stays on: hold the aircraft down with a strap, keep everyone behind the propeller, and agree on who closes the throttle.
 :::
 
-**Compass.** Calibrate it at the field, away from cars, steel tables, and buried metal. Then point the aircraft along a known direction, for example the edge of the runway, and compare. The flight controller reports the heading from true north. A phone may show magnetic north.
+**Compass.** Calibrate it at the field, away from cars, steel tables, and buried metal. Then point the aircraft along a known direction, for example the edge of the runway, and compare the heading. The flight controller reports the heading from true north. A phone may show magnetic north.
 
 **GPS.** Wait for the position to settle. ArduPilot calls a horizontal dilution of precision (HDop) of 1.5 good and values above 2.0 not so good. A slow walk around the runway with the aircraft in your hands gives a track you can compare with a map.
 
@@ -298,14 +298,14 @@ Take the propeller off for every check that does not need it. For the current ch
 
 **Control surfaces.** Two people do this check, one at the transmitter and one at the aircraft.
 
-- Move each stick and say aloud what the surface does. Right stick: right aileron up. Stick back: elevator up. Right rudder: trailing edge to the right.
+- Move each stick and say aloud what the surface does. With the stick to the right, the right aileron goes up. With the stick back, the elevator goes up. With right rudder, the trailing edge goes to the right.
 - In a stabilized mode, tilt the aircraft by hand. The surfaces move against the tilt.
 - Pull on every {term}`pushrod` at both ends. Nothing may come off. If the pushrod is held on the horn by a clevis, a small fork, look for its keeper, the ring that prevents the clevis from opening.
-- Measure the deflection at five positions of the stick with an angle gauge, and write the servo pulse width beside each angle. This table converts the logged servo output into degrees. Without it, the log does not say where the elevator was.
+- Measure the deflection at five positions of the stick with an angle gauge, and write the servo pulse width beside each angle. This table converts the logged servo output into degrees. Without it, you cannot tell from the log where the elevator was.
 
 ## What the log must contain
 
-The flight controller writes only what it is told to write. The parameter `LOG_BITMASK` is a sum of powers of two, one for each group of messages ({numref}`tbl-ft-bitmask`). Set it before the first flight, make a short log on the ground, and open it. If a message you need is missing, you find out now.
+The flight controller writes only the messages that are switched on. The parameter `LOG_BITMASK` is a sum of powers of two, one for each group of messages ({numref}`tbl-ft-bitmask`). Set it before the first flight, make a short log on the ground, and open it. If a message you need is missing, you find out now.
 
 :::{table} Groups of messages selected by LOG_BITMASK in ArduPilot Plane that a performance flight needs. The value of the parameter is the sum of 2 to the power of each bit.
 :label: tbl-ft-bitmask
@@ -323,13 +323,13 @@ The flight controller writes only what it is told to write. The parameter `LOG_B
 
 :::
 
-Three more settings help:
+Three more steps help:
 
 - `LOG_DISARMED` starts the log before the aircraft is armed, so the preflight is on record.
 - `LOG_FILE_DSRMROT` starts a new file after each disarming, so each flight has its own file.
-- The current parameter file, saved with each log, tells you later which settings were flown.
+- The current parameter file, saved with each log, shows later which settings were flown.
 
-**The sample rate needed.** The {term}`sample rate` a signal needs depends on how long the event lasts. A lap takes two minutes, and ten samples per second are plenty. The touchdown is the short one. While the landing gear legs bend, the aircraft is a mass on two springs. With the leg stiffness $k$ = 4,572 N/m of page 8.3 and the measured mass, the natural frequency is
+**The sample rate needed.** The {term}`sample rate` a signal needs depends on how long the event lasts. A lap takes two minutes, and ten samples per second are plenty. The touchdown is the shortest event. While the landing gear legs bend, the aircraft is a mass on two springs. With the leg stiffness $k$ = 4,572 N/m of page 8.3 and the measured mass, the natural frequency is
 
 :::{math}
 :label: eq-ft-omega
@@ -383,7 +383,7 @@ On the field there is pressure to fly: people have come, the battery is charged,
 A **{term}`go/no-go limit`** is a value of a measured condition, written down before the test day. Outside it the flight does not start, or it ends.
 :::
 
-{numref}`tbl-ft-limits` lists those of the example, each with the calculation behind it.
+{numref}`tbl-ft-limits` lists the limits of the example, each with the calculation behind it.
 
 :::{table} Go/no-go limits of the example aircraft. The first five are checked before the takeoff, and the last two end the flight.
 :label: tbl-ft-limits
@@ -412,11 +412,11 @@ $$
 
 Set this as a timer on the transmitter. Use the {term}`state of charge` on the screen only as a second check, because it comes from a capacity that somebody typed.
 
-**The law and the site.** In the United States, for a flight under Part 107, 14 CFR 107.49 asks the remote pilot to assess the weather, the airspace, and the people and property on the ground before the flight. The pilot also checks the control link, the power, and everything attached to the aircraft, and informs all participants about the conditions, the emergency procedures, and their own duties. The rules of your field come on top of this.
+**The law and the site.** In the United States, for a flight under Part 107, 14 CFR 107.49 requires the remote pilot to assess the weather, the airspace, and the people and property on the ground before the flight. The pilot also checks the control link, the power, and everything attached to the aircraft, and informs all participants about the conditions, the emergency procedures, and their own duties. The rules of your field also apply.
 
 ## Who says what
 
-A flight test needs few words, always the same ones, from few people. {numref}`tbl-ft-roles` shows one way to divide the work.
+In a flight test few people speak, and they always use the same words. {numref}`tbl-ft-roles` shows one way to divide the work.
 
 :::{table} Roles of a flight test crew and the words each one says.
 :label: tbl-ft-roles
@@ -433,7 +433,7 @@ A flight test needs few words, always the same ones, from few people. {numref}`t
 
 Two rules cover most situations. Anyone may call "Abort," and nobody discusses it until the aircraft is on the ground. Only the test conductor talks to the pilot during a point.
 
-The call "Airspeed alive" is worth a rehearsal. If the airspeed reading does not rise in the first second of the ground roll, the pilot closes the throttle. An aircraft in the air without airspeed is much harder to handle than one that stops on the runway.
+Rehearse the call "Airspeed alive." If the airspeed reading does not rise in the first second of the ground roll, the pilot closes the throttle. An aircraft in the air without an airspeed reading is much harder to handle than one that stops on the runway.
 
 {numref}`tbl-ft-card` is the card for the flight we analyze on the next page. FAA (2023) gives a similar list for the content of a card: date, place, crew, takeoff weight and center of gravity, planned duration, objective, procedure, emergency plan, and the results.
 
@@ -455,9 +455,9 @@ The call "Airspeed alive" is worth a rehearsal. If the airspeed reading does not
 
 :::
 
-**The recorder starts the clock.** Point the camera at the aircraft and run the motor for a second before the first flight. The sound is in the video, and the current is in the log. This one moment puts both on the same time scale, and [page 11.4](accidents-and-design-review.md) needs it.
+**The recorder starts the clock.** Point the camera at the aircraft and run the motor for a second before the first flight. The sound is in the video, and the current is in the log. This moment puts both on the same time scale, which [page 11.4](accidents-and-design-review.md) uses.
 
-**Checklists.** A checklist is read aloud and answered. It is not a list to remember. Keep four short ones:
+**Checklists.** A checklist is read aloud and answered, never recited from memory. Keep four short ones:
 
 - **In the workshop:** parts and tools packed, batteries charged and labeled, parameter file saved, input file as built, test cards printed.
 - **After assembly:** joints and screws, pushrods pulled at both ends with keepers in place, center of gravity, propeller tight, hatches closed. After any repair or change to a control, a second person repeats this check.

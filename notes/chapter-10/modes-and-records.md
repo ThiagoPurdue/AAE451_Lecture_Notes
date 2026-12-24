@@ -3,9 +3,9 @@ title: "10.4 The five modes and how to measure them"
 short_title: 10.4 Modes and records
 ---
 
-You computed the motion of your aircraft with short formulas. Now you will measure it. On this page we first solve the complete linear model with a computer, so that you know the right answer, and then read the same numbers from a recorded response, as you will do with the simulator and later with the flight log.
+You computed the motion of your aircraft with short formulas. Now you will measure it. On this page we first solve the complete linear model with a computer, so that you know the right answer. Then we read the same numbers from a recorded response, as you will do with the simulator and later with the flight log.
 
-The skill to learn is reading a record. A recorded curve does not say "damping ratio 0.15". You have to choose the input that shows the motion, find the peaks, and turn them into a number.
+The skill to learn is reading a record. To read a damping ratio of 0.15 from a recorded curve, you choose the input that shows the motion, find the peaks, and turn them into a number.
 
 :::{note} Key takeaways
 - A small disturbance makes the aircraft move in five ways at once: {term}`short period`, {term}`phugoid`, {term}`roll mode`, {term}`Dutch roll`, and {term}`spiral mode`. Each one is an eigenvalue of the linear model.
@@ -16,7 +16,7 @@ The skill to learn is reading a record. A recorded curve does not say "damping r
 
 ## The complete linear model
 
-Page 10.3 looked at one motion at a time. If we keep all four longitudinal equations together, the small changes of speed $u$, angle of attack $\alpha$, pitch rate $q$, and pitch angle $\theta$ follow
+On page 10.3 we looked at one motion at a time. If we keep all four longitudinal equations together, the small changes of speed $u$, angle of attack $\alpha$, pitch rate $q$, and pitch angle $\theta$ follow
 
 :::{math}
 :label: eq-mr-long
@@ -30,7 +30,7 @@ M_{\dot\alpha} Z_u/V & M_\alpha + M_{\dot\alpha} Z_\alpha/V & M_q + M_{\dot\alph
 \begin{bmatrix} u \\ \alpha \\ q \\ \theta \end{bmatrix}
 :::
 
-Each row is one equation. The first is the balance of forces along the path, the second the balance across it, the third the pitching moment, and the fourth says that the pitch rate changes the pitch angle. Four of the terms are new:
+Each row is one equation. The first is the balance of forces along the path, the second the balance across it, the third the pitching moment, and the fourth is the relation between the pitch rate and the pitch angle. Four of the terms are new:
 
 :::{math}
 :label: eq-mr-new
@@ -82,7 +82,7 @@ A_\text{lat} = \begin{bmatrix}
 \end{bmatrix}
 $$
 
-Look for the numbers you know. The entry −115.6 is close to the spring $M_\alpha$, −11.1 is the pitch damping, and −16.26 is the roll damping $L_p$.
+Look for the numbers you know. The entry −115.6 comes mostly from the spring $M_\alpha$, −11.1 is the pitch damping, and −16.26 is the roll damping $L_p$.
 
 ## From eigenvalues to modes
 
@@ -102,7 +102,7 @@ If the real part is negative, the motion dies out. The natural frequency is the 
 
 The time to half amplitude $t_{1/2}$ is often the most useful of the four, because you can see it on a plot. If the real part is positive, the same formula gives the time to double.
 
-MATLAB does the work:
+MATLAB computes the eigenvalues:
 
 ```matlab
 A = [Xu        Xa              0                    -g
@@ -150,10 +150,10 @@ $$
 
 :::
 
-The spread is enormous. The roll is over in a tenth of a second and the spiral takes more than half a minute. That is why one record cannot show everything.
+The modes differ widely in speed. The roll is over in a tenth of a second and the spiral takes more than half a minute, so one record cannot show all of them.
 
 :::{tip} Small aircraft are quick
-Aircraft of the same shape swing faster when they are smaller. The period goes with the square root of the size. The Navion, a light aircraft with a span of 10.2 m whose data page 10.2 used, has a Dutch roll of 2.7 s (Teper, 1969). Its span is about seven times ours and $\sqrt{10.2/1.43} = 2.7$, so scaled up our Dutch roll would take $0.93 \times 2.7 = 2.5$ s. It is the same motion. The pilot on the ground has about a third of the time to react to it.
+Aircraft of the same shape swing faster when they are smaller. The period goes with the square root of the size. The Navion, a light aircraft with a span of 10.2 m whose data we used on page 10.2, has a Dutch roll of 2.7 s (Teper, 1969). Its span is about seven times ours and $\sqrt{10.2/1.43} = 2.7$, so scaled up our Dutch roll would take $0.93 \times 2.7 = 2.5$ s. It is the same motion, but the pilot on the ground has about a third of the time to react to it.
 :::
 
 ## What sets each mode, and what improves it
@@ -171,7 +171,7 @@ Aircraft of the same shape swing faster when they are smaller. The period goes w
 
 :::
 
-The last two rows pull against each other. {numref}`tbl-mr-fin` shows it for the example. Twice the dihedral brings the wings level more than twice as fast and takes damping from the Dutch roll. A fin 20% larger does the opposite.
+The last two rows work against each other. {numref}`tbl-mr-fin` shows this for the example. Twice the dihedral brings the wings level more than twice as fast and takes damping from the Dutch roll. A fin 20% larger does the opposite.
 
 :::{table} Two design changes and their effect on the Dutch roll and on the spiral of the example aircraft, camera on board, from the complete linear model.
 :label: tbl-mr-fin
@@ -202,7 +202,7 @@ The derivatives are estimates. Before you compare with a record, find out how mu
 
 :::
 
-The frequencies are forgiving because they go with the square root of the stiffness. The damping ratio of the Dutch roll is less so. The sign of the spiral is not a prediction you can trust at all: an ordinary error in the dihedral effect turns a stable spiral into an unstable one.
+The frequencies change less than the derivatives, because they go with the square root of the stiffness. The damping ratio of the Dutch roll changes more. You cannot trust the predicted sign of the spiral, because an ordinary error in the dihedral effect turns a stable spiral into an unstable one.
 
 ## What good handling looks like
 
@@ -223,10 +223,10 @@ The numbers above only help if you know which values pilots like. The usual sour
 
 :::
 
-An older edition of the federal rules for small airplanes, 14 CFR 23.181, asks for a Dutch roll that shrinks to one tenth of its size in seven cycles, which is a damping ratio of about 0.05.
+An older edition of the federal rules for small airplanes, 14 CFR 23.181, requires a Dutch roll that shrinks to one tenth of its size in seven cycles, which is a damping ratio of about 0.05.
 
 :::{warning} Use these limits with care
-They describe what a pilot sitting inside a full-size aircraft wants. Your pilot stands on the ground, sees the aircraft from far away, and feels no acceleration. Your aircraft also moves several times faster. Almost any small aircraft meets the limit of 1.4 s in roll, so meeting it says little. Capello et al. (2012) point out that the frequency limits of the short period do not suit small aircraft either, which is why the table leaves them out. Use the damping ratios to find a mode that is far out of line, and let the pilot judge the rest.
+These limits describe what a pilot sitting inside a full-size aircraft wants. Your pilot stands on the ground, sees the aircraft from far away, and feels no acceleration. Your aircraft also moves several times faster. Almost any small aircraft meets the limit of 1.4 s in roll, so meeting it shows little. Capello et al. (2012) point out that the frequency limits of the short period do not suit small aircraft either, which is why the table leaves them out. Use the damping ratios to find a mode that is far outside the limits, and let the pilot judge the rest.
 :::
 
 ## Choosing the input
@@ -237,7 +237,7 @@ They describe what a pilot sitting inside a full-size aircraft wants. Your pilot
 A {term}`step input` moves a control quickly to a new position and holds it there. A {term}`doublet` moves it to one side, then for the same time to the other side, and returns it to where it started.
 :::
 
-A doublet adds up to nothing. The aircraft comes back near the condition where it started, and only its own motion is left. That is why A10 asks for a doublet on each control. How long you hold each side depends on what you want to see:
+The two halves of a doublet cancel. The aircraft comes back near the condition where it started, and only its own motion is left. That is why you fly a doublet on each control in A10. How long you hold each side depends on what you want to see:
 
 - **To see a swing, time the doublet to the mode.** A doublet puts most of its energy at the frequency of a mode when each half lasts about 0.37 of the period of that mode. For the Dutch roll of the example that is $0.37 \times 0.93 = 0.34$ s on each side, a quick left and right of the stick. A longer half, up to half a period, gives a larger swing, but it also pushes the slower modes more.
 - **To see where a quick motion ends, hold each side until the motion is over.** The roll and the short period of a small aircraft die out before they complete a cycle. Hold the control longer than they last, and each half of the doublet works as a step. In the example 0.3 s is enough for the roll and 0.5 s for the short period. Holding the elevator for 1 s on each side also gives the phugoid a push that you can read later.
@@ -254,18 +254,18 @@ A doublet adds up to nothing. The aircraft comes back near the condition where i
 
 :::
 
-Some rules make the difference between a record you can read and one you cannot:
+Follow these rules to get a record you can read:
 
 - **Turn the stabilization off.** In ArduPilot use the mode `MANUAL`. In `STABILIZE` or `FBWA` the autopilot moves the surfaces to stop exactly the motion you want to see, and you would measure the autopilot.
-- **Set the wind and the turbulence to zero** in the simulator. In flight, go early in the morning.
+- **Set the wind and the turbulence to zero** in the simulator. In flight, fly early in the morning.
 - **Trim first.** Wait until speed, height, and attitude are steady with the stick centered, and record five seconds of that before the input.
 - **Keep the input small.** In the example, 2° of elevator changes the angle of attack by 2° and the airspeed by 1.6 m/s, 3° of aileron gives 42 degrees per second, and a 3° rudder doublet gives 7° of sideslip. Then repeat with twice the input. If the response does not double, you have left the linear range.
 - **Release and wait.** After the input the controls stay still. Every correction by the pilot spoils the decay.
-- **Record the surface, not only the stick.** The clock starts when the surface moves.
-- **Record fast enough.** Twenty points in one cycle draw a clean curve. For the short period of the example this means $20/0.60 = 33$ points per second.
+- **Record the surface, not only the stick.** Time starts when the surface moves.
+- **Record fast enough.** Twenty points in one cycle draw a smooth curve. For the short period of the example this means $20/0.60 = 33$ points per second.
 
 :::{warning} Check the rate of your log
-The simulator files write a FlightGear log with 2 values per second, with the motion cut to one decimal. That is enough for the phugoid and for the spiral and useless for the other three modes. Use the log of ArduPilot, which has the attitude (message `ATT`) at up to 25 values per second when fast attitude logging is selected, the rotation rates `GyrX`, `GyrY`, and `GyrZ` in rad/s (message `IMU`), and estimates of angle of attack and sideslip (message `AOA`).
+The log that FlightGear writes has 2 values per second, with the motion cut to one decimal. That is enough for the phugoid and for the spiral, but not for the other three modes. Use the log of ArduPilot, which has the attitude (message `ATT`) at up to 25 values per second when fast attitude logging is selected, the rotation rates `GyrX`, `GyrY`, and `GyrZ` in rad/s (message `IMU`), and estimates of angle of attack and sideslip (message `AOA`).
 :::
 
 ## Reading the Dutch roll
@@ -304,7 +304,7 @@ $$
 \delta = \ln\frac{34.8}{13.5} = 0.95 \qquad\qquad \zeta = \frac{0.95}{\sqrt{4\pi^2 + 0.95^2}} = 0.15
 $$
 
-The first and the third give almost the same number: $\ln(34.8/5.3)/2 = 0.94$. That is a good test. If the decrement changes from cycle to cycle, the motion is not one clean mode, or somebody touched the controls. The natural frequency is
+The first and the third minima give almost the same number: $\ln(34.8/5.3)/2 = 0.94$. Use this as a test. If the decrement changes from cycle to cycle, the motion is not a single mode, or somebody touched the controls. The natural frequency is
 
 $$
 \omega_n = \frac{2\pi}{0.93\sqrt{1 - 0.15^2}} = 6.8\ \text{rad/s}
@@ -314,7 +314,7 @@ $$
 
 Hold the elevator up for one second, down for one second, and let go. {numref}`fig-mr-elevator` shows the example with 2° of elevator. The pitching is over half a second after the release. The airspeed swings for most of a minute.
 
-The speed before the input is never perfectly steady in a real record, so do not measure the peaks from it. Use the swings between one extreme and the next. The first dip belongs to the input. Leave it out. The three extremes $x_1$, $x_2$, and $x_3$ after it are half a cycle apart, and the logarithmic decrement is
+The speed before the input is never perfectly steady in a real record, so do not measure the peaks from it. Use the swings between one extreme and the next. Leave out the first dip, which belongs to the input. The three extremes $x_1$, $x_2$, and $x_3$ after it are half a cycle apart, and the logarithmic decrement is
 
 :::{math}
 :label: eq-mr-swings
@@ -347,7 +347,7 @@ If you move the elevator and keep it there, the aircraft swings about a new spee
 
 ## Reading the short period
 
-The short period of a stable small aircraft is usually so well damped that there are no cycles to count. If yours does show two peaks on the same side, use the logarithmic decrement as for the Dutch roll. If not, two other numbers describe it. The overshoot $\text{OS}$ says how far the motion goes past its final value, as a fraction of that value. The {term}`settling time` $t_s$ says how long it takes until the motion stays within 5% of the final value. Compute both from your natural frequency and damping ratio before you look at the record:
+The short period of a stable small aircraft is usually so well damped that there are no cycles to count. If your record does show two peaks on the same side, use the logarithmic decrement as for the Dutch roll. If not, two other numbers describe it. The overshoot $\text{OS}$ is how far the motion goes past its final value, as a fraction of that value. The {term}`settling time` $t_s$ is the time until the motion stays within 5% of the final value. Compute both from your natural frequency and damping ratio before you look at the record:
 
 :::{math}
 :label: eq-mr-settle
@@ -366,7 +366,7 @@ $$
 \text{OS} = \frac{2.08 - 1.96}{1.96} = 0.061
 $$
 
-After 0.35 s it stays within 5% of 1.96°. The overshoot is 6% where you computed 7%, and the settling time is 0.35 s where you computed 0.34 s. That is as close as anyone can read it.
+After 0.35 s it stays within 5% of 1.96°. The overshoot is 6% where you computed 7%, and the settling time is 0.35 s where you computed 0.34 s. These differences are within the accuracy of reading the record.
 
 You can also go the other way, from the record to the frequency and the damping ratio. With the time $t_p$ from the start of the input to the peak,
 
@@ -383,7 +383,7 @@ $$
 
 Read the final value soon after the peak. A second later the phugoid has begun and the curve drifts away.
 
-This reading is delicate. An overshoot of 0.12° is hard to see in a log. If you cannot see one, do not invent a number: write "damping ratio above 0.6" and report the settling time. There is also a second way. Solve the linear model in MATLAB with the recorded elevator as the input, draw it over the record, and change $C_{M_\alpha}$ and $C_{M_q}$ until the two curves agree. The result is a measurement of the two derivatives.
+This reading is difficult, because an overshoot of 0.12° is hard to see in a log. If you cannot see one, do not invent a number: write "damping ratio above 0.6" and report the settling time. There is also a second way. Solve the linear model in MATLAB with the recorded elevator as the input, draw the response over the record, and change $C_{M_\alpha}$ and $C_{M_q}$ until the two curves agree. The result is a measurement of the two derivatives.
 
 :::{warning} The pitch rate overshoots more
 The nose has to turn faster than the flight path to build the angle of attack, so the pitch rate goes far past its final value. In the example it reaches 19 degrees per second and falls back to 12. Equations [](#eq-mr-settle) and [](#eq-mr-overshoot) hold for the angle of attack, and for the load factor, which follows it. If your log has only the pitch rate, draw the pitch rate of the linear model over it.
@@ -397,7 +397,7 @@ $$
 p = \frac{2V}{b}\,\frac{C_{l_{\delta_a}}}{-C_{l_p}}\,\delta_a = \frac{2 \times 24}{1.43} \times \frac{0.261}{0.567} \times 3^\circ = 46\ \text{degrees per second}
 $$
 
-{numref}`fig-mr-roll` shows the record. The first 0.3 s are the first half of the aileron doublet. The figure keeps the ailerons there for a full second, so that you can see what comes next. The roll rate builds up and levels off, and the time constant is the time to 63% of the level value.
+{numref}`fig-mr-roll` shows the record. The first 0.3 s are the first half of the aileron doublet. In the figure the ailerons stay there for a full second, so that you can see what follows. The roll rate builds up and levels off, and the time constant is the time to 63% of the level value.
 
 :::{figure} figures/p104-roll-step.svg
 :label: fig-mr-roll
@@ -407,7 +407,7 @@ $$
 Computed roll rate of the example aircraft after a step of 3° of aileron in cruise. The time constant is read at 63% of the level part. The slower wave that follows is the Dutch roll, started by the adverse yaw of the ailerons.
 :::
 
-The rate levels off at 42 degrees per second, 9% below the calculation, because the aircraft starts to slip and to yaw before the roll has settled. The value $0.63 \times 42 = 26$ is reached after 0.05 s, and the eigenvalue says 0.060 s. You cannot expect better. Two more things blur this measurement in practice. At 25 points per second there is one point in 0.04 s. A real servo also needs a few hundredths of a second to move the aileron, so in flight you measure the servo as much as the aircraft. Report the time constant as "less than 0.1 s" if that is what your record supports.
+The rate levels off at 42 degrees per second, 9% below the calculation, because the aircraft starts to slip and to yaw before the roll has settled. The value $0.63 \times 42 = 26$ is reached after 0.05 s, and the eigenvalue gives 0.060 s. The record cannot be read more closely. Two more things limit this measurement in practice. At 25 points per second there is one point in 0.04 s. A real servo also needs a few hundredths of a second to move the aileron, so in flight you measure the servo as much as the aircraft. Report the time constant as "less than 0.1 s" if that is what your record supports.
 
 The steady roll rate is the more useful number for the pilot and the easier one to read. If it is far from the calculation, look at $C_{l_{\delta_a}}$ first.
 
@@ -429,7 +429,7 @@ $$
 t_{1/2} = \frac{30 \times \ln 2}{\ln(3.20/1.79)} = 36\ \text{s}
 $$
 
-The second curve leaves out the fin term of $C_{l_\beta}$, as an estimate from the wing alone does. The same aircraft then appears unstable. A slowly growing bank is not dangerous for a pilot who watches, because each small correction starts it again from zero. It matters when nobody watches, so tell your autopilot team. Before you call a spiral unstable, check that the aircraft is trimmed in roll: a wing that is heavier on one side, or the torque of the propeller, makes the same picture.
+The second curve leaves out the fin term of $C_{l_\beta}$, as an estimate from the wing alone does. The same aircraft then appears unstable. A slowly growing bank is not dangerous for a pilot who watches, because each small correction starts it again from zero. It matters when nobody is watching, as in automatic flight. Before you call a spiral unstable, check that the aircraft is trimmed in roll: a wing that is heavier on one side, or the torque of the propeller, gives the same record.
 
 ## Comparing theory and record
 
@@ -456,9 +456,9 @@ Here the record comes from the same derivatives as the eigenvalues, so the small
 
 1. **The frequency of the short period.** It depends on $C_{M_\alpha}$, the inertia, and the speed. If it is off by 10%, the stiffness is off by 20% or more. Compare the static margins first, then $I_{yy}$.
 2. **The frequency of the Dutch roll.** Compare $C_{n_\beta}$ and $I_{zz}$.
-3. **The damping ratios.** Compare the rate derivatives. Then ask whether the stabilization was really off.
+3. **The damping ratios.** Compare the rate derivatives. Then check that the stabilization was off.
 4. **The period of the phugoid.** It depends mostly on the speed. If it is wrong, first check the airspeed of the record.
-5. **A wrong sign anywhere.** Stop. An aircraft whose sideslip does not make it roll away from the wind, or whose elevator works backward, has a mistake in its files.
+5. **A wrong sign anywhere.** Stop the comparison, because an aircraft whose sideslip does not make it roll away from the wind, or whose elevator works backward, has a mistake in its files.
 
 :::{admonition} Your RFP
 :class: rfp

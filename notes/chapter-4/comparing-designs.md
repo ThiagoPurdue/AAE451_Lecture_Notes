@@ -3,7 +3,7 @@ title: "4.4 Comparing designs with numbers"
 short_title: 4.4 Comparing designs
 ---
 
-[Page 4.3](selecting-a-concept.md) left two concepts on the table and asked for numbers. The same situation returns in every later chapter: a longer wing, a larger tail, another propeller, one more cell in the battery. This page shows how to compare such alternatives so that the comparison shows the cost of a change as well as its gain. The example is the aspect ratio of the [survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft).
+[Page 4.3](selecting-a-concept.md) ended with two concepts that still had to be compared with numbers. Every later chapter has a choice of the same kind: a longer wing, a larger tail, another propeller, or one more cell in the battery. This page shows how to compare such alternatives so that the comparison shows the cost of a change as well as its gain. The example is the aspect ratio of the [survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft).
 
 :::{note} Key takeaways
 - A design decision has four parts: a question, at least three alternatives, the same results for each one, and a decision that states what gets worse.
@@ -22,8 +22,8 @@ A {term}`trade study` evaluates several designs that could meet the same require
 
 Write four parts for every decision:
 
-1. **The question**, with the requirement or the discipline that raises it. "Would a wing with a higher aspect ratio make the aircraft lighter?" is a question. "We studied the wing" is not.
-2. **The alternatives.** Use at least three, and include the present design. The steps must be large enough to change the answer. An aspect ratio of 6.4 beside 6.5 teaches nothing.
+1. **The question**, with the requirement or the discipline that raises it. "Would a wing with a higher aspect ratio make the aircraft lighter?" is a question, and "We studied the wing" is not.
+2. **The alternatives.** Use at least three, and include the present design. The steps must be large enough to change the answer, and a step from an aspect ratio of 6.5 to 6.4 is too small.
 3. **The evidence.** Report the same results for every alternative, from the same model with the same inputs.
 4. **The decision and its cost.** Name what gets worse and why the team accepts it. If nothing gets worse, a consequence is probably missing.
 
@@ -33,11 +33,11 @@ Keeping the present design is a valid decision when the comparison supports it.
 
 A sensitivity study changes one input, holds all the others, and records the results. Page 2.3 did this for the design point, and [page 3.3](../chapter-3/takeoff-weight.md#when-an-assumption-changes) for the takeoff mass. Three rules make the study useful:
 
-- Change each input by an amount that could really happen. A structure 10% heavier than planned is common; a zero-lift drag 50% lower is not.
+- Change each input by a realistic amount. A structure 10% heavier than planned is common; a zero-lift drag 50% lower is not.
 - Report several results, because an input that barely moves one of them can move another one a lot.
 - Order the inputs by the size of their effect. The first two are the ones to measure early.
 
-This study answers "what does this input do?" It does not answer "should we change it?" In a real aircraft the other inputs do not stay where they were.
+This study shows what an input does. It does not show whether to change that input, because in the aircraft the other inputs do not stay where they were.
 
 ## Completing the change
 
@@ -67,14 +67,14 @@ Takeoff mass of the survey aircraft against aspect ratio, computed with the sizi
 
 At an aspect ratio of 8 the complete change makes the aircraft 31 g heavier, not 90 g lighter. The spar gains 25 g, the battery loses 16 g, and the rest of the aircraft grows with the takeoff weight, as page 3.3 explained with the growth factor.
 
-The first comparison was not wrong in its arithmetic. It answered another question, which is how heavy the aircraft would be if a longer spar weighed nothing.
+The arithmetic of the first comparison was correct. It computed how heavy the aircraft would be if a longer spar weighed nothing.
 
-Two conditions keep the comparison fair. All the designs in the table have the same wing loading, so they stall at the same speed, and each one has the motor power that gives the same takeoff distance. If one design meets a requirement and the other does not, the lighter one has not won anything.
+Two conditions keep the comparison fair. All the designs in the table have the same wing loading, so they stall at the same speed, and each one has the motor power that gives the same takeoff distance. If one design meets a requirement and the other does not, the difference in mass does not count.
 
 (what-a-change-moves)=
 ## What a change moves in the other disciplines
 
-{numref}`tbl-coupling` lists common changes and what follows from each one. Use it to complete a change before you compare, and to find the disciplines that have to answer. The last column gives the pages with the theory.
+{numref}`tbl-coupling` lists common changes and what follows from each one. Use it to complete a change before you compare, and to find the disciplines that the change affects. The last column gives the pages with the theory.
 
 :::{table} What common changes improve, what they cost, and where the notes explain it. Each row assumes that everything else stays the same.
 :label: tbl-coupling
@@ -94,13 +94,13 @@ Two conditions keep the comparison fair. All the designs in the table have the s
 
 :::
 
-Read each row as a chain. A larger wing asks for a larger tail, the larger tail is heavier and sits far aft, the center of gravity moves aft, and the battery may have to move forward to restore the static margin. Stop when a step changes the results by less than you can build. Then compare.
+Read each row as a chain. A larger wing needs a larger tail, the larger tail is heavier and sits far aft, the center of gravity moves aft, and the battery may have to move forward to restore the static margin. Stop when a step changes the results by less than you can build, and then compare.
 
 ## Which differences count
 
-**Look at the shape before the number.** The solid line of {numref}`fig-aspect-ratio-mass` is flat near its minimum. Every aspect ratio from 5.1 to 8.0 gives a takeoff mass within 1% of the lightest aircraft, and 1% is less than the mass of the glue and the paint that nobody has weighed yet. In that range the takeoff mass does not decide. Roll rate, the depth for the spar, and the length of the packed wing do.
+**Look at the shape before the number.** The solid line of {numref}`fig-aspect-ratio-mass` is flat near its minimum. Every aspect ratio from 5.1 to 8.0 gives a takeoff mass within 1% of the lightest aircraft, and 1% is less than the mass of the glue and the paint that nobody has weighed yet. In that range the choice depends on roll rate, the depth for the spar, and the length of the packed wing, because the takeoff mass hardly changes.
 
-**Repeat the comparison with the least certain inputs at both ends of their range.** If the order of the alternatives stays the same, the decision is firm even though the numbers are not.
+**Repeat the comparison with the least certain inputs at both ends of their range.** If the order of the alternatives stays the same, the decision holds.
 
 - With an empty weight fraction of 0.68 or 0.76 in place of 0.72, the present design has a takeoff mass of 2.98 kg or 4.52 kg. That is a large change, but the best aspect ratio only moves to 6.0 or 7.1. This input moves all the alternatives together.
 - If the spar has half of the mass we assumed, the best aspect ratio is 8.6. If it has twice the mass, the best is 4.9. This input changes the order, so the mass of the spar is the number to find before the team fixes the span.
@@ -124,7 +124,7 @@ Before the decision is final, show each discipline what the change means for it.
 
 :::
 
-The last reply changes the question. A wing joint adds mass, time at the field, and a place for a mistake, so the complete change is heavier than the table says. The team keeps an aspect ratio of 6.5 and writes down why: the takeoff mass is at its minimum, and the wing packs in one piece. It also writes what would reopen the question. If the wing gets a joint for another reason, or if the spar turns out much lighter than assumed, the comparison is run again.
+The last reply changes the comparison. A wing joint adds mass, time at the field, and a place for a mistake, so the complete change is heavier than the table shows. The team keeps an aspect ratio of 6.5 and writes down why: the takeoff mass is at its minimum, and the wing packs in one piece. It also writes what would reopen the question. If the wing gets a joint for another reason, or if the spar turns out much lighter than assumed, the comparison is run again.
 
 :::{admonition} Your RFP
 :class: rfp
@@ -135,14 +135,14 @@ Every assignment from A2 on asks for at least one decision of this kind, with it
 - Which masses, sizes, and positions have to change with your proposal? Did you change all of them before you compared?
 - Do all your alternatives meet the RFP limits (6 kg takeoff weight, 150 cm wingspan, 1000 W electrical power)?
 - Which of the differences you report are smaller than the uncertainty of your inputs?
-- Which discipline pays for the change, and what does it ask in return?
+- Which discipline is worse off after the change, and what does it need in return?
 :::
 
 :::{important} Summary
 - State the question, compare at least three alternatives on the same results, and write what the decision costs.
 - Use one-at-a-time changes to find the inputs that matter, and complete changes to decide.
 - Trace every change through the other disciplines with {numref}`tbl-coupling`, and compare designs that meet the same requirements.
-- Test the order of the alternatives against the inputs you know least, and leave the decision to other results where the curve is flat.
+- Test the order of the alternatives against the inputs you know least, and decide on other results where the curve is flat.
 :::
 
 :::{exercise} For discussion

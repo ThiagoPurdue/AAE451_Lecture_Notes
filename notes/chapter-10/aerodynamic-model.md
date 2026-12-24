@@ -3,14 +3,14 @@ title: "10.1 The linear aerodynamic model"
 short_title: 10.1 Aerodynamic model
 ---
 
-Chapter 9 treated the aircraft as a point: lift, drag, thrust, and weight along a path. In flight the aircraft also turns about its center of gravity. The nose rises and falls, the wings rock, and the tail swings, and the pilot has to control all of it. This chapter builds the model of those motions, solves it on paper, and then flies it in a simulator before anything is built.
+Chapter 9 treated the aircraft as a point, with lift, drag, thrust, and weight acting along a path. In flight the aircraft also turns about its center of gravity. The nose rises and falls, the wings rock, and the tail swings, and the pilot has to control all of it. In this chapter we build the model of those motions, solve it on paper, and then fly it in a simulator before anything is built.
 
-A flight simulator does not know your drawings. It knows about twenty numbers, called stability and control derivatives, and it multiplies them by angles, rates, and control deflections. On this page we set the axes and the signs, write the six equations that use these numbers, and say what each number does in flight and which part of your aircraft sets it. [Page 10.2](estimating-derivatives.md) computes them.
+A flight simulator represents your aircraft with about twenty numbers, called stability and control derivatives, which it multiplies by angles, rates, and control deflections. On this page we set the axes and the signs, write the six equations that use these numbers, and say what each number does in flight and which part of your aircraft sets it. We compute them on [page 10.2](estimating-derivatives.md).
 
 :::{note} Key takeaways
 - The model writes three force coefficients and three moment coefficients as sums. Each term is a derivative times an angle, a rate, or a control deflection, measured from a trimmed flight.
-- Static derivatives act like springs, rate derivatives act like dampers, and control derivatives say how much moment the pilot can command. Each one has a sign that must hold.
-- Every derivative belongs to a part of the aircraft and to a design choice. Learn that link, because it turns a comment of the pilot into a change on the drawing.
+- Static derivatives act like springs, rate derivatives act like dampers, and control derivatives give the moment the pilot can command. Each one has a sign that must hold.
+- Every derivative belongs to a part of the aircraft and to a design choice. Learn that link, so that you know which dimension to change when the pilot reports a problem.
 - The pitching moment depends on the center of gravity. Moving the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) from the centers of gravity assumed in Chapter 5 to the ones of the weight build-up changes $C_{M_\alpha}$ from −1.012 to −0.887 with the camera on board.
 :::
 
@@ -52,7 +52,7 @@ The angle of attack $\alpha$ is positive when the nose is above the flight path.
 - $C_l$ is the rolling moment coefficient, as on [page 5.5](../chapter-5/control-surfaces.md).
 :::
 
-The layout axes of your weight build-up are different: origin at the nose, $x$ aft, and $z$ up. Page 8.6 converts from one to the other. If you mix the two, the simulator gets a wrong center of gravity, and [page 10.5](using-a-simulator.md) returns to it.
+The layout axes of your weight build-up are different. Their origin is at the nose, with $x$ aft and $z$ up. Page 8.6 converts from one to the other. If you mix the two, the simulator gets a wrong center of gravity. [Page 10.5](using-a-simulator.md) comes back to this error.
 
 ## The controls and their signs
 
@@ -92,7 +92,7 @@ $$
 C_{M_q}\,\hat q = -10.33 \times 0.0049 = -0.0506
 $$
 
-The pilot needs 2.5° of up elevator to hold that rate against it.
+The pilot needs 2.5° of up elevator to hold that rate against this moment.
 
 :::{prf:definition} Linear aerodynamic model
 :label: def-linear-model
@@ -122,19 +122,19 @@ C_n &= C_{n_\beta}\,\beta + C_{n_p}\,\hat p + C_{n_r}\,\hat r + C_{n_{\delta_a}}
 \end{aligned}
 :::
 
-Read a subscript as "because of". $C_{n_\beta}$ is the yawing moment because of sideslip, and $C_{l_r}$ is the rolling moment because of yaw rate. Page 5.5 defined a {term}`stability derivative` and a {term}`control derivative`; the two sets of equations above hold all the ones we need. A few small terms are left out, for example the side force due to roll rate.
+Read a subscript as "because of". $C_{n_\beta}$ is the yawing moment because of sideslip, and $C_{l_r}$ is the rolling moment because of yaw rate. Page 5.5 defined a {term}`stability derivative` and a {term}`control derivative`; the two sets of equations above contain all the derivatives we need. A few small terms are left out, for example the side force due to roll rate.
 
-Notice that the two sets do not share a variable. An aircraft that is symmetric left to right, in small motions, pitches without rolling and rolls without pitching. This is why we can study the longitudinal motion and the lateral-directional motion apart.
+The two sets do not share a variable. In small motions, an aircraft that is symmetric left to right pitches without rolling and rolls without pitching. This is why we can study the longitudinal motion and the lateral-directional motion apart.
 
 ## Three families
 
-The derivatives fall into three families, and the family tells you what to expect before you compute anything.
+The derivatives fall into three families, and the family of a derivative shows what to expect before you compute anything.
 
 **Static derivatives are springs.** They multiply an angle, $\alpha$ or $\beta$. A spring with the right sign pushes the nose back toward the wind.
 
-**Rate derivatives are dampers.** They multiply $\hat p$, $\hat q$, $\hat r$, or $\dot\alpha$. A damper opposes a motion only while it lasts. It does not bring the nose back to where it was. Two of them, $C_{l_r}$ and $C_{n_p}$, couple roll and yaw and damp nothing by themselves.
+**Rate derivatives are dampers.** They multiply $\hat p$, $\hat q$, $\hat r$, or $\dot\alpha$. A damper opposes a motion only while it lasts. It does not bring the nose back to where it was. Two of the rate derivatives, $C_{l_r}$ and $C_{n_p}$, couple roll and yaw and damp nothing by themselves.
 
-**Control derivatives are the commands.** They multiply a deflection, and they say how much moment one degree of control gives.
+**Control derivatives are the commands.** They multiply a deflection, and they give the moment that one degree of control produces.
 
 {numref}`tbl-am-long` and {numref}`tbl-am-lat` list what each one does, the part that produces it, and the design choice that sets it. Your team fills in the same table for your aircraft.
 
@@ -167,7 +167,7 @@ The derivatives fall into three families, and the family tells you what to expec
 | $C_{n_p}$ | − | in a roll to the right, yaws the nose to the left | wing | flight speed, through $C_L$; aspect ratio |
 | $C_{Y_r}$ | + | side force of the fin during a yaw rate | vertical tail | fin area and arm |
 | $C_{l_{\delta_a}}$ | + | aileron power: rolling moment for one radian of aileron | ailerons | length, chord, and position of the ailerons |
-| $C_{n_{\delta_a}}$ | − | {term}`adverse yaw`: the aircraft yaws away from the turn the ailerons ask for | ailerons | flight speed, through $C_L$; differential throws |
+| $C_{n_{\delta_a}}$ | − | {term}`adverse yaw`: the aircraft yaws away from the commanded turn | ailerons | flight speed, through $C_L$; differential throws |
 | $C_{n_{\delta_r}}$ | − | rudder power: yawing moment for one radian of rudder | rudder | rudder chord; fin area and arm |
 | $C_{l_{\delta_r}}$, $C_{Y_{\delta_r}}$ | + | small roll and side force that come with the rudder | rudder | fin height; fin area |
 
@@ -184,7 +184,7 @@ The derivatives fall into three families, and the family tells you what to expec
 
 ## What a wrong sign looks like
 
-A sign error survives every plot of magnitudes and shows up in the first second of a simulated flight. {numref}`tbl-am-wrong` lists what you would see. If you meet one of these in the simulator, check the sign and the units before you blame the design.
+A sign error does not show in a plot of magnitudes, but it shows in the first second of a simulated flight. {numref}`tbl-am-wrong` lists what you would see. If you meet one of these in the simulator, check the sign and the units before you blame the design.
 
 :::{table} The first motion of an aircraft with a derivative of the wrong sign.
 :label: tbl-am-wrong
@@ -194,7 +194,7 @@ A sign error survives every plot of magnitudes and shows up in the first second 
 | $C_{M_\alpha} > 0$ | the nose keeps rising or keeps falling after the smallest gust, faster and faster |
 | $C_{n_\beta} < 0$ | the tail swings around and the aircraft flies backward |
 | $C_{l_\beta} > 0$ | the aircraft rolls into the sideslip, and right rudder rolls it to the left |
-| $C_{M_q} > 0$, $C_{l_p} > 0$, or $C_{n_r} > 0$ | a rotation, once started, feeds itself |
+| $C_{M_q} > 0$, $C_{l_p} > 0$, or $C_{n_r} > 0$ | a rotation, once started, keeps growing |
 | a control derivative | the aircraft goes the other way from the stick |
 
 :::
@@ -217,7 +217,7 @@ C_{M_{\delta_e}} &\rightarrow C_{M_{\delta_e}} + C_{L_{\delta_e}}\,\Delta\bar x
 \end{aligned}
 :::
 
-**Example.** With the camera on board, the center of gravity moves by 0.2939 − 0.27 = 0.0239 of the chord. Page 5.4 gives $C_{L_0}$ = 0.300, $C_{L_\alpha}$ = 5.234 and $C_{L_{\delta_e}}$ = 0.480, and the moments at 0.27. The three moments at the real center of gravity are
+**Example.** With the camera on board, the center of gravity moves by 0.2939 − 0.27 = 0.0239 of the chord. Page 5.4 gives $C_{L_0}$ = 0.300, $C_{L_\alpha}$ = 5.234, and $C_{L_{\delta_e}}$ = 0.480, and the moments at 0.27. The three moments at the real center of gravity are
 
 $$
 C_{M_0} = -0.0069 + 0.300 \times 0.0239 = 0.0003
@@ -239,7 +239,7 @@ $$
 
 with $C_{M_0}$ = 0.0110 and $C_{M_{\delta_e}}$ = −1.14. The check is the {term}`static margin`, $-C_{M_\alpha}/C_{L_\alpha}$. It gives $0.887/5.234 = 0.169$ and $0.701/5.234 = 0.134$, the two values of page 8.6. Taking the camera out weakens the pitch spring by 21%. The elevator power barely moves.
 
-{numref}`fig-am-shift` shows the same thing as lines. They pivot about the moment at zero lift, because where there is no lift there is nothing for the new arm to multiply.
+{numref}`fig-am-shift` shows the same result as lines. The lines turn about the moment at zero lift, because with no lift the new arm has nothing to multiply.
 
 :::{figure} figures/p101-cg-shift.svg
 :label: fig-am-shift

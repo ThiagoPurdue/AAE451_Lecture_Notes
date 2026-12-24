@@ -112,7 +112,7 @@ When requirements conflict, run a trade study: vary a design parameter, evaluate
 
 ## Requirements that pull in opposite directions
 
-Read the requirements together before you choose any value. A table with one row for each requirement and one column for each discipline makes this search systematic: mark the disciplines that a requirement drives, and write the reason. Then write which design quantity each requirement pushes, and in which direction. Two requirements that push the same quantity in opposite directions are in conflict. {numref}`tbl-conflicts` lists five pairs for the survey aircraft. The limit on the longest packed part comes from the needs of [page 1.2](needs-and-conops.md).
+Read the requirements together before you choose any value. Make a table with one row for each requirement and one column for each discipline. Mark the disciplines that each requirement affects, and write the reason. Then write which design quantity each requirement pushes, and in which direction. Two requirements that push the same quantity in opposite directions are in conflict. {numref}`tbl-conflicts` lists five pairs for the survey aircraft. The limit on the longest packed part comes from the needs of [page 1.2](needs-and-conops.md).
 
 :::{table} Pairs of requirements of the survey aircraft that disagree on one design quantity.
 :label: tbl-conflicts
@@ -127,9 +127,9 @@ Read the requirements together before you choose any value. A table with one row
 
 :::
 
-A conflict does not mean that a requirement is wrong. It tells you which disciplines have to talk to each other before a value is fixed. [Page 4.4](../chapter-4/comparing-designs.md) shows how to settle such a conflict with numbers.
+A conflict does not mean that a requirement is wrong. It shows which disciplines have to agree before a value is fixed. [Page 4.4](../chapter-4/comparing-designs.md) shows how to settle such a conflict with numbers.
 
-Most requirements are met by almost any reasonable aircraft of the class. A few of them shape it. A {term}`design driver` is a requirement that would change the best design if its limit changed. To find yours, ask what you would build differently if a limit were 20% easier to meet. If the answer is nothing, that requirement is not a driver. For the survey aircraft the takeoff distance is a driver, because it sets the power of the motor ([page 2.3](../chapter-2/design-point.md)). Write your list of drivers now, and compare it with the results when the performance is known.
+Most requirements are met by almost any reasonable aircraft of the class, and only a few shape it. A {term}`design driver` is a requirement that would change the best design if its limit changed. To find your design drivers, ask what you would build differently if a limit were 20% easier to meet. If you would build nothing differently, that requirement is not a design driver. For the survey aircraft the takeoff distance is a design driver, because it sets the power of the motor ([page 2.3](../chapter-2/design-point.md)). Write your list of design drivers now, and compare it with the results when the performance is known.
 
 ## Traceability
 

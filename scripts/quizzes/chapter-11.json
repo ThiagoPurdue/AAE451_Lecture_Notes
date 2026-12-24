@@ -90,7 +90,7 @@
         "20 m, because only a measured value can be compared with a requirement",
         "29 m, the measured value plus the difference between the two model results"
       ],
-      "explanation": "The corrected value is 20 &times; 27 / 18 = 30 m. Using the model result alone throws the measurement away. Adding the difference of 9 m assumes that the error of the model has the same size in meters in both conditions, while the ratio lets an error in proportion cancel."
+      "explanation": "The corrected value is 20 &times; 27 / 18 = 30 m. Using the model result alone ignores the measurement. Adding the difference of 9 m assumes that the error of the model has the same size in meters in both conditions, while in the ratio a proportional error cancels."
     },
     {
       "id": "C11-q8",

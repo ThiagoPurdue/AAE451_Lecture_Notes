@@ -304,9 +304,9 @@ A lower lift-curve slope brings an important benefit: a low-aspect-ratio surface
 
 ### What the span costs the spar
 
-A higher aspect ratio makes the wing longer and thinner at the same time, and the spar pays for both. We can find how much without knowing any detail of the structure.
+A higher aspect ratio makes the wing longer and thinner at the same time, and both make the spar heavier. We can find how much without knowing any detail of the structure.
 
-The bending moment at the root is a force times an arm. Each half of the wing carries half of the lift, $n W/2$, where $n$ is the {term}`load factor`. With an elliptical distribution, that force acts at 0.42 of the half-span $b/2$ from the root. The number does not matter here, only that the arm is a fixed share of the span:
+The bending moment at the root is a force times an arm. Each half of the wing carries half of the lift, $n W/2$, where $n$ is the {term}`load factor`. With an elliptical distribution, that force acts at 0.42 of the half-span $b/2$ from the root. The exact number does not matter here. The arm is a fixed share of the span, so
 
 $$
 M \propto n\,W\,b
@@ -346,10 +346,10 @@ $$
 Going from 6.5 to 8 lowers induced drag by a fifth and makes the spar 37% heavier. Three points matter when you use this relation:
 
 - **Scale only the spar.** The skin, the ribs, and the glue follow the wing area more than the span. State which share of the wing mass is spar, and scale that share.
-- **The relation assumes that the spar uses the depth.** A tube with a fixed outer diameter does not get thinner with the chord. Its mass follows $b^2$, which is 1.23 in the last row in place of 1.37. A tube much smaller than the airfoil is not using the depth you paid for with a thick section.
-- **The load rises with the weight.** A heavier spar makes a heavier aircraft, which bends the spar more. [Page 4.4](../chapter-4/comparing-designs.md) closes that loop for the survey aircraft and finds the aspect ratio of the lightest one.
+- **The relation assumes that the spar uses the depth.** A tube with a fixed outer diameter does not get thinner with the chord. Its mass follows $b^2$, which is 1.23 in the last row in place of 1.37. A tube much smaller than the airfoil does not use the depth that a thick section provides.
+- **The load rises with the weight.** A heavier spar makes a heavier aircraft, which bends the spar more. [Page 4.4](../chapter-4/comparing-designs.md) sizes the survey aircraft with this effect and finds the aspect ratio of the lightest one.
 
-A thicker airfoil gives the depth back at the cost of profile drag, and a lower taper ratio does the same with a longer root chord. If a span limit sets your wing, read the table from the bottom to the top: the shorter wing costs induced drag and returns spar mass.
+A thicker airfoil gives the depth back at the cost of profile drag, and a lower taper ratio does the same with a longer root chord. If a span limit sets your wing, read the table from the bottom to the top: the shorter wing has more induced drag and a lighter spar.
 
 ## Taper, twist, dihedral, incidence, and sweep
 
@@ -361,7 +361,7 @@ A thicker airfoil gives the depth back at the cost of profile drag, and a lower 
 
 **Incidence.** Wing {term}`incidence` is the angle between the root chord and the fuselage reference line, typically chosen so the fuselage flies level in cruise for minimum drag. Together, wing and tail incidence determine the trim elevator deflection across the speed range ([page 5.4](trim.md)).
 
-**Sweep.** At small-aircraft airspeeds, sweep provides no drag reduction. Keep the quarter-chord line unswept unless center-of-gravity placement requires shifting the wing aerodynamic center. A sweep angle $\Lambda$ of the quarter-chord line moves the aerodynamic center aft of the root quarter chord by $\bar{y} \tan \Lambda$. On the example wing, 5° of sweep moves it by $0.328 \times \tan {5}^\circ = 0.029$ m, or 13% of the mean aerodynamic chord, a large part of the static margin that [page 5.3](static-stability.md) works for. Give the stability analysis the station of the quarter chord of the mean aerodynamic chord, not that of the root chord.
+**Sweep.** At small-aircraft airspeeds, sweep provides no drag reduction. Keep the quarter-chord line unswept unless center-of-gravity placement requires shifting the wing aerodynamic center. A sweep angle $\Lambda$ of the quarter-chord line moves the aerodynamic center aft of the root quarter chord by $\bar{y} \tan \Lambda$. On the example wing, 5° of sweep moves it by $0.328 \times \tan {5}^\circ = 0.029$ m, or 13% of the mean aerodynamic chord, a large part of the static margin that [page 5.3](static-stability.md) sets. In the stability analysis, use the station of the quarter chord of the mean aerodynamic chord, not that of the root chord.
 
 :::{admonition} Your RFP
 :class: rfp
@@ -390,7 +390,7 @@ The RFP caps wingspan at 150 cm. Assignment A5 applies the methods on this page.
 2. Two candidate airfoils have maximum lift coefficients of 1.6 and 2.0, but the second has three times the nose-down pitching moment of the first. Identify two additional quantities you need before determining which yields the lighter aircraft.
 3. Your airfoil polars are computed at Re = 200,000, while your wing stalls at Re = 120,000. Is your predicted stall speed optimistic or conservative?
 4. Explain why a horizontal tail with aspect ratio 3 stalls at a higher angle of attack than a wing with aspect ratio 7 using the same airfoil section.
-5. A team is held to a span of 1.5 m. It can keep the wing area and accept the aspect ratio that results, or raise the aspect ratio by making the wing smaller. For each choice, say what happens to the stall speed, the depth of the root, and the mass of the spar.
+5. A team is limited to a span of 1.5 m. It can keep the wing area and accept the aspect ratio that results, or raise the aspect ratio by making the wing smaller. For each choice, say what happens to the stall speed, the depth of the root, and the mass of the spar.
 :::
 
 ## References

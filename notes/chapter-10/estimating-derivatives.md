@@ -5,10 +5,10 @@ short_title: 10.2 The derivatives
 
 [Page 10.1](aerodynamic-model.md) named the derivatives and said what each one does. Now we need their values. Chapter 5 already computed about half of them, because static stability and control sizing cannot be done without them. This page adds the rest: the rate derivatives and the small control terms.
 
-The method is the {term}`component build-up`. We look at one part of the aircraft, find the small angle that a motion gives to the air at that part, turn the angle into a force with the lift-curve slope of the part, and multiply by the arm. The same four steps give almost every derivative on this page. You can do them by hand with the drawings and a calculator, and A10 asks you to do it for two of them.
+The method is the {term}`component build-up`. We look at one part of the aircraft, find the small angle that a motion gives to the air at that part, turn the angle into a force with the lift-curve slope of the part, and multiply by the arm. The same four steps give almost every derivative on this page. You can do them by hand with the drawings and a calculator, and in A10 you do so for two derivatives.
 
 :::{note} Key takeaways
-- One idea gives most of the rate derivatives: a rotation moves each part of the aircraft through the air, so it changes the angle of attack of that part.
+- A rotation moves each part of the aircraft through the air, so it changes the angle of attack of that part. Most of the rate derivatives follow from this.
 - The vertical tail alone gives nine terms. They all come from one side force with two arms: $l_v$ behind the wing, and $z_v$ above the center of gravity.
 - The fin sits above the center of gravity. This makes $C_{l_\beta}$ more negative and $C_{l_r}$ more positive.
 - Trust the pitch derivatives most. The ones that depend on the flow at the fin, on the fuselage, or on the drag of the ailerons can be wrong by a third or more.
@@ -16,7 +16,7 @@ The method is the {term}`component build-up`. We look at one part of the aircraf
 
 ## What we already have
 
-{numref}`tbl-ed-blocks` lists the building blocks of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft), with the page that computed each one. Two loadings fly: camera on board and camera removed. In cruise at 24 m/s they need lift coefficients of 0.318 and 0.256.
+{numref}`tbl-ed-blocks` lists the building blocks of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft), with the page that computed each one. The two loadings are camera on board and camera removed. In cruise at 24 m/s they need lift coefficients of 0.318 and 0.256.
 
 :::{table} Building blocks for the derivatives of the example aircraft. Angles are in radians.
 :label: tbl-ed-blocks
@@ -40,13 +40,13 @@ The static derivatives and control powers of Chapter 5 stay as they are, except 
 
 ## The horizontal tail in a pitch rate
 
-Suppose the nose rises at the rate $q$. The horizontal tail sits at the arm $l_t$ behind the wing. We measure $l_t$ from the quarter chord of the wing, as in Chapter 5, and the center of gravity is close to that point. The tail therefore moves down at the speed $q\,l_t$ ({numref}`fig-ed-pitch`). To the tail this looks like air coming up from below. Its angle of attack grows by
+Suppose the nose rises at the rate $q$. The horizontal tail sits at the arm $l_t$ behind the wing. We measure $l_t$ from the quarter chord of the wing, as in Chapter 5, and the center of gravity is close to that point. The tail therefore moves down at the speed $q\,l_t$ ({numref}`fig-ed-pitch`). The tail then meets air that comes up from below, and its angle of attack grows by
 
 $$
 \Delta\alpha_t = \frac{q\,l_t}{V} = 2\,\frac{l_t}{\bar c}\;\hat q
 $$
 
-The 2 comes from the definition $\hat q = q\,\bar c/(2V)$, and it is easy to forget.
+The 2 comes from the definition $\hat q = q\,\bar c/(2V)$, and it is often forgotten.
 
 :::{figure} figures/p102-pitch-rate.svg
 :label: fig-ed-pitch
@@ -69,13 +69,13 @@ $$
 
 and $C_{M_q}$ = −10.33 from page 5.5. The wing adds a small amount of damping that we leave out, so the real value is a little more negative.
 
-The derivative $C_{M_{\dot\alpha}}$ belongs to the same tail. When the angle of attack of the wing changes, its downwash needs the time $l_t/V$ to travel back. During that time the tail still sees the old downwash, which is an error in its angle of attack of $(d\varepsilon/d\alpha)\,\dot\alpha\,l_t/V$. This has the same form as the pitch rate, times the downwash slope. Page 5.5 found $C_{M_{\dot\alpha}}$ = −4.83.
+The derivative $C_{M_{\dot\alpha}}$ belongs to the same tail. When the angle of attack of the wing changes, its downwash needs the time $l_t/V$ to travel back. During that time the tail still sees the old downwash, which is an error in its angle of attack of $(d\varepsilon/d\alpha)\,\dot\alpha\,l_t/V$. This error has the same form as the angle of the pitch rate, times the downwash slope. Page 5.5 found $C_{M_{\dot\alpha}}$ = −4.83.
 
 **Drag.** The drag changes with the angle of attack because it changes with the lift: $C_{D_\alpha} = (dC_D/dC_L)\,C_{L_\alpha}$. The slope of the trimmed polar in cruise is 0.0316 with the camera and 0.0251 without it, so $C_{D_\alpha}$ is $0.0316 \times 5.234 = 0.17$ and $0.0251 \times 5.234 = 0.13$.
 
 ## The vertical tail: one force, nine terms
 
-The vertical tail is a small wing standing on its root. Any motion that gives it an angle of attack makes a side force. The side force acts at two arms: the distance $l_v$ behind the quarter chord of the wing, close to the center of gravity, which makes a yawing moment, and the height $z_v$ above the center of gravity, which makes a rolling moment.
+The vertical tail is a small wing standing on its root. Any motion that gives it an angle of attack makes a side force. The side force acts at two arms. The distance $l_v$ behind the quarter chord of the wing, which is close to the center of gravity, makes a yawing moment. The height $z_v$ above the center of gravity makes a rolling moment.
 
 Three things give the fin an angle: a sideslip, a yaw rate, and the rudder. Three angles times one force and two moments make nine terms. We collect the size of the fin in one number, its side-force slope referred to the wing area:
 
@@ -85,7 +85,7 @@ $$
 
 with $S_v/S = 0.0571/0.314 = 0.1818$, so $a_v = 0.1818 \times 2.09 = 0.380$.
 
-**The height of the fin.** The force acts near the middle of the height of the fin. The fin stands on the fuselage, and the center of gravity is a little above the centerline of the fuselage, so
+**The height of the fin.** The force acts near the mid-height of the fin. The fin stands on the fuselage, and the center of gravity is a little above the centerline of the fuselage, so
 
 :::{math}
 :label: eq-ed-zv
@@ -117,17 +117,17 @@ $$
 C_{l_\beta}^{V} = -0.3333 \times 0.1367 = -0.0456
 $$
 
-Page 5.5 found −0.058 from the wing alone. That is the part you set with the dihedral, and the page left the fin out. The motion of the aircraft feels both, so we add them:
+Page 5.5 found −0.058 from the wing alone. That is the part you set with the dihedral, and the page left the fin out. Both act on the aircraft, so we add them:
 
 $$
 C_{l_\beta} = -0.058 - 0.0456 = -0.104
 $$
 
-The derivative table of the course code lists the part of the wing alone in its row `Cl_beta`, and the stability report prints the part of the fin on a separate line. Add the two before you use the value on pages 10.3 to 10.5, and say in your deck which one your table shows.
+In the course code, the row `Cl_beta` of the derivative table holds the wing part alone, and the stability report prints the fin part on a separate line. Add the two before you use the value on pages 10.3 to 10.5, and say in your deck which one your table shows.
 
-The fin makes 44% of the total. It is still inside the band of −0.15 to −0.05 that page 5.5 recommends, and [page 10.4](modes-and-records.md) shows that it decides whether the spiral is stable. Without the camera the arm is a little shorter: $-0.3333 \times 0.1324 = -0.0441$, and $C_{l_\beta} = -0.058 - 0.0441 = -0.102$. The yawing moment of the same force is the first term of $C_{n_\beta}$ on page 5.5.
+The fin makes 44% of the total. The total is still inside the band of −0.15 to −0.05 that page 5.5 recommends, and [page 10.4](modes-and-records.md) shows that this derivative decides whether the spiral is stable. Without the camera the arm is a little shorter: $-0.3333 \times 0.1324 = -0.0441$, and $C_{l_\beta} = -0.058 - 0.0441 = -0.102$. The yawing moment of the same force is the first term of $C_{n_\beta}$ on page 5.5.
 
-**Yaw rate.** {numref}`fig-ed-yaw` shows a yaw rate to the right. The fin moves to the left at the speed $r\,l_v$, so it meets air from the left and feels a side force to the right:
+**Yaw rate.** {numref}`fig-ed-yaw` shows a yaw rate to the right. The fin moves to the left at the speed $r\,l_v$, so it meets air from the left, which gives a side force to the right:
 
 $$
 C_{Y_r} = 2 \times 0.3846 \times 0.380 = 0.292
@@ -145,7 +145,7 @@ Schematic, to scale, of the example aircraft in a yaw rate to the right. The sid
 In a yaw rate to the right the side force on the fin points to the right, and it acts above the center of gravity. It lowers the right wing. The rolling moment is positive, and the fin adds to $C_{l_r}$. Some notes and slides print this term with a minus sign. Check yours with {numref}`fig-ed-yaw`.
 :::
 
-**Rudder.** A positive rudder has its trailing edge to the left, which pushes the fin to the right. Its lift works through the effectiveness $\tau_r$:
+**Rudder.** A positive rudder has its trailing edge to the left, which pushes the fin to the right. The effectiveness $\tau_r$ scales its side force:
 
 $$
 C_{Y_{\delta_r}} = 0.380 \times 0.601 = 0.228
@@ -155,26 +155,26 @@ The rolling moment is $C_{l_{\delta_r}} = 0.228 \times 0.1367 = 0.031$ with the 
 
 ## The fuselage in a sideslip
 
-A sideslip also pushes on the side of the fuselage. A rough estimate takes the side area of the fuselage times a coefficient. For a cylinder with rounded ends, 1.05 m long and 0.12 m in diameter, the side area is 0.1229 m². With a coefficient of 0.40 per radian,
+A sideslip also pushes on the side of the fuselage. For a rough estimate we multiply the side area of the fuselage by a coefficient. For a cylinder with rounded ends, 1.05 m long and 0.12 m in diameter, the side area is 0.1229 m². With a coefficient of 0.40 per radian,
 
 $$
 C_{Y_\beta}^\text{fuselage} = -\frac{0.40 \times 0.1229}{0.314} = -0.157
 $$
 
-and the total is $C_{Y_\beta} = -0.3333 - 0.157 = -0.490$. The 0.40 is a starting value of this course and not a law. Slender-body theory gives less than half of it for a round fuselage, and a fuselage with flat sides gives more. The effect of the fuselage on $C_{n_\beta}$ is larger and already counted on page 5.5.
+and the total is $C_{Y_\beta} = -0.3333 - 0.157 = -0.490$. The 0.40 is a starting value of this course. Slender-body theory gives less than half of it for a round fuselage, and a fuselage with flat sides gives more. The effect of the fuselage on $C_{n_\beta}$ is larger and already counted on page 5.5.
 
 ## The wing in a roll rate and in a yaw rate
 
 **Roll damping.** The down-going wing gains angle of attack and the up-going wing loses it. Page 5.5 integrated this along the span and found $C_{l_p}$ = −0.567.
 
-**Rolling moment due to yaw rate.** When the nose swings to the right, the left wing moves forward and the right wing falls back. A strip at the distance $y$ from the centerline sees the speed $V - r\,y$. The left wing flies faster and lifts more, and the right wing drops. The moment grows with the lift the wing carries. For an elliptic lift distribution the integral over the span gives $C_L/4$, and for a uniform one $C_L/3$. We take the first and add the fin:
+**Rolling moment due to yaw rate.** When the nose swings to the right, the left wing moves forward and the right wing falls back. A strip at the distance $y$ from the centerline sees the speed $V - r\,y$. The left wing flies faster and lifts more, and the right wing drops. The moment grows with the lift the wing carries. For an elliptic lift distribution the integral over the span gives $C_L/4$, and for a uniform one $C_L/3$. We take the elliptic value and add the fin term:
 
 :::{math}
 :label: eq-ed-clr
 C_{l_r} = \frac{C_L}{4} + C_{Y_r}\,\frac{z_v}{b}
 :::
 
-With the camera, $0.318/4 = 0.0795$ from the wing and $0.292 \times 0.1367 = 0.0399$ from the fin make $C_{l_r}$ = 0.119. Without it, $0.256/4 = 0.0640$ and $0.292 \times 0.1324 = 0.0387$ make 0.103. This is the first derivative on the page that depends on the speed. In the approach, at a high lift coefficient, it is about two times larger than in cruise.
+With the camera, $0.318/4 = 0.0795$ from the wing and $0.292 \times 0.1367 = 0.0399$ from the fin make $C_{l_r}$ = 0.119. Without it, $0.256/4 = 0.0640$ and $0.292 \times 0.1324 = 0.0387$ make 0.103. This derivative depends on the speed, through the lift coefficient. In the approach, at a high lift coefficient, it is about two times larger than in cruise.
 
 **Yawing moment due to roll rate.** In a roll to the right, the right wing goes down and meets the air from below. Lift is perpendicular to the local air, so on that wing it tilts forward, and on the other wing it tilts back. The pair turns the nose to the left. For an elliptic distribution
 
@@ -183,13 +183,13 @@ With the camera, $0.318/4 = 0.0795$ from the wing and $0.292 \times 0.1367 = 0.0
 C_{n_p} = -\frac{C_L}{8}
 :::
 
-which gives $-0.318/8 = -0.040$ and $-0.256/8 = -0.032$. The fin works against it. In a roll to the right the top of the fin moves to the right, and that gives a side force to the left and a positive yawing moment. Caughey (2011) estimates this part as $(8/3\pi)(h_v/b)\,V_V\,C_{L_\alpha}^{V}$. For our fin that is about +0.025, more than half of the wing term with the opposite sign. We keep the wing term alone, as the course code does, and put $C_{n_p}$ on the list of values not to trust.
+which gives $-0.318/8 = -0.040$ and $-0.256/8 = -0.032$. The fin opposes this moment. In a roll to the right the top of the fin moves to the right, and that gives a side force to the left and a positive yawing moment. Caughey (2011) estimates this part as $(8/3\pi)(h_v/b)\,V_V\,C_{L_\alpha}^{V}$. For our fin that is about +0.025, more than half of the wing term with the opposite sign. We keep the wing term alone, as the course code does, and put $C_{n_p}$ on the list of values not to trust.
 
 ## The ailerons and adverse yaw
 
 Aileron power came from strip theory on page 5.5: $C_{l_{\delta_a}}$ = 0.261 per radian, with the warning that small aircraft often reach only 1/1.3 to 1/2 of it.
 
-The wing with the aileron down makes more lift, and so more induced drag. Its drag coefficient grows with $k C_L^2$, so a lift change $\Delta C_L$ on one half adds a drag of $2\,k\,C_L\,\Delta C_L$, and the other half loses as much. The two drags sit at the same arms as the two lifts. The yawing moment is then the rolling moment times $2kC_L$, against the turn:
+The wing half with the aileron down makes more lift, and so more induced drag. Its drag coefficient grows with $k C_L^2$, so a lift change $\Delta C_L$ on one half adds a drag of $2\,k\,C_L\,\Delta C_L$, and the other half loses as much. The two drags act at the same arms as the two lifts. The yawing moment is then the rolling moment times $2kC_L$, against the turn:
 
 :::{math}
 :label: eq-ed-cnda
@@ -200,11 +200,11 @@ $$
 C_{n_{\delta_a}} = -2 \times 0.0503 \times 0.318 \times 0.261 = -0.008
 $$
 
-and −0.007 without the camera. This formula takes the drag of the whole wing and gives it to the strips with the ailerons. Lifting-line theory gives about 1.5 times as much for this wing, and the aileron hinge adds {term}`parasite drag` that neither one counts. Expect a real aircraft to need more rudder in a turn entry than this number says.
+and −0.007 without the camera. This formula applies the induced drag relation of the whole wing to the strips with the ailerons. Lifting-line theory gives about 1.5 times as much for this wing, and the aileron hinge adds {term}`parasite drag` that neither method counts. Expect a real aircraft to need more rudder in a turn entry than this number predicts.
 
 ## The complete table
 
-{numref}`tbl-ed-all` has the derivatives that A10 asks for, for our example, next to a real aircraft. The table of the course code also lists $C_{L_0}$, $C_{D_0}$, $K$, and $C_{M_0}$, and it has no row for $C_{D_\alpha}$. The Navion is a four-seat airplane of 2,750 lb. Its derivatives in level flight at sea level and $C_L$ = 0.41 were published by Teper (1969). It is about 350 times heavier than our example, and still most of the values are close. Dimensionless derivatives depend on proportions, and the two aircraft have similar proportions.
+{numref}`tbl-ed-all` gives the derivatives required in A10 for our example, next to the published values of the Navion. The table of the course code also lists $C_{L_0}$, $C_{D_0}$, $K$, and $C_{M_0}$, and it has no row for $C_{D_\alpha}$. The Navion is a four-seat airplane of 2,750 lb. Its derivatives in level flight at sea level and $C_L$ = 0.41 were published by Teper (1969). It is about 350 times heavier than our example, and still most of the values are close. Dimensionless derivatives depend on proportions, and the two aircraft have similar proportions.
 
 :::{table} Derivatives of the example aircraft in cruise at 24 m/s, per radian, with the usual range for a light conventional aircraft with a tail and the published values of the Navion. The usual ranges are screening values of this course.
 :label: tbl-ed-all
@@ -235,7 +235,7 @@ and −0.007 without the camera. This formula takes the drag of the whole wing a
 
 :::
 
-{numref}`fig-ed-ranges` places the same values inside their ranges. The course code draws this chart for your aircraft. A value outside its range is a reason to look for an error, and sometimes it is only an unusual aircraft. A value inside its range does not prove anything.
+{numref}`fig-ed-ranges` places the same values inside their ranges. The course code draws this chart for your aircraft. A value outside its range is a reason to look for an error, although sometimes the aircraft is only unusual. A value inside its range can still be wrong.
 
 :::{figure} figures/p102-ranges.svg
 :label: fig-ed-ranges
@@ -260,13 +260,13 @@ Good candidates are $C_{M_q}$ for the pitch plane, because the arm enters twice,
 
 Fletcher (1971) compared several estimation methods with wind tunnel tests of two aircraft models. The lift-curve slope came within 10%, and the pitch derivatives were reasonable. The lateral-directional derivatives were often far off, and most of the differences between the methods came from the effectiveness of the vertical tail. The scatter was largest for $C_{l_\beta}$ and $C_{Y_\beta}$. Our ranking for the example, the least certain first, follows the same pattern:
 
-1. **$C_{n_p}$.** Two effects of similar size and opposite sign. Even the sign is not certain.
+1. **$C_{n_p}$.** It is the sum of two effects of similar size and opposite sign, so even its sign is not certain.
 2. **$C_{n_{\delta_a}}$.** The formula leaves out the profile drag of the ailerons, and lifting-line theory gives a value 1.5 times larger.
-3. **$C_{l_\beta}$.** Three parts, two of them from empirical relations. The wing height term and the fin term depend on the flow around the fuselage.
+3. **$C_{l_\beta}$.** It has three parts, and two of them come from empirical relations. The wing height term and the fin term depend on the flow around the fuselage.
 4. **$C_{Y_\beta}$.** A third of it comes from an assumed coefficient for the fuselage.
 5. **$C_{l_{\delta_a}}$.** Strip theory gives too much, by a factor of 1.3 to 2.
 
-An uncertain value is a problem only if the aircraft notices it. The first two are the least certain on the list, and an error of 30% in either one hardly changes the motion. An error of 30% in $C_{l_\beta}$ changes the sign of the spiral. Page 10.4 shows how to find out which errors matter for your aircraft.
+An uncertain value is a problem only if it changes how the aircraft flies. The first two are the least certain, but an error of 30% in either one hardly changes the motion. An error of 30% in $C_{l_\beta}$ can change the sign of the spiral. Page 10.4 shows how to find out which errors matter for your aircraft.
 
 :::{admonition} Your RFP
 :class: rfp
@@ -288,7 +288,7 @@ An uncertain value is a problem only if the aircraft notices it. The first two a
 
 1. Your fin moves 100 mm closer to the wing with the same area. By what fraction do $C_{n_\beta}$ (fin part), $C_{Y_r}$, and $C_{n_r}$ change?
 2. Repeat {numref}`tbl-ed-fin` for a fin that hangs below the fuselage. Which signs change?
-3. The example flies its approach near a lift coefficient of 0.83. Estimate $C_{l_r}$, $C_{n_p}$, and $C_{n_{\delta_a}}$ there. What does this say about the use of the rudder in the turn to final?
+3. The example flies its approach near a lift coefficient of 0.83. Estimate $C_{l_r}$, $C_{n_p}$, and $C_{n_{\delta_a}}$ there. What does this mean for the use of the rudder in the turn to final?
 4. A simulator computes $C_{l_p}$ from the lift-curve slope of the wing in level flight, 4.78, in place of the slope in roll, 3.89. What roll rate error does this give for the same aileron?
 5. The Navion has half the aileron power of the example. Give two geometric reasons this could be so, and say how you would check them.
 :::

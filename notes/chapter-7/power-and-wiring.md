@@ -125,17 +125,17 @@ The second option adds a dedicated small receiver battery solely for the servo r
 
 ## When a supply fails
 
-Ask of each supply what the aircraft does when it is gone. Two cases need an answer in your report.
+For each supply, find what the aircraft does when that supply fails. Your report must cover two cases.
 
-**The BEC fails.** The servo rail falls to zero. The flight controller has its own supply and goes on computing and recording, but no surface moves, and the air pushes each one toward its floating angle. No procedure recovers the aircraft from that point, so the whole protection is in the design: a BEC with a margin over the stall current of all servos, connectors that cannot shake loose, a horn and linkage with no servo stalled at the end of its travel, and a separate pack if the margin is small.
+**The BEC fails.** The servo rail falls to zero. The flight controller has its own supply and goes on computing and recording, but no surface moves, and the air pushes each one toward its floating angle. No procedure recovers the aircraft from that point, so the protection has to be in the design: a BEC with a margin over the stall current of all servos, connectors that cannot shake loose, a horn and linkage with no servo stalled at the end of its travel, and a separate pack if the margin is small.
 
 **The speed controller reaches its cutoff.** Lithium polymer cells are damaged when they are discharged too far. The speed controller measures the voltage of the pack and cuts the motor when it falls to a set value, the {term}`low-voltage cutoff`. One controller of 40 A offers 9 V for three cells and 12 V for four, and warns by pulsing the motor (Horizon Hobby, n.d.). The BEC in the controller goes on feeding the servos. The aircraft has control and no thrust, and it has to glide to the field.
 
-The cutoff compares the voltage *under load*. The example sets 3.0 V per cell, 12.0 V in total. At that voltage the motor draws about 25 A at full throttle, which takes $25 \times 0.028 = 0.7$ V inside the pack. Full throttle reaches the cutoff when the pack at rest still has $12.0 + 0.7 = 12.7$ V, or 3.2 V per cell. The pilot who applies full power for a second attempt at the landing is the one who finds the cutoff.
+The cutoff compares the voltage *under load*. The example sets 3.0 V per cell, 12.0 V in total. At that voltage the motor draws about 25 A at full throttle, which takes $25 \times 0.028 = 0.7$ V inside the pack. Full throttle reaches the cutoff when the pack at rest still has $12.0 + 0.7 = 12.7$ V, or 3.2 V per cell. A pilot who applies full power for a second attempt at the landing can reach the cutoff in this way.
 
-The design and the procedure answer together:
+Three measures in the design and the procedure prevent a cutoff in flight:
 
-- Give the flight controller its own battery limits, above the cutoff. In ArduPilot, `BATT_LOW_VOLT` acts when the voltage stays below a value for a set time, `BATT_LOW_MAH` acts on the capacity that is left, and `BATT_FS_LOW_ACT` chooses the action, such as a return to the launch point (ArduPilot, n.d.). Both need a power module that measures correctly.
+- Give the flight controller its own battery limits, above the cutoff. In ArduPilot, `BATT_LOW_VOLT` acts when the voltage stays below a value for a set time, `BATT_LOW_MAH` acts on the capacity that is left, and `BATT_FS_LOW_ACT` chooses the action, such as a return to the launch point (ArduPilot, n.d.). Both limits need a power module that measures correctly.
 - Land by time, with the energy margin of [Chapter 3](../chapter-3/mission-energy.md) still in the pack, and write the voltage and the time on the flight card.
 - Charge fully before a flight. Some controllers set the cutoff as a share of the voltage at power-up, and a partly charged pack then moves the cutoff down.
 
@@ -218,7 +218,7 @@ A = \frac{2 \times 1.724 \times 10^{-8} \times 0.710 \times 0.7}{0.15} \times {1
 
 The next standard gauge is 26 AWG. A run of twice the length would need 0.228 mm² and four times the copper.
 
-When heating sets the wire, the area depends only on the current and the mass grows with $L$. Those are the heaviest wires of the aircraft. Moving the speed controller 100 mm farther from the battery adds 9.4 g of 12 AWG cable. For these reasons the battery, the power module, the speed controller, and the motor sit close together, and a long distance is given to the signals. A pack with more cells helps every power cable: for the same power the current falls with the voltage, and the allowed drop, a share of the voltage, grows with it.
+When heating sets the wire, the area depends only on the current and the mass grows with $L$. Those are the heaviest wires of the aircraft. Moving the speed controller 100 mm farther from the battery adds 9.4 g of 12 AWG cable. For these reasons the battery, the power module, the speed controller, and the motor sit close together, and the long distances are left to the signal wires. A pack with more cells helps every power cable: for the same power the current falls with the voltage, and the allowed drop, a share of the voltage, grows with it.
 
 ### Which limit sizes which run
 

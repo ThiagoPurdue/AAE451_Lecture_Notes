@@ -3,7 +3,7 @@ title: "11.4 Accidents and the design review"
 short_title: 11.4 Accidents and design review
 ---
 
-Two questions are left after the comparison of [page 11.3](comparing-and-learning.md). If a flight ended in an accident, we need to know why, because a team that repairs the aircraft without knowing the cause can lose it in the same way again. And whether or not there was an accident, we want to know which decisions of the design we would change today.
+Two questions are left after the comparison of [page 11.3](comparing-and-learning.md). If a flight ended in an accident, we need to know why, because a team that repairs the aircraft without knowing the cause can lose it in the same way again. With or without an accident, we also want to know which decisions of the design we would change today.
 
 On this page we investigate an accident from the evidence to the corrective action. Then we review the design of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) with what the flight showed, and carry one change through every discipline. **The accident, its evidence, and the design change are invented.** The log of the accident was made by a simulation, like the flight of [page 11.2](from-log-to-value.md).
 
@@ -17,16 +17,16 @@ On this page we investigate an accident from the evidence to the corrective acti
 
 ## When a flight ends in an accident
 
-Test aircraft are lost, and the course expects that some will be. What the team learns depends on the first hour. People want to know what happened, somebody has a theory within a minute, and evidence is picked up and thrown in a box.
+Some test aircraft are lost, and we expect this in the course. What the team learns depends on the first hour. People want to know what happened, somebody has a theory within a minute, and evidence is picked up and thrown in a box.
 
-The method below follows the investigation rules of NASA (2020) in a form that fits a student team. The first step is always the people: make sure that nobody is hurt, that the battery is safe, and that the motor cannot start. Then stop and collect.
+The method below follows the investigation rules of NASA (2020) in a form that fits a student team. Always look after the people first: make sure that nobody is hurt, that the battery is safe, and that the motor cannot start. Then stop and collect the evidence.
 
-In the United States, for a flight under Part 107, 14 CFR 107.9 asks the remote pilot to report some accidents to the FAA within 10 calendar days. These are accidents in which a person was seriously injured or lost consciousness, or with damage of more than 500 dollars to property other than the aircraft. Tell the teaching team about every accident on the same day.
+In the United States, for a flight under Part 107, 14 CFR 107.9 requires the remote pilot to report some accidents to the FAA within 10 calendar days. These are accidents in which a person was seriously injured or lost consciousness, or with damage of more than 500 dollars to property other than the aircraft. Tell the teaching team about every accident on the same day.
 
 ### The evidence
 
 1. **Photograph before you move anything:** the whole field from several sides, then the aircraft, then every loose part where it lies. Mark the positions on a sketch.
-2. **Write down the accounts.** The pilot writes first, alone, before seeing the log or the video. Then the observers, each one alone. What people remember changes after they have seen a recording or talked to each other.
+2. **Write down the accounts.** The pilot writes first, alone, before seeing the log or the video. Then each observer writes, also alone. What people remember changes after they have seen a recording or talked to each other.
 3. **Secure the records:** the log, the video, the test card, the checklist, and the log of the transmitter if there is one. Work on copies.
 4. **Inspect every linkage, servo, connector, joint, the battery, the receiver, and the propeller,** and write down what you find before you take anything apart. Move the surfaces by hand. Power the servos on the bench.
 5. **Separate the damage of the impact from the damage before it.** Parts broken by the impact lie close together, and their break surfaces fit the direction of the impact. A part found far back along the flight path came off in the air. A pin that was pulled out by force is bent, and its hole is torn. A pin that slipped out is straight, and its hole is round.
@@ -77,7 +77,7 @@ Line 1 is the time at which the pitch is 1.5° below its earlier value. The elev
 
 ### The possible causes
 
-List the causes in five groups before you look for your favorite: aerodynamic, structural, mechanical, electrical, and operational. For each one, write what it would have left in the evidence **if it were true**. Then look.
+Before you test the cause you suspect, list the possible causes in five groups: aerodynamic, structural, mechanical, electrical, and operational. For each one, write what it would have left in the evidence **if it were true**, and then look for it.
 
 :::{table} Possible causes of the invented accident, tested against the evidence.
 :label: tbl-ft-causetable
@@ -96,13 +96,13 @@ List the causes in five groups before you look for your favorite: aerodynamic, s
 
 :::
 
-The log says that the command and the motion separated. It cannot say why, because the servo output is recorded and the angle of the surface is not. So we ask what the aircraft would have done with a working elevator. The team flew the same stick movement in the simulator. Half a second after the stick reached its stop, the simulator shows a load factor of 1.6. The log shows 0.7. The elevator did not move.
+The log shows that the command and the motion separated. It cannot show why, because the servo output is recorded and the angle of the surface is not. So we ask what the aircraft would have done with a working elevator. The team flew the same stick movement in the simulator. Half a second after the stick reached its stop, the simulator shows a load factor of 1.6 and the log shows 0.7, so the elevator did not move.
 
-The inspection closes the gap. The clevis, the small fork that holds the pushrod on the control horn, was open and off the horn. Its pin was straight, and the hole in the horn was round, so the impact did not pull it off. The keeper, the ring that prevents the clevis from opening, was missing. It was found in the toolbox.
+The inspection gives the reason. The clevis, the small fork that holds the pushrod on the control horn, was open and off the horn. Its pin was straight, and the hole in the horn was round, so the impact did not pull it off. The keeper, the ring that prevents the clevis from opening, was missing. It was found in the toolbox.
 
 ### The root cause
 
-The pushrod came off the horn. This is the direct cause, and it is not the end. If we stop here, the lesson is "attach the pushrod better," and the next team will forget it too. We keep asking what allowed it.
+The pushrod came off the horn. This is the direct cause, but the investigation does not end with it. If we stop here, the lesson is "attach the pushrod better," and the next team will forget it too. We keep asking what allowed it.
 
 :::{prf:definition} Root cause and contributing factor
 :label: def-root-cause
@@ -113,23 +113,23 @@ A **{term}`contributing factor`** made the event more likely or its result worse
 :::
 
 - **Why did the pushrod come off?** The keeper was not on the clevis.
-- **Why not?** The evening before, the pushrod was moved from the hole at 15 mm to the hole at 19 mm on the horn, to give the servo the torque margin of [page 7.2](../chapter-7/servos-and-linkages.md#the-servo-check). The clevis was closed, and the keeper was not put back.
-- **Why did nobody notice?** The team had no rule for checking a control after a change. The preflight checklist asked for the control directions only, and the directions were correct. A clevis without its keeper moves the surface normally on the ground.
+- **Why was the keeper missing?** The evening before, the pushrod was moved from the hole at 15 mm to the hole at 19 mm on the horn, to give the servo the torque margin of [page 7.2](../chapter-7/servos-and-linkages.md#the-servo-check). The clevis was closed, and the keeper was not put back.
+- **Why did nobody notice?** The team had no rule for checking a control after a change. The preflight checklist covered the control directions only, and the directions were correct. A clevis without its keeper moves the surface normally on the ground.
 
-**Root cause:** a flight control was changed, and no step in the procedure required an inspection of the connection afterward, neither a rule for changes nor the preflight checklist.
+**Root cause:** a flight control was changed, and neither a rule for changes nor the preflight checklist required an inspection of the connection afterward.
 
 **Contributing factors:**
 
-- At a height of 30 m the pilot had 5.3 s. Higher, the pilot could have tried to recover the pitch with the throttle.
+- At a height of 30 m the pilot had 5.3 s. From a greater height, the pilot could have tried to recover the pitch with the throttle.
 - The work was done late in the evening by one person.
 
-Confirm the result with the pilot and with the teaching team. If two causes fit the evidence equally well, rank them and state which missing evidence would decide.
+Confirm the result with the pilot and with the teaching team. If two causes fit the evidence equally well, rank them and state which missing evidence would decide between them.
 
-**Compare with the design work.** Was the condition analyzed? In the example, page 7.2 computed the torque margin of the servo, and page 8.4 the margins of the joints. The clevis was in neither. The analysis assumed that the linkage stays connected, and the change that caused the loss was made to improve a margin.
+**Compare with the design work.** Check whether the condition was analyzed. In the example, page 7.2 computed the torque margin of the servo, and page 8.4 the margins of the joints. Neither analysis included the clevis. The analysis assumed that the linkage stays connected, and the change that caused the loss was made to improve a margin.
 
 ### Corrective action and lessons
 
-A corrective action has to change something. "Be more careful" changes nothing. It also has to be possible to check that it was done and that it works.
+A corrective action has to change something, and "be more careful" changes nothing. The team must also be able to check that the action was done and that it works.
 
 :::{table} The lesson of the invented accident, written so that another team can use it.
 :label: tbl-ft-lesson
@@ -151,7 +151,7 @@ The last question of the course is what you would do differently. A useful answe
 
 ### Three decisions
 
-Take them from the design log, where you wrote what you expected at the time.
+Take three decisions from the design log, where you wrote what you expected at the time.
 
 :::{table} Three decisions of the example aircraft, looked at again after the flight.
 :label: tbl-ft-decisions
@@ -164,7 +164,7 @@ Take them from the design log, where you wrote what you expected at the time.
 
 :::
 
-### What really drove the design
+### What drove the design
 
 In Assignment A1 you named three requirements as drivers of the design and listed the conflicts between them. Compare both with the facts you have now:
 
@@ -176,7 +176,7 @@ If the three answers name a requirement that is not on your A1 list, explain how
 
 ### One change through all disciplines
 
-Your team chooses the change that would improve the aircraft most. {numref}`fig-ft-candidates` compares three candidates for the example. All three start from the aircraft as built, with the friction and the drag measured in flight: 33.7 m to take off in calm air on the field of the test, and 72 ha photographed. The area is counted in whole survey lines of 6 ha, as on page 9.4, so a small gain or loss of energy does not always show in it.
+Your team chooses the change that would improve the aircraft most. {numref}`fig-ft-candidates` compares three possible changes for the example. All three start from the aircraft as built, with the friction and the drag measured in flight. That aircraft needs 33.7 m to take off in calm air on the field of the test and photographs 72 ha. The area is counted in whole survey lines of 6 ha, as on page 9.4, so a small gain or loss of energy does not always show in it.
 
 :::{figure} figures/p114-candidates.svg
 :label: fig-ft-candidates
@@ -198,7 +198,7 @@ $$
 \Delta C_{D_0} = \frac{0.25 \times 0.00216}{0.314} = 0.0017
 $$
 
-If we enter only the wheels in the input file, the takeoff improves, and the landing gear no longer passes its criteria. The aircraft stands 15 mm higher, so the tail-down angle grows from 15.7° to 17.0°. The tip-back angle has to be 2° larger, 19.0°. It is 18.7° with the camera and 16.4° without it. The overturn angle grows to 63.2°, above its limit of 63°. **The change is complete only after the answers of the other disciplines are in it.**
+If we enter only the wheels in the input file, the takeoff improves, but the landing gear no longer passes its criteria. The aircraft stands 15 mm higher, so the tail-down angle grows from 15.7° to 17.0°. The tip-back angle has to be 2° larger, 19.0°. It is 18.7° with the camera and 16.4° without it. The overturn angle grows to 63.2°, above its limit of 63°. **The change is complete only after the answers of the other disciplines are in it.**
 
 **The first answer** is to move the main wheels aft. Without the camera, the tip-back angle is large enough only from station 0.419 m. With the wheels there, the nose of the loaded aircraft lifts at 14.7 m/s, and the liftoff speed is 14.5 m/s. No station satisfies both criteria, so this answer does not work.
 
@@ -226,13 +226,13 @@ If we enter only the wheels in the input file, the takeoff improves, and the lan
 
 :::
 
-The change gains 1.9 m of ground roll and costs 2.7 W and one survey line, 6 ha. It does not close the takeoff requirement by itself. Together with the designed mass, the ground roll on this field would be 29 m and the area 72 ha, and that is the next comparison to run. In the course code, copy the structure of the aircraft as built, enter the change in the copy with everything that follows from it, and call `compareDesigns` with the two.
+The change shortens the ground roll by 1.9 m and costs 2.7 W and one survey line, 6 ha. It does not close the takeoff requirement by itself. Together with the designed mass, the ground roll on this field would be 29 m and the area 72 ha, and that is the next comparison to run. In the course code, copy the structure of the aircraft as built, enter the change in the copy with everything that follows from it, and call `compareDesigns` with the two.
 
 ### A problem between two disciplines
 
-Problems inside one discipline are found by the person who works on it. The ones found late sit between two people. The example has one. The structures team built the two tails and the tailcone $14 + 10 + 29 = 53$ g heavier than planned and reported a stronger tail. The center of gravity moved 8 mm aft. The gear had been placed for the designed center of gravity. Without the camera the tip-back angle was 18.7°, which is 1.1° more than the smallest angle allowed. On the aircraft as built it is 17.2°, which is 0.5° less than the 17.7° allowed. Nobody recalculated it. It was found after the flight, when the gear criteria were run again for the larger wheels. The new station of the main wheels repairs it.
+Problems inside one discipline are found by the person who works on it. The problems that are found late lie between the work of two people, and the example has one. The structures team built the two tails and the tailcone $14 + 10 + 29 = 53$ g heavier than planned and reported a stronger tail. The center of gravity moved 8 mm aft. The gear had been placed for the designed center of gravity. Without the camera the tip-back angle was 18.7°, which is 1.1° more than the smallest angle allowed. On the aircraft as built it is 17.2°, which is 0.5° less than the 17.7° allowed. Nobody recalculated it. It was found after the flight, when the gear criteria were run again for the larger wheels. The new station of the main wheels corrects it.
 
-Three habits find it earlier:
+Three habits help a team find such a problem earlier:
 
 - Weigh each part on the day it is finished, and enter it in the input file that day.
 - Give every shared quantity one owner and a limit. Here it is the station of the center of gravity, and the limit is the most aft position that every criterion accepts.
@@ -242,9 +242,9 @@ Three habits find it earlier:
 
 Name the relation whose prediction came closest to the flight and the one that was farthest from it, and give the reason for the second.
 
-**Closest:** the time to 100 m, which follows from the rate of climb $(T - D)V/W$. For the aircraft as built the code gives 16.4 s, and we measured 16.4 s. Page 11.3 showed that part of this agreement is chance, because two differences cancel. The liftoff speed, which follows $\sqrt{W/\rho}$, agrees without such help: 14.4 m/s from the code and 14.6 m/s measured.
+**Closest** is the time to 100 m, which follows from the rate of climb $(T - D)V/W$. For the aircraft as built the code gives 16.4 s, and we measured 16.4 s. Page 11.3 showed that part of this agreement is chance, because two differences cancel. The liftoff speed, which follows $\sqrt{W/\rho}$, agrees without a cancellation, with 14.4 m/s from the code and 14.6 m/s measured.
 
-**Farthest:** the ground roll, with 30.3 m computed and 18.3 m measured. The relation is not wrong. It was used for calm air and a nominal battery, and the aircraft took off in a headwind with a full pack. With the wind, the battery, the liftoff speed, and the friction of the test, the same equation gives 17.9 m. One input did mislead us: the rolling friction of 0.08 came from a table, and the grass of the field had 0.118. A pull with a spring scale before the first flight would have shown it.
+**Farthest** is the ground roll, with 30.3 m computed and 18.3 m measured. The relation is correct, but it was used for calm air and a nominal battery, and the aircraft took off in a headwind with a full pack. With the wind, the battery, the liftoff speed, and the friction of the test, the same equation gives 17.9 m. One input was wrong: the rolling friction of 0.08 came from a table, and the grass of the field had 0.118. A pull with a spring scale before the first flight would have shown it.
 
 :::{admonition} Your RFP
 :class: rfp
@@ -264,14 +264,14 @@ Assignment A11 asks for the investigation if you had an accident, and for a desi
 - The direct cause of the example was a pushrod that came off its horn. The root cause was a procedure without an inspection after a change to a control.
 - A corrective action changes something, and you can show that it was done and that it works.
 - A design review names decisions with numbers: what was expected, what happened, and what you would do today.
-- A design change goes into the input file together with everything it changes in the other disciplines. The effects table shows what each discipline gains and pays.
+- A design change goes into the input file together with everything it changes in the other disciplines. The effects table shows what each discipline gains and loses.
 :::
 
 :::{exercise} For discussion
 :label: ex-accidents-and-design-review
 
 1. Write the timeline of an event you remember well, for example a failed laboratory session. Which of your lines are evidence, and which are explanations?
-2. For the invented accident, suppose that the wreck had burned and the linkage could not be inspected. Which causes of {numref}`tbl-ft-causetable` could you still exclude, and what would your conclusion say?
+2. For the invented accident, suppose that the wreck had burned and the linkage could not be inspected. Which causes of {numref}`tbl-ft-causetable` could you still exclude, and what would you write as your conclusion?
 3. A team writes "check the battery more carefully" as its corrective action. What would you ask them to write instead, and how could they show that it works?
 4. Which member of your team would have to answer first if the battery of your aircraft became 100 g heavier? Who would have to answer last?
 5. In {numref}`tbl-ft-effects`, which replies would change if the limit of the overturn angle were 60° instead of 63°? What would you try next?

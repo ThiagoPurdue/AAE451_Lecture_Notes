@@ -117,13 +117,13 @@ Controller rail
 : The power supply rail feeding the flight controller and peripherals powered through its ports, such as the receiver, GPS unit, and airspeed sensor.
 
 Cooper-Harper rating
-: A number from 1, excellent, to 10, control will be lost, that a pilot gives an aircraft for one defined task.
+: A number that a pilot gives an aircraft for one defined task, from 1 (excellent) to 10 (control will be lost).
 
 Criterion
 : An evaluation attribute, derived from a stakeholder need or requirement, used to compare concepts that pass the screening gate.
 
 Damping ratio
-: A number that says how quickly an oscillation dies out. With zero it never does, and with one or more there is no oscillation.
+: A number that describes how quickly an oscillation dies out. At zero the oscillation never dies out, and at one or more there is no oscillation.
 
 Datum concept
 : The baseline concept against which all other candidates are compared in a Pugh matrix.
@@ -132,7 +132,7 @@ Density altitude
 : The altitude in the standard atmosphere at which air density equals the local air density at the airfield. High ambient temperature or high elevation raises density altitude above field elevation, reducing aerodynamic and propulsion performance accordingly.
 
 Design driver
-: A requirement that shapes the aircraft: changing its limit changes the best design, not only its margin.
+: A requirement that would change the best design, and not only a margin, if its limit changed.
 
 Design point
 : The chosen combination of wing loading and power loading selected from the feasible design space.
@@ -216,7 +216,7 @@ Gate
 : A screening check applied to candidate concepts against mandatory requirements before comparative evaluation. Concepts that violate a hard limit are eliminated.
 
 Go/no-go limit
-: A value of a measured condition, written down before the test day. Outside it, the flight does not start or it ends.
+: A limit on a measured condition, written down before the test day. Outside the limit, the flight does not start, or it ends.
 
 Ground control station
 : The ground-based segment of a UAS used to command and monitor the aircraft, typically consisting of the pilot, transmitter, and a computer displaying aircraft state.
@@ -591,7 +591,7 @@ Test card
 : The sheet the crew carries for one flight. It lists the test points in the order they are flown and the limits that end the test.
 
 Test point
-: One condition at which one quantity is measured in flight: the configuration, speed, height, wind allowed, and the way the aircraft is flown.
+: One condition at which one quantity is measured in flight. It is defined by the configuration, the speed, the height, the wind allowed, and the way the aircraft is flown.
 
 Threshold
 : The minimum acceptable value the system must meet to satisfy a requirement.
@@ -639,7 +639,7 @@ Tractor
 : A propeller mounted ahead of its driving motor so that it pulls the aircraft forward, typically positioned on the nose.
 
 Trade study
-: A comparison of several designs that could meet the same requirements, on the same results, that ends with the selection of one of them.
+: A comparison, on the same results, of several designs that could meet the same requirements. It ends with the selection of one of them.
 
 Tricycle landing gear
 : A landing gear arrangement with a single nose wheel and two main wheels aft of the center of gravity.

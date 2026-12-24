@@ -256,7 +256,7 @@ $$
 
 where 1.070 is ${1.225}^{1/3}$ and 170.4 is ${2{,}224}^{2/3}$. A similar propeller of 13 inches would give $(13/11)^{2/3} = 1.12$ times this thrust from the same power. The rotation speed falls as $D^{-5/3}$, to 0.76 of its value, and the torque rises to $1/0.76 = 1.32$ times.
 
-Large and slow gives more thrust for the takeoff, and three parts of the aircraft pay for it:
+A large, slow propeller gives more thrust for the takeoff, at a cost to three parts of the aircraft:
 
 - **The motor** has to deliver more torque at a lower speed. Torque needs current, so the same motor runs hotter. A motor with a lower speed constant fits better, and it is usually heavier for the same current.
 - **The landing gear** must keep the clearance. Two inches more diameter take 25 mm from it, and a longer leg is heavier.

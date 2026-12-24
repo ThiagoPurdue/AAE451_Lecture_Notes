@@ -126,7 +126,7 @@ Avionics placement is governed by four physical constraints beyond raw volume:
 3. **High-current propulsion wiring.** The battery, speed controller, motor, and connecting wires carry tens of amperes, generating magnetic fields that bias the GPS compass and switching noise that degrades receiver sensitivity. Keep both the GPS unit and receiver well separated from high-current components.
 4. **Structural interference and RF shielding.** Spars, wing mounts, and landing gear bulkheads claim fixed structural volume, while carbon fiber and metal attenuate radio signals and must stay clear of receiver and GPS antennas.
 
-Three additional rules apply specifically to the flight controller. First, mount it near the center of gravity so its accelerometers are minimally affected by rotational accelerations; if a payload occupies the CG bay, enter the exact offset in the flight-controller firmware so it can compensate mathematically. ArduPilot takes the offset in the parameters `INS_POS1_X`, `INS_POS1_Y`, and `INS_POS1_Z`, and that of the GPS antenna in `GPS1_POS_X`, `GPS1_POS_Y`, and `GPS1_POS_Z`, in meters from the center of gravity (ArduPilot, n.d.). Watch the axes: there $x$ is positive forward and $z$ positive down, both opposite to the register of this page. The flight controller of the example, 0.096 m behind the center of gravity, has `INS_POS1_X` = −0.096. The same page notes that offsets bring little when all the sensors are within about 15 cm of each other. Second, align the forward reference arrow on the case with the nose (or program the exact mounting rotation in firmware). Third, isolate the case on vibration-damping foam pads to attenuate motor and propeller vibrations.
+Three additional rules apply specifically to the flight controller. First, mount it near the center of gravity so its accelerometers are minimally affected by rotational accelerations; if a payload occupies the CG bay, enter the exact offset in the flight-controller firmware so it can compensate mathematically. ArduPilot takes the offset in the parameters `INS_POS1_X`, `INS_POS1_Y`, and `INS_POS1_Z`, and that of the GPS antenna in `GPS1_POS_X`, `GPS1_POS_Y`, and `GPS1_POS_Z`, in meters from the center of gravity (ArduPilot, n.d.). The axes differ: in ArduPilot $x$ is positive forward and $z$ positive down, both opposite to the register of this page. The flight controller of the example, 0.096 m behind the center of gravity, has `INS_POS1_X` = −0.096. The ArduPilot page notes that the offsets have little effect when all the sensors are within about 15 cm of each other. Second, align the forward reference arrow on the case with the nose (or program the exact mounting rotation in firmware). Third, isolate the case on vibration-damping foam pads to attenuate motor and propeller vibrations.
 
 Finally, design for physical access. Batteries come out for charging, wings detach for transport, and flight controllers need USB access during preflight setup. Position every frequently disconnected plug and service port where hands can reach them easily through a hatch.
 
@@ -157,7 +157,7 @@ Most positions are a compromise, because the disciplines want the same box in di
 
 :::
 
-Items with a wide gap between the two sides deserve a second layout. A battery far aft of the motor, for example, asks for longer heavy cables and gives them back as a hatch that is easy to reach.
+For an item with a wide gap between the two sides, draw a second layout. A battery far aft of the motor, for example, needs longer heavy cables and can sit under a hatch that is easy to reach.
 
 Put a number on the balance side of each conflict. When an item of mass $m$ moves by a distance $d$, the center of gravity of an aircraft of mass $M$ moves by $m\,d/M$ in the same direction, and the static margin changes by that shift divided by the mean aerodynamic chord. [Page 8.6](../chapter-8/mass-properties.md) works it out for the battery of the example.
 
@@ -305,7 +305,7 @@ Always compute margins of safety for the exact fastener size actually installed;
 
 ## Access and time
 
-No check of the layout knows how large a hand is. An aircraft can pass every clearance and still take half an hour to prepare, because the battery plug sits behind the payload. The time to assemble an aircraft and to load it is a requirement like the others, and the layout decides most of it.
+An aircraft can pass every clearance check and still take half an hour to prepare, because the battery plug sits behind the payload and a hand cannot reach it. The time to assemble an aircraft and to load it is a requirement like the others, and most of it depends on the layout.
 
 Write the sequence from the closed case to an aircraft ready for takeoff, one line for each action, with the tool and the time. {numref}`tbl-av-setup` does it for the survey aircraft, which has to be ready in 12 minutes with one person and no tools ([page 1.3](../chapter-1/requirements.md)).
 
@@ -324,15 +324,15 @@ Write the sequence from the closed case to an aircraft ready for takeoff, one li
 
 :::
 
-The total is 10 minutes, 2 minutes under the limit. The table also says where the time goes: the wing joint and its connectors take 250 of the 600 seconds, 42% of the total. To reach the 8 minutes of the objective, the team has to change the wing joint, and moving boxes inside the fuselage would not help.
+The total is 10 minutes, 2 minutes under the limit. The table also shows where the time goes: the wing joint and its connectors take 250 of the 600 seconds, 42% of the total. To reach the 8 minutes of the objective, the team has to change the wing joint, and moving boxes inside the fuselage would not help.
 
 Three rules make the sequence short and safe:
 
 - **What comes out most often is reached first.** Nothing should have to come out to reach the battery or the payload.
-- **The battery is connected last, and no hand crosses the propeller arc.** From that moment the motor can start. Draw the path of the hand from outside the hatch to the plug, and keep the whole path behind the propeller.
+- **The battery is connected last, and no hand crosses the propeller arc.** Once the battery is connected, the motor can start. Draw the path of the hand from outside the hatch to the plug, and keep the whole path behind the propeller.
 - **A hatch is a hole in the structure.** Size it for a hand that holds a plug, and give the loads of the missing skin to a frame around the opening or to a member inside.
 
-Test the sequence before you build. Make the bay at full size from cardboard or foam, with blocks of the real dimensions, real plugs, and cables of the real stiffness. A person who did not draw the layout does the steps while another one takes the time. Whatever that person has to turn, remove twice, or do by feel goes back to the drawing.
+Test the sequence before you build. Make the bay at full size from cardboard or foam, with blocks of the real dimensions, real plugs, and cables of the real stiffness. A person who did not draw the layout does the steps while another one takes the time. Change the layout wherever that person has to turn a part, remove it twice, or work by feel.
 
 :::{admonition} Your RFP
 :class: rfp

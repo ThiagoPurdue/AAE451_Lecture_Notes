@@ -3,9 +3,9 @@ title: "10.5 Building, checking, and using a simulator"
 short_title: 10.5 Using a simulator
 ---
 
-You know how your aircraft should move. Now build it in the simulator, check that the simulated aircraft is the one you designed, fly the mission with your pilot, and use what you learn to improve the design. This page takes you through Assignment A10 in that order.
+You know how your aircraft should move. Now build it in the simulator, check that the simulated aircraft is the one you designed, fly the mission with your pilot, and use what you learn to improve the design. This page follows Assignment A10 in that order.
 
-One warning before you start. A simulator is convincing. It has scenery, sound, and an aircraft that answers the sticks, and everybody in the room believes it. It is still a table of derivatives, integrated in time. If the table is wrong, the simulator will show you a beautiful wrong aircraft.
+A simulator is convincing. It has scenery, sound, and an aircraft that responds to the sticks, so everybody in the room believes it. It is still a table of derivatives integrated in time. If the table is wrong, the simulator shows a wrong aircraft that looks right.
 
 :::{note} Key takeaways
 - Check the simulated aircraft in steps: mass and inertia, derivatives, a few simple tests, the modes, and only then the mission.
@@ -40,26 +40,26 @@ make_simulator_aircraft(p, 'C:\simulator', "NoPayload")    % without payload
 
 :::
 
-Open `<name>.xml` in a text editor once and find your own mass in it. It is a readable file, and you can find many mistakes just by reading it.
+Open `<name>.xml` in a text editor once and find your own mass in it. The file is readable, and you can find many mistakes by reading it.
 
 ## Mass and inertia, in the right axes
 
-A10 asks you to compare the mass properties of page 8.6 with those of your CAD model. Two aircraft with the same parts must give the same numbers, but only about the same point and in the same axes. Go through these steps:
+In A10 you compare the mass properties of page 8.6 with those of your CAD model. The two models describe the same aircraft and must give the same numbers, but only about the same point and in the same axes. Go through these steps:
 
 1. **Same parts.** Set the mass of every CAD part to the weighed or listed mass. A solid part with the density of plastic is much heavier than a printed one.
 2. **Same point.** CAD programs can report the inertia about the origin of the drawing or about the center of gravity. The simulator needs the center of gravity.
-3. **Same axes.** Note where $x$, $y$, and $z$ point in the CAD model, and swap or reverse them.
-4. **Same sign convention** for the products of inertia. The manual of the program says whether it reports $\sum m\,x\,y$ or $-\sum m\,x\,y$.
+3. **Same axes.** Check where $x$, $y$, and $z$ point in the CAD model, and swap or reverse them until they match the axes of page 8.6.
+4. **Same sign convention.** Find in the manual of the program whether it reports $\sum m\,x\,y$ or $-\sum m\,x\,y$ for the products of inertia.
 
-The second step is easy to miss. The pitch inertia of the example with the camera on board is 0.1575 kg·m² about the center of gravity. About the nose, the origin of the layout axes, the parallel-axis theorem adds
+The second step makes a large difference. The pitch inertia of the example with the camera on board is 0.1575 kg·m² about the center of gravity. About the nose, the origin of the layout axes, the parallel-axis theorem adds
 
 $$
 m\,(x_\text{cg}^2 + z_\text{cg}^2) = 3.591 \times (0.3098^2 + 0.0110^2) = 0.345\ \text{kg}{\cdot}\text{m}^2
 $$
 
-so the program would report 0.1575 + 0.345 = 0.503 kg·m², which is 3.2 times too large. An aircraft with this inertia in the simulator pitches like a much larger one, and the short period of page 10.3 tells you so at once.
+so the program would report 0.1575 + 0.345 = 0.503 kg·m², which is 3.2 times the correct value. An aircraft with this inertia in the simulator pitches like a much larger one, and the short period of page 10.3 shows it at once.
 
-**The products of inertia.** Page 8.6 gives them in {term}`body axes` as positive sums. JSBSim reads the entries of the inertia matrix in its own axes, $x$ aft, $y$ to the right, and $z$ up. {numref}`tbl-us-products` shows what changes. The function of the course does this for you. If you type the values yourself, or if you compare them with a CAD report, you have to do it.
+**The products of inertia.** Page 8.6 gives them in {term}`body axes` as positive sums. JSBSim reads the entries of the inertia matrix in its own axes, $x$ aft, $y$ to the right, and $z$ up. {numref}`tbl-us-products` shows what changes. The function of the course makes this change for you. If you type the values yourself, or compare them with a CAD report, you have to make it.
 
 :::{table} Products of inertia of the example aircraft with the camera on board: in body axes, and as the files of the course simulator hold them.
 :label: tbl-us-products
@@ -76,15 +76,15 @@ To check a sign, use the physics. In the example the fin is high and aft and the
 
 ## Comparing the derivatives
 
-The simulator computes its own derivatives from the geometry you give it, and prints them. Put them beside the table of page 10.2. Look at the signs first. All of them must agree. Then look at the size.
+The simulator computes its own derivatives from the geometry you give it, and prints them. Put them beside the table of page 10.2. Compare the signs first, because all of them must agree, and then the sizes.
 
-{numref}`tbl-mr-errors` on page 10.4 shows how much an error in a derivative changes each mode. A10 asks you to explain every difference above 20%. Each one comes from the reference point, from the method, or from an input. Start with $C_{L_\alpha}$, $C_{M_\alpha}$, $C_{n_\beta}$, and the control derivatives, because a large difference there is usually a wrong input. In the rate derivatives it is usually the method.
+{numref}`tbl-mr-errors` on page 10.4 shows how much an error in a derivative changes each mode. In A10 you explain every difference above 20%. Each one comes from the reference point, from the method, or from an input. Start with $C_{L_\alpha}$, $C_{M_\alpha}$, $C_{n_\beta}$, and the control derivatives, because a large difference there is usually a wrong input. In the rate derivatives it is usually the method.
 
 Some differences have a known cause:
 
 - **The reference point.** The simulator prints the pitching moments about the wing quarter chord, because JSBSim moves the forces to the center of gravity by itself. Compare with the line under the table, which gives them about the center of gravity, or move them with [page 10.1](aerodynamic-model.md#moving-the-moments).
 - **The {term}`dihedral effect`.** The simulator includes the fin, as page 10.2 does. A table that has only the wing gives a smaller value.
-- **The fuselage.** The two use different estimates for its part of $C_{M_\alpha}$ and $C_{n_\beta}$, and the simulator has no part of the fuselage in $C_{Y_\beta}$.
+- **The fuselage.** The simulator and page 10.2 use different estimates for its part of $C_{M_\alpha}$ and $C_{n_\beta}$, and the simulator has no part of the fuselage in $C_{Y_\beta}$.
 - **The roll damping.** The simulator uses the lift-curve slope of the wing in straight flight, which is larger than the slope in a roll, so its $C_{l_p}$ is larger.
 - **The controls.** The simulator reads the control effectiveness from another curve, and its adverse yaw is about twice that of page 10.2.
 - **Four small terms are missing** in the simulator: $C_{L_q}$, $C_{Y_r}$, $C_{Y_{\delta_r}}$, and $C_{n_p}$. In the example this changes the frequency of the Dutch roll from 6.8 to 6.6 rad/s and its damping ratio from 0.15 to 0.16.
@@ -93,7 +93,7 @@ Decide for each large difference which of the two values you believe, and write 
 
 ## Tests before the mission
 
-Now fly, but not the mission yet. These tests take a few minutes, and each one checks a different part of the model.
+Fly a few tests before the mission. They take a few minutes, and each one checks a different part of the model.
 
 :::{table} Tests of the simulated aircraft and what the analysis of the example aircraft predicts, with the camera on board and 14.8 V held at the speed controller.
 :label: tbl-us-tests
@@ -108,7 +108,7 @@ Now fly, but not the mission yet. These tests take a few minutes, and each one c
 
 :::
 
-**Compare at the same battery state.** This is easy to overlook. In the simulator the voltage at the motor is the throttle setting times a fixed voltage. The battery does not sag when the current is high, it does not run down, and nothing limits the current. The simulator therefore agrees with the results for a fixed voltage at the speed controller. The aircraft on the field does not. {numref}`tbl-us-battery` shows the size of the effect.
+**Compare at the same battery state.** In the simulator the voltage at the motor is the throttle setting times a fixed voltage. The voltage does not drop when the current is high, the battery does not run down, and nothing limits the current. The simulator therefore agrees with the results for a fixed voltage at the speed controller, and the aircraft on the field does not. {numref}`tbl-us-battery` shows the size of the effect.
 
 :::{table} Full throttle standing still for the example aircraft, for three states of the battery.
 :label: tbl-us-battery
@@ -121,7 +121,7 @@ Now fly, but not the mission yet. These tests take a few minutes, and each one c
 
 :::
 
-The maximum level speed moves in the same way: 31.8 m/s at a fixed voltage and 30.4 m/s with the voltage drop of a nominal pack.
+The maximum level speed changes in the same way: 31.8 m/s at a fixed voltage and 30.4 m/s with the voltage drop of a nominal pack.
 
 You can check the current by hand from the rotation speed on the screen with the motor equation of [page 6.2](../chapter-6/motor-and-battery.md). With the fitted $K_v$ of 740 rpm/V and 0.0582 Ω,
 
@@ -131,9 +131,9 @@ $$
 
 Do this once, because the current in a log can come from another part of the software than the motor you defined.
 
-**Check the airspeed on the screen.** With no wind, airspeed and ground speed must agree in level flight. The display of the course files converts from feet per second. If your version of FlightGear sends knots, the screen shows 59% of the true value, and the log that FlightGear writes has the same error. The log of ArduPilot does not.
+**Check the airspeed on the screen.** With no wind, airspeed and ground speed must agree in level flight. The display of the course files converts from feet per second. If your version of FlightGear sends knots, the screen shows 59% of the true value, and the log that FlightGear writes has the same error. The log of ArduPilot does not have this error.
 
-If a test disagrees, stop and find out which of the two is wrong before you continue. Change one thing at a time. When all tests agree, measure the modes as page 10.4 describes, and compare them with your predictions of page 10.3.
+If a test disagrees, stop and find out whether the simulator or the prediction is wrong before you continue. Change one thing at a time. When all tests agree, measure the modes as described on page 10.4, and compare them with your predictions of page 10.3.
 
 ## Flying the mission
 
@@ -152,9 +152,9 @@ Before the first takeoff, write a table with the predictions of Chapter 9 and, b
 
 :::
 
-Look at the first row. Page 9.2 computed a ground roll of 24.9 m on grass with a rolling friction of 0.08 and a nominal pack. The wheels in the simulator files roll with a friction of 0.02, like tires on asphalt, and the voltage does not drop. With these two values the same calculation gives 19.3 m. If your simulated takeoff is much shorter than your prediction, first ask whether both used the same ground and the same battery.
+Look at the first row. Page 9.2 computed a ground roll of 24.9 m on grass with a rolling friction of 0.08 and a nominal pack. The wheels in the simulator files roll with a friction of 0.02, like tires on asphalt, and the voltage does not drop. With these two values the same calculation gives 19.3 m. If your simulated takeoff is much shorter than your prediction, first check whether both used the same ground and the same battery.
 
-Fly the mission several times and report all attempts. State the pilot, the wind, and the flight mode. The scatter between attempts is a result too: it tells you how much of your energy depends on the pilot.
+Fly the mission several times and report all attempts. State the pilot, the wind, and the flight mode. The scatter between attempts is a result too, because it shows how much of your energy depends on the pilot.
 
 ## Difficult cases
 
@@ -183,15 +183,15 @@ Three equations give three unknowns: the rudder, the ailerons, and the bank angl
 Schematic of the example aircraft in a steady sideslip on the approach, with the computed angles drawn to scale. The rudder keeps the nose along the runway, and the bank lets a part of the lift balance the side force of the wind.
 :::
 
-The example lands at 14.9 m/s in a crosswind of 0.3 times that speed, 4.5 m/s, which is a sideslip of 16.7° (the crosswind over the airspeed along the runway). The solution is 13.5° of rudder out of 25°, 5.0° of aileron out of 20°, and a bank of 6.2° toward the wind. The rudder limits the crosswind, and it is at 54% of its travel. Page 5.5 found 14.7° of rudder and 3.7° of aileron, because it looked at one equation at a time and at the wing alone in roll.
+The example lands at 14.9 m/s in a crosswind of 0.3 times that speed, 4.5 m/s, which is a sideslip of 16.7° (the crosswind over the airspeed along the runway). The solution is 13.5° of rudder out of 25°, 5.0° of aileron out of 20°, and a bank of 6.2° toward the wind. The rudder limits the crosswind, and it is at 54% of its travel. Page 5.5 found 14.7° of rudder and 3.7° of aileron, because it used one equation at a time and the wing alone in roll.
 
-In the simulator, watch what the equations leave out. Watch three things: the time the pilot needs to enter the sideslip, the clearance of the low wing tip, which goes down by 77 mm, and the touchdown, when the wheels want to roll straight.
+In the simulator, watch three things that the equations leave out: the time the pilot needs to enter the sideslip, the clearance of the low wing tip, which goes down by 77 mm, and the touchdown, when the wheels can only roll straight.
 
 ### Without the payload
 
-Write the files again for the loading without payload. The mass, the center of gravity, *and* the inertia must change together. If you change only the mass, you fly an aircraft that does not exist.
+Write the files again for the loading without payload. The mass, the center of gravity, *and* the inertia must change together, because an aircraft with only the mass changed is not the one you will fly.
 
-For the example without the camera the stall speed falls to 10.26 m/s, the approach speed to 13.3 m/s, and the ground roll to 15.1 m. The center of gravity moves aft, and the elevator needed for one more g falls from 3.6° to 2.7°, which is 25% less. The aircraft becomes more sensitive in pitch just when it flies more slowly. This is the loading in which a pilot is most likely to complain.
+For the example without the camera the stall speed falls to 10.26 m/s, the approach speed to 13.3 m/s, and the ground roll to 15.1 m. The center of gravity moves aft, and the elevator needed for one more g falls from 3.6° to 2.7°, which is 25% less. The aircraft becomes more sensitive in pitch and flies more slowly at the same time. This is the loading in which a pilot is most likely to complain.
 
 ### The flare at the forward center of gravity
 
@@ -212,7 +212,7 @@ $$
 for a total of 9.9 + 7.0 = 16.9° out of 25°. The half is an assumption. The share grows as the wing gets closer to the ground.
 
 :::{warning} The course simulator has no ground effect
-Its files hold no term that depends on the height. In the simulator the flare will look easier than it is. Add the extra elevator by hand, as above, before you say that your elevator is large enough.
+The files hold no term that depends on the height, so the flare will look easier in the simulator than it is. Add the extra elevator by hand, as above, before you say that your elevator is large enough.
 :::
 
 ### Loss of power after takeoff
@@ -227,17 +227,17 @@ This case is decided in the first second. In the climb the aircraft is slow, its
 Computed height and airspeed of the example aircraft after a loss of power in the climb, with the aircraft treated as a point. If the pilot holds the climb angle, the wing stalls after 0.6 s. If the pilot does nothing, the aircraft pitches over by itself and dives into the ground.
 :::
 
-If the pilot keeps the nose where it was, the wing stalls 0.6 s later at a height of 12.7 m. If the pilot does not touch the elevator, a stable aircraft lowers its nose by itself. It passes through 10.0 m/s without stalling, because on this curved path the wing carries less than the weight, and then it dives. It reaches the ground at 17 m/s in a descent of 8°. The rate of descent at that moment is 2.5 m/s, about four times the 0.6 m/s for which page 8.3 designed the landing gear.
+If the pilot keeps the nose where it was, the wing stalls 0.6 s later at a height of 12.7 m. If the pilot does not touch the elevator, a stable aircraft lowers its nose by itself. It passes through 10.0 m/s without stalling, because on this curved path the wing carries less than the weight, and then it dives. It reaches the ground at 17 m/s in a descent of 8°. The rate of descent at that moment is 2.5 m/s, about four times the 0.6 m/s for which the landing gear was designed on page 8.3.
 
 The right action is in between: lower the nose at once, let the speed return to about 1.2 times the stall speed, 13.7 m/s, glide straight ahead at an angle of 5° and 1.2 m/s of descent, and flare.
 
-Turning back to the runway is tempting. A turn of 210° with 45° of bank at 16.3 m/s takes 6.1 s and loses 12 m, and gaining the extra speed costs another 4 m. The example cannot turn back below 16 m, and that is with a perfect pilot and no delay. Decide the height with your pilot before the flight, and add a margin.
+Turning back to the runway is tempting. A turn of 210° with 45° of bank at 16.3 m/s takes 6.1 s and loses 12 m, and gaining the extra speed takes another 4 m. The example cannot turn back below 16 m, and that is with a perfect pilot and no delay. Decide the height with your pilot before the flight, and add a margin.
 
-Practice this case in the simulator several times, with the motor stopped by somebody else at a moment the pilot does not know. The reaction time of the pilot is the one number here that no formula gives you.
+Practice this case in the simulator several times, with the motor stopped by somebody else at a moment the pilot does not know. No formula gives the reaction time of the pilot, and these runs measure it.
 
 ## From pilot comments to design changes
 
-After each phase, ask the pilot for a rating and write down the exact words. Test pilots use the scale of Cooper and Harper (1969), which asks three questions in order: Is the aircraft controllable? Can the pilot do the task with a tolerable workload? Is it satisfactory without improvement? A10 uses three words for the same idea.
+After each phase, ask the pilot for a rating and write down the exact words. Test pilots use the scale of Cooper and Harper (1969), which has three questions in order: Is the aircraft controllable? Can the pilot do the task with a tolerable workload? Is it satisfactory without improvement? A10 uses three ratings for the same idea.
 
 :::{table} The three ratings of A10 and the ratings of the Cooper-Harper scale they stand for.
 :label: tbl-us-ratings
@@ -256,11 +256,11 @@ After each phase, ask the pilot for a rating and write down the exact words. Tes
 The {term}`Cooper-Harper rating` is a number from 1, excellent, to 10, control will be lost, that a pilot gives an aircraft for one defined task.
 :::
 
-Rate a task and not the aircraft. "The approach, at 15 m/s, touching down within 5 m of the mark" can be rated. "The aircraft" cannot.
+Rate a task and not the aircraft. A pilot can rate "the approach, at 15 m/s, touching down within 5 m of the mark" and cannot rate "the aircraft."
 
-Then translate. A pilot reports what the hands and the eyes did. Your job is to find the number behind it.
+Then translate the comment. A pilot reports what the hands and the eyes did, and you have to find the number behind it.
 
-:::{table} Pilot comments and what may be behind them. Several causes are possible. The records tell you which one it is.
+:::{table} Pilot comments and what may be behind them. Several causes are possible. The records show which one it is.
 :label: tbl-us-comments
 
 | The pilot says | Look at | Set by |
@@ -278,19 +278,19 @@ Then translate. A pilot reports what the hands and the eyes did. Your job is to 
 
 :::
 
-The last row is there on purpose. Not every comment is about a derivative.
+The last row is there because not every comment is about a derivative.
 
 ## Two changes, checked in all disciplines
 
 Suppose the pilot of the example says two things after flying without the camera: "The nose is nervous without the camera" and "I have to hold the wings level all the time." We try two changes, one for each comment: move the battery 15 mm forward, which is all the room there is behind the firewall, and raise the dihedral from 2° to 4°.
 
-First predict. The battery has 326 g, so without the camera the center of gravity moves forward by
+First we predict the effect. The battery has a mass of 326 g, so without the camera the center of gravity moves forward by
 
 $$
 \Delta x_\text{cg} = \frac{0.326 \times 15}{2.891} = 1.7\ \text{mm}
 $$
 
-which is less than 1% of the chord. The spring of page 10.3 will hardly notice. The dihedral adds to $C_{l_\beta}$, so the spiral gets faster and the Dutch roll loses damping. {numref}`tbl-us-effects` has the numbers.
+which is less than 1% of the chord. The spring of page 10.3 hardly changes. The dihedral adds to $C_{l_\beta}$, so the spiral gets faster and the Dutch roll loses damping. {numref}`tbl-us-effects` gives the numbers.
 
 :::{table} Effects of two design changes on the example aircraft, in cruise unless stated. The first number is with the camera on board, the second without it.
 :label: tbl-us-effects
@@ -310,22 +310,22 @@ which is less than 1% of the chord. The spring of page 10.3 will hardly notice. 
 
 :::
 
-The team adopts the dihedral. It brings the wings level more than twice as fast, it costs no drag, and there is enough aileron left for the crosswind. The Dutch roll loses some damping and stays above the limit of page 10.4. The spar joint is not built yet, so the change costs a new drawing and no time.
+The team adopts the dihedral. It brings the wings level more than twice as fast, it adds no drag, and there is enough aileron left for the crosswind. The Dutch roll loses some damping and stays above the limit of page 10.4. The spar joint is not built yet, so the change needs only a new drawing.
 
-The team rejects the battery move. It works in the right direction and does almost nothing: the pilot will not feel 0.1° of elevator per g. For the nervous nose they reduce the elevator throw for the loading without the camera and fly again. If that does not help, a larger tail is the next candidate.
+The team rejects the battery move. It works in the right direction but does almost nothing, because the pilot will not feel 0.1° of elevator per g. For the nervous nose they reduce the elevator throw for the loading without the camera and fly again. If that does not help, a larger tail is the next change to try.
 
-This is what a design decision looks like: a comment, a cause, a prediction, a check, and a table in which every discipline has a row. Your own table needs a run of the code and a flight in the simulator for each change, because the prediction alone will not tell you what the pilot thinks of it.
+A design decision has these parts: a comment, a cause, a prediction, a check, and a table in which every discipline has a row. For your own table, run the code and fly the simulator for each change, because the prediction alone does not show what the pilot thinks of it.
 
-## What the simulator tells you, and what it cannot
+## What you learn from the simulator, and what you cannot
 
 A simulation is built from your own predictions, so it cannot prove them. If it flies at your predicted stall speed, that shows only that you typed the maximum lift coefficient correctly.
 
 :::{table} What you learn from the simulator and what you need the real aircraft for.
 :label: tbl-us-knows
 
-| The simulator can tell you | Only the aircraft can tell you |
+| The simulator can show | Only the aircraft can show |
 | --- | --- |
-| whether the pilot can fly the laps, the approach, and the landing in the time and space you have | the mass, the center of gravity, and the inertia you really built |
+| whether the pilot can fly the laps, the approach, and the landing in the time and space you have | the mass, the center of gravity, and the inertia of the aircraft as built |
 | how much energy a pilot uses beyond the calculation | the drag, and the maximum lift coefficient |
 | what happens when several things come together: wind, a turn, and a low speed | the stall: which wing drops, and how much height it costs |
 | which control reaches its limit first | the play in the linkages, the speed of the servos, the bending of the wing |
@@ -334,18 +334,18 @@ A simulation is built from your own predictions, so it cannot prove them. If it 
 
 :::
 
-When you update your results against the requirements after the simulation, mark what changed since A9 and write why. A longer mission because the pilot needed wider turns is new information. The same stall speed is not.
+When you update your results against the requirements after the simulation, mark what changed since A9 and write why. A longer mission because the pilot needed wider turns is new information, and the same stall speed is not.
 
 ## The prediction file
 
 The code writes `A10_Predictions.csv` with the quantities you will measure in flight. You add four values and one column. The added values are the landing speed, the highest load factor in the landing from page 8.3, and the elevator and the throttle in cruise. The column is the **tolerance**.
 
-A tolerance says how far the flight may be from the prediction before you conclude that the analysis was wrong. If it is too wide, no result can surprise you and you learn nothing. If it is too narrow, everything looks wrong. Build it from what you do not know:
+A tolerance is how far the flight may be from the prediction before you conclude that the analysis was wrong. If it is too wide, no result can disagree and you learn nothing. If it is too narrow, every result looks wrong. Build it from what you do not know:
 
 1. List the inputs you are not sure about, and how far each could be off.
 2. Change one at a time and write down the change of the result.
 3. Add the error of the measurement.
-4. Combine them as the square root of the sum of the squares, because they will not all go wrong in the same direction at once.
+4. Combine them as the square root of the sum of the squares, because they will not all be off in the same direction at once.
 
 For the ground roll of the example on a nominal pack, 24.9 m:
 
@@ -366,7 +366,7 @@ $$
 \sqrt{1.8^2 + 2.2^2 + 2.4^2 + 3.4^2 + 2.0^2} = 5.4\ \text{m}
 $$
 
-So the prediction is 24.9 ± 5.4 m. The upper end is 30.3 m, just above the 30 m the example is allowed. That is worth knowing before the flight. The largest part comes from the wind, so the team can make the prediction sharper with a hand-held wind meter at the runway.
+So the prediction is 24.9 ± 5.4 m. The upper end is 30.3 m, slightly above the 30 m the example is allowed, and the team knows this before the flight. The largest part comes from the wind, so the team can narrow the tolerance with a hand-held wind meter at the runway.
 
 :::{table} A part of the prediction file of the example aircraft. The tolerances come from estimates like the one above.
 :label: tbl-us-predictions
@@ -385,9 +385,9 @@ So the prediction is 24.9 ± 5.4 m. The upper end is 30.3 m, just above the 30 m
 
 :::
 
-Look at the elevator. The tolerance is much larger than the prediction, and that is honest: $0.5/0.562 = 0.9$, so half a degree of error when you glue the tail moves the elevator by almost a degree. If the flight shows 4° in place of −0.15°, you will know that something is really different.
+The tolerance of the elevator is much larger than the prediction, and it has to be. Since $0.5/0.562 = 0.9$, half a degree of error when you glue the tail moves the elevator by almost a degree. If the flight shows 4° in place of −0.15°, you will know that something is different.
 
-If the design changes before it is fixed, submit the file again for the last design. After that, do not change it. When the flight disagrees, that is when you learn something about your analysis, and you can only see it if the prediction stayed where it was.
+If the design changes before it is fixed, submit the file again for the last design, and do not change the file after that. You learn about your analysis when the flight disagrees, and you can only see the disagreement if the prediction was not changed.
 
 :::{admonition} Your RFP
 :class: rfp
@@ -402,8 +402,8 @@ If the design changes before it is fixed, submit the file again for the last des
 :::
 
 :::{important} Summary
-- Build confidence in steps: mass properties in the right axes, derivatives with the same signs, five simple tests at the same battery state, the modes, and then the mission with limits chosen in advance.
-- Fly the hard cases. Add by hand what the simulator does not have, such as ground effect and the voltage drop of the battery.
+- Check the simulated aircraft in steps: mass properties in the right axes, derivatives with the same signs, five simple tests at the same battery state, the modes, and then the mission with limits chosen in advance.
+- Fly the difficult cases. Add by hand what the simulator does not have, such as ground effect and the voltage drop of the battery.
 - Turn each pilot comment into a cause and a design choice, predict the effect of a change, and decide with a table in which every discipline has a row.
 - The simulator cannot prove your predictions. Write them down with tolerances, and let the flight test them.
 :::

@@ -68,7 +68,7 @@ This budget gives the member responsible for each subsystem a concrete mass allo
 
 ### One line for each owner
 
-A budget works only when every line has one person who answers for it. Divide the empty mass into lines, name the owner of each one, and keep a reserve. {numref}`tbl-owner-budget` does this for the survey aircraft.
+A budget works only when one person is responsible for each line. Divide the empty mass into lines, name the owner of each one, and keep a reserve. {numref}`tbl-owner-budget` does this for the survey aircraft.
 
 :::{table} Budget of the empty mass of the example survey aircraft. The shares are invented.
 :label: tbl-owner-budget
@@ -90,7 +90,7 @@ A budget works only when every line has one person who answers for it. Divide th
 
 Choose each share from the best source you have at this point: a datasheet for the parts you can already name, a similar part from an earlier aircraft, or the area of the part times the mass per square meter of its material.
 
-The mass of an aircraft grows during a project, because parts are forgotten and joints are made stronger. The reserve pays for that growth. One person controls it, and an owner who needs more than the line allows has to ask for it. Without a reserve, the first line that grows takes the aircraft above its takeoff weight. [Page 8.6](../chapter-8/mass-properties.md#the-budget-of-chapter-3) compares this budget with the finished build-up.
+The mass of an aircraft grows during a project, because parts are forgotten and joints are made stronger. The reserve covers that growth. One person controls it, and an owner who needs more than the line allows has to ask for it. Without a reserve, the first line that grows takes the aircraft above its takeoff weight. [Page 8.6](../chapter-8/mass-properties.md#the-budget-of-chapter-3) compares this budget with the finished build-up.
 
 ## What a newton of payload costs
 
@@ -158,7 +158,7 @@ Chapter 2 assumed an initial mass of 3.8 kg; {numref}`tbl-first-size` compares b
 
 ## Energy or current
 
-The mission sets the energy that the battery must store. The motor sets the current that the battery must deliver. These are two different sizes, and the larger one decides the pack.
+The mission sets the energy that the battery must store. The motor sets the current that the battery must deliver. Each one gives a pack size, and the pack must have the larger of the two.
 
 At full throttle the battery delivers 609 W. At 14.8 V that is a current of $609 / 14.8 = 41.1$ A. A battery label gives the highest continuous current as a multiple of the capacity, the {term}`discharge rate`. A pack labeled 30C can deliver a current in amperes up to 30 times its capacity in ampere-hours. The smallest pack that can deliver the current has a capacity of
 
@@ -168,19 +168,19 @@ $$
 
 The mission needs 3.11 Ah, so the energy sizes this battery and the current does not.
 
-The result can turn around. A pack rated at 10C would need $41.1 / 10 = 4.11$ Ah. That pack stores $4.11 \times 14.8 = 60.8$ Wh and has a mass of $60.8 / 150 = 0.405$ kg, more than the mission asks for. Its weight fraction is $0.405 / 3.594 = 0.113$, and the takeoff weight becomes
+The result can be the opposite. A pack rated at 10C would need $41.1 / 10 = 4.11$ Ah. That pack stores $4.11 \times 14.8 = 60.8$ Wh and has a mass of $60.8 / 150 = 0.405$ kg, more than the mission needs. Its weight fraction is $0.405 / 3.594 = 0.113$, and the takeoff weight becomes
 
 $$
 W_0 = \frac{6.867}{1 - 0.72 - 0.113} = 41.1\ \text{N}
 $$
 
-which is 17% more than before. The higher discharge rate of the first pack is worth more than half a kilogram of aircraft.
+which is 17% more than before. The higher discharge rate of the first pack saves more than half a kilogram of aircraft.
 
 You can see which case applies before you look at any pack. The discharge rate that the aircraft needs is its full-throttle power divided by its stored energy, here $609 / 45.96 = 13.3$ per hour. A pack with a higher rate is sized by energy, and a pack with a lower one by current. A short mission with a powerful motor raises this number. The voltage does not enter it: with more cells the current falls, and the capacity in ampere-hours falls by the same factor.
 
 ### How many cells
 
-Packs with the same stored energy have nearly the same mass, whatever their number of cells. The current is what changes. For a power $P_B$ and a stored energy $E_B$, a pack of $N$ cells of 3.7 V has the capacity and the current
+Packs with the same stored energy have nearly the same mass, whatever their number of cells. The number of cells changes the current. For a power $P_B$ and a stored energy $E_B$, a pack of $N$ cells of 3.7 V has the capacity and the current
 
 $$
 C = \frac{E_B}{3.7\,N} \qquad\qquad I = \frac{P_B}{3.7\,N}
@@ -201,7 +201,7 @@ $$
 
 **What more cells give.** The cables, the connectors, and the speed controller are sized by the current, so they become lighter. The heat in a given cable is $I^2 R$ and falls with the square of the number of cells. The pack itself gains nothing, because its cells are smaller and their resistance is higher.
 
-**What more cells ask for.** The motor must change with the voltage. To turn the same propeller at the same rotation speed, its {term}`speed constant` must fall as the voltage rises. A team that keeps the motor and the propeller gets a faster propeller, and the power of a propeller grows with the cube of the rotation speed. From four to six cells the power can rise by a factor of up to $1.5^3 = 3.4$, and that can exceed the limits of the motor, of the speed controller, and of the RFP. The speed controller and the power module must also accept the higher voltage, and a regulator that turns the extra voltage into heat runs hotter ([page 7.3](../chapter-7/power-and-wiring.md)).
+**What more cells require.** The motor must change with the voltage. To turn the same propeller at the same rotation speed, its {term}`speed constant` must fall as the voltage rises. A team that keeps the motor and the propeller gets a faster propeller, and the power of a propeller grows with the cube of the rotation speed. From four to six cells the power can rise by a factor of up to $1.5^3 = 3.4$, and that can exceed the limits of the motor, of the speed controller, and of the RFP. The speed controller and the power module must also accept the higher voltage, and a regulator that turns the extra voltage into heat runs hotter ([page 7.3](../chapter-7/power-and-wiring.md)).
 
 Before you choose, look for the motors and the propellers that exist for each number of cells. Chapter 6 matches them.
 

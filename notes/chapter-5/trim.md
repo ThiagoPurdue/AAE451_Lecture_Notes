@@ -361,7 +361,7 @@ $$
 
 At cruise, that boundary is at $0.25 + 0.080/0.318 = 0.50$, behind the neutral point. The tail of a stable aircraft with this airfoil pushes down in cruise at every allowed center of gravity.
 
-The incidence of the tail does not appear in [](#eq-trim-tail-lift). The balance of moments fixes the force of the tail, and the incidence decides only how much of that force comes from the angle of the stabilizer and how much from the {term}`elevator`. A different incidence changes the elevator angle in cruise, and this model gives the same trim drag for all of them. A real tail with a deflected elevator has somewhat more profile drag than one with the elevator in line, so a tail incidence that puts the elevator near neutral in cruise is still a good choice. To reduce the trim drag itself, move the center of gravity or choose an airfoil with a smaller $C_{m_0}$.
+The incidence of the tail does not appear in [](#eq-trim-tail-lift). The balance of moments fixes the force of the tail, and the incidence sets only how much of that force comes from the angle of the stabilizer and how much from the {term}`elevator`. A different incidence changes the elevator angle in cruise, but this model gives the same trim drag at every incidence. A real tail with a deflected elevator has somewhat more profile drag than one with the elevator in line, so a tail incidence that puts the elevator near neutral in cruise is still a good choice. To reduce the trim drag itself, move the center of gravity or choose an airfoil with a smaller $C_{m_0}$.
 
 To support both aircraft weight and any tail download, the main wing must generate
 

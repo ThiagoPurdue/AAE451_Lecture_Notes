@@ -3,7 +3,7 @@ title: "9.5 Sensitivity and the day of the flight"
 short_title: 9.5 Sensitivity
 ---
 
-Pages 9.1 to 9.4 computed the performance of one aircraft, with one set of inputs, mostly on a standard day. This page asks how far those results move when an input turns out different, and when the day of the flight is worse than planned. The first answer tells the team what to measure early. The second one gives the limits of the flight test card. We continue with the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) and the same performance model.
+Pages 9.1 to 9.4 computed the performance of one aircraft, with one set of inputs, mostly on a standard day. This page finds how far those results move when an input turns out different, and when the day of the flight is worse than planned. The first result shows the team what to measure early, and the second gives the limits of the flight test card. We continue with the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) and the same performance model.
 
 :::{note} Key takeaways
 - Stall speed, ground roll, and endurance follow weight, wing area, and air density with simple exponents. Weight has the largest ones: 1/2, 2, and −3/2.
@@ -72,7 +72,7 @@ The signs agree, the sizes are within about two points, and we can explain each 
 
 ## One input at a time
 
-[Page 4.4](../chapter-4/comparing-designs.md#one-input-at-a-time) gave the rules of a sensitivity study. Change one input by an amount that could really happen, hold the others, and report several results. {numref}`tbl-perf-sensitivity` applies them to the example, with inputs from five disciplines. The energy is what remains after the survey in the 8 m/s wind of the requirement. {numref}`fig-perf-sensitivity` shows the two results that change most.
+[Page 4.4](../chapter-4/comparing-designs.md#one-input-at-a-time) gave the rules of a sensitivity study. Change one input by a realistic amount, hold the others, and report several results. {numref}`tbl-perf-sensitivity` applies them to the example, with inputs from five disciplines. The energy is what remains after the survey in the 8 m/s wind of the requirement. {numref}`fig-perf-sensitivity` shows the two results that change most.
 
 :::{table} One change at a time on the example aircraft, at sea level on a standard day, with the ground roll on a nominal pack. Bold values are outside their limit.
 :label: tbl-perf-sensitivity
@@ -100,15 +100,15 @@ The signs agree, the sizes are within about two points, and we can explain each 
 Computed ground roll on a nominal pack and energy left after the survey in an 8 m/s wind, for the present design and seven single changes, ordered by the energy left. No change breaks the takeoff requirement, and three of them break the survey in the wind.
 :::
 
-**Read each change against its margin.** The ground roll has 5.12 m of margin, and the energy in the wind has 1.10 Wh, only 3% of the usable energy. The heavier structure adds 3.21 m to the roll, 63% of that margin. It also takes 1.03 Wh, which is 94% of the other margin. If the structure grows, the energy runs out before the runway does.
+**Read each change against its margin.** The ground roll has 5.12 m of margin, and the energy in the wind has 1.10 Wh, only 3% of the usable energy. The heavier structure adds 3.21 m to the roll, 63% of that margin. It also takes 1.03 Wh, which is 94% of the other margin. If the structure grows, the aircraft misses the energy requirement before the takeoff requirement.
 
-**Find the inputs that matter most.** The usable energy of the battery and the zero-lift drag come first, followed by the thrust of the propeller. The team can measure two of them on the ground: discharge the pack at the current of the survey, and run the static thrust test with the propeller that will fly. The drag has to wait for the first flights, so it is the input to keep conservative until then.
+**Find the inputs that matter most.** The usable energy of the battery and the zero-lift drag come first, followed by the thrust of the propeller. The team can measure two of them on the ground: discharge the pack at the current of the survey, and run the static thrust test with the propeller that will fly. The drag can only be measured in the first flights, so keep it conservative until then.
 
-**Do not take a row for a design.** The smaller wing in the table keeps the tail, the spar, and the mass of the present one. It shows what the wing area does. To decide on a smaller wing, complete the change as [page 4.4](../chapter-4/comparing-designs.md#completing-the-change) explains, with a smaller tail and a lighter structure.
+**A row of the table is not a complete design.** The smaller wing in the table keeps the tail, the spar, and the mass of the present one. It shows what the wing area does. To decide on a smaller wing, complete the change as [page 4.4](../chapter-4/comparing-designs.md#completing-the-change) explains, with a smaller tail and a lighter structure.
 
 ## A bad day at the field
 
-A requirement is met or missed on a real day. {numref}`tbl-bad-day` takes four conditions that can happen in one season, first one at a time and then together. The used pack has twice the internal resistance and 20% less usable energy; a cold pack does the same on a cold day (page 3.2). The hot field is the one of [page 9.2](takeoff-climb-turn.md#the-conditions-that-move-the-roll).
+The aircraft has to meet its requirements on the day it flies. {numref}`tbl-bad-day` takes four conditions that can happen in one season, first one at a time and then together. The used pack has twice the internal resistance and 20% less usable energy; a cold pack does the same on a cold day (page 3.2). The hot field is the one of [page 9.2](takeoff-climb-turn.md#the-conditions-that-move-the-roll).
 
 :::{table} The example aircraft on a bad day. The ground roll and the climb angle through the air at $1.2V_s$ are on a nominal pack; the energy is what remains after the survey without wind. Bold values are outside their limit.
 :label: tbl-bad-day
@@ -135,18 +135,18 @@ close to the 52.20 m of the model. Adding the four increases would give only 45.
 
 **Find what fails first.** For this aircraft it is the ground roll. The tailwind or the hot field alone breaks it. The longer grass and the used pack are acceptable one by one, but together they give about $1.095 \times 1.144 \times 24.88 = 31.2$ m, which is not. The used pack also ends the survey early. The climb angle never comes near its limit, so nobody needs to spend time on it.
 
-The hot field leaves more energy, because thin air has less parasite drag at the same true airspeed. Do not plan with that gain: a hot day comes with a longer takeoff.
+The hot field leaves more energy, because thin air has less parasite drag at the same true airspeed. Do not plan with that gain, because the hot day also gives a longer takeoff.
 
 ### Limits for the flight test card
 
 A useful limit is a value that somebody can read at the field: air temperature, wind, battery voltage at rest, and minutes of flight. Compute the limits as a set, with the surface you expect, because they act together. [Page 11.1](../chapter-11/before-the-flight.md#go-or-no-go) uses them for the decision to fly. For a field at 200 m with $\mu$ = 0.12, the team of the example could write:
 
-- Air temperature at most 30 °C, which is a density altitude of 769 m.
-- Tailwind along the runway at most 1 m/s. Otherwise, take off in the other direction.
-- Battery at rest at least 16.0 V, or 4.0 V per cell.
-- Land at most 12.5 min after the start of the takeoff. At the mean power of the survey, a used pack has spent its usable energy at that time.
+- The air temperature is at most 30 °C, which is a density altitude of 769 m.
+- The tailwind along the runway is at most 1 m/s. With more, the aircraft takes off in the other direction.
+- The battery at rest has at least 16.0 V, or 4.0 V per cell.
+- The aircraft lands at most 12.5 min after the start of the takeoff. At the mean power of the survey, a used pack has spent its usable energy at that time.
 
-With the first three at their limit at the same moment, the ground roll is 29.8 m. The set holds, with nothing to spare. If the team relaxes one limit, it has to tighten another one. With a pack at 14.8 V at rest, for example, the same field without any wind gives 31.7 m.
+With the first three at their limit at the same moment, the ground roll is 29.8 m. The set holds with almost no margin. If the team relaxes one limit, it has to tighten another one. With a pack at 14.8 V at rest, for example, the same field without any wind gives 31.7 m.
 
 The headwind limit comes from the survey energy of [page 9.3](mission-and-payload.md#the-same-mission-in-wind), and the crosswind limit from the rudder of [page 5.5](../chapter-5/control-surfaces.md). For the temperature and the wind of your field, use a published climate record of the month in which you fly.
 
@@ -156,7 +156,7 @@ The headwind limit comes from the survey energy of [page 9.3](mission-and-payloa
 Assignment A9 asks for the exponents, a sensitivity study, and the limits for the day of the flight.
 
 - What do the exponents predict for your aircraft with a structure that is 10% heavier? Where does the code differ from the prediction, and why?
-- Which six changes, from at least five disciplines, could really happen to your aircraft, and how large would each one be?
+- Which six changes, from at least five disciplines, could happen to your aircraft, and how large would each one be?
 - Which of your requirements has the smallest margin, and which input uses it up first?
 - Which of the two most important inputs can you measure on the ground before the first flight, and how?
 - What temperature and wind does the climate record give for your field in the month of the flight?
@@ -168,7 +168,7 @@ Assignment A9 asks for the exponents, a sensitivity study, and the limits for th
 - With the other inputs constant, stall speed goes with $\sqrt{W/(\rho S)}$, ground roll with $W^2/(\rho S \bar F)$, and endurance with $W^{-3/2}\sqrt{\rho S}$. The rate of climb is a difference of thrust and drag and has no single exponent.
 - A prediction made with the exponents before the run tests the code, and the differences show which effects the simple derivation leaves out.
 - In a sensitivity study, change one input by a realistic amount and compare each effect with the margin of its requirement. For the example, energy in the wind is the smallest margin; battery energy and zero-lift drag matter most.
-- Conditions of the day multiply. Two acceptable conditions can fail together.
+- Conditions of the day multiply, so two acceptable conditions can be unacceptable together.
 - Limits for the flight test card are readings at the field, computed as a set, with all of them reached at the same time.
 :::
 

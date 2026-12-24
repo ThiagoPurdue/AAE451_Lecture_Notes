@@ -161,7 +161,7 @@ which agrees closely with the integrated 13.26 m. On a nominal pack, the same 3 
 
 A tailwind works the other way: the wheels have to reach the liftoff airspeed plus the wind. A tailwind of only 2 m/s lengthens the roll on a nominal pack from 24.88 m to 32.39 m, past the threshold. Take off into the wind.
 
-**Surface.** Rolling friction depends mostly on the ground. {numref}`tbl-tc-friction` lists published values for the wheels of full-size aircraft. Wetmore measured them, and Marchman gives typical values.
+**Surface.** Rolling friction depends mostly on the ground. {numref}`tbl-tc-friction` lists published values for the wheels of full-size aircraft. Wetmore's values are measured, and Marchman's are typical.
 
 :::{table} Published rolling friction coefficients for the wheels of full-size aircraft (Marchman, 2004; Wetmore, 1937).
 :label: tbl-tc-friction

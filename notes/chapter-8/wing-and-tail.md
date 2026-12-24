@@ -277,7 +277,7 @@ The 10 × 8 mm tube is the lightest passing option. Notice that the 12 × 10 mm 
 
 ### Where the material works
 
-Material far from the neutral axis carries the moment, and material near it adds mass. Two short derivations show how much depth is worth.
+Material far from the neutral axis carries the moment, and material near it adds mass. Two short derivations show how much mass the depth saves.
 
 **A thin tube.** With a mean diameter $d$ and a wall $t_w$ much smaller than $d$, the section modulus is $Z = \pi d^2 t_w/4$. Setting the bending stress $M/Z$ equal to the allowable $\sigma$ gives the wall, and the wall gives the mass per meter for a material of density $\rho_m$:
 
@@ -293,7 +293,7 @@ t_w = \frac{4M}{\pi\,\sigma\,d^2} \qquad\qquad \frac{m}{b} = \rho_m\,\pi\,d\,t_w
 \frac{m}{b} = \frac{2\,\rho_m\,M}{\sigma\,h}
 :::
 
-At the same strength, both masses fall as one over the depth. At the same depth and material, the caps need half the mass of the tube, because all of their material sits at the full distance. In both, the material enters as $\rho_m/\sigma$: carbon wins by its strength for its density, and a deep spar of a modest material can match it. {numref}`tbl-wt-thin` shows the first relation for the ultimate moment of the example, 33.84 N·m.
+At the same strength, both masses fall as one over the depth. At the same depth and material, the caps need half the mass of the tube, because all of their material sits at the full distance. In both, the material enters as $\rho_m/\sigma$. Carbon has the best strength for its density, and a deep spar of a weaker material can match it. {numref}`tbl-wt-thin` shows the first relation for the ultimate moment of the example, 33.84 N·m.
 
 :::{table} Thin carbon tubes of the same bending strength for the example wing.
 :label: tbl-wt-thin
@@ -308,7 +308,7 @@ At the same strength, both masses fall as one over the depth. At the same depth 
 
 The selected 10 × 8 mm tube has a mean diameter of 9 mm and weighs 65 g, more than the first row, because its wall is not thin and tubes come in whole sizes.
 
-The table does not go on forever. A wall of 0.18 mm dents in the hand, and in compression it buckles locally long before the material reaches its strength. The joint with the fuselage needs a wall that a screw or a glue line can load. The tube has to fit in the airfoil at the station where it ends, and stock tubes come in few sizes. A real design stops where one of these limits arrives.
+The diameter cannot grow without limit. A wall of 0.18 mm dents in the hand, and in compression it buckles locally long before the material reaches its strength. The joint with the fuselage needs a wall that a screw or a glue line can load. The tube has to fit in the airfoil at the station where it ends, and stock tubes come in few sizes. The design stops at the first of these limits.
 
 ### Comparing concepts for the wing structure
 
@@ -318,7 +318,7 @@ Before you refine one spar, compare concepts that carry the load in different wa
 2. one spar with two spruce caps of 8 × 6 mm and a 4 mm balsa web, 34 mm deep at the root and tapered with the chord;
 3. the box with two spars of [page 8.5](shear-flow.md), closed by the covering film.
 
-For the second one, the caps are 28 mm apart at the root, and [](#eq-wt-caps) asks for an area of
+For the second one, the caps are 28 mm apart at the root, and [](#eq-wt-caps) gives an area of
 
 :::{math}
 \frac{M}{\sigma\,h} = \frac{1.5 \times 22.560 \times 1000}{40 \times 28} = 30.2\ \text{mm}^2
@@ -343,9 +343,9 @@ The web carries the shear with 0.96 MPa at ultimate load, just under the 1 MPa o
 
 :::
 
-The wood spar weighs only 11 g more than the carbon tube, although the strength of spruce for its density is less than a quarter of that of carbon. The reason is the depth: 34 mm against 10 mm in an airfoil that offers 38 mm. The wood wing also deflects much less. The tube wins on parts, on building time, and on the torque, which it carries without help from the skin.
+The wood spar weighs only 11 g more than the carbon tube, although the strength of spruce for its density is less than a quarter of that of carbon. The reason is the depth: 34 mm against 10 mm in an airfoil that offers 38 mm. The wood wing also deflects much less. The tube is better in the number of parts, in building time, and in torque, which it carries without help from the skin.
 
-A table like this one answers most of the question. Add the cost and the hours of your own team, and be careful with the two columns of words: a wing that does not come apart may not fit in the storage volume, and that rejects a concept whatever its mass is.
+A table like this one gives most of the comparison. Add the cost and the hours of your own team, and read the two columns of words with care: a wing that does not come apart may not fit in the storage volume, and then the concept is rejected whatever its mass is.
 
 ## The horizontal tail: the symmetric case
 
@@ -495,7 +495,7 @@ Assignment A8 applies the methods on this page:
 - Where is your wing spar located along the chord, and what additional torque arises if it lies off the quarter chord?
 - Compute your wing root shear, bending moment, and torque, and confirm that your hand-calculated centroid check agrees with numerical integration.
 - Document your material properties, their sources, and whether your spar requires separate shear checks.
-- Compare at least three concepts for the wing structure at the same loads: mass, tip deflection, how each carries torque, cost, building time, and how the wing comes apart for storage.
+- Compare at least three concepts for the wing structure at the same loads. Report the mass, the tip deflection, the way each one carries torque, the cost, the building time, and the way the wing comes apart for storage.
 - Compare candidate spar sections, identify your selection, and report its ultimate margins of safety and limit-load tip deflection.
 - Compute horizontal-tail load under full elevator at $V_D$, and check whether tail stall caps it.
 - Compute fin side load under full rudder at $V_D$, and identify which structure carries its torsion and shear into the fuselage.
@@ -504,7 +504,7 @@ Assignment A8 applies the methods on this page:
 :::{important} Summary
 - Model the wing spar as a cantilever under Schrenk's spanwise load $w = k c_s(y)$ with $k = L_w/(2\int_0^s c_s\,dy)$ and $L_w = nW - L_t$, integrated inboard from the free tip; because both balance download and airfoil torsion increase with $q$, positive limit load at $V_D$ governs.
 - Check anisotropic carbon and wood separately in bending and combined shear ($\tau_T + \tau_V$ at the neutral axis), reserving von Mises stress for isotropic metals; select the lightest section achieving $\text{M.S.} \ge 0$ at ultimate load and meeting limit-load stiffness criteria.
-- At the same strength, the mass of a spar falls as one over its depth, until local buckling, joints, or the airfoil stop it. Compare concepts at the same loads before you refine one.
+- At the same strength, the mass of a spar falls as one over its depth, until local buckling, joints, or the airfoil limit the depth. Compare concepts at the same loads before you refine one.
 - Size the horizontal tail for balance load plus full elevator (from 1 g or $n^+$, whichever yields the larger download), capped by tail stall; size the fin spar and tailcone for full-rudder side load and torsion at $V_D$.
 :::
 

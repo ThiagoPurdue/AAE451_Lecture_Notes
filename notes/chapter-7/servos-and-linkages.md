@@ -50,7 +50,7 @@ C_h = C_{h_0} + C_{h_\delta}\,\delta + C_{h_\alpha}\,\alpha
 
 Both angles are expressed in radians, with positive deflection trailing-edge down (consistent with Chapter 5) and trailing-edge left for the rudder.
 
-Classical thin airfoil theory provides analytical expressions for the derivatives $C_{h_\delta}$ and $C_{h_\alpha}$ of a plain, sealed-gap control surface as functions solely of the chord ratio $E = c_f/c$ (Glauert, 1927; Abbott & von Doenhoff, 1959). The theory writes the chordwise position as $x = \tfrac{c}{2}(1 - \cos\theta)$ and the pressure difference across the section as a series with the coefficients $A_0, A_1, A_2, \ldots$ Taking the moment of the pressure behind the hinge, at $\cos\theta_h = 2E - 1$, gives
+Classical thin airfoil theory provides analytical expressions for the derivatives $C_{h_\delta}$ and $C_{h_\alpha}$ of a plain, sealed-gap control surface as functions solely of the chord ratio $E = c_f/c$ (Glauert, 1927; Abbott & von Doenhoff, 1959). In this theory the chordwise position is $x = \tfrac{c}{2}(1 - \cos\theta)$, and the pressure difference across the section is a series with the coefficients $A_0, A_1, A_2, \ldots$ Taking the moment of the pressure behind the hinge, at $\cos\theta_h = 2E - 1$, gives
 
 :::{math}
 :label: eq-sv-integral
@@ -169,7 +169,7 @@ In a design, the control power has to stay the same, and that is a different com
 
 :::
 
-The narrow aileron needs 0.49 of the torque of the present one, and the wide one 1.7 times as much. The narrow one also leaves more of the wing section in front of the hinge for a rear spar. It pays with length: it takes trailing edge away from the flaps, needs more hinges, and twists more between its horn and its far end. Look at this comparison before you buy a stronger servo.
+The narrow aileron needs 0.49 of the torque of the present one, and the wide one 1.7 times as much. The narrow one also leaves more of the wing section in front of the hinge for a rear spar. Its disadvantage is its length: it takes trailing edge away from the flaps, needs more hinges, and twists more between its horn and its far end. Make this comparison before you buy a stronger servo.
 
 For comparison, hinge moments at the 24 m/s cruise speed drop roughly in half to 10.5, 12.6, and 20.8 N·cm. Always size servos at maximum level speed rather than cruise.
 
