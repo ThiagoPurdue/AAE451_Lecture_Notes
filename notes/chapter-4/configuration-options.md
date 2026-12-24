@@ -3,7 +3,7 @@ title: "4.2 Configuration options"
 short_title: 4.2 Configuration options
 ---
 
-Each row of a morphological chart requires viable options. This page reviews five primary layout choices for a small fixed-wing electric aircraft operating from a field: wing position, fuselage layout, tail arrangement, propeller placement, and landing gear. For each option, we summarize the main advantages and drawbacks following Raymer (2018) and Gudmundsson (2014).
+Each row of a morphological chart requires viable options. This page reviews five primary layout choices for a small fixed-wing electric aircraft operating from a field: wing position, fuselage layout, tail arrangement, propeller placement, and landing gear. For each option, the page summarizes the main advantages and drawbacks following Raymer (2018) and Gudmundsson (2014).
 
 :::{note} Key takeaways
 - Each configuration decision has a handful of standard options, and every option involves trade-offs.

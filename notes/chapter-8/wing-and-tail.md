@@ -14,7 +14,7 @@ short_title: 8.2 Wing and tail
 
 ## Which point of the envelope governs
 
-We evaluate the wing spar at five points on the {term}`V-n diagram` ({numref}`fig-wt-points`): the corner at $V_A$ = 22.31 m/s, 1 g cruise, positive limit pull-ups at $V_C$ = 24 m/s and $V_D$ = 42.625 m/s, and negative limit at $V_C$. As established on [page 8.1](loads-and-vn-diagram.md), load factor $n$ governs wing lift and bending while dynamic pressure $q$ governs section pitching torque ($q c^2 C_{m_0}$ per unit span). Although points 1, 3, and 4 share the same load factor, the downward tail {term}`balance load` grows with $q$, so required wing lift, bending moment, and torsional moment all peak at point 4.
+The wing spar is evaluated at five points on the {term}`V-n diagram` ({numref}`fig-wt-points`): the corner at $V_A$ = 22.31 m/s, 1 g cruise, positive limit pull-ups at $V_C$ = 24 m/s and $V_D$ = 42.625 m/s, and negative limit at $V_C$. As established on [page 8.1](loads-and-vn-diagram.md), load factor $n$ governs wing lift and bending while dynamic pressure $q$ governs section pitching torque ($q c^2 C_{m_0}$ per unit span). Although points 1, 3, and 4 share the same load factor, the downward tail {term}`balance load` grows with $q$, so required wing lift, bending moment, and torsional moment all peak at point 4.
 
 :::{figure} figures/p82-five-points.svg
 :label: fig-wt-points
@@ -249,7 +249,7 @@ Bending is the tighter constraint. Total tube mass across the 1.43 m full wingsp
 m = 1{,}600 \times 28.27 \times 10^{-6} \times 1.43 = 0.0647\ \text{kg}
 :::
 
-**Stiffness check.** Even a sufficiently strong spar can flex enough to degrade tip lift, reduce aileron effectiveness, or wrinkle wing skins. Here we impose an illustrative limit-load tip deflection cap of 12% of semi-span ($0.12 \times 0.715 \times 1000 = 85.8$ mm). Integrating $M/EI$ twice outboard from the clamped root (zero slope and deflection) at point 4 with $EI = 110 \times 10^{9} \times 289.81 \times 10^{-12} = 31.88$ N·m² yields a tip deflection of 84.9 mm (11.87% of semi-span).
+**Stiffness check.** Even a sufficiently strong spar can flex enough to degrade tip lift, reduce aileron effectiveness, or wrinkle wing skins. The example imposes an illustrative limit-load tip deflection cap of 12% of semi-span ($0.12 \times 0.715 \times 1000 = 85.8$ mm). Integrating $M/EI$ twice outboard from the clamped root (zero slope and deflection) at point 4 with $EI = 110 \times 10^{9} \times 289.81 \times 10^{-12} = 31.88$ N·m² yields a tip deflection of 84.9 mm (11.87% of semi-span).
 
 {numref}`tbl-wt-spar` and {numref}`fig-wt-spar` compare four candidate carbon tubes, all governed by point 4.
 
@@ -324,7 +324,7 @@ For the second one, the caps are 28 mm apart at the root, and [](#eq-wt-caps) gi
 \frac{M}{\sigma\,h} = \frac{1.5 \times 22.560 \times 1000}{40 \times 28} = 30.2\ \text{mm}^2
 :::
 
-in each one. The outer fiber lies farther out than the centroid of the cap and carries more stress, so we take the next useful strip, 8 × 6 mm. With $I$ = 19,104 mm⁴ for the two caps, the ultimate stress at the outer fiber, 17 mm from the axis, is
+in each one. The outer fiber lies farther out than the centroid of the cap and carries more stress, so the example uses the next useful strip, 8 × 6 mm. With $I$ = 19,104 mm⁴ for the two caps, the ultimate stress at the outer fiber, 17 mm from the axis, is
 
 :::{math}
 \sigma_b = \frac{1.5 \times 22.560 \times 1000 \times 17}{19{,}104} = 30.1\ \text{MPa}, \qquad \text{M.S.} = \frac{40}{30.1} - 1 = 0.33
@@ -356,7 +356,7 @@ Tail spars are governed by full control deflection at dive speed. Although the e
 \Delta L = q\, S_t\, \eta\, C_{L_\alpha}^{T}\, \tau_e\, \delta_e
 :::
 
-Check full nose-up elevator from both 1 g level flight (the sudden pull-up condition in Federal Aviation Administration [FAA], 2016, § 23.423(b)) and the positive maneuver limit $n^+$, taking whichever gives the larger download. Here 1 g level flight governs because the CG lies aft of the wing aerodynamic center, so increasing wing lift at $n^+$ actually makes the tail balance load less negative. Total tail load cannot exceed the aerodynamic stall limit $q S_t \eta C_{L_\text{max},t}$; we assume $C_{L_\text{max},t}$ = 1.0 for a deflected tail surface (use published section data if available).
+Check full nose-up elevator from both 1 g level flight (the sudden pull-up condition in Federal Aviation Administration [FAA], 2016, § 23.423(b)) and the positive maneuver limit $n^+$, taking whichever gives the larger download. Here 1 g level flight governs because the CG lies aft of the wing aerodynamic center, so increasing wing lift at $n^+$ actually makes the tail balance load less negative. Total tail load cannot exceed the aerodynamic stall limit $q S_t \eta C_{L_\text{max},t}$; the example assumes $C_{L_\text{max},t}$ = 1.0 for a deflected tail surface (use published section data if available).
 
 From [page 5.3](../chapter-5/static-stability.md), the horizontal tail has $S_t$ = 0.0691 m² and span 0.526 m, with tail efficiency $\eta$ = 0.90, lift-curve slope 3.88 per radian ([page 5.1](../chapter-5/wing-design.md)), elevator effectiveness 0.562 ([page 5.4](../chapter-5/trim.md#control-effectiveness)), and full deflection 25° trailing-edge up (0.4363 rad):
 
@@ -459,7 +459,7 @@ z_{cp} = 0.06 + \frac{4 \times 0.293}{3\pi} = 0.1844\ \text{m}, \qquad T = 31.34
 Rear-view schematic of the full-rudder load on the example tail (wall thickness exaggerated). Because the resultant side load acts above the fuselage centerline, it twists the tailcone while bending it laterally.
 :::
 
-We check the tailcone just aft of the wing root trailing edge ($x = 0.3 + 0.75 \times 0.274 = 0.5055$ m), where wing structure no longer supports the shell. With the fin quarter chord at 0.85 m, the 0.3445 m moment arm produces lateral bending moment
+The tailcone is checked just aft of the wing root trailing edge ($x = 0.3 + 0.75 \times 0.274 = 0.5055$ m), where wing structure no longer supports the shell. With the fin quarter chord at 0.85 m, the 0.3445 m moment arm produces lateral bending moment
 
 :::{math}
 M_l = 31.34 \times 0.3445 = 10.80\ \text{N}{\cdot}\text{m}

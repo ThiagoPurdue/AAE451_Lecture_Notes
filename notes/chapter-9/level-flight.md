@@ -17,7 +17,7 @@ This page computes level-flight speeds, {term}`endurance`, and {term}`range`. [P
 
 ## The aircraft analyzed
 
-We analyze the example aircraft in the exact built-up configuration from [page 8.6](../chapter-8/mass-properties.md), with the camera installed. Every calculation on this page combines two models:
+This page analyzes the example aircraft in the exact built-up configuration from [page 8.6](../chapter-8/mass-properties.md), with the camera installed. Every calculation on this page combines two models:
 
 - **Airframe model:** gives drag in level flight using the {term}`trimmed polar` from [page 5.4](../chapter-5/trim.md) evaluated at the built-up center of gravity, combining the {term}`clean polar` from [page 5.2](../chapter-5/drag-buildup.md) with horizontal-tail {term}`trim drag`.
 - **Propulsion model:** gives thrust and electrical power using the {term}`operating point` from [page 6.3](../chapter-6/matching.md), balancing motor and propeller torque at a given airspeed and {term}`throttle setting` with the battery pack and {term}`speed controller` from [page 6.2](../chapter-6/motor-and-battery.md).
@@ -58,12 +58,12 @@ The weight is $3.591 \times 9.81 = 35.23$ N, which gives the stall speed of the 
 V_s = \sqrt{\frac{2W}{\rho\, S\, C_{L_\text{max}}}} = \sqrt{\frac{2 \times 35.23}{1.225 \times 0.314 \times 1.4}} = 11.44\ \text{m/s}
 :::
 
-This is below the 12 m/s requirement from Chapter 2. Chapters 2 and 6 used the requirement itself as the stall speed because no built-up aircraft existed yet; from this point on, we use the stall speed of the built-up configuration.
+This is below the 12 m/s requirement from Chapter 2. Chapters 2 and 6 used the requirement itself as the stall speed because no built-up aircraft existed yet; from this point on, the calculations use the stall speed of the built-up configuration.
 
 :::{prf:definition} Stall margin
 :label: def-stall-margin
 
-The {term}`stall margin` in this chapter imposes a lower bound on every quoted airspeed: no speed is quoted below $1.2V_s$, matching the liftoff-to-stall speed ratio from [page 2.3](../chapter-2/design-point.md). In level flight this bound is $1.2 \times 11.44 = 13.73$ m/s. In a turn or climb, where lift differs from weight, the same margin caps the lift coefficient at $C_{L_\text{max}}$ divided by $1.2^2 = 1.44$, giving $1.4 / 1.44 = 0.972$. We refer to this bound as the **stall-margin limit**.
+The {term}`stall margin` in this chapter imposes a lower bound on every quoted airspeed: no speed is quoted below $1.2V_s$, matching the liftoff-to-stall speed ratio from [page 2.3](../chapter-2/design-point.md). In level flight this bound is $1.2 \times 11.44 = 13.73$ m/s. In a turn or climb, where lift differs from weight, the same margin caps the lift coefficient at $C_{L_\text{max}}$ divided by $1.2^2 = 1.44$, giving $1.4 / 1.44 = 0.972$. This bound is called the **stall-margin limit**.
 :::
 
 Speeds below the stall margin are excluded from quoted performance points and shaded in the figures below $1.2V_s$.
@@ -78,7 +78,7 @@ Full and nominal pack cases are evaluated wherever battery voltage alters the re
 
 ## Three checks before any number
 
-Before computing performance curves, we check three limits on the underlying operating points:
+Before computing performance curves, check three limits on the underlying operating points:
 
 1. **Full-throttle limits and burst duration.** Page 6.3 showed that at full throttle on a full pack, the motor draws 40.7 A and 638 W, within its four-cell continuous ratings of 50 A and 750 W and below the RFP's 1,000 W limit. The binding constraint is the power-module wiring from [page 7.3](../chapter-7/power-and-wiring.md), rated for 30 A continuous and 60 A for bursts under one minute. At full throttle, the current at the speed controller input equals the motor current. On a full pack it exceeds 30 A across the entire level-flight speed range, remaining at 30.2 A even at the full-pack maximum level speed (page 7.3). At the reference battery state it drops below 30 A only above about 29 m/s. Accordingly, full throttle is restricted to **bursts** of under one minute, covering takeoff, full-throttle climb, full-throttle turns, and full-pack maximum level speed.
 2. **Usable battery energy.** The battery pack stores 48.84 Wh. Applying the usable-capacity and temperature derating factors from [page 3.2](../chapter-3/mission-energy.md) gives an available energy of $0.80 \times 0.95 \times 48.84 = 37.12$ Wh. Every endurance and range calculation below uses this usable energy rather than the total stored energy.
@@ -171,7 +171,7 @@ V_\text{mp} &= \frac{14.62}{3^{1/4}} = 11.11\ \text{m/s}
 \end{aligned}
 :::
 
-Because the trimmed polar has no closed-form minimum, we locate the minimum numerically along the computed drag curve. Minimum drag is 3.043 N at 14.59 m/s, within 0.03 m/s of the closed-form estimate. The maximum lift-to-drag ratio is $35.23 / 3.043 = 11.58$, obtained from the trimmed polar of page 5.4 at a center of gravity of 0.294.
+Because the trimmed polar has no closed-form minimum, the minimum is located numerically along the computed drag curve. Minimum drag is 3.043 N at 14.59 m/s, within 0.03 m/s of the closed-form estimate. The maximum lift-to-drag ratio is $35.23 / 3.043 = 11.58$, obtained from the trimmed polar of page 5.4 at a center of gravity of 0.294.
 
 The minimum-power speed behaves differently. The closed-form formula places it at 11.11 m/s, below the 11.44 m/s stall speed. On the trimmed polar, airframe power $DV$ decreases all the way down to stall, reaching 39.0 W there. Because the aircraft cannot fly at the analytical optimum, the stall margin sets this operating speed.
 
@@ -297,7 +297,7 @@ Both speeds deliver nearly identical range because the curve is broad near its p
 
 ### The electric range equation
 
-Range is often written in a form that highlights the primary design parameters. Hepperle (2012), Section 4.0, expresses battery-electric range as usable battery energy per unit weight multiplied by overall efficiency and lift-to-drag ratio. In our notation,
+Range is often written in a form that highlights the primary design parameters. Hepperle (2012), Section 4.0, expresses battery-electric range as usable battery energy per unit weight multiplied by overall efficiency and lift-to-drag ratio. In the notation of these notes,
 
 :::{math}
 :label: eq-lf-range-eq

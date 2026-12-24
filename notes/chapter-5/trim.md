@@ -29,7 +29,7 @@ where $q = \tfrac{1}{2}\rho V^2$ is dynamic pressure; slower airspeeds demand hi
 An aircraft is {term}`trimmed <Trim>` in pitch when net pitching moment about its center of gravity is zero at the lift coefficient required for the flight condition, with control surfaces held fixed.
 :::
 
-Two unknowns satisfy these two equilibrium equations: angle of attack $\alpha$ and {term}`elevator` deflection $\delta_e$. We follow standard flight-mechanics sign conventions ({numref}`fig-trim-elevator-sign`):
+Two unknowns satisfy these two equilibrium equations: angle of attack $\alpha$ and {term}`elevator` deflection $\delta_e$. This page follows standard flight-mechanics sign conventions ({numref}`fig-trim-elevator-sign`):
 
 - Angle of attack $\alpha$ is measured from the freestream velocity to the fuselage reference line, positive nose up.
 - Pitching moment coefficient $C_M$ is positive nose up.
@@ -100,7 +100,7 @@ C_{M_0} &= C_{m_0} + C_{L_0}\left(\bar x_\text{cg} - \bar x_\text{ac}\right) - C
 
 Here lowercase $C_{m_0}$ is the airfoil zero-lift pitching moment coefficient about the aerodynamic center from [page 5.1](wing-design.md) (negative for positively cambered sections).
 
-Notice that $C_{L_0}$ and $C_{M_0}$ are fixed by airfoil camber, mounting incidences, and CG location. Once a fixed stabilizer is built, trim elevator angle at every speed is determined automatically; if you want the elevator near neutral in cruise, select the tail incidence now and specify it on the fabrication drawings.
+Both $C_{L_0}$ and $C_{M_0}$ are fixed by airfoil camber, mounting incidences, and CG location. Once a fixed stabilizer is built, trim elevator angle at every speed is determined automatically; if you want the elevator near neutral in cruise, select the tail incidence now and specify it on the fabrication drawings.
 
 (control-effectiveness)=
 ## The elevator and its effectiveness
@@ -159,7 +159,7 @@ Substituting $C_M = 0$ and the required lift coefficient $C_L$ into [](#eq-trim-
 
 ### Example: the survey aircraft at cruise
 
-We now solve for cruise trim of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) at 24 m/s with the camera installed (the forward CG loading). {numref}`tbl-trim-inputs` gathers the parameters carried forward from pages 5.1 through 5.3 together with the assumed incidence and elevator parameters.
+This section solves for cruise trim of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) at 24 m/s with the camera installed (the forward CG loading). {numref}`tbl-trim-inputs` gathers the parameters carried forward from pages 5.1 through 5.3 together with the assumed incidence and elevator parameters.
 
 :::{table} Inputs of the trim example. The section coefficients are published data for the SD7062 airfoil ([page 5.1](wing-design.md)). Every other value is invented or computed on pages 5.1 to 5.3.
 :label: tbl-trim-inputs
@@ -283,7 +283,7 @@ Because cruise is slightly slower than 26.4 m/s, it requires a small amount of u
 
 ## The trim envelope
 
-We must verify elevator authority across the full speed range and every loading condition. {numref}`fig-trim-envelope` sweeps [](#eq-trim-solution) from $C_L = 0$ to $C_{L_\text{max}} = 1.4$ for both loading states.
+You must verify elevator authority across the full speed range and every loading condition. {numref}`fig-trim-envelope` sweeps [](#eq-trim-solution) from $C_L = 0$ to $C_{L_\text{max}} = 1.4$ for both loading states.
 
 :::{figure} figures/p54-trim-envelope.svg
 :label: fig-trim-envelope

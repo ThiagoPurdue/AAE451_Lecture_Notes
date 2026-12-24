@@ -14,7 +14,7 @@ Chapter 2 produced two sizing ratios: wing loading and power loading. Converting
 
 ## Why the weight is solved for
 
-We cannot weigh an aircraft that does not yet exist, nor can we sum component weights before components are chosen. At this stage, we know only the mission: what payload the aircraft must carry and what flight profile it must complete.
+You cannot weigh an aircraft that does not yet exist, nor can you sum component weights before components are chosen. At this stage, you know only the mission: what payload the aircraft must carry and what flight profile it must complete.
 
 While the mission sets payload weight, the rest of the aircraft scales with takeoff weight ({numref}`fig-weight-loop`). Structure, propulsion hardware, and landing gear must support the entire aircraft, and the battery must supply enough energy to fly the entire aircraft through the mission. Because both groups contribute to the weight that sizes them, a heavier battery requires a stronger structure, and a heavier structure requires a larger battery.
 
@@ -26,7 +26,7 @@ While the mission sets payload weight, the rest of the aircraft scales with take
 Schematic of weight coupling in initial sizing. Takeoff weight sizes both empty weight and battery weight, which in turn sum into takeoff weight.
 :::
 
-Because of this coupling, takeoff weight must be solved from a closure equation. We express empty weight and battery weight as fractions of takeoff weight and solve for $W_0$.
+Because of this coupling, takeoff weight must be solved from a closure equation. The method expresses empty weight and battery weight as fractions of takeoff weight and solves for $W_0$.
 
 ## Three weight groups
 
@@ -121,7 +121,7 @@ Because historical data span a range rather than a single value, your team must 
 
 A low empty weight fraction is harder to build in practice. Weight tends to grow during detail design as hardware is added and rarely removed, so choosing a value from the lower end of your reference group requires solid justification.
 
-For the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft), we adopt an illustrative baseline of 0.72, with 0.68 and 0.76 as the low and high bounds.
+The [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) uses an illustrative baseline of 0.72, with 0.68 and 0.76 as the low and high bounds.
 
 :::{tip} A constant or a fitted line
 A weight estimating relationship can take a linear form, $W_e/W_0 = a\,W_0 + b$, which turns [](#eq-takeoff-weight) into a quadratic equation for $W_0$. With a constant fraction, the equation solves in one step. Because the data in {numref}`fig-empty-weight-data` show no trend with takeoff weight, these notes use a constant fraction.

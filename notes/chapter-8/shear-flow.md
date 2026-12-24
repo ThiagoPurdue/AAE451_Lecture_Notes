@@ -34,7 +34,7 @@ The **shear flow** $q$ in a thin wall is the shear force carried per unit length
 
 ## The alternative wing box
 
-The wing box uses two spars at 15% and 60% of the chord, located 41.1 mm and 164.4 mm aft of the leading edge on the 274 mm root chord ({numref}`fig-sf-section`). Each spar consists of 6 × 3 mm spruce caps joined by a 3 mm vertical-grain balsa web. A single 4 × 4 mm spruce stringer runs along each skin at 37.5% chord, midway between the spars. Vertical-grain balsa ribs 2 mm thick maintain the airfoil contour, starting at a trial rib pitch of 80 mm. A 0.040 mm polyester covering film (referred to simply as the film below) closes the box. Measured between outer airfoil surfaces, the box is 35.0 mm deep at the front spar and 25.4 mm deep at the rear spar; because the {term}`booms <Boom>` sit at the cap centroids, the idealized web heights are slightly smaller. {numref}`tbl-sf-materials` summarizes the assumed material properties.
+The wing box uses two spars at 15% and 60% of the chord, located 41.1 mm and 164.4 mm aft of the leading edge on the 274 mm root chord ({numref}`fig-sf-section`). Each spar consists of 6 × 3 mm spruce caps joined by a 3 mm vertical-grain balsa web. A single 4 × 4 mm spruce stringer runs along each skin at 37.5% chord, midway between the spars. Vertical-grain balsa ribs 2 mm thick maintain the airfoil contour, starting at a trial rib pitch of 80 mm. A 0.040 mm polyester covering film (called the film below) closes the box. Measured between outer airfoil surfaces, the box is 35.0 mm deep at the front spar and 25.4 mm deep at the rear spar; because the {term}`booms <Boom>` sit at the cap centroids, the idealized web heights are slightly smaller. {numref}`tbl-sf-materials` summarizes the assumed material properties.
 
 :::{figure} figures/p85-section.svg
 :label: fig-sf-section
@@ -55,11 +55,11 @@ Scale schematic of the alternative built-up wing box at the root using assumed d
 
 :::
 
-We apply the governing root loads from [page 8.2](wing-and-tail.md): the positive limit {term}`load factor` of 3.8 at {term}`dive speed` $V_D$, computed with the Chapter 3 weight as in pages 8.1 and 8.2. At {term}`limit load`, the outboard wing produces a root shear $V_z$ = 71.489 N, an upward-tip bending moment $M$ = 22.560 N·m, and a nose-down pitching moment $T_{cm}$ = −3.122 N·m about the quarter-chord line (integrated from the airfoil section moments outboard of the root). The root lift per unit span is $w$ = 126.1 N/m. All structural checks are evaluated at {term}`ultimate load`, 1.5 times limit load.
+The applied loads are the governing root loads from [page 8.2](wing-and-tail.md): the positive limit {term}`load factor` of 3.8 at {term}`dive speed` $V_D$, computed with the Chapter 3 weight as in pages 8.1 and 8.2. At {term}`limit load`, the outboard wing produces a root shear $V_z$ = 71.489 N, an upward-tip bending moment $M$ = 22.560 N·m, and a nose-down pitching moment $T_{cm}$ = −3.122 N·m about the quarter-chord line (integrated from the airfoil section moments outboard of the root). The root lift per unit span is $w$ = 126.1 N/m. All structural checks are evaluated at {term}`ultimate load`, 1.5 times limit load.
 
 ## Booms and panels
 
-Stiffeners (spar caps and stringers) carry the spanwise normal stress, or direct stress. Thin skins perform poorly in compression: metal skins buckle at low stress, and covering film wrinkles almost immediately. We lump all direct-stress-carrying area into discrete points and model the intervening walls as pure shear panels ({numref}`fig-sf-idealized`).
+Stiffeners (spar caps and stringers) carry the spanwise normal stress, or direct stress. Thin skins perform poorly in compression: metal skins buckle at low stress, and covering film wrinkles almost immediately. The idealization lumps all direct-stress-carrying area into discrete points and models the intervening walls as pure shear panels ({numref}`fig-sf-idealized`).
 
 :::{prf:definition} Boom and panel
 :label: def-boom
@@ -84,7 +84,7 @@ B_i = A_{\text{st},i} + \sum_k \frac{t_k b_k}{6}\left(2 + \frac{\sigma_j}{\sigma
 
 where $A_{\text{st},i}$ is the stiffener area at boom $i$, the sum runs over all adjacent panels, and $\sigma_j/\sigma_i$ is the direct-stress ratio across each panel. A panel under uniform stress assigns half of its area to each boom; a panel with one end on the neutral axis assigns one-third of its area to the opposite boom.
 
-Because covering film behaves differently from rigid metal skin, we apply five modeling rules:
+Because covering film behaves differently from rigid metal skin, five modeling rules apply:
 
 - **Compression side.** The film wrinkles immediately and carries no compression, so the boom area equals the stiffener area alone.
 - **Tension side.** The film contributes its share from [](#eq-sf-boom), weighted by the modulus ratio $E_\text{film}/E_\text{st}$ = 3,500/9,000 = 0.389.
@@ -92,7 +92,7 @@ Because covering film behaves differently from rigid metal skin, we apply five m
 - **Shear.** In the four skin panels, the film carries shear as a tension field: it wrinkles along the compression diagonal and transmits shear through tension along the opposite diagonal (Bruhn, 1973).
 - **Across the neutral axis.** For a film panel spanning the neutral axis, only its tension length $b_t$ is effective, adding $t\, b_t/3$ multiplied by $E_\text{film}/E_\text{st}$ to the tension-side boom. None of the wing-box panels cross the neutral axis, though fuselage panels do.
 
-Because the neutral axis depends on the boom areas and the stress ratios depend on the neutral axis, we solve iteratively. Starting from the stiffener areas alone (18 mm² per spar cap, 16 mm² per stringer), we compute the boom stresses, add the tension-side film contributions, and repeat. The first pass places the centroid 9.48 mm above the chord line, the second shifts it to 9.21 mm, and a third produces no further change. For boom 6 (the lower front spar cap), panel 5 (length 61.69 mm) is the only adjacent film panel, with stress ratio $\sigma_5/\sigma_6$ = 0.9003:
+Because the neutral axis depends on the boom areas and the stress ratios depend on the neutral axis, the solution is iterative. Starting from the stiffener areas alone (18 mm² per spar cap, 16 mm² per stringer), compute the boom stresses, add the tension-side film contributions, and repeat. The first pass places the centroid 9.48 mm above the chord line, the second shifts it to 9.21 mm, and a third produces no further change. For boom 6 (the lower front spar cap), panel 5 (length 61.69 mm) is the only adjacent film panel, with stress ratio $\sigma_5/\sigma_6$ = 0.9003:
 
 :::{math}
 \begin{aligned}
@@ -119,7 +119,7 @@ and with $y_i$ and $z_i$ measured from the centroid ($y$ positive aft, $z$ posit
 I_{yy} = \sum B_i\, z_i^2, \qquad I_{zz} = \sum B_i\, y_i^2, \qquad I_{yz} = \sum B_i\, y_i z_i
 :::
 
-Note that these are geometric section properties in mm⁴ rather than the mass moments of inertia of [page 8.6](mass-properties.md), which share the same symbols. For our wing box, the centroid sits 102.78 mm aft of the leading edge (at 0.375 chord) and 9.21 mm above the chord line, giving $I_{yy}$ = 22,782 mm⁴, $I_{zz}$ = 277,404 mm⁴, and $I_{yz}$ = 2,278 mm⁴. Because $I_{yz}$ is nonzero, we apply the unsymmetric bending formula (Megson, 2017):
+These are geometric section properties in mm⁴ rather than the mass moments of inertia of [page 8.6](mass-properties.md), which share the same symbols. For the example wing box, the centroid sits 102.78 mm aft of the leading edge (at 0.375 chord) and 9.21 mm above the chord line, giving $I_{yy}$ = 22,782 mm⁴, $I_{zz}$ = 277,404 mm⁴, and $I_{yz}$ = 2,278 mm⁴. Because $I_{yz}$ is nonzero, the unsymmetric bending formula applies (Megson, 2017):
 
 :::{math}
 :label: eq-sf-sigma
@@ -156,7 +156,7 @@ compared with −15.53 MPa from [](#eq-sf-sigma). Always use the unsymmetric for
 
 ## The open section: cut and walk
 
-Force equilibrium alone cannot determine the shear flow in a closed cell because a constant circulating flow remains statically indeterminate. We first make the section statically determinate by cutting the front web (panel 6) and integrating clockwise around the cell starting from boom 1 ({numref}`fig-sf-idealized`): aft along the upper skin, down the rear web, forward along the lower skin, and up to the cut. The shear flow in the cut panel is zero. Passing each boom introduces a discrete jump in shear flow, while the flow stays constant across each panel. For vertical shear $V_z$ with zero horizontal shear, the open-section shear flow in panel $k$ is (Megson, 2017)
+Force equilibrium alone cannot determine the shear flow in a closed cell because a constant circulating flow remains statically indeterminate. The first step makes the section statically determinate by cutting the front web (panel 6) and integrating clockwise around the cell starting from boom 1 ({numref}`fig-sf-idealized`): aft along the upper skin, down the rear web, forward along the lower skin, and up to the cut. The shear flow in the cut panel is zero. Passing each boom introduces a discrete jump in shear flow, while the flow stays constant across each panel. For vertical shear $V_z$ with zero horizontal shear, the open-section shear flow in panel $k$ is (Megson, 2017)
 
 :::{math}
 :label: eq-sf-qb
@@ -167,7 +167,7 @@ where $q$ is positive in the clockwise integration direction. For a symmetric se
 
 ## Closing the cell
 
-Because the actual cell is closed, we superpose a constant closing shear flow $q_{s,0}$ around the entire perimeter so that the internal shear flows match the applied moment about a chosen reference point. Taking moments about the centroid, a constant flow $q$ along a straight panel generates a moment $q\,2A_k$, where $A_k$ is the triangular area swept from the reference point to that panel (positive clockwise). Summing over the cell gives $\sum q_k\, 2A_k$, and letting $2A = \sum 2A_k$ denote twice the enclosed cell area, moment equivalence yields
+Because the actual cell is closed, a constant closing shear flow $q_{s,0}$ is superposed around the entire perimeter so that the internal shear flows match the applied moment about a chosen reference point. Taking moments about the centroid, a constant flow $q$ along a straight panel generates a moment $q\,2A_k$, where $A_k$ is the triangular area swept from the reference point to that panel (positive clockwise). Summing over the cell gives $\sum q_k\, 2A_k$, and letting $2A = \sum 2A_k$ denote twice the enclosed cell area, moment equivalence yields
 
 :::{math}
 :label: eq-sf-close
@@ -178,7 +178,7 @@ q_{s,0} = -\frac{\sum_k q_{b,k}\, 2A_k}{2A} + \frac{T_O}{2A}
 
 where $T_O$ is the applied moment about the reference point (positive nose up). The first term, $q_{s,0,V}$, closes the cell for $V_z$ acting through the centroid; the second term, $q_T = T_O/2A$, is the pure-torsion flow from Bredt's formula.
 
-We approximate the panels as straight segments between boom centers; the actual film follows the airfoil contour and encloses 4,264 mm² between the spars, 15.5% more than the 3,691 mm² straight-panel polygon (for a curved skin in detailed design, use the true enclosed area). Using the straight-panel box, $2A$ = 7,382.0 mm² and $\sum q_{b,k}\, 2A_k$ = −8,703 N·mm, giving
+The panels are approximated as straight segments between boom centers; the actual film follows the airfoil contour and encloses 4,264 mm² between the spars, 15.5% more than the 3,691 mm² straight-panel polygon (for a curved skin in detailed design, use the true enclosed area). Using the straight-panel box, $2A$ = 7,382.0 mm² and $\sum q_{b,k}\, 2A_k$ = −8,703 N·mm, giving
 
 :::{math}
 \begin{aligned}
@@ -246,14 +246,14 @@ While bending direct stress is referenced to the centroid, torsional twist depen
 The **shear center** of a section is the point through which a shear force must act for the section to bend without twisting. A shear acting anywhere else adds a torque equal to the shear times its distance from the shear center.
 :::
 
-To locate the shear center, we apply a unit shear $V_z$ = 1 at an unknown chordwise station and enforce zero twist. Because a closed cell's twist rate is proportional to $\oint q\, ds/(Gt)$, setting the twist integral to zero determines the closing flow $q_{s,0}$, and taking moments about the centroid gives the shear-center coordinate (Megson, 2017):
+To locate the shear center, apply a unit shear $V_z$ = 1 at an unknown chordwise station and enforce zero twist. Because a closed cell's twist rate is proportional to $\oint q\, ds/(Gt)$, setting the twist integral to zero determines the closing flow $q_{s,0}$, and taking moments about the centroid gives the shear-center coordinate (Megson, 2017):
 
 :::{math}
 :label: eq-sf-sc
 q_{s,0} = -\frac{\sum_k q_{b,k}\, b_k / (G_k t_k)}{\sum_k b_k / (G_k t_k)}, \qquad V_z\, \xi_s = -\left(\sum_k q_{b,k}\, 2A_k + 2A\, q_{s,0}\right)
 :::
 
-where $b_k$ is the length of panel $k$, $G_k t_k$ is its shear stiffness, and $\xi_s$ is the chordwise distance of the shear center aft of the centroid. When all panels share the same material, $G$ cancels; here it does not. A balsa web has $G t$ = 450 N/mm, whereas the covering film, using the effective shear modulus $G = E/4$ of a complete tension field (Bruhn, 1973), has $G t$ = 35.0 N/mm. Because the film is far more flexible in shear than the balsa webs, the shear center shifts toward the deeper front web. For our box, the shear center sits 86.97 mm aft of the leading edge (at 0.317 chord), 15.8 mm ahead of the centroid at 0.375 chord.
+where $b_k$ is the length of panel $k$, $G_k t_k$ is its shear stiffness, and $\xi_s$ is the chordwise distance of the shear center aft of the centroid. When all panels share the same material, $G$ cancels; here it does not. A balsa web has $G t$ = 450 N/mm, whereas the covering film, using the effective shear modulus $G = E/4$ of a complete tension field (Bruhn, 1973), has $G t$ = 35.0 N/mm. Because the film is far more flexible in shear than the balsa webs, the shear center shifts toward the deeper front web. For the example box, the shear center sits 86.97 mm aft of the leading edge (at 0.317 chord), 15.8 mm ahead of the centroid at 0.375 chord.
 
 Twisting of the wing box is driven by the torque about the shear center. Because the quarter-chord lift line lies 86.97 − 68.50 = 18.47 mm ahead of the shear center,
 
@@ -269,7 +269,7 @@ which is nose down because the cambered airfoil's nose-down pitching moment outw
 
 ## Panel checks
 
-A balsa web resists shear flow through shear stress $\tau = q/t$, whereas a tension-field film resists it through diagonal tensile stress equal to twice the nominal shear stress, $2q/t$ (Bruhn, 1973). We check the webs against balsa's shear allowable and the film against its tensile allowable, computing a {term}`margin of safety` (M.S.) for each. Among the webs, the rear web carries the highest shear flow:
+A balsa web resists shear flow through shear stress $\tau = q/t$, whereas a tension-field film resists it through diagonal tensile stress equal to twice the nominal shear stress, $2q/t$ (Bruhn, 1973). Check the webs against balsa's shear allowable and the film against its tensile allowable, computing a {term}`margin of safety` (M.S.) for each. Among the webs, the rear web carries the highest shear flow:
 
 :::{math}
 \begin{aligned}
@@ -363,7 +363,7 @@ At a 60 mm pitch, the lateral pull produces $M/Z$ = 0.748 × 60²/(12 × 10.67) 
 \end{aligned}
 :::
 
-so we adopt a 30 mm rib pitch; lateral bending from the film's tension field governs the spacing well before pure column buckling does. The spar caps also act as columns between ribs, but because the spar webs brace them vertically, they can buckle only laterally across their 6 mm width, giving a critical stress of 296.1 MPa at a 30 mm pitch. Enlarging the stringer cross section is the alternative adjustment, since $Z$ scales with $a^3$ and $\sigma_{cr}$ scales with $a^2$. Selecting the rib pitch trades added rib mass against stringer mass along the span (Niu, 1988).
+so the example uses a 30 mm rib pitch; lateral bending from the film's tension field governs the spacing well before pure column buckling does. The spar caps also act as columns between ribs, but because the spar webs brace them vertically, they can buckle only laterally across their 6 mm width, giving a critical stress of 296.1 MPa at a 30 mm pitch. Enlarging the stringer cross section is the alternative adjustment, since $Z$ scales with $a^3$ and $\sigma_{cr}$ scales with $a^2$. Selecting the rib pitch trades added rib mass against stringer mass along the span (Niu, 1988).
 
 :::{figure} figures/p85-stringer-column.svg
 :label: fig-sf-column
@@ -411,7 +411,7 @@ R_f &= \frac{\Delta L\,(x_\text{rs} - 0.25)\,c + M_\text{bay}}{(x_\text{rs} - x_
 \end{aligned}
 :::
 
-leaving 3.78 − 1.31 = 2.47 N (65% of the bay lift) on the rear spar because the nose-down pitching moment shifts load aft. We check the rib web in shear at both spars. At the rear spar, across the 22.42 mm height between cap centers, the rib web carries 2.47/22.42 = 0.110 N/mm; at ultimate load in the 2 mm balsa web, $\tau$ = 1.5 × 0.110/2 = 0.0825 MPa, yielding a margin of 1.0/0.0825 − 1 = 11.12. A rib this lightly loaded is governed by fabrication and handling loads rather than flight loads. This worked example omits rib-cap bending under the bay load (roughly $\Delta L\, w_\text{box}/8$ across the box width $w_\text{box}$), cap-to-web glue joints, a sheeted leading-edge D-box, and thin-flange crippling, all of which must be checked on a complete wing design.
+leaving 3.78 − 1.31 = 2.47 N (65% of the bay lift) on the rear spar because the nose-down pitching moment shifts load aft. The rib web is checked in shear at both spars. At the rear spar, across the 22.42 mm height between cap centers, the rib web carries 2.47/22.42 = 0.110 N/mm; at ultimate load in the 2 mm balsa web, $\tau$ = 1.5 × 0.110/2 = 0.0825 MPa, yielding a margin of 1.0/0.0825 − 1 = 11.12. A rib this lightly loaded is governed by fabrication and handling loads rather than flight loads. This worked example omits rib-cap bending under the bay load (roughly $\Delta L\, w_\text{box}/8$ across the box width $w_\text{box}$), cap-to-web glue joints, a sheeted leading-edge D-box, and thin-flange crippling, all of which must be checked on a complete wing design.
 
 ## A fuselage section
 
@@ -426,7 +426,7 @@ Without a keel, every concentrated load (wing, landing gear, tail, and motor) en
 q = \frac{P \sin\theta}{\pi R}
 :::
 
-where $\theta$ is measured around the circumference from the load point ({numref}`fig-sf-ring`). The shear flow vanishes at the load and peaks at the sides ($\theta$ = 90°). The ring frame also bends under this load, with its maximum bending moment at the load application point, a classical result we state without derivation (Bruhn, 1973; Megson, 2017):
+where $\theta$ is measured around the circumference from the load point ({numref}`fig-sf-ring`). The shear flow vanishes at the load and peaks at the sides ($\theta$ = 90°). The ring frame also bends under this load, with its maximum bending moment at the load application point, a classical result stated here without derivation (Bruhn, 1973; Megson, 2017):
 
 :::{math}
 :label: eq-sf-ring-m
@@ -451,7 +451,7 @@ Schematic of a ring frame loaded upward at the top by the wing reaction. The sur
 Computed bending moment around the ring frame in units of $P R$ (positive when the outer face is in tension); markers indicate the values cited in the text. Peak bending occurs at the load point, governing the frame cross section, while peak skin shear flow occurs at the sides.
 :::
 
-Consider a built-up version of the example fuselage fitted with a 3 × 14 mm birch plywood ring frame of radius 60 mm (the fuselage radius) at the wing station. At the limit load factor, the wing pulls upward on this frame with the inertia weight of all non-wing components plus the tail download reacted by wing lift. Because the frame belongs to the fuselage, we use the [page 8.6](mass-properties.md) weight build-up rather than the Chapter 3 estimate: 35.23 N with the camera installed, of which the wing panels and spar contribute 8.09 N. At $V_D$, the tail balance load is $L_t$ = −8.99 N, the larger download of the two pull-up cases from [page 8.4](fuselage-and-margins.md). The full-elevator case at $V_D$ from that page governs the keel, but because it occurs at 1 g it pulls on this frame with only 96.35 N. For the governing pull-up,
+Consider a built-up version of the example fuselage fitted with a 3 × 14 mm birch plywood ring frame of radius 60 mm (the fuselage radius) at the wing station. At the limit load factor, the wing pulls upward on this frame with the inertia weight of all non-wing components plus the tail download reacted by wing lift. Because the frame belongs to the fuselage, this check uses the [page 8.6](mass-properties.md) weight build-up rather than the Chapter 3 estimate: 35.23 N with the camera installed, of which the wing panels and spar contribute 8.09 N. At $V_D$, the tail balance load is $L_t$ = −8.99 N, the larger download of the two pull-up cases from [page 8.4](fuselage-and-margins.md). The full-elevator case at $V_D$ from that page governs the keel, but because it occurs at 1 g it pulls on this frame with only 96.35 N. For the governing pull-up,
 
 :::{math}
 \begin{aligned}

@@ -5,7 +5,7 @@ short_title: 9.4 Validation
 
 Every preceding chapter relied on assumed values so that design could move forward: an Oswald efficiency in Chapter 2, propeller efficiencies in Chapter 3, and center-of-gravity positions in Chapter 5. Pages 9.1 to 9.3 evaluated the built-up aircraft from Chapter 8, replacing most of those assumptions with computed values. Several inputs remain assumed, including rolling friction and avionics draw, and two carry the greatest uncertainty: the whole-aircraft maximum lift coefficient of 1.4 has never been computed, and the Oswald efficiency comes from a single empirical correlation with no test confirmation.
 
-Here we compare each assumption against its later computed value and trace what every discrepancy changes. We also verify that all components can be purchased or fabricated within their limits, establish airspeed definitions and calibration for flight testing, and update the {term}`compliance matrix` from [page 1.3](../chapter-1/requirements.md). Finally, we examine how a requirement can pass analysis yet still fail to capture what the customer actually needs.
+This page compares each assumption against its later computed value and traces what every discrepancy changes. It also verifies that all components can be purchased or fabricated within their limits, establishes airspeed definitions and calibration for flight testing, and updates the {term}`compliance matrix` from [page 1.3](../chapter-1/requirements.md). Finally, it examines how a requirement can pass analysis yet still fail to capture what the customer actually needs.
 
 :::{note} Key takeaways
 - Compare every assumption against its computed value and identify what each difference affects. Most assumptions for the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) were conservative, yet two key results rest on untested inputs: meeting the 8 m/s wind requirement demands an Oswald efficiency of at least 0.853 (the top of the typical range), rising to 0.920 with the low-rpm propeller penalty from page 6.1, while maximum payload shifts from the wind limit to the stall-speed limit below a maximum lift coefficient of about 1.34 (dropping from 0.903 to 0.778 kg at 1.3 instead of 1.4).
@@ -65,7 +65,7 @@ Chapters 2 through 8 introduced 16 assumptions that can now be checked against c
 Computed percentage error for each assumption and earlier prediction of the example aircraft, grouped as in the two tables. Filled markers indicate conservative (safe-side) errors or errors rounding to zero; open markers indicate unconservative (unsafe-side) errors. Whole-aircraft maximum lift coefficient has no computed value.
 :::
 
-We can interpret the two tables across five groups:
+The two tables can be interpreted across five groups:
 
 **Aerodynamics.** The drag build-up on [page 5.2](../chapter-5/drag-buildup.md) found higher parasite drag than Chapter 2 assumed alongside a higher Oswald efficiency; the two effects nearly cancel at maximum lift-to-drag ratio (11.58 versus 11.16 on page 3.2). This group needs the closest attention because parasite drag comes from a component-by-component build-up whereas Oswald efficiency relies on a single correlation, whose sensitivity is checked next. Built-up stall speed falls below the 12 m/s used in Chapters 2 and 6, lowering liftoff speed and every speed tied to the stall margin, though all of them still rely on the assumed maximum lift coefficient of 1.4. Ground lift coefficient is lower than assumed (unsafe side), but it extends ground roll by only about 1%.
 
@@ -81,13 +81,13 @@ None of these discrepancies reverses an earlier design decision. Most assumption
 
 ## The Oswald efficiency
 
-The drag build-up on page 5.2 computed $e$ = 0.973 using a correlation that accounts only for mid-span fuselage interference, while cautioning that complete-aircraft Oswald efficiencies typically lie between 0.70 and 0.85. Because every performance calculation in this chapter relied on 0.973 without experimental confirmation, we now re-run the mission at lower values of $e$. The induced drag factor is $k = 1/(\pi\,\text{AR}\,e)$; with an aspect ratio of 6.5,
+The drag build-up on page 5.2 computed $e$ = 0.973 using a correlation that accounts only for mid-span fuselage interference, while cautioning that complete-aircraft Oswald efficiencies typically lie between 0.70 and 0.85. Because every performance calculation in this chapter relied on 0.973 without experimental confirmation, the mission is now re-run at lower values of $e$. The induced drag factor is $k = 1/(\pi\,\text{AR}\,e)$; with an aspect ratio of 6.5,
 
 $$
 k = \frac{1}{\pi \times 6.5 \times 0.78} = 0.0628, \qquad k = \frac{1}{\pi \times 6.5 \times 0.973} = 0.0503
 $$
 
-For each candidate $e$, we add the increment in $k$ multiplied by $C_L^2$ to the trimmed polar ($0.0628 - 0.0503 = 0.0125$ at $e$ = 0.78) and recalculate every mission segment from page 9.3 ({numref}`tbl-oswald`).
+For each candidate $e$, the increment in $k$ multiplied by $C_L^2$ is added to the trimmed polar ($0.0628 - 0.0503 = 0.0125$ at $e$ = 0.78) and every mission segment from page 9.3 is recalculated ({numref}`tbl-oswald`).
 
 :::{table} Sensitivity of example-aircraft mission performance to Oswald efficiency, with all other inputs fixed. Survey lines possible are based on usable energy in calm air and in the required 8 m/s wind.
 :label: tbl-oswald
@@ -204,11 +204,11 @@ An analysis is only as trustworthy as its assumed inputs. A requirement verified
 
 Three assumed inputs require plausible ranges:
 
-- **Maximum lift coefficient, 1.3 to 1.4.** Page 5.1 estimated 1.43 for the clean wing alone; tail download in trim and fuselage interference reduce whole-aircraft $C_{L_\text{max}}$, so we check down to 1.3. This lower bound is an engineering allowance rather than a computed value, pending the stall flight test.
+- **Maximum lift coefficient, 1.3 to 1.4.** Page 5.1 estimated 1.43 for the clean wing alone; tail download in trim and fuselage interference reduce whole-aircraft $C_{L_\text{max}}$, so the check extends down to 1.3. This lower bound is an engineering allowance rather than a computed value, pending the stall flight test.
 - **Oswald efficiency, 0.70 to 0.973.** Spans from the bottom of page 5.2's typical complete-aircraft range to the computed value.
 - **Rolling friction coefficient, 0.08 to 0.12.** Page 2.3 used 0.08 for dry, short grass and checked 0.12 in its sensitivity study. Rolling friction affects only the ground roll; at the worst corner of the other two ranges, nominal-pack ground roll reaches 30 m at $\mu$ = 0.124, above this range. Takeoff testing will measure the actual value.
 
-We evaluate every analysis row across all four corner combinations of the first two ranges (adding the high end of the third range for ground roll) and record the worst-case outcome. {numref}`tbl-requirements-9` shows the updated compliance matrix.
+Every analysis row is evaluated across all four corner combinations of the first two ranges (adding the high end of the third range for ground roll), and the worst-case outcome is recorded. {numref}`tbl-requirements-9` shows the updated compliance matrix.
 
 :::{table} Updated compliance matrix for the example aircraft following performance analysis. Predictions use computed inputs and $C_{L_\text{max}}$ = 1.4; worst-case entries span the plausible ranges of all assumed inputs. All values correspond to sea level on a standard day, in calm air and on a nominal pack, unless noted otherwise.
 :label: tbl-requirements-9

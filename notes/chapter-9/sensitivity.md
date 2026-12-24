@@ -3,7 +3,7 @@ title: "9.5 Sensitivity and the day of the flight"
 short_title: 9.5 Sensitivity
 ---
 
-Pages 9.1 to 9.4 computed the performance of one aircraft, with one set of inputs, mostly on a standard day. This page finds how far those results move when an input turns out different, and when the day of the flight is worse than planned. The first result shows the team what to measure early, and the second gives the limits of the flight test card. We continue with the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) and the same performance model.
+Pages 9.1 to 9.4 computed the performance of one aircraft, with one set of inputs, mostly on a standard day. This page finds how far those results move when an input turns out different, and when the day of the flight is worse than planned. The first result shows the team what to measure early, and the second gives the limits of the flight test card. The [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) and the same performance model are used again.
 
 :::{note} Key takeaways
 - Stall speed, ground roll, and endurance follow weight, wing area, and air density with simple exponents. Weight has the largest ones: 1/2, 2, and −3/2.
@@ -68,7 +68,7 @@ Suppose the structure comes out 10% heavier than the 1,908.5 g of [page 8.6](../
 
 :::
 
-The signs agree, the sizes are within about two points, and we can explain each difference. The ground roll grows more than predicted because the heavier aircraft also has more rolling friction and lifts off at a higher speed, where the thrust is lower. The rate of climb falls more because the induced drag grows with the square of the weight. The endurance falls less because the 7.2 W of the avionics do not grow with the weight.
+The signs agree, the sizes are within about two points, and each difference has an explanation. The ground roll grows more than predicted because the heavier aircraft also has more rolling friction and lifts off at a higher speed, where the thrust is lower. The rate of climb falls more because the induced drag grows with the square of the weight. The endurance falls less because the 7.2 W of the avionics do not grow with the weight.
 
 ## One input at a time
 

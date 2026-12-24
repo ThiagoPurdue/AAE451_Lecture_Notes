@@ -73,7 +73,7 @@ S_v = \frac{V_V\, S\, b}{l_v} \qquad h_v = \sqrt{\text{AR}_v\, S_v} \qquad c_v =
 
 For reference, Raymer (2018, Table 6.4) cites $V_V = 0.04$ for single-engine general aviation aircraft, squarely inside the starting range of {numref}`tbl-cs-starting`.
 
-**Example.** The [sample survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) has $S = 0.314$ m² and $b = 1.43$ m. Its vertical tail uses $\text{AR}_v = 1.5$ and shares the horizontal tail arm $l_v = 0.55$ m. Although we initially tried $V_V = 0.05$, the directional stiffness check below shows that value is too small, so the design increases $V_V$ to 0.07:
+**Example.** The [sample survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) has $S = 0.314$ m² and $b = 1.43$ m. Its vertical tail uses $\text{AR}_v = 1.5$ and shares the horizontal tail arm $l_v = 0.55$ m. Although the first trial used $V_V = 0.05$, the directional stiffness check below shows that value is too small, so the design increases $V_V$ to 0.07:
 
 $$
 S_v = \frac{0.07 \times 0.314 \times 1.43}{0.55} = 0.0571\ \text{m}^2
@@ -121,11 +121,11 @@ C_{n_\beta} = \eta_v\left(1 + \frac{d\sigma}{d\beta}\right) V_V\, C_{L_\alpha}^{
 \eta_v\left(1 + \frac{d\sigma}{d\beta}\right) = 0.724 + 3.06\,\frac{S_v / S}{1 + \cos\Lambda_{c/4}} - 0.4\,\frac{z_w}{d_f} + 0.009\,\text{AR}
 :::
 
-where $\Lambda_{c/4}$ is wing quarter-chord sweep, AR is wing aspect ratio, $z_w$ is wing-root height above the fuselage centerline, and $d_f$ is fuselage diameter at the wing. (Note that Nelson defines $z_w$ positive downward, flipping the sign on that term.) Larger fin area increases this factor, whereas a high wing reduces it.
+where $\Lambda_{c/4}$ is wing quarter-chord sweep, AR is wing aspect ratio, $z_w$ is wing-root height above the fuselage centerline, and $d_f$ is fuselage diameter at the wing. (Nelson defines $z_w$ positive downward, flipping the sign on that term.) Larger fin area increases this factor, whereas a high wing reduces it.
 
 **Fuselage contribution.** An isolated fuselage is directionally unstable: once yawed out of the wind, aerodynamic side forces push it further off heading. The second term in [](#eq-cs-cnbeta) estimates this destabilizing contribution from fuselage volume $\mathcal{V}_f$, which the vertical tail must overcome.
 
-Merely achieving $C_{n_\beta} > 0$ is not sufficient. Following Gudmundsson (2014), we target $C_{n_\beta}$ between 0.05 and 0.15 per radian: below 0.05 the aircraft wanders directionally, while above 0.15 it becomes overly stiff and resists steady sideslips during crosswind landings.
+Merely achieving $C_{n_\beta} > 0$ is not sufficient. Following Gudmundsson (2014), the target for $C_{n_\beta}$ is between 0.05 and 0.15 per radian: below 0.05 the aircraft wanders directionally, while above 0.15 it becomes overly stiff and resists steady sideslips during crosswind landings.
 
 **Example.** For a symmetric vertical tail airfoil ($C_{l_\alpha} = 2\pi$ per rad) with $\text{AR}_v = 1.5$, $\pi\,\text{AR}_v / C_{l_\alpha} = 0.75$ and Helmbold's equation gives
 
@@ -180,7 +180,7 @@ The resulting yawing moment derivative per radian of rudder deflection is
 C_{n_{\delta_r}} = -V_V\, C_{L_\alpha}^{V}\,\tau_r
 :::
 
-The negative sign reflects our sign convention (positive trailing-edge-left deflection yaws the nose left). Here the tail flow factor is taken as 1 because sidewash is associated with sideslip and tail dynamic pressure is approximated by freestream speed.
+The negative sign reflects the sign convention (positive trailing-edge-left deflection yaws the nose left). Here the tail flow factor is taken as 1 because sidewash is associated with sideslip and tail dynamic pressure is approximated by freestream speed.
 
 **Crosswind check.** During a wings-level or slip-to-land crosswind approach, the aircraft tracks the runway centerline with its nose aligned along the runway while a crosswind $V_w$ blows perpendicularly across it ({numref}`fig-cs-crosswind`). Relative to the airmass, the aircraft flies in a steady sideslip:
 
@@ -195,7 +195,7 @@ where $V$ is groundspeed along the runway. The rudder must cancel the weathercoc
 C_{n_\beta}\,\beta + C_{n_{\delta_r}}\,\delta_r = 0 \qquad\text{so}\qquad \delta_r = -\frac{C_{n_\beta}}{C_{n_{\delta_r}}}\,\beta
 :::
 
-We check the sample aircraft against a crosswind equal to 0.3 of approach speed along the runway (meaning airspeed is a few percent above runway groundspeed). Required rudder deflection must remain comfortably within mechanical travel limits so reserve authority remains for gusts.
+The sample aircraft is checked against a crosswind equal to 0.3 of approach speed along the runway (meaning airspeed is a few percent above runway groundspeed). Required rudder deflection must remain comfortably within mechanical travel limits so reserve authority remains for gusts.
 
 :::{figure} figures/p55-crosswind.svg
 :label: fig-cs-crosswind
@@ -221,7 +221,7 @@ $$
 \delta_r = \frac{0.0774}{0.0879} \times 16.7 = {14.7}^\circ
 $$
 
-consuming 59% of available rudder travel and leaving 10.3° in reserve for gusts. Because steady sideslip also produces a rolling moment via dihedral effect, we verify aileron crosswind authority below using [](#eq-cs-aileron-slip).
+consuming 59% of available rudder travel and leaving 10.3° in reserve for gusts. Because steady sideslip also produces a rolling moment via dihedral effect, aileron crosswind authority is verified below using [](#eq-cs-aileron-slip).
 
 ## The ailerons
 
@@ -295,7 +295,7 @@ Holding a steady aileron deflection accelerates the aircraft in roll until roll 
 C_{l_{\delta_a}}\,\delta_a + C_{l_p}\,\frac{p\,b}{2V} = 0 \qquad\text{so}\qquad \frac{p\,b}{2V} = -\frac{C_{l_{\delta_a}}}{C_{l_p}}\,\delta_a
 :::
 
-Thus a fixed aileron deflection fixes the helix angle, while the dimensional roll rate $p$ scales directly with airspeed $V$. Accordingly, we verify roll performance at low speed, specifically approach speed ($1.3\,V_s$, where $V_s$ is {term}`stall speed`). For a target approach roll rate $p_\text{req}$ ({numref}`tbl-cs-starting`), the minimum required aileron power is
+Thus a fixed aileron deflection fixes the helix angle, while the dimensional roll rate $p$ scales directly with airspeed $V$. Accordingly, verify roll performance at low speed, specifically approach speed ($1.3\,V_s$, where $V_s$ is {term}`stall speed`). For a target approach roll rate $p_\text{req}$ ({numref}`tbl-cs-starting`), the minimum required aileron power is
 
 :::{math}
 :label: eq-cs-clda-req
@@ -406,7 +406,7 @@ The second term captures wing-fuselage crossflow interference. In a sideslip, fl
 
 per radian, using the same $z_w$ and $d_f$ defined in [](#eq-cs-sidewash). A low wing incurs the same magnitude with opposite (destabilizing) sign, which is why low-wing aircraft require greater geometric dihedral ([page 4.2](../chapter-4/configuration-options.md)).
 
-Following Gudmundsson (2014), we target $C_{l_\beta}$ between −0.15 and −0.05 per radian: weaker dihedral effect leaves the aircraft reluctant to level out after bank disturbances, while excessive dihedral effect makes it overly sensitive to crosswind gusts.
+Following Gudmundsson (2014), the target for $C_{l_\beta}$ is between −0.15 and −0.05 per radian: weaker dihedral effect leaves the aircraft reluctant to level out after bank disturbances, while excessive dihedral effect makes it overly sensitive to crosswind gusts.
 
 **Example.** The sample wing has 2° of dihedral (0.0349 rad), $C_{L_\alpha}^{W} = 4.78$ per rad ([page 5.3](static-stability.md)), and $\bar y = 0.328$ m ([page 5.1](wing-design.md)), giving a dihedral term of
 

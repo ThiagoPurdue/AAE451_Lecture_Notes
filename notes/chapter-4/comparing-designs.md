@@ -103,7 +103,7 @@ Read each row as a chain. A larger wing needs a larger tail, the larger tail is 
 **Repeat the comparison with the least certain inputs at both ends of their range.** If the order of the alternatives stays the same, the decision holds.
 
 - With an empty weight fraction of 0.68 or 0.76 in place of 0.72, the present design has a takeoff mass of 2.98 kg or 4.52 kg. That is a large change, but the best aspect ratio only moves to 6.0 or 7.1. This input moves all the alternatives together.
-- If the spar has half of the mass we assumed, the best aspect ratio is 8.6. If it has twice the mass, the best is 4.9. This input changes the order, so the mass of the spar is the number to find before the team fixes the span.
+- If the spar has half of the assumed mass, the best aspect ratio is 8.6. If it has twice the mass, the best is 4.9. This input changes the order, so the mass of the spar is the number to find before the team fixes the span.
 
 The same uncertain input can matter for one decision and not for another, so repeat the check for each decision.
 

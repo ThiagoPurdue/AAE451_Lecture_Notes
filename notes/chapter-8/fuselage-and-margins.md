@@ -3,7 +3,7 @@ title: "8.4 The fuselage, the joints, and the margins"
 short_title: 8.4 Fuselage and margins
 ---
 
-The fuselage connects the wing and empennage while housing the payload, propulsion, avionics, and landing gear. In flight, wing lift supports the fuselage near mid-length while inertial loads at the nose and tail pull downward, bending it like a beam; on the ground, landing-gear reactions replace wing lift. We compute fuselage shear and bending-moment distributions across five load cases: a pull-up at {term}`maneuvering speed`, a pull-up at {term}`dive speed`, full elevator deflection at dive speed, a three-wheel hard landing, and a main-gear-only hard landing (nose wheel clear). We then size the {term}`keel`, verify three primary joints, and assemble a complete margin table for the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) using loads from pages [8.1](loads-and-vn-diagram.md) through [8.3](landing-gear.md) and component masses from [page 8.6](mass-properties.md).
+The fuselage connects the wing and empennage while housing the payload, propulsion, avionics, and landing gear. In flight, wing lift supports the fuselage near mid-length while inertial loads at the nose and tail pull downward, bending it like a beam; on the ground, landing-gear reactions replace wing lift. This page computes fuselage shear and bending-moment distributions across five load cases: a pull-up at {term}`maneuvering speed`, a pull-up at {term}`dive speed`, full elevator deflection at dive speed, a three-wheel hard landing, and a main-gear-only hard landing (nose wheel clear). It then sizes the {term}`keel`, verifies three primary joints, and assembles a complete margin table for the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) using loads from pages [8.1](loads-and-vn-diagram.md) through [8.3](landing-gear.md) and component masses from [page 8.6](mass-properties.md).
 
 :::{note} Key takeaways
 - Model the fuselage as a free-free beam: wing lift, tail loads, gear reactions, and distributed inertial loads are self-equilibrating, so both shear force and bending moment must close to zero at the tail.
@@ -14,7 +14,7 @@ The fuselage connects the wing and empennage while housing the payload, propulsi
 
 ## The fuselage as a free-free beam
 
-In flight, the fuselage has no external fixed supports, so we model it as a {term}`free-free beam` in dynamic equilibrium: wing lift $L_w$ and wing pitching moment $M_{ac}$ at the wing attachment, tail load $L_t$ at the empennage, and an {term}`inertia load <Inertia load>` $-n m_i g$ at each component mass $m_i$ for {term}`load factor` $n$ (Raymer, 2018). Measuring $x$ aft from the nose with upward forces positive, shear force at any station equals the sum of all forces ahead of it, and bending moment equals their moment about that station plus any concentrated couples ahead of it:
+In flight, the fuselage has no external fixed supports, so it is modeled as a {term}`free-free beam` in dynamic equilibrium: wing lift $L_w$ and wing pitching moment $M_{ac}$ at the wing attachment, tail load $L_t$ at the empennage, and an {term}`inertia load <Inertia load>` $-n m_i g$ at each component mass $m_i$ for {term}`load factor` $n$ (Raymer, 2018). Measuring $x$ aft from the nose with upward forces positive, shear force at any station equals the sum of all forces ahead of it, and bending moment equals their moment about that station plus any concentrated couples ahead of it:
 
 :::{math}
 :label: eq-fm-shear-moment
@@ -81,7 +81,7 @@ Verifying pitch equilibrium about the center of gravity (nose-up positive): $142
 
 [Page 8.2](wing-and-tail.md) sized the horizontal tail for full nose-up elevator at $V_D$, where tail stall caps the aerodynamic load at $q_D S_t \eta\, C_{L_\text{max},t}$ = 69.21 N. The fuselage must react that load forward to the wing. Certification rules classify this condition as a checked maneuver: an abrupt aft pitch input above $V_A$, arrested by a forward input before load factor exceeds $n^+$. For the nose-up phase, Part 23 pairs the resulting pitch acceleration with a 1 g load factor ($n$ = 1.0) rather than $n^+$ when sizing the horizontal tail and its supporting structure (Federal Aviation Administration [FAA], 2016, § 23.423).
 
-We evaluate the instant during pitch-up when increasing wing angle of attack has raised wing lift enough to offset the tail download while the tail remains stalled, maintaining $n$ = 1.0. Earlier in the maneuver, while wing lift is still at its trimmed value, fuselage loading is lower, so this instant is conservative. Because the 1 g balance load (−10.76 N) plus the elevator increment exceeds the stall cap, we set $L_t$ = −69.21 N (page 8.2 reports −10.75 N for this balance load using the Chapter 3 weight). Vertical forces are in equilibrium, leaving a net unbalanced pitching moment about the center of gravity (nose-up positive):
+The load case is evaluated at the instant during pitch-up when increasing wing angle of attack has raised wing lift enough to offset the tail download while the tail remains stalled, maintaining $n$ = 1.0. Earlier in the maneuver, while wing lift is still at its trimmed value, fuselage loading is lower, so this instant is conservative. Because the 1 g balance load (−10.76 N) plus the elevator increment exceeds the stall cap, the tail load is set to $L_t$ = −69.21 N (page 8.2 reports −10.75 N for this balance load using the Chapter 3 weight). Vertical forces are in equilibrium, leaving a net unbalanced pitching moment about the center of gravity (nose-up positive):
 
 :::{math}
 \begin{aligned}
@@ -113,7 +113,7 @@ n_\text{motor} = 1 - \frac{225.0 \times (0.035 - 0.30983)}{9.81} = 7.30, \qquad 
 
 As a result, the motor experiences nearly twice $n^+$, while the 50 g horizontal tail experiences an upward inertial force of 5.8 N. In {numref}`tbl-fm-mass`, the full-elevator inertial loads sum to −35.23 N (aircraft weight alone) because the pitch-acceleration terms sum to zero about the center of gravity. Peak bending moment reaches −18.437 N·m just aft of the wing, 1.28 times the $V_D$ pull-up moment, making this the governing bending case for the keel; shear just ahead of the tail is 48.58 N.
 
-The Part 23 empirical formula predicts a pitch acceleration of only 4.1 rad/s² at our $V_D$, whereas the stalled tail load produces 55 times more because of scale effects. At constant geometry, airspeed, and density, aerodynamic tail moment scales with length cubed, while pitch inertia (mass times the square of the {term}`radius of gyration`) scales with the fifth power of length, so halving aircraft size quadruples pitch acceleration. To reduce both this fuselage load and the tail load on page 8.2 simultaneously, restrict elevator travel at high airspeed using a transmitter dual-rate switch or a speed-scheduled flight-controller limit.
+The Part 23 empirical formula predicts a pitch acceleration of only 4.1 rad/s² at the example's $V_D$, whereas the stalled tail load produces 55 times more because of scale effects. At constant geometry, airspeed, and density, aerodynamic tail moment scales with length cubed, while pitch inertia (mass times the square of the {term}`radius of gyration`) scales with the fifth power of length, so halving aircraft size quadruples pitch acceleration. To reduce both this fuselage load and the tail load on page 8.2 simultaneously, restrict elevator travel at high airspeed using a transmitter dual-rate switch or a speed-scheduled flight-controller limit.
 
 :::{table} Flight load cases for the example aircraft (forces in N, moments in N·m). Shear values are evaluated immediately forward and aft of the wing station at $x$ = 0.300 m.
 :label: tbl-fm-flight
@@ -182,7 +182,7 @@ In all cases, both shear and bending moment close to a residual of 0.000 N and 0
 
 ## The keel
 
-The example fuselage consists of a 2 mm thick balsa shell stiffened along its bottom by a 0.888 m long spruce keel running from the firewall ($x$ = 0.062 m) to $x$ = 0.950 m. The keel is recessed flush into the bottom of the shell: the skin is slotted along the bottom centerline so the keel's flat underside forms the lower fuselage surface and its lower corners meet the outer skin. We conservatively assume the keel alone carries all fuselage bending and shear loads, neglecting the balsa skin. At {term}`ultimate load`, with a {term}`factor of safety` of 1.5,
+The example fuselage consists of a 2 mm thick balsa shell stiffened along its bottom by a 0.888 m long spruce keel running from the firewall ($x$ = 0.062 m) to $x$ = 0.950 m. The keel is recessed flush into the bottom of the shell: the skin is slotted along the bottom centerline so the keel's flat underside forms the lower fuselage surface and its lower corners meet the outer skin. The analysis conservatively assumes the keel alone carries all fuselage bending and shear loads, neglecting the balsa skin. At {term}`ultimate load`, with a {term}`factor of safety` of 1.5,
 
 :::{math}
 :label: eq-fm-keel
@@ -234,7 +234,7 @@ Computed fuselage cross section at the camera bay (rear view) alongside the four
 
 ## The joints
 
-Because joints frequently fail before the members they connect, we verify each primary joint at ultimate load under the governing load cases of its connecting members ({numref}`fig-fm-joints`). Joint allowables, bolt spacings, and glue-line height below are representative values for the example; determine your own allowables by testing sample joints built with your actual materials and adhesives.
+Because joints frequently fail before the members they connect, each primary joint is verified at ultimate load under the governing load cases of its connecting members ({numref}`fig-fm-joints`). Joint allowables, bolt spacings, and glue-line height below are representative values for the example; determine your own allowables by testing sample joints built with your actual materials and adhesives.
 
 :::{figure} figures/p84-joints.svg
 :label: fig-fm-joints
@@ -323,7 +323,7 @@ Three failure-inducing load cases commonly encountered on small aircraft are omi
 - **Wingtip ground handling.** Lifting the aircraft by a wingtip or catching a tip during landing applies a modest force across a half-span moment arm, loading the wing-to-fuselage joint in directions not covered by flight cases.
 - **One-wheel and side-load landings.** Touching down on a single main wheel introduces a rolling moment that the fuselage must resist in torsion through the shell and mounting plates (FAA, 2016, § 23.483), while a crosswind or crabbed touchdown adds lateral side loads at the wheels.
 
-We also have not checked the keel for compression buckling, even though positive pull-ups load its lower edge in compression.
+The keel has also not been checked for compression buckling, even though positive pull-ups load its lower edge in compression.
 
 :::{admonition} Your RFP
 :class: rfp

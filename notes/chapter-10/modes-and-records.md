@@ -3,7 +3,7 @@ title: "10.4 The five modes and how to measure them"
 short_title: 10.4 Modes and records
 ---
 
-You computed the motion of your aircraft with short formulas. Now you will measure it. On this page we first solve the complete linear model with a computer, so that you know the right answer. Then we read the same numbers from a recorded response, as you will do with the simulator and later with the flight log.
+You computed the motion of your aircraft with short formulas. Now you will measure it. This page first gives the computer solution of the complete linear model, so that you know the right answer. Then it shows how to read the same numbers from a recorded response, as you will do with the simulator and later with the flight log.
 
 The skill to learn is reading a record. To read a damping ratio of 0.15 from a recorded curve, you choose the input that shows the motion, find the peaks, and turn them into a number.
 
@@ -16,7 +16,7 @@ The skill to learn is reading a record. To read a damping ratio of 0.15 from a r
 
 ## The complete linear model
 
-On page 10.3 we looked at one motion at a time. If we keep all four longitudinal equations together, the small changes of speed $u$, angle of attack $\alpha$, pitch rate $q$, and pitch angle $\theta$ follow
+Page 10.3 covered one motion at a time. With all four longitudinal equations kept together, the small changes of speed $u$, angle of attack $\alpha$, pitch rate $q$, and pitch angle $\theta$ follow
 
 :::{math}
 :label: eq-mr-long
@@ -153,7 +153,7 @@ $$
 The modes differ widely in speed. The roll is over in a tenth of a second and the spiral takes more than half a minute, so one record cannot show all of them.
 
 :::{tip} Small aircraft are quick
-Aircraft of the same shape swing faster when they are smaller. The period goes with the square root of the size. The Navion, a light aircraft with a span of 10.2 m whose data we used on page 10.2, has a Dutch roll of 2.7 s (Teper, 1969). Its span is about seven times ours and $\sqrt{10.2/1.43} = 2.7$, so scaled up our Dutch roll would take $0.93 \times 2.7 = 2.5$ s. It is the same motion, but the pilot on the ground has about a third of the time to react to it.
+Aircraft of the same shape swing faster when they are smaller. The period goes with the square root of the size. The Navion, a light aircraft with a span of 10.2 m whose data appear on page 10.2, has a Dutch roll of 2.7 s (Teper, 1969). Its span is about seven times that of the example and $\sqrt{10.2/1.43} = 2.7$, so scaled up the Dutch roll of the example would take $0.93 \times 2.7 = 2.5$ s. It is the same motion, but the pilot on the ground has about a third of the time to react to it.
 :::
 
 ## What sets each mode, and what improves it
@@ -186,7 +186,7 @@ The last two rows work against each other. {numref}`tbl-mr-fin` shows this for t
 
 ## How an error in a derivative changes a mode
 
-The derivatives are estimates. Before you compare with a record, find out how much an error in one of them matters. We changed one derivative at a time by 30% and solved the eigenvalues again.
+The derivatives are estimates. Before you compare with a record, find out how much an error in one of them matters. For the example, one derivative at a time was changed by 30% and the eigenvalues were solved again.
 
 :::{table} The effect of a 30% error in one derivative on the mode it matters to most, for the example aircraft with the camera on board.
 :label: tbl-mr-errors

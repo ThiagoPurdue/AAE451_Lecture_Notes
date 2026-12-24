@@ -5,7 +5,7 @@ short_title: 11.1 Before the flight
 
 The compliance matrix of [page 9.4](../chapter-9/validation.md#the-requirements) ended with rows marked Open. Each of them has a prediction, and each needs a weighing, a demonstration, or a flight before it can close. Whether a flight gives a usable number is mostly decided on the ground. The mass has to be known, the sensors have to read correctly, and the log has to contain the signal at a high enough rate. After the landing it is too late to fix any of the three.
 
-On this page we turn requirements into test points, weigh the finished aircraft, bring the input file up to date, check the instruments, and set the limits within which we fly. We continue with the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft). **Its weighing, its readings, and its flight in this chapter are invented.** No aircraft was flown. The flight log of page 11.2 was made by a simulation.
+On this page you turn requirements into test points, weigh the finished aircraft, bring the input file up to date, check the instruments, and set the limits within which you fly. The [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) is used again. **Its weighing, its readings, and its flight in this chapter are invented.** No aircraft was flown. The flight log of page 11.2 was made by a simulation.
 
 :::{note} Key takeaways
 - A test point fixes the quantity, the conditions, the sensor, and the limits before the flight. A test card puts one or a few test points on one sheet for the crew.
@@ -82,7 +82,7 @@ $$
 100 \times \frac{29.7 - 24.9}{24.9} = 19\ \%
 $$
 
-so we state a tolerance of 20%. {numref}`tbl-ft-predictions` is the prediction file of the example. The first rows come from the performance analysis, and the last four are added by the team.
+so the example uses a tolerance of 20%. {numref}`tbl-ft-predictions` is the prediction file of the example. The first rows come from the performance analysis, and the last four are added by the team.
 
 :::{table} Prediction file of the example aircraft, sea level, standard day, calm air. Survey lines are flown at 16 m/s. The tolerances are choices of the example.
 :label: tbl-ft-predictions
@@ -182,7 +182,7 @@ Balancing the aircraft on your fingertips under the wing does not replace the sc
 
 ## The aircraft as built and the aircraft as designed
 
-The performance of Chapter 9 belongs to an aircraft of 3.591 kg. We now have one of 3.720 kg. If we compared the flight with the old prediction, the effect of 129 g of extra mass would be mixed with every error of the analysis. So we compute the performance a second time, with the measured values.
+The performance of Chapter 9 belongs to an aircraft of 3.591 kg. The team now has one of 3.720 kg. If the flight were compared with the old prediction, the effect of 129 g of extra mass would be mixed with every error of the analysis. So compute the performance a second time, with the measured values.
 
 :::{prf:definition} Aircraft as built
 :label: def-as-built
@@ -210,7 +210,7 @@ The **{term}`aircraft as built <As-built aircraft>`** is the analysis model with
 
 :::
 
-The mass grew by 3.6%, and the center of gravity moved aft by 7.8 mm. We can check that the two changes are consistent. The design had a moment of $3.591 \times 0.3098 = 1.1125$ kg m, so the added 0.129 kg sits at a mean station of
+The mass grew by 3.6%, and the center of gravity moved aft by 7.8 mm. You can check that the two changes are consistent. The design had a moment of $3.591 \times 0.3098 = 1.1125$ kg m, so the added 0.129 kg sits at a mean station of
 
 $$
 \frac{1.1815 - 1.1125}{0.129} = 0.53\ \text{m}
@@ -274,7 +274,7 @@ A wrong sensor still gives a smooth and believable curve. So each sensor is comp
 3. Blow gently toward the probe from the front. The reading rises. If it falls or does not move, the two tubes are swapped, blocked, or loose.
 4. Confirm that the probe is straight, ahead of the propeller wash, and tight.
 
-This shows that the sensor works, but not that it reads the right speed. For that we need the flight, on page 11.2.
+This shows that the sensor works, but not that it reads the right speed. That check needs the flight, on page 11.2.
 
 **Current and voltage.** Energy is measured with these two, so an error here goes directly into every power and energy. Compare the voltage in the log with a voltmeter on the battery. Then run the motor on the ground, with the aircraft held down, and compare the current with a clamp meter. Most current sensors are not accurate below about 3 A, so ArduPilot recommends about 10 A for this comparison.
 
@@ -284,7 +284,7 @@ $$
 24.0 \times \frac{10.2}{9.6} = 25.5\ \text{A/V}
 $$
 
-The voltmeter reads 16.12 V and the log 16.05 V. That difference is well below the 0.2 V at which ArduPilot suggests a new calibration, so we leave the voltage as it is.
+The voltmeter reads 16.12 V and the log 16.05 V. That difference is well below the 0.2 V at which ArduPilot suggests a new calibration, so the team leaves the voltage as it is.
 
 :::{warning}
 Take the propeller off for every check that does not need it. For the current check the propeller stays on: hold the aircraft down with a strap, keep everyone behind the propeller, and agree on who closes the throttle.
@@ -404,7 +404,7 @@ A **{term}`go/no-go limit`** is a value of a measured condition, written down be
 
 **Clear ground.** Suppose the motor stops at the moment of liftoff. The aircraft has used 30.3 m of runway to reach 14.4 m/s, and it then rolls to a stop with the throttle closed. The equation of motion of page 9.2, with no thrust, gives 119 m for that. The clear length has to be at least $30.3 + 119 = 149$ m. If the field is shorter, the crew has to know what lies beyond its end.
 
-**Flight time.** For a first flight we plan to land with half of the usable 37.1 Wh. The turns need the highest power of the laps, 105 W, and if we count this for the whole flight,
+**Flight time.** For a first flight the team plans to land with half of the usable 37.1 Wh. The turns need the highest power of the laps, 105 W, and if this power is counted for the whole flight,
 
 $$
 t = \frac{60 \times 18.6}{105} = 10.6\ \text{min}
@@ -435,7 +435,7 @@ Two rules cover most situations. Anyone may call "Abort," and nobody discusses i
 
 Rehearse the call "Airspeed alive." If the airspeed reading does not rise in the first second of the ground roll, the pilot closes the throttle. An aircraft in the air without an airspeed reading is much harder to handle than one that stops on the runway.
 
-{numref}`tbl-ft-card` is the card for the flight we analyze on the next page. FAA (2023) gives a similar list for the content of a card: date, place, crew, takeoff weight and center of gravity, planned duration, objective, procedure, emergency plan, and the results.
+{numref}`tbl-ft-card` is the card for the flight analyzed on the next page. FAA (2023) gives a similar list for the content of a card: date, place, crew, takeoff weight and center of gravity, planned duration, objective, procedure, emergency plan, and the results.
 
 :::{table} Test card of the flight analyzed in this chapter (invented).
 :label: tbl-ft-card

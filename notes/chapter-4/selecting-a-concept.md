@@ -56,7 +56,7 @@ Concepts that pass the gate are evaluated against selection criteria. A {term}`c
 
 ## Pugh's method
 
-At this point we have three candidates, six criteria, and no quantitative analysis. Pugh's method is designed specifically for early qualitative screening (Pugh, 1991).
+At this point there are three candidates, six criteria, and no quantitative analysis. Pugh's method is designed specifically for early qualitative screening (Pugh, 1991).
 
 :::{prf:definition} Pugh matrix and datum
 :label: def-pugh-matrix
@@ -174,7 +174,7 @@ Construct the matrix in four steps:
    w_i = \frac{I_i}{\sum_j I_j}
    $$ (eq-weight)
 
-2. Define the scoring scale before evaluating any concepts. Here we use a scale from 1 to 5, where 1 is poor, 3 is acceptable, and 5 is excellent.
+2. Define the scoring scale before evaluating any concepts. The example uses a scale from 1 to 5, where 1 is poor, 3 is acceptable, and 5 is excellent.
 3. Score each concept $k$ on each criterion $i$, denoted $s_{ik}$, and record the rationale.
 4. Compute each concept's weighted score:
 
@@ -222,7 +222,7 @@ J_B &= \frac{9 \times 5 + 6 \times 4 + 5 \times 4 + 8 \times 4 + 4 \times 2 + 7 
 \end{aligned}
 $$
 
-The corresponding numerators are 155 for concept E and 129 for concept A. Omitting the division by 39 preserves the exact ranking, since every unnormalized sum is simply 39 times the weighted score; dividing keeps the results on the original 1 to 5 scoring scale.
+The corresponding numerators are 155 for concept E and 129 for concept A. Omitting the division by 39 preserves the exact ranking, since every unnormalized sum is 39 times the weighted score; dividing keeps the results on the original 1 to 5 scoring scale.
 
 Two quick checks catch most spreadsheet errors:
 

@@ -3,7 +3,7 @@ title: "2.3 The design point"
 short_title: 2.3 Design point
 ---
 
-We now construct a complete constraint diagram using the equations from [page 2.2](five-constraints.md), applied to the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) introduced in Chapter 1.
+This page constructs a complete constraint diagram using the equations from [page 2.2](five-constraints.md), applied to the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) introduced in Chapter 1.
 
 :::{note} Key takeaways
 - Compute the stall limit first, because the other constraints are evaluated at that wing loading.
@@ -57,7 +57,7 @@ With these propeller efficiencies, available thrust $\eta_p P / V$ decreases as 
 
 ## The five constraints
 
-**Stall speed.** We compute the stall limit first:
+**Stall speed.** The stall limit is computed first:
 
 $$
 \begin{aligned}
@@ -66,7 +66,7 @@ $$
 \end{aligned}
 $$
 
-To compare the four power constraints directly, we evaluate each at this wing loading.
+To compare the four power constraints directly, each is evaluated at this wing loading.
 
 **Drag polar.** The induced drag factor appears in several constraints:
 
@@ -88,7 +88,7 @@ $$
 V_{(L/D)_\text{max}} = \sqrt{\frac{2 \times 123.5}{1.225}\sqrt{\frac{0.06278}{0.032}}} = 16.81\ \text{m/s}
 $$
 
-The minimum-power speed is $0.76 \times 16.81 = 12.78$ m/s, only $12.78 - 12 = 0.78$ m/s above stall. Because this falls below the liftoff speed $V_\text{TO} = 1.2 \times 12 = 14.4$ m/s, we climb at liftoff speed and apply [the general climb constraint of page 2.2](#eq-climb-general). At the stall limit, the lift coefficient at liftoff speed is
+The minimum-power speed is $0.76 \times 16.81 = 12.78$ m/s, only $12.78 - 12 = 0.78$ m/s above stall. Because this falls below the liftoff speed $V_\text{TO} = 1.2 \times 12 = 14.4$ m/s, the climb is flown at liftoff speed and [the general climb constraint of page 2.2](#eq-climb-general) applies. At the stall limit, the lift coefficient at liftoff speed is
 
 $$
 C_{L_R} = \frac{1.4}{{1.2}^{2}} = 0.9722
@@ -195,13 +195,13 @@ Enlarged view of the design space for the example survey aircraft (hash marks om
 
 :::
 
-Corner A requires 44% less shaft power than corner B, but 58% more wing area. Because corner A sits higher and corner B sits farther to the right, neither dominates the other and the team must weigh the trade-off. A larger wing adds structural weight and drag, takes more room in transport, and increases gust sensitivity; a larger motor adds propulsion weight and requires a higher-current speed controller and battery. For this example, we select corner B to keep the wing compact and accept the larger motor.
+Corner A requires 44% less shaft power than corner B, but 58% more wing area. Because corner A sits higher and corner B sits farther to the right, neither dominates the other and the team must weigh the trade-off. A larger wing adds structural weight and drag, takes more room in transport, and increases gust sensitivity; a larger motor adds propulsion weight and requires a higher-current speed controller and battery. For this example, the team selects corner B to keep the wing compact and accepts the larger motor.
 
 Once takeoff weight is estimated in Chapter 3, this comparison can be revisited with separate weight estimates for each option.
 
 ## The margin
 
-A design point sitting directly on a constraint boundary leaves no margin: if the finished aircraft is heavier than estimated or propeller efficiency falls short, the requirement will be missed. To guard against this, we shift the design point inward into the design space. Dividing both coordinates of corner B by a margin factor of 1.1 yields
+A design point sitting directly on a constraint boundary leaves no margin: if the finished aircraft is heavier than estimated or propeller efficiency falls short, the requirement will be missed. To guard against this, shift the design point inward into the design space. Dividing both coordinates of corner B by a margin factor of 1.1 yields
 
 $$
 \frac{W}{S} = \frac{123.5}{1.1} = 112.3\ \text{N/m}^2
@@ -219,9 +219,9 @@ Choosing the margin factor is a team decision; state the chosen value and justif
 
 ## Three checks
 
-The constraint plot alone does not confirm whether the assumptions built into each equation remain valid. We check all three at corner B, whose higher wing loading represents the most demanding case for both turn and cruise.
+The constraint plot alone does not confirm whether the assumptions built into each equation remain valid. All three are checked at corner B, whose higher wing loading represents the most demanding case for both turn and cruise.
 
-**Climb speed.** We already made this check before computing the climb constraint: because minimum-power speed fell below liftoff speed, the climb is flown at liftoff speed.
+**Climb speed.** This check was already made before computing the climb constraint: because minimum-power speed fell below liftoff speed, the climb is flown at liftoff speed.
 
 **Load factor in the turn.** At the turn airspeed, the wing can achieve $n = 156.8 \times 1.4 / 123.5 = 1.78$. Because the turn requires only 1.194, the maneuver stays well clear of stall.
 

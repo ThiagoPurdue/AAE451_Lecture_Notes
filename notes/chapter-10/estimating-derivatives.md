@@ -3,9 +3,9 @@ title: "10.2 Estimating the derivatives"
 short_title: 10.2 The derivatives
 ---
 
-[Page 10.1](aerodynamic-model.md) named the derivatives and said what each one does. Now we need their values. Chapter 5 already computed about half of them, because static stability and control sizing cannot be done without them. This page adds the rest: the rate derivatives and the small control terms.
+[Page 10.1](aerodynamic-model.md) named the derivatives and said what each one does. The next step needs their values. Chapter 5 already computed about half of them, because static stability and control sizing cannot be done without them. This page adds the rest: the rate derivatives and the small control terms.
 
-The method is the {term}`component build-up`. We look at one part of the aircraft, find the small angle that a motion gives to the air at that part, turn the angle into a force with the lift-curve slope of the part, and multiply by the arm. The same four steps give almost every derivative on this page. You can do them by hand with the drawings and a calculator, and in A10 you do so for two derivatives.
+The method is the {term}`component build-up`. Look at one part of the aircraft, find the small angle that a motion gives to the air at that part, turn the angle into a force with the lift-curve slope of the part, and multiply by the arm. The same four steps give almost every derivative on this page. You can do them by hand with the drawings and a calculator, and in A10 you do so for two derivatives.
 
 :::{note} Key takeaways
 - A rotation moves each part of the aircraft through the air, so it changes the angle of attack of that part. Most of the rate derivatives follow from this.
@@ -14,7 +14,7 @@ The method is the {term}`component build-up`. We look at one part of the aircraf
 - Trust the pitch derivatives most. The ones that depend on the flow at the fin, on the fuselage, or on the drag of the ailerons can be wrong by a third or more.
 :::
 
-## What we already have
+## What Chapter 5 already gives
 
 {numref}`tbl-ed-blocks` lists the building blocks of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft), with the page that computed each one. The two loadings are camera on board and camera removed. In cruise at 24 m/s they need lift coefficients of 0.318 and 0.256.
 
@@ -40,7 +40,7 @@ The static derivatives and control powers of Chapter 5 stay as they are, except 
 
 ## The horizontal tail in a pitch rate
 
-Suppose the nose rises at the rate $q$. The horizontal tail sits at the arm $l_t$ behind the wing. We measure $l_t$ from the quarter chord of the wing, as in Chapter 5, and the center of gravity is close to that point. The tail therefore moves down at the speed $q\,l_t$ ({numref}`fig-ed-pitch`). The tail then meets air that comes up from below, and its angle of attack grows by
+Suppose the nose rises at the rate $q$. The horizontal tail sits at the arm $l_t$ behind the wing. The arm $l_t$ is measured from the quarter chord of the wing, as in Chapter 5, and the center of gravity is close to that point. The tail therefore moves down at the speed $q\,l_t$ ({numref}`fig-ed-pitch`). The tail then meets air that comes up from below, and its angle of attack grows by
 
 $$
 \Delta\alpha_t = \frac{q\,l_t}{V} = 2\,\frac{l_t}{\bar c}\;\hat q
@@ -67,7 +67,7 @@ $$
 C_{L_q} = 2 \times 0.541 \times 3.88 = 4.20
 $$
 
-and $C_{M_q}$ = −10.33 from page 5.5. The wing adds a small amount of damping that we leave out, so the real value is a little more negative.
+and $C_{M_q}$ = −10.33 from page 5.5. The wing adds a small amount of damping that the estimate leaves out, so the real value is a little more negative.
 
 The derivative $C_{M_{\dot\alpha}}$ belongs to the same tail. When the angle of attack of the wing changes, its downwash needs the time $l_t/V$ to travel back. During that time the tail still sees the old downwash, which is an error in its angle of attack of $(d\varepsilon/d\alpha)\,\dot\alpha\,l_t/V$. This error has the same form as the angle of the pitch rate, times the downwash slope. Page 5.5 found $C_{M_{\dot\alpha}}$ = −4.83.
 
@@ -77,7 +77,7 @@ The derivative $C_{M_{\dot\alpha}}$ belongs to the same tail. When the angle of 
 
 The vertical tail is a small wing standing on its root. Any motion that gives it an angle of attack makes a side force. The side force acts at two arms. The distance $l_v$ behind the quarter chord of the wing, which is close to the center of gravity, makes a yawing moment. The height $z_v$ above the center of gravity makes a rolling moment.
 
-Three things give the fin an angle: a sideslip, a yaw rate, and the rudder. Three angles times one force and two moments make nine terms. We collect the size of the fin in one number, its side-force slope referred to the wing area:
+Three things give the fin an angle: a sideslip, a yaw rate, and the rudder. Three angles times one force and two moments make nine terms. One number collects the size of the fin, its side-force slope referred to the wing area:
 
 $$
 a_v = \frac{S_v}{S}\,C_{L_\alpha}^{V}
@@ -117,7 +117,7 @@ $$
 C_{l_\beta}^{V} = -0.3333 \times 0.1367 = -0.0456
 $$
 
-Page 5.5 found −0.058 from the wing alone. That is the part you set with the dihedral, and the page left the fin out. Both act on the aircraft, so we add them:
+Page 5.5 found −0.058 from the wing alone. That is the part you set with the dihedral, and the page left the fin out. Both act on the aircraft, so the total is their sum:
 
 $$
 C_{l_\beta} = -0.058 - 0.0456 = -0.104
@@ -155,7 +155,7 @@ The rolling moment is $C_{l_{\delta_r}} = 0.228 \times 0.1367 = 0.031$ with the 
 
 ## The fuselage in a sideslip
 
-A sideslip also pushes on the side of the fuselage. For a rough estimate we multiply the side area of the fuselage by a coefficient. For a cylinder with rounded ends, 1.05 m long and 0.12 m in diameter, the side area is 0.1229 m². With a coefficient of 0.40 per radian,
+A sideslip also pushes on the side of the fuselage. For a rough estimate, multiply the side area of the fuselage by a coefficient. For a cylinder with rounded ends, 1.05 m long and 0.12 m in diameter, the side area is 0.1229 m². With a coefficient of 0.40 per radian,
 
 $$
 C_{Y_\beta}^\text{fuselage} = -\frac{0.40 \times 0.1229}{0.314} = -0.157
@@ -167,7 +167,7 @@ and the total is $C_{Y_\beta} = -0.3333 - 0.157 = -0.490$. The 0.40 is a startin
 
 **Roll damping.** The down-going wing gains angle of attack and the up-going wing loses it. Page 5.5 integrated this along the span and found $C_{l_p}$ = −0.567.
 
-**Rolling moment due to yaw rate.** When the nose swings to the right, the left wing moves forward and the right wing falls back. A strip at the distance $y$ from the centerline sees the speed $V - r\,y$. The left wing flies faster and lifts more, and the right wing drops. The moment grows with the lift the wing carries. For an elliptic lift distribution the integral over the span gives $C_L/4$, and for a uniform one $C_L/3$. We take the elliptic value and add the fin term:
+**Rolling moment due to yaw rate.** When the nose swings to the right, the left wing moves forward and the right wing falls back. A strip at the distance $y$ from the centerline sees the speed $V - r\,y$. The left wing flies faster and lifts more, and the right wing drops. The moment grows with the lift the wing carries. For an elliptic lift distribution the integral over the span gives $C_L/4$, and for a uniform one $C_L/3$. The estimate takes the elliptic value and adds the fin term:
 
 :::{math}
 :label: eq-ed-clr
@@ -183,7 +183,7 @@ With the camera, $0.318/4 = 0.0795$ from the wing and $0.292 \times 0.1367 = 0.0
 C_{n_p} = -\frac{C_L}{8}
 :::
 
-which gives $-0.318/8 = -0.040$ and $-0.256/8 = -0.032$. The fin opposes this moment. In a roll to the right the top of the fin moves to the right, and that gives a side force to the left and a positive yawing moment. Caughey (2011) estimates this part as $(8/3\pi)(h_v/b)\,V_V\,C_{L_\alpha}^{V}$. For our fin that is about +0.025, more than half of the wing term with the opposite sign. We keep the wing term alone, as the course code does, and put $C_{n_p}$ on the list of values not to trust.
+which gives $-0.318/8 = -0.040$ and $-0.256/8 = -0.032$. The fin opposes this moment. In a roll to the right the top of the fin moves to the right, and that gives a side force to the left and a positive yawing moment. Caughey (2011) estimates this part as $(8/3\pi)(h_v/b)\,V_V\,C_{L_\alpha}^{V}$. For the example fin that is about +0.025, more than half of the wing term with the opposite sign. Keep the wing term alone, as the course code does, and put $C_{n_p}$ on the list of values not to trust.
 
 ## The ailerons and adverse yaw
 
@@ -204,7 +204,7 @@ and −0.007 without the camera. This formula applies the induced drag relation 
 
 ## The complete table
 
-{numref}`tbl-ed-all` gives the derivatives required in A10 for our example, next to the published values of the Navion. The table of the course code also lists $C_{L_0}$, $C_{D_0}$, $K$, and $C_{M_0}$, and it has no row for $C_{D_\alpha}$. The Navion is a four-seat airplane of 2,750 lb. Its derivatives in level flight at sea level and $C_L$ = 0.41 were published by Teper (1969). It is about 350 times heavier than our example, and still most of the values are close. Dimensionless derivatives depend on proportions, and the two aircraft have similar proportions.
+{numref}`tbl-ed-all` gives the derivatives required in A10 for the example, next to the published values of the Navion. The table of the course code also lists $C_{L_0}$, $C_{D_0}$, $K$, and $C_{M_0}$, and it has no row for $C_{D_\alpha}$. The Navion is a four-seat airplane of 2,750 lb. Its derivatives in level flight at sea level and $C_L$ = 0.41 were published by Teper (1969). It is about 350 times heavier than the example, and still most of the values are close. Dimensionless derivatives depend on proportions, and the two aircraft have similar proportions.
 
 :::{table} Derivatives of the example aircraft in cruise at 24 m/s, per radian, with the usual range for a light conventional aircraft with a tail and the published values of the Navion. The usual ranges are screening values of this course.
 :label: tbl-ed-all
@@ -258,7 +258,7 @@ Good candidates are $C_{M_q}$ for the pitch plane, because the arm enters twice,
 
 ## Which values to trust least
 
-Fletcher (1971) compared several estimation methods with wind tunnel tests of two aircraft models. The lift-curve slope came within 10%, and the pitch derivatives were reasonable. The lateral-directional derivatives were often far off, and most of the differences between the methods came from the effectiveness of the vertical tail. The scatter was largest for $C_{l_\beta}$ and $C_{Y_\beta}$. Our ranking for the example, the least certain first, follows the same pattern:
+Fletcher (1971) compared several estimation methods with wind tunnel tests of two aircraft models. The lift-curve slope came within 10%, and the pitch derivatives were reasonable. The lateral-directional derivatives were often far off, and most of the differences between the methods came from the effectiveness of the vertical tail. The scatter was largest for $C_{l_\beta}$ and $C_{Y_\beta}$. The ranking for the example, the least certain first, follows the same pattern:
 
 1. **$C_{n_p}$.** It is the sum of two effects of similar size and opposite sign, so even its sign is not certain.
 2. **$C_{n_{\delta_a}}$.** The formula leaves out the profile drag of the ailerons, and lifting-line theory gives a value 1.5 times larger.

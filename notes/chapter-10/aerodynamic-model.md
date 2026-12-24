@@ -3,9 +3,9 @@ title: "10.1 The linear aerodynamic model"
 short_title: 10.1 Aerodynamic model
 ---
 
-Chapter 9 treated the aircraft as a point, with lift, drag, thrust, and weight acting along a path. In flight the aircraft also turns about its center of gravity. The nose rises and falls, the wings rock, and the tail swings, and the pilot has to control all of it. In this chapter we build the model of those motions, solve it on paper, and then fly it in a simulator before anything is built.
+Chapter 9 treated the aircraft as a point, with lift, drag, thrust, and weight acting along a path. In flight the aircraft also turns about its center of gravity. The nose rises and falls, the wings rock, and the tail swings, and the pilot has to control all of it. In this chapter you build the model of those motions, solve it on paper, and then fly it in a simulator before anything is built.
 
-A flight simulator represents your aircraft with about twenty numbers, called stability and control derivatives, which it multiplies by angles, rates, and control deflections. On this page we set the axes and the signs, write the six equations that use these numbers, and say what each number does in flight and which part of your aircraft sets it. We compute them on [page 10.2](estimating-derivatives.md).
+A flight simulator represents your aircraft with about twenty numbers, called stability and control derivatives, which it multiplies by angles, rates, and control deflections. This page sets the axes and the signs, gives the six equations that use these numbers, and explains what each number does in flight and which part of your aircraft sets it. [Page 10.2](estimating-derivatives.md) computes them.
 
 :::{note} Key takeaways
 - The model writes three force coefficients and three moment coefficients as sums. Each term is a derivative times an angle, a rate, or a control deflection, measured from a trimmed flight.
@@ -16,7 +16,7 @@ A flight simulator represents your aircraft with about twenty numbers, called st
 
 ## Axes, angles, and rates
 
-We use the {term}`body axes` of [page 8.6](../chapter-8/mass-properties.md). The origin is the center of gravity, $x$ points forward along the fuselage, $y$ points toward the right wing, and $z$ points down. The axes turn with the aircraft. {numref}`fig-am-axes` shows them with the three moments and the three rates.
+The model uses the {term}`body axes` of [page 8.6](../chapter-8/mass-properties.md). The origin is the center of gravity, $x$ points forward along the fuselage, $y$ points toward the right wing, and $z$ points down. The axes turn with the aircraft. {numref}`fig-am-axes` shows them with the three moments and the three rates.
 
 :::{figure} figures/p101-axes.svg
 :label: fig-am-axes
@@ -73,7 +73,7 @@ Other books, autopilots, and simulators use other conventions. In several of the
 
 ## The six coefficients
 
-Forces and moments become coefficients in the usual way. Forces are divided by $\bar q S$, the pitching moment by $\bar q S \bar c$, and the rolling and yawing moments by $\bar q S b$. The rates need a scale too. A rate of one radian per second means little on a fast aircraft and a lot on a slow one, so we compare the speed that the rotation gives to a wing tip or to the tail with the airspeed:
+Forces and moments become coefficients in the usual way. Forces are divided by $\bar q S$, the pitching moment by $\bar q S \bar c$, and the rolling and yawing moments by $\bar q S b$. The rates need a scale too. A rate of one radian per second means little on a fast aircraft and a lot on a slow one, so the speed that the rotation gives to a wing tip or to the tail is compared with the airspeed:
 
 :::{math}
 :label: eq-am-rates
@@ -100,7 +100,7 @@ The pilot needs 2.5° of up elevator to hold that rate against this moment.
 The {term}`linear aerodynamic model` writes each force and moment coefficient as its value in a trimmed flight plus a sum of derivatives, each multiplied by one motion variable or control deflection. The derivatives are constants, valid near that trimmed flight.
 :::
 
-For the pitch plane we write the coefficients of lift, drag, and pitching moment:
+For the pitch plane, the coefficients of lift, drag, and pitching moment are:
 
 :::{math}
 :label: eq-am-long
@@ -111,7 +111,7 @@ C_M &= C_{M_0} + C_{M_\alpha}\,\alpha + C_{M_q}\,\hat q + C_{M_{\dot\alpha}}\,\f
 \end{aligned}
 :::
 
-The drag comes from the {term}`trimmed polar` of [page 5.4](../chapter-5/trim.md). For the lateral-directional motion we write the coefficients of side force, rolling moment, and yawing moment:
+The drag comes from the {term}`trimmed polar` of [page 5.4](../chapter-5/trim.md). For the lateral-directional motion, the coefficients of side force, rolling moment, and yawing moment are:
 
 :::{math}
 :label: eq-am-lat
@@ -122,9 +122,9 @@ C_n &= C_{n_\beta}\,\beta + C_{n_p}\,\hat p + C_{n_r}\,\hat r + C_{n_{\delta_a}}
 \end{aligned}
 :::
 
-Read a subscript as "because of". $C_{n_\beta}$ is the yawing moment because of sideslip, and $C_{l_r}$ is the rolling moment because of yaw rate. Page 5.5 defined a {term}`stability derivative` and a {term}`control derivative`; the two sets of equations above contain all the derivatives we need. A few small terms are left out, for example the side force due to roll rate.
+Read a subscript as "because of". $C_{n_\beta}$ is the yawing moment because of sideslip, and $C_{l_r}$ is the rolling moment because of yaw rate. Page 5.5 defined a {term}`stability derivative` and a {term}`control derivative`; the two sets of equations above contain all the derivatives this chapter uses. A few small terms are left out, for example the side force due to roll rate.
 
-The two sets do not share a variable. In small motions, an aircraft that is symmetric left to right pitches without rolling and rolls without pitching. This is why we can study the longitudinal motion and the lateral-directional motion apart.
+The two sets do not share a variable. In small motions, an aircraft that is symmetric left to right pitches without rolling and rolls without pitching. This is why the longitudinal motion and the lateral-directional motion can be studied apart.
 
 ## Three families
 
@@ -204,9 +204,9 @@ A second common error is the unit. A derivative per degree is smaller than the s
 (moving-the-moments)=
 ## Moving the pitching moments to another center of gravity
 
-Chapter 5 computed the pitching moments with assumed centers of gravity, at 0.27 and 0.30 of the mean aerodynamic chord. The weight build-up of page 8.6 put them at 0.2939 and 0.3294. The simulator needs the moments about the real center of gravity, so we have to move them.
+Chapter 5 computed the pitching moments with assumed centers of gravity, at 0.27 and 0.30 of the mean aerodynamic chord. The weight build-up of page 8.6 put them at 0.2939 and 0.3294. The simulator needs the moments about the real center of gravity, so they have to be moved.
 
-The forces do not change when we choose another point for the moments. Only the arm changes. If the center of gravity moves aft by $\Delta\bar x$ (as a fraction of $\bar c$), the lift gets an extra arm $\Delta\bar x$ ahead of it, and the pitching moment coefficient grows by $C_L\,\Delta\bar x$. This holds for each part of $C_L$ on its own:
+The forces do not change when the moments are taken about another point. Only the arm changes. If the center of gravity moves aft by $\Delta\bar x$ (as a fraction of $\bar c$), the lift gets an extra arm $\Delta\bar x$ ahead of it, and the pitching moment coefficient grows by $C_L\,\Delta\bar x$. This holds for each part of $C_L$ on its own:
 
 :::{math}
 :label: eq-am-shift
@@ -255,7 +255,7 @@ $$
 \Delta C_{n_\beta} = -0.490 \times \frac{0.0355 \times 0.224}{1.43} = -0.0027
 $$
 
-This is 3.5% of the 0.0774 of page 5.5, so we keep one value for both loadings. The arms of the damping derivatives change by a few percent as well, and we also leave them alone. State this kind of choice in your report with its size.
+This is 3.5% of the 0.0774 of page 5.5, so the example keeps one value for both loadings. The arms of the damping derivatives change by a few percent as well, and the example also leaves them alone. State this kind of choice in your report with its size.
 
 ## Where the linear model stops
 

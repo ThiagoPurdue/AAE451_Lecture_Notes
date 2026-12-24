@@ -23,7 +23,7 @@ The first is the definition of {term}`propeller efficiency` from [page 2.1](cons
 \frac{W}{P} = \frac{\eta_p}{V\,(T/W)}
 :::
 
-Formulating any power constraint requires two quantities: the airspeed $V$ of that flight condition and the required thrust-to-weight ratio $T/W$ at that speed. We treat full-throttle shaft power $P$ as constant across airspeeds.
+Formulating any power constraint requires two quantities: the airspeed $V$ of that flight condition and the required thrust-to-weight ratio $T/W$ at that speed. Full-throttle shaft power $P$ is treated as constant across airspeeds.
 
 The second relation is the {term}`drag polar`, which relates total aircraft drag coefficient $C_D$ to lift coefficient $C_L$:
 
@@ -32,7 +32,7 @@ The second relation is the {term}`drag polar`, which relates total aircraft drag
 C_D = C_{D_0} + k\,C_L^2 \qquad k = \frac{1}{\pi\,\text{AR}\,e}
 :::
 
-Here $C_{D_0}$ is the {term}`zero-lift drag coefficient`, AR is wing {term}`aspect ratio`, and $e$ is the Oswald efficiency factor. The first term represents parasite drag and the second represents induced drag (drag due to lift). Throughout, we write $q = \tfrac12 \rho V^2$ for dynamic pressure, where $\rho$ is air density.
+Here $C_{D_0}$ is the {term}`zero-lift drag coefficient`, AR is wing {term}`aspect ratio`, and $e$ is the Oswald efficiency factor. The first term represents parasite drag and the second represents induced drag (drag due to lift). Throughout, $q = \tfrac12 \rho V^2$ is the dynamic pressure, where $\rho$ is air density.
 
 ## Stall speed
 
@@ -117,7 +117,7 @@ The first term is the thrust-to-weight ratio required for level flight; the seco
 \frac{W}{P} = \frac{\eta_p}{V\left(\dfrac{1}{L/D} + \sin\gamma\right)}
 :::
 
-The {term}`lift-to-drag ratio` $L/D$ depends on climb airspeed $V$. We climb at the minimum-power speed for level flight, which maximizes rate of climb when available thrust power is constant with airspeed. For the parabolic drag polar in [](#eq-polar), the maximum lift-to-drag ratio and the airspeed at which it occurs are
+The {term}`lift-to-drag ratio` $L/D$ depends on climb airspeed $V$. The climb is flown at the minimum-power speed for level flight, which maximizes rate of climb when available thrust power is constant with airspeed. For the parabolic drag polar in [](#eq-polar), the maximum lift-to-drag ratio and the airspeed at which it occurs are
 
 $$
 \left(\frac{L}{D}\right)_\text{max} = \frac{1}{2\sqrt{C_{D_0}\,k}} \qquad
@@ -132,7 +132,7 @@ The minimum-power speed is $3^{-1/4} = 0.7598$ times that speed, where the lift-
 \qquad V = 0.76\,V_{(L/D)_\text{max}}
 :::
 
-Although the minimum-power speed varies with wing loading, we evaluate it once at the stall-limit wing loading and hold that speed and lift-to-drag ratio fixed across the plot. This approximation holds well near the stall boundary and reduces the climb constraint to a horizontal line. If the climb line forms an active boundary of your design space far below the stall limit, re-evaluate it using the lift-to-drag ratio at that wing loading.
+Although the minimum-power speed varies with wing loading, evaluate it once at the stall-limit wing loading and hold that speed and lift-to-drag ratio fixed across the plot. This approximation holds well near the stall boundary and reduces the climb constraint to a horizontal line. If the climb line forms an active boundary of your design space far below the stall limit, re-evaluate it using the lift-to-drag ratio at that wing loading.
 
 A climb requirement may state the climb angle directly, specify a rate of climb $RC$ (giving $\sin\gamma = RC / V$), or specify an altitude gain $h$ over a ground distance $d$ (giving $\tan\gamma = h / d$).
 
@@ -204,7 +204,7 @@ The wing stalls in a turn if $nW$ exceeds its maximum lift, capping the achievab
 
 ## Takeoff
 
-A takeoff requirement specifies a maximum ground roll distance $S_\text{TO}$ within which the aircraft must accelerate from rest to liftoff speed. Because motion occurs along the runway, we analyze the forces acting during the ground roll.
+A takeoff requirement specifies a maximum ground roll distance $S_\text{TO}$ within which the aircraft must accelerate from rest to liftoff speed. Because motion occurs along the runway, the analysis starts with the forces acting during the ground roll.
 
 :::{figure} figures/p22-ground-roll-forces.svg
 :label: fig-ground-roll-forces

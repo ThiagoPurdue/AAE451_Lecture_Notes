@@ -35,7 +35,7 @@ which increases with rotation speed. Because one curve falls while the other ris
 The {term}`operating point` of a coupled motor and propeller is the rotation speed at which motor shaft torque equals propeller torque demand for a given flight speed, {term}`throttle setting`, and battery voltage.
 :::
 
-Because $C_P$ depends on advance ratio $J$, which in turn depends on the unknown rotation speed, we solve $Q_m = Q_p$ numerically. {numref}`tbl-trial` illustrates this iteration for the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) at static full throttle with 14.8 V at the speed controller. At 9,000 revolutions per minute (rpm), the motor produces excess torque and accelerates the propeller; at 10,000 rpm, propeller demand exceeds motor torque. The two balance at 9,375 rpm.
+Because $C_P$ depends on advance ratio $J$, which in turn depends on the unknown rotation speed, the equation $Q_m = Q_p$ must be solved numerically. {numref}`tbl-trial` illustrates this iteration for the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) at static full throttle with 14.8 V at the speed controller. At 9,000 revolutions per minute (rpm), the motor produces excess torque and accelerates the propeller; at 10,000 rpm, propeller demand exceeds motor torque. The two balance at 9,375 rpm.
 
 :::{table} Motor and propeller torque for the example survey aircraft at static full throttle (14.8 V at the speed controller).
 :label: tbl-trial
@@ -49,7 +49,7 @@ Because $C_P$ depends on advance ratio $J$, which in turn depends on the unknown
 
 :::
 
-In practice, a few lines of bisection between zero and the no-load speed find the root reliably. We can verify the 9,375 rpm solution by hand: $n = 9{,}375 / 60 = 156.25$ rev/s, or
+In practice, a few lines of bisection between zero and the no-load speed find the root reliably. You can verify the 9,375 rpm solution by hand: $n = 9{,}375 / 60 = 156.25$ rev/s, or
 
 $$
 \omega = \frac{2\pi \times 9{,}375}{60} = 981.7 \text{ rad/s}
@@ -81,7 +81,7 @@ $$
 
 Combined motor-and-controller efficiency is $449 / 540 = 0.83$, and static thrust-to-weight ratio is $19.7 / 35.26 = 0.56$.
 
-**Comparison with bench measurements.** The bench table on [page 6.2](motor-and-battery.md) lists this exact propeller at 14.8 V static: 9,290 rpm, 36.9 A, and 1,920 g ($1.920 \times 9.81 = 18.8$ N). Our coupled model runs 0.9% faster, draws 1.1% less current, and predicts 4.8% more thrust, which indicates the typical accuracy of the numbers on this page. Remember that two extrapolations are present: propeller coefficients measured near 6,000 rpm are applied up to 9,375 rpm ([page 6.1](propellers.md)), and motor constants fitted at full throttle are applied at partial throttle below (page 6.2).
+**Comparison with bench measurements.** The bench table on [page 6.2](motor-and-battery.md) lists this exact propeller at 14.8 V static: 9,290 rpm, 36.9 A, and 1,920 g ($1.920 \times 9.81 = 18.8$ N). The coupled model runs 0.9% faster, draws 1.1% less current, and predicts 4.8% more thrust, which indicates the typical accuracy of the numbers on this page. Remember that two extrapolations are present: propeller coefficients measured near 6,000 rpm are applied up to 9,375 rpm ([page 6.1](propellers.md)), and motor constants fitted at full throttle are applied at partial throttle below (page 6.2).
 
 {numref}`fig-operating-point` displays both the static full-throttle intersection and the cruise operating point.
 
@@ -117,7 +117,7 @@ The last row is different from the comparison at the same power on [page 6.1](pr
 
 ## The cost of assuming the rotation speed
 
-A frequent shortcut estimates propeller rpm simply as $K_v V_B$. For our example, that yields $760 \times 14.8 = 11{,}248$ rpm, or
+A frequent shortcut estimates propeller rpm as $K_v V_B$. For the example, that yields $760 \times 14.8 = 11{,}248$ rpm, or
 
 $$
 \frac{11{,}248}{9{,}375} = 1.20
@@ -139,7 +139,7 @@ Repeating the torque balance across flight speeds and throttle settings maps out
 Thrust available and level-flight drag for the example survey aircraft at 14.8 V, using the forward-CG trimmed drag polar from page 5.4. Steady level flight is possible wherever thrust exceeds drag; partial-throttle curves terminate at the highest measured advance ratio.
 :::
 
-In steady flight, required thrust is known from the drag polar and we solve for the throttle setting that supplies it. Consider cruise at 24 m/s: dynamic pressure is $\tfrac{1}{2} \times 1.225 \times 24^2 = 352.8$ Pa, giving a lift coefficient of
+In steady flight, required thrust is known from the drag polar, and the unknown is the throttle setting that supplies it. Consider cruise at 24 m/s: dynamic pressure is $\tfrac{1}{2} \times 1.225 \times 24^2 = 352.8$ Pa, giving a lift coefficient of
 
 $$
 C_L = \frac{35.26}{352.8 \times 0.314} = 0.318
@@ -187,15 +187,15 @@ $$
 
 :::
 
-Notice the two distinct currents in {numref}`tbl-flight-powers`. Motor current flows through the windings and governs motor heating and motor wire gauge. Battery current equals battery power divided by pack voltage ($183.3 / 14.8 = 12.4$ A in cruise); it governs battery wire sizing and depletes pack capacity. The two currents are equal only at full throttle.
+{numref}`tbl-flight-powers` lists two distinct currents. Motor current flows through the windings and governs motor heating and motor wire gauge. Battery current equals battery power divided by pack voltage ($183.3 / 14.8 = 12.4$ A in cruise); it governs battery wire sizing and depletes pack capacity. The two currents are equal only at full throttle.
 
-Two additional flight-envelope metrics follow from {numref}`fig-thrust-map`. At 14.8 V, full-throttle thrust intersects drag at 31.8 m/s. Accounting for pack internal resistance from page 6.2, maximum level speed reaches 34.1 m/s on a freshly charged pack and drops to 30.4 m/s on a pack at nominal open-circuit voltage. Whenever downstream chapters require maximum level speed (for example, structural or control-surface hinge loads), use the full-pack figure of 34.1 m/s. Note that both maximum speeds occur well above the wind-tunnel test rpm and thus extrapolate the propeller data.
+Two additional flight-envelope metrics follow from {numref}`fig-thrust-map`. At 14.8 V, full-throttle thrust intersects drag at 31.8 m/s. Accounting for pack internal resistance from page 6.2, maximum level speed reaches 34.1 m/s on a freshly charged pack and drops to 30.4 m/s on a pack at nominal open-circuit voltage. Whenever downstream chapters require maximum level speed (for example, structural or control-surface hinge loads), use the full-pack figure of 34.1 m/s. Both maximum speeds occur well above the wind-tunnel test rpm and thus extrapolate the propeller data.
 
 At the 24 m/s cruise speed, full throttle produces 13.2 N of thrust at 436 W shaft power, meaning steady cruise uses $156.2 / 436 = 0.36$ of available power. Recall that [Chapter 2](../chapter-2/five-constraints.md) set a cruise power fraction limit $\Phi = 0.75$ as an upper bound on allowable cruise throttle. The actual fraction in use is an analysis output (at the Chapter 2 design point, the cruise constraint itself required only 0.27 because another constraint sized the powerplant). That the cruise throttle setting $\delta_t$ also equals 0.75 is purely coincidental: $\Phi$ is a ratio of shaft powers, whereas $\delta_t$ is a fraction of battery voltage.
 
 ## The takeoff
 
-[Page 6.2](motor-and-battery.md) estimated a required mean takeoff thrust of 15.43 N. With thrust available now known as a function of airspeed, we can integrate the runway equation of motion from Chapter 2 directly:
+[Page 6.2](motor-and-battery.md) estimated a required mean takeoff thrust of 15.43 N. With thrust available now known as a function of airspeed, the runway equation of motion from Chapter 2 can be integrated directly:
 
 $$
 \frac{W_0}{g}\,\frac{dV}{dt} = T(V) - D - \mu\left(W_0 - L\right)
@@ -255,7 +255,7 @@ Summary of component and performance limits corresponding to {numref}`tbl-checks
 
 As noted on page 6.2, the no-load rpm check is conservative. With the propeller installed on a full pack, loaded rpm peaks at maximum level speed at 10,500 rpm, well inside the 13,636 rpm limit. A motor-propeller candidate that fails the no-load screen should be evaluated at loaded peak rpm before rejection; however, because a propeller unloads during a steep dive, any system relying on aerodynamic load to stay within its rpm limit also requires an operational dive-speed restriction.
 
-Always sweep across the entire airspeed range to locate peak current and power, as the worst case does not always occur statically. At 14.8 V, for instance, current in our example is 36.5 A at rest but rises slightly to 37.0 A at 14 m/s because $C_P$ increases modestly before dropping off. Any RFP electrical power cap must likewise be verified at the battery terminals at this worst-case airspeed on a fully charged pack.
+Always sweep across the entire airspeed range to locate peak current and power, as the worst case does not always occur statically. At 14.8 V, for instance, current in the example is 36.5 A at rest but rises slightly to 37.0 A at 14 m/s because $C_P$ increases modestly before dropping off. Any RFP electrical power cap must likewise be verified at the battery terminals at this worst-case airspeed on a fully charged pack.
 
 Present your own candidate trade study in the format of {numref}`tbl-checks`: one row per check, stating pack state, computed value, limit, and which candidates fail each gate.
 
@@ -302,9 +302,9 @@ Comparison of assumed and computed efficiencies from {numref}`tbl-efficiencies` 
 
 Feed each set back to its respective chapter: {numref}`tbl-efficiencies-full` updates the constraint diagram, while {numref}`tbl-efficiencies` updates mission energy. Substituting the partial-throttle climb efficiency of 0.70 into the Chapter 2 climb constraint would underpredict required installed power.
 
-In our example, every computed efficiency matches or exceeds its initial assumption, but do not take that outcome for granted. Here our early estimates were conservative and the 11 × 8.5 pitch matches the mission well, placing turns, survey lines, and cruise right near peak efficiency. Selecting an under-pitched propeller for cruise would reverse the gap.
+In the example, every computed efficiency matches or exceeds its initial assumption, but do not take that outcome for granted. Here the early estimates were conservative and the 11 × 8.5 pitch matches the mission well, placing turns, survey lines, and cruise right near peak efficiency. Selecting an under-pitched propeller for cruise would reverse the gap.
 
-Notice also that while the Chapter 2 design point asked for 487 W at the shaft ([page 6.2](motor-and-battery.md)), this matched system delivers 449 W statically. That 487 W figure included Chapter 2's 1.1 design-point margin; bare takeoff with the 15.43 N mean thrust and assumed 0.50 propeller efficiency required only
+While the Chapter 2 design point asked for 487 W at the shaft ([page 6.2](motor-and-battery.md)), this matched system delivers 449 W statically. That 487 W figure included Chapter 2's 1.1 design-point margin; bare takeoff with the 15.43 N mean thrust and assumed 0.50 propeller efficiency required only
 
 $$
 \frac{15.43 \times 14.4}{0.50} = 444 \text{ W}
@@ -314,7 +314,7 @@ Thus, 449 W would satisfy the 30 m runway even at 0.50 efficiency, while the ext
 
 ## Back to the weight estimate
 
-With computed battery powers in hand, we can recalculate total mission energy using the segment durations from Chapter 3 ({numref}`tbl-energy-check`).
+With computed battery powers in hand, total mission energy can be recalculated using the segment durations from Chapter 3 ({numref}`tbl-energy-check`).
 
 :::{table} Updated mission energy for the example survey aircraft using computed battery powers, compared with the Chapter 3 estimate.
 :label: tbl-energy-check
@@ -342,9 +342,9 @@ $$
 \frac{29.63}{0.80 \times 0.95} = 39.0 \text{ Wh}
 $$
 
-corresponding to $39.0 / 14.8 = 2.64$ Ah, or $39.0 / 150 = 0.260$ kg of cells. Our selected 3.3 Ah pack stores 48.84 Wh at a mass of 0.326 kg.
+corresponding to $39.0 / 14.8 = 2.64$ Ah, or $39.0 / 150 = 0.260$ kg of cells. The selected 3.3 Ah pack stores 48.84 Wh at a mass of 0.326 kg.
 
-Always compare consistent definitions when reporting an {term}`energy margin`. Chapter 3 sized its pack at $1 / (0.80 \times 0.95) = 1.32$ times mission energy based solely on the two capacity factors. Because our commercial 3.3 Ah pack is larger than that minimum, its total stored energy is $48.84 / 34.93 = 1.40$ times the Chapter 3 mission energy and $48.84 / 29.63 = 1.65$ times our updated mission energy. After applying the two derating factors, usable energy is $0.80 \times 0.95 \times 48.84 = 37.12$ Wh, or $37.12 / 29.63 = 1.25$ times updated mission demand.
+Always compare consistent definitions when reporting an {term}`energy margin`. Chapter 3 sized its pack at $1 / (0.80 \times 0.95) = 1.32$ times mission energy based solely on the two capacity factors. Because the commercial 3.3 Ah pack is larger than that minimum, its total stored energy is $48.84 / 34.93 = 1.40$ times the Chapter 3 mission energy and $48.84 / 29.63 = 1.65$ times the updated mission energy. After applying the two derating factors, usable energy is $0.80 \times 0.95 \times 48.84 = 37.12$ Wh, or $37.12 / 29.63 = 1.25$ times updated mission demand.
 
 Your team now faces a standard design trade-off: downsizing the battery reduces takeoff weight and power demand, whereas keeping the 3.3 Ah pack preserves reserve for headwinds or a go-around. Because most mission energy is consumed at partial throttle, where the motor model has not been validated (page 6.2), run partial-throttle bench tests before committing to a smaller battery. Either way, close the sizing loop by re-running the weight estimate with actual motor, speed controller, propeller, and battery masses. Keep in mind that any net weight increase cascades through thrust, motor, and battery sizing according to the growth factor introduced on [page 3.3](../chapter-3/takeoff-weight.md).
 
@@ -372,7 +372,7 @@ $$
 
 This contribution is significant: [page 5.3](../chapter-5/static-stability.md) set aside a nose-up moment coefficient allowance of 0.10 to cover unmodeled takeoff rotation effects, including thrust offset. Document the vertical offset $z_T$ explicitly and incorporate $C_{M,T}$ into your [page 5.4](../chapter-5/trim.md) trim and stability analysis.
 
-**Fuselage blockage.** Unlike an open test stand, an airframe places a fuselage directly in the slipstream. Our example fuselage has a 0.12 m diameter behind the 0.2794 m propeller disk, obstructing
+**Fuselage blockage.** Unlike an open test stand, an airframe places a fuselage directly in the slipstream. The example fuselage has a 0.12 m diameter behind the 0.2794 m propeller disk, obstructing
 
 $$
 \left(\frac{0.12}{0.2794}\right)^2 = 0.184

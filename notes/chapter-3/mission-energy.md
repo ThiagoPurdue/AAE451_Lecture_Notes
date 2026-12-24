@@ -33,7 +33,7 @@ The {term}`specific energy` $e_B$ of a battery is the energy stored per unit mas
 
 A pack label specifies nominal voltage and capacity, and a scale gives pack mass. Consider a sample 14.8 V, 3.0 Ah pack with a mass of 0.296 kg. It stores $14.8 \times 3.0 = 44.4$ Wh, giving a specific energy of $44.4 / 0.296 = 150$ Wh/kg. Compute this figure for an actual pack of the type you plan to purchase, including wires and connector.
 
-Because weights in this chapter are forces, we need energy per unit weight, $\rho_B$. Since one watt-hour equals 3,600 J,
+Because weights in this chapter are forces, the calculation needs energy per unit weight, $\rho_B$. Since one watt-hour equals 3,600 J,
 
 $$
 150 \times 3{,}600 = 540{,}000\ \text{J/kg}
@@ -110,15 +110,15 @@ f = \frac{V\,t}{\eta_p\,\eta_m\,\rho_B}\left(\frac{\cos\gamma}{L/D} + \sin\gamma
 f = \frac{t}{\eta_m\,(W/P)\,\rho_B}
 :::
 
-Assuming uniform acceleration from rest to liftoff speed $V_\text{TO}$ over ground roll $S_\text{TO}$ gives $t = 2\,S_\text{TO}/V_\text{TO}$. We evaluate this using the maximum ground roll permitted by the requirement.
+Assuming uniform acceleration from rest to liftoff speed $V_\text{TO}$ over ground roll $S_\text{TO}$ gives $t = 2\,S_\text{TO}/V_\text{TO}$. Evaluate this using the maximum ground roll permitted by the requirement.
 
-**Warm-up.** The motor also draws power on the ground during preflight checks, taxiing, and any aborted takeoff attempt. We model this allowance as an equivalent number $N$ of full-throttle takeoffs, setting its segment fraction to $N$ times the takeoff fraction (equivalent to a longer run at partial throttle).
+**Warm-up.** The motor also draws power on the ground during preflight checks, taxiing, and any aborted takeoff attempt. This allowance is modeled as an equivalent number $N$ of full-throttle takeoffs, with its segment fraction set to $N$ times the takeoff fraction (equivalent to a longer run at partial throttle).
 
 **Descent and landing.** These segments require minimal power. Modeling the return leg as level cruise over its entire distance covers their energy.
 
 ## The lift-to-drag ratio of each segment
 
-Because {term}`lift-to-drag ratio` varies with airspeed, we evaluate it from the {term}`drag polar` of [page 2.2](../chapter-2/five-constraints.md) at the design-point wing loading. In each segment, the lift coefficient is
+Because {term}`lift-to-drag ratio` varies with airspeed, evaluate it from the {term}`drag polar` of [page 2.2](../chapter-2/five-constraints.md) at the design-point wing loading. In each segment, the lift coefficient is
 
 $$
 C_L = \frac{n \cos\gamma}{q}\,\frac{W}{S}

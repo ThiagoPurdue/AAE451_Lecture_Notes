@@ -3,7 +3,7 @@ title: "9.3 Mission and payload"
 short_title: 9.3 Mission and payload
 ---
 
-Pages 9.1 and 9.2 evaluated the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft)'s performance one flight condition at a time: level flight, takeoff, climb, and turn. An actual survey mission strings these phases together on a single battery. [Chapter 3](../chapter-3/mission-energy.md) estimated total mission energy before the aircraft was designed, relying on assumed component efficiencies and lift-to-drag ratios. [Page 6.3](../chapter-6/matching.md) replaced those assumed efficiencies with computed battery power for the matched motor and propeller, while keeping Chapter 3's segment durations. Here we simulate the mission segment by segment for the built-up aircraft from Chapter 8, using the weight and center of gravity from [page 8.6](../chapter-8/mass-properties.md), the trimmed drag polar from [page 5.4](../chapter-5/trim.md), and the propulsion model from page 6.3. We then determine how much payload the aircraft can carry before a requirement fails.
+Pages 9.1 and 9.2 evaluated the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft)'s performance one flight condition at a time: level flight, takeoff, climb, and turn. An actual survey mission strings these phases together on a single battery. [Chapter 3](../chapter-3/mission-energy.md) estimated total mission energy before the aircraft was designed, relying on assumed component efficiencies and lift-to-drag ratios. [Page 6.3](../chapter-6/matching.md) replaced those assumed efficiencies with computed battery power for the matched motor and propeller, while keeping Chapter 3's segment durations. This page simulates the mission segment by segment for the built-up aircraft from Chapter 8, using the weight and center of gravity from [page 8.6](../chapter-8/mass-properties.md), the trimmed drag polar from [page 5.4](../chapter-5/trim.md), and the propulsion model from page 6.3. It then determines how much payload the aircraft can carry before a requirement fails.
 
 :::{note} Key takeaways
 - A segment-by-segment mission simulation assigns each phase its own airspeed and throttle setting while accounting for avionics draw and internal pack heating. The example aircraft needs 31.29 Wh of its 37.12 Wh usable energy, 1.66 Wh more than on page 6.3, because the energy saved by the faster climb and shorter ground roll is outweighed by the descent, circuit, and avionics.
@@ -14,7 +14,7 @@ Pages 9.1 and 9.2 evaluated the [example aircraft](../chapter-1/needs-and-conops
 
 ## The mission, segment by segment
 
-Chapter 3 represented the survey flight as a {term}`mission profile`, assigning each segment a fraction of takeoff weight. A segment-by-segment simulation replaces those fractions with actual flight operating points: for each segment we determine the flight speed, the throttle setting required to hold that speed, and the resulting battery power, then multiply power by segment duration to obtain energy. The simulation rests on six assumptions:
+Chapter 3 represented the survey flight as a {term}`mission profile`, assigning each segment a fraction of takeoff weight. A segment-by-segment simulation replaces those fractions with actual flight operating points: for each segment it determines the flight speed, the throttle setting required to hold that speed, and the resulting battery power, then multiplies power by segment duration to obtain energy. The simulation rests on six assumptions:
 
 - **Aircraft.** Total mass is 3.591 kg with the camera installed, giving $W$ = 35.23 N. The built-up {term}`center of gravity` is held at 29.4% of {term}`mean aerodynamic chord`, and aerodynamic drag follows the {term}`trimmed polar` from page 5.4 at that position.
 - **Atmosphere.** Sea level on a standard day ($\rho$ = 1.225 kg/m³) in calm air; wind effects are added later on this page.
@@ -51,7 +51,7 @@ where $P_\text{av}$ = 7.2 W, $V_B$ = 14.8 V at the speed controller, and $R_\tex
 
 :::
 
-**Warm-up and ground roll.** Chapter 3 budgeted 10 equivalent full-throttle takeoff runs on the ground for preflight checks, taxiing, and aborted starts, giving $10 \times 4.17 = 41.7$ s ([page 3.2](../chapter-3/mission-energy.md)). We retain that duration here because ground checks do not become shorter simply because the computed ground roll decreased; as noted on page 3.2, your team should replace 41.7 s with your own timed procedure. At static full throttle, the cells deliver 586.0 W. The aircraft then accelerates to liftoff at 1.2 times the built-up stall speed, $1.2 \times 11.44 = 13.73$ m/s, lifting off after 21.4 m and 3.046 s ([page 9.2](takeoff-climb-turn.md)).
+**Warm-up and ground roll.** Chapter 3 budgeted 10 equivalent full-throttle takeoff runs on the ground for preflight checks, taxiing, and aborted starts, giving $10 \times 4.17 = 41.7$ s ([page 3.2](../chapter-3/mission-energy.md)). That duration is retained here because ground checks do not become shorter when the computed ground roll decreases; as noted on page 3.2, your team should replace 41.7 s with your own timed procedure. At static full throttle, the cells deliver 586.0 W. The aircraft then accelerates to liftoff at 1.2 times the built-up stall speed, $1.2 \times 11.44 = 13.73$ m/s, lifting off after 21.4 m and 3.046 s ([page 9.2](takeoff-climb-turn.md)).
 
 **Climb.** The aircraft climbs at full throttle at the best-rate-of-climb speed from page 9.2, 19.17 m/s. With a climb angle of 20.2° and a climb rate of 6.63 m/s, reaching the 100 m survey altitude takes 15.09 s.
 
@@ -83,7 +83,7 @@ leaving $37.12 - 31.29 = 5.83$ Wh remaining at landing.
 
 ## Height, power, and state of charge
 
-While {numref}`tbl-mission-segments` summarizes segment totals, a time history shows when energy is consumed and how close the battery approaches its usable floor. We define {term}`state of charge` as the fraction of total stored energy remaining in the pack, so usable energy is exhausted when state of charge drops to $1 - 0.80 \times 0.95 = 0.24$, or 24%. Because some tools instead define state of charge on usable energy alone (running from 100% down to 0 at that floor), always state which convention you report.
+While {numref}`tbl-mission-segments` summarizes segment totals, a time history shows when energy is consumed and how close the battery approaches its usable floor. This page defines {term}`state of charge` as the fraction of total stored energy remaining in the pack, so usable energy is exhausted when state of charge drops to $1 - 0.80 \times 0.95 = 0.24$, or 24%. Because some tools instead define state of charge on usable energy alone (running from 100% down to 0 at that floor), always state which convention you report.
 
 :::{figure} figures/p93-mission.svg
 :label: fig-mission-history
@@ -145,7 +145,7 @@ whereas the newly modeled segments add $0.84 + 1.69 = 2.53$ Wh and internal pack
 
 ## The energy left
 
-We can express the 5.83 Wh remaining at landing in three practical ways:
+The 5.83 Wh remaining at landing can be expressed in three practical ways:
 
 **As additional survey lines.** Each additional line-and-turn pair requires $1.167 + 0.2254 = 1.392$ Wh, so usable energy supports
 
@@ -157,7 +157,7 @@ survey lines in calm air (14 whole lines).
 
 **As battery mass.** The pack from page 6.3 weighs 326 g at a {term}`specific energy` of 150 Wh/kg. The remaining 5.83/37.12 fraction of usable energy corresponds to $5.83 / 37.12 \times 326 = 51$ g of battery mass. Downsizing the pack would trim that mass, and the lighter aircraft would in turn demand slightly less energy.
 
-**As a wind reserve.** As the wind analysis below shows, an 8 m/s wind consumes 4.73 Wh of this margin, leaving only 1.10 Wh. That 51 g of battery cannot simply be removed. Note that the 24% unusable floor is already protected by the capacity factors and is separate from the 5.83 Wh margin.
+**As a wind reserve.** As the wind analysis below shows, an 8 m/s wind consumes 4.73 Wh of this margin, leaving only 1.10 Wh. That 51 g of battery cannot simply be removed. The 24% unusable floor is already protected by the capacity factors and is separate from the 5.83 Wh margin.
 
 ## The full-throttle burst
 
@@ -182,7 +182,7 @@ Either operational control belongs on the preflight checklist alongside a hard r
 
 ## The same mission in wind
 
-The wind requirement on [page 1.3](../chapter-1/requirements.md) specifies flying the survey in a steady wind of at least 8 m/s. We re-run the mission with an 8 m/s wind aligned with both transit (headwind outbound) and survey lines (headwind on alternating lines). Turns remain at the same airspeed and duration, neglecting ground-track drift.
+The wind requirement on [page 1.3](../chapter-1/requirements.md) specifies flying the survey in a steady wind of at least 8 m/s. The mission is re-run with an 8 m/s wind aligned with both transit (headwind outbound) and survey lines (headwind on alternating lines). Turns remain at the same airspeed and duration, neglecting ground-track drift.
 
 Flown into an 8 m/s headwind, a survey line has a ground speed of 8 m/s; flown downwind, its ground speed is 24 m/s. Flying one upwind and one downwind line takes
 
@@ -217,9 +217,9 @@ Either option saves more energy than the 1.10 Wh wind margin, though transit tim
 
 ## The maximum payload
 
-The baseline camera from [page 3.3](../chapter-3/takeoff-weight.md) weighs 0.70 kg, and a customer will naturally ask how much extra payload the aircraft can carry. We sweep payload mass from 0 to 1.3 kg in 0.1 kg increments (14 points), adding it to the 2.8913 kg payload-free mass (battery installed) and recomputing every weight-dependent metric at each point. Each requirement fails at a distinct payload mass, and the lowest of those crossings defines the maximum payload.
+The baseline camera from [page 3.3](../chapter-3/takeoff-weight.md) weighs 0.70 kg, and a customer will naturally ask how much extra payload the aircraft can carry. A payload sweep from 0 to 1.3 kg in 0.1 kg increments (14 points) adds each mass to the 2.8913 kg payload-free mass (battery installed) and recomputes every weight-dependent metric at each point. Each requirement fails at a distinct payload mass, and the lowest of those crossings defines the maximum payload.
 
-We hold the center of gravity fixed at its camera-installed value during the sweep, a simplification verified at the end of this section. {numref}`tbl-payload-limits` lists all seven limits in the order encountered; each entry is rounded down so that the reported payload still satisfies its requirement.
+The center of gravity is held fixed at its camera-installed value during the sweep, a simplification verified at the end of this section. {numref}`tbl-payload-limits` lists all seven limits in the order encountered; each entry is rounded down so that the reported payload still satisfies its requirement.
 
 :::{table} Payload limit for each weight-dependent requirement of the example aircraft (center of gravity held at the camera-installed position, values rounded down). Baseline camera mass from page 3.3 is 0.70 kg.
 :label: tbl-payload-limits
@@ -242,7 +242,7 @@ $$
 m = \frac{1.225 \times 0.314 \times 1.4 \times 12^2}{2 \times 9.81} = 3.9524\ \text{kg}
 $$
 
-yielding a payload limit of $3.9524 - 2.8913 = 1.0611$ kg, or 1.061 kg rounded down. The total mass requirement from page 1.3 gives $4.0 - 2.8913 = 1.1087$ kg (1.108 kg rounded down), and turn lift coefficient reaches the 0.972 stall-margin cap at 1.195 kg. The remaining four limits require numerical root-finding: at each payload mass we re-run the calm-air and 8 m/s wind missions, integrate the ground roll, and solve the climb equations, then use bisection to pinpoint each crossing. Two limits lie well beyond the 1.3 kg sweep: calm-air survey lines fail at 1.83 kg, and climb angle fails at 4.2 kg (where total aircraft mass would exceed 7 kg, far above the 4.0 kg limit).
+yielding a payload limit of $3.9524 - 2.8913 = 1.0611$ kg, or 1.061 kg rounded down. The total mass requirement from page 1.3 gives $4.0 - 2.8913 = 1.1087$ kg (1.108 kg rounded down), and turn lift coefficient reaches the 0.972 stall-margin cap at 1.195 kg. The remaining four limits require numerical root-finding: at each payload mass the sweep re-runs the calm-air and 8 m/s wind missions, integrates the ground roll, and solves the climb equations, then uses bisection to pinpoint each crossing. Two limits lie well beyond the 1.3 kg sweep: calm-air survey lines fail at 1.83 kg, and climb angle fails at 4.2 kg (where total aircraft mass would exceed 7 kg, far above the 4.0 kg limit).
 
 :::{figure} figures/p93-payload.svg
 :label: fig-payload-limits

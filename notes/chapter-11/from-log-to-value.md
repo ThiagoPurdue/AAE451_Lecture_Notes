@@ -3,9 +3,9 @@ title: "11.2 From the log to a measured value"
 short_title: 11.2 From log to value
 ---
 
-The aircraft has landed, and the flight controller holds a file with a few hundred thousand lines. None of these lines gives the ground roll. We have to decide which signals show the liftoff, integrate a speed, remove a delay, and correct a sensor. Two people who make these decisions differently get different ground rolls from the same file, so each decision has to be written down with the value.
+The aircraft has landed, and the flight controller holds a file with a few hundred thousand lines. None of these lines gives the ground roll. You have to decide which signals show the liftoff, integrate a speed, remove a delay, and correct a sensor. Two people who make these decisions differently get different ground rolls from the same file, so each decision has to be written down with the value.
 
-On this page we go through one flight of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) from the takeoff to the landing. **The flight is invented.** We simulated it with the performance model of Chapter 9, gave the simulated aircraft the mass of page 11.1, more drag, longer grass, and wind, and added noise, delay, and vibration to the sensors. The values on this page were then found in that log with the steps described here. At the end we compare them with the values we had put in, which nobody can do for a real flight.
+This page goes through one flight of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) from the takeoff to the landing. **The flight is invented.** It was simulated with the performance model of Chapter 9, with the mass of page 11.1, more drag, longer grass, and wind, and with noise, delay, and vibration added to the sensors. The values on this page were then found in that log with the steps described here. At the end the page compares them with the values that went into the simulation, which nobody can do for a real flight.
 
 :::{note} Key takeaways
 - Plot the whole flight first: height, airspeed, and electrical power against time. Divide it into phases before you compute anything.
@@ -44,7 +44,7 @@ A log is a set of tables called messages. Each message has a name, columns with 
 
 The message XKF1 comes from an estimator that the flight controller runs. The estimator combines the GPS with the accelerometers, the gyroscopes, the compass, and the barometer. Its output is smoother than the GPS and has the GPS delay removed, so it is the best source for the ground speed. The estimator counts down as positive, so the climb rate is −VD and the height is −PD.
 
-**Two sources of height.** With the default settings the estimator takes its height from the barometer (parameter `EK3_SRC1_POSZ`), so −PD carries the errors of the barometer. The altitude of the GPS, GPS.Alt, is the independent second source. It is coarser, so use it to check the height of the climb and of the laps, and not to find the liftoff. Assignment A11 asks for the same: distance from the GPS, and altitude from the flight controller, checked against the GPS. The ground speed of the estimator, which we integrate below, comes from the GPS velocity.
+**Two sources of height.** With the default settings the estimator takes its height from the barometer (parameter `EK3_SRC1_POSZ`), so −PD carries the errors of the barometer. The altitude of the GPS, GPS.Alt, is the independent second source. It is coarser, so use it to check the height of the climb and of the laps, and not to find the liftoff. Assignment A11 asks for the same: distance from the GPS, and altitude from the flight controller, checked against the GPS. The ground speed of the estimator, which is integrated below, comes from the GPS velocity.
 
 **Time.** Every row carries TimeUS, the time in microseconds since power up. Divide it by 1,000,000 to get seconds. Two rows of different messages with the same row number do not belong to the same moment, because the messages have different rates. To combine two signals, interpolate one of them at the times of the other. In MATLAB, `interp1` does this.
 
@@ -102,7 +102,7 @@ where $V_g$ is the ground speed, $\sqrt{V_\text{north}^2 + V_\text{east}^2}$. Wh
 Computed from the invented log. The ground speed does not show the liftoff at all, the vibration shows it best, and the height shows it late.
 :::
 
-- **Vertical acceleration.** Wheels on grass shake the aircraft. In the air the shaking drops to what the propeller causes. We compute the standard deviation of AccZ in a window of 0.4 s. It reaches 3.08 m/s² late in the roll and settles at 1.04 m/s² in the climb. Liftoff is the moment, after the highest value, at which the standard deviation falls below the level halfway between the two, 2.06 m/s², and stays below.
+- **Vertical acceleration.** Wheels on grass shake the aircraft. In the air the shaking drops to what the propeller causes. Compute the standard deviation of AccZ in a window of 0.4 s. It reaches 3.08 m/s² late in the roll and settles at 1.04 m/s² in the climb. Liftoff is the moment, after the highest value, at which the standard deviation falls below the level halfway between the two, 2.06 m/s², and stays below.
 - **Climb rate.** The first time −VD stays above 0.5 m/s is 121.90 s. This criterion is reliable but late, because the aircraft needs time to build up a climb rate.
 - **Barometer.** The height passes 1 m at 122.81 s. This is the latest of all. The pressure inside the fuselage changes with speed, and during the roll the height reads 0.5 m too low. The height of the estimator follows the barometer and shows this error too.
 
@@ -144,7 +144,7 @@ Use the video as the independent check. Place the camera at the side of the runw
 
 ## The climb
 
-We measure the height from the start of the roll. Average the height over the seconds before the takeoff and subtract it. The altitude of the GPS is measured from sea level, and the barometer drifts with the weather, so neither starts at zero by itself.
+The height is measured from the start of the roll. Average the height over the seconds before the takeoff and subtract it. The altitude of the GPS is measured from sea level, and the barometer drifts with the weather, so neither starts at zero by itself.
 
 The aircraft reaches 100 m at 137.74 s, so the time from liftoff is $137.74 - 121.31 = 16.4$ s, and the average rate of climb is
 
@@ -156,7 +156,7 @@ A straight line fitted to the height between 20 and 80 m has a slope of 6.74 m/s
 
 ## Laps, distance, and speed
 
-A lap needs a line on the ground. We use the start line and record each time the position crosses it in the same direction ({numref}`fig-ft-track`).
+A lap needs a line on the ground. Use the start line and record each time the position crosses it in the same direction ({numref}`fig-ft-track`).
 
 :::{figure} figures/p112-track.svg
 :label: fig-ft-track
@@ -182,7 +182,7 @@ The position comes in 10 samples per second, and the aircraft moves more than a 
 
 The distance is the integral of the ground speed, as in the ground roll. Compare it with the length of the course: two lines of 750 m and two half circles of 40 m radius are 1,751 m. An aircraft that flies wide turns covers more, and that extra distance costs energy.
 
-The height in the table is the height of the estimator. As a check, subtract from GPS.Alt its mean value before the takeoff. Over the three laps this gives 99.1 m, against 99.7 m in the table, so the two sources agree. Single samples of the GPS altitude differ from the estimator by up to 3 m, which is why we take only the mean from it.
+The height in the table is the height of the estimator. As a check, subtract from GPS.Alt its mean value before the takeoff. Over the three laps this gives 99.1 m, against 99.7 m in the table, so the two sources agree. Single samples of the GPS altitude differ from the estimator by up to 3 m, which is why only the mean is taken from it.
 
 The three laps agree within about 3% in energy, which shows how well the measurement repeats. If one lap needed 20% more than the others, you would look for a gust, a wide turn, or a climb before you use the average.
 
@@ -218,7 +218,7 @@ which is 6% too low, because the battery was nearly full and its mean voltage wa
 (ft-wind)=
 ## The wind and the true airspeed
 
-The airspeed sensor has not been checked in flight yet, and we do not know the wind at 100 m. Both follow from the GPS, because the velocity over the ground is the velocity through the air plus the wind:
+The airspeed sensor has not been checked in flight yet, and the wind at 100 m is not known. Both follow from the GPS, because the velocity over the ground is the velocity through the air plus the wind:
 
 $$
 \vec V_g = \vec V + \vec w
@@ -230,9 +230,9 @@ $$
 V = \frac{11.53 + 19.65}{2} = 15.59\ \text{m/s}, \qquad w = \frac{19.65 - 11.53}{2} = 4.06\ \text{m/s}
 $$
 
-This finds only the part of the wind along the legs. With the turns we can find both components.
+This finds only the part of the wind along the legs. The turns give both components.
 
-**The circle.** Suppose the aircraft holds a constant airspeed and turns through all directions. The vector $\vec V$ keeps its length and changes its direction, so its tip draws a circle. Adding the wind moves the whole circle. If we plot the east component of the GPS velocity against the north component, the points lie on a circle whose radius is the true airspeed and whose center is the wind ({numref}`fig-ft-circle`).
+**The circle.** Suppose the aircraft holds a constant airspeed and turns through all directions. The vector $\vec V$ keeps its length and changes its direction, so its tip draws a circle. Adding the wind moves the whole circle. If you plot the east component of the GPS velocity against the north component, the points lie on a circle whose radius is the true airspeed and whose center is the wind ({numref}`fig-ft-circle`).
 
 :::{figure} figures/p112-circle.svg
 :label: fig-ft-circle
@@ -278,7 +278,7 @@ $$
 This is small in light wind, but it always has the same sign. The three-heading check of AC 90-89C (FAA, 2023, Section 5.8) uses such an average, so its result reads high by the same amount.
 :::
 
-**Wind and height.** At 2 m above the runway the hand-held anemometer read 2.4 m/s from 258°. At 100 m we find 4.15 m/s. Wind grows with height, because the ground slows the air near it. Use the wind at the runway for the takeoff and the landing, and the wind at the height of the laps for the laps.
+**Wind and height.** At 2 m above the runway the hand-held anemometer read 2.4 m/s from 258°. At 100 m the circle gives 4.15 m/s. Wind grows with height, because the ground slows the air near it. Use the wind at the runway for the takeoff and the landing, and the wind at the height of the laps for the laps.
 
 ## The correction of the airspeed sensor
 
@@ -390,7 +390,7 @@ A filter averages neighboring samples. If the window is much shorter than the ev
 
 ## Checking the steps against the values put in
 
-We know what we put into this invented flight, so we can check our results ({numref}`tbl-ft-truth`).
+What went into this invented flight is known, so the results can be checked ({numref}`tbl-ft-truth`).
 
 :::{table} Values given to the simulated flight and values found in its log.
 :label: tbl-ft-truth
@@ -408,9 +408,9 @@ We know what we put into this invented flight, so we can check our results ({num
 
 :::
 
-Everything measured over minutes is found within 1%. Everything that depends on one short event is off by more. The sink rate is 11% high, which alone moves the formula for the load factor from 3.78 to 4.08. The liftoff was found 0.1 s early, and the ground roll came out 1.3 m short. So we should not explain a difference of one meter in the ground roll on the next page, and we should fly more than one takeoff.
+Everything measured over minutes is found within 1%. Everything that depends on one short event is off by more. The sink rate is 11% high, which alone moves the formula for the load factor from 3.78 to 4.08. The liftoff was found 0.1 s early, and the ground roll came out 1.3 m short. So do not try to explain a difference of one meter in the ground roll, and fly more than one takeoff.
 
-For a real flight this table does not exist. We replace it with a second way to get the same value: the airspeed at liftoff from the sensor and from the GPS, the charge from the log and from the charger, the liftoff from the vibration and from the video.
+For a real flight this table does not exist. Replace it with a second way to get the same value: the airspeed at liftoff from the sensor and from the GPS, the charge from the log and from the charger, the liftoff from the vibration and from the video.
 
 ## Common mistakes
 

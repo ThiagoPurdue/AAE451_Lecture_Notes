@@ -95,13 +95,13 @@ Structure accounts for just over half of total mass and sits aft of the aircraft
 
 Chapter 3 also assumed an {term}`empty weight` (everything except battery and payload; [page 3.1](../chapter-3/empty-weight.md)). Summing the non-battery, non-payload groups gives $m_e$ = 1,908.5 + 180.9 + 200.0 + 275.9 = 2,565.3 g, yielding an {term}`empty weight fraction` of $W_e/W_0$ = 2.565/3.591 = 0.714. Chapter 3 assumed 0.72, corresponding to 0.72 × 3.594 = 2.588 kg. Empty mass came out 23 g below that target while the [Chapter 6](../chapter-6/motor-and-battery.md) battery came out slightly above its allocation, so the total weights nearly match. Record both values: as noted on page 3.1, the bottom-up build-up checks the conceptual estimate rather than retroactively overwriting it.
 
-The structural analyses on pages 8.2 to 8.4 used the center of gravity from this build-up, and the resulting spar and keel masses appear as rows in {numref}`tbl-mp-items`. This coupling is iterative: a heavier structural member shifts the center of gravity, which alters the applied loads and can change member sizing. Repeat the load, sizing, and weight build-up cycle until total mass and center of gravity converge. In our example, one iteration suffices because recomputing loads with the updated build-up selects the same spar and keel sections.
+The structural analyses on pages 8.2 to 8.4 used the center of gravity from this build-up, and the resulting spar and keel masses appear as rows in {numref}`tbl-mp-items`. This coupling is iterative: a heavier structural member shifts the center of gravity, which alters the applied loads and can change member sizing. Repeat the load, sizing, and weight build-up cycle until total mass and center of gravity converge. In the example, one iteration suffices because recomputing loads with the updated build-up selects the same spar and keel sections.
 
 The performance analysis of [Chapter 9](../chapter-9/level-flight.md) starts from this build-up: every speed, distance, and energy there is computed at the loaded weight and center of gravity of this page, and the payload sweep of [page 9.3](../chapter-9/mission-and-payload.md) starts from the weight without payload. Once the aircraft is finished, the weights measured on [page 11.1](../chapter-11/before-the-flight.md#the-finished-aircraft-on-the-scales) replace these estimates.
 
 ## The budget of Chapter 3
 
-[Page 3.3](../chapter-3/takeoff-weight.md#one-line-for-each-owner) divided the empty mass into lines, one for each owner, and kept a reserve. Now we compare each line with the build-up ({numref}`tbl-mp-budget`).
+[Page 3.3](../chapter-3/takeoff-weight.md#one-line-for-each-owner) divided the empty mass into lines, one for each owner, and kept a reserve. {numref}`tbl-mp-budget` compares each line with the build-up.
 
 :::{table} The empty mass of the example aircraft against the budget of page 3.3.
 :label: tbl-mp-budget
@@ -128,7 +128,7 @@ An overrun is covered in one of three ways, and the owner of the line has to sta
 
 Longitudinally, the center of gravity lies at $x$ = 0.3098 m with the camera installed and at $x$ = 0.3178 m with the camera removed. Laterally, it sits 1.1 mm and 1.3 mm right of the centerline because the pitot probe and airspeed sensor are mounted on the right wing at $y$ = 0.35 m; this small offset is expected given those asymmetric sensors. Vertically, it sits 11.0 mm and 17.2 mm above the fuselage centerline. Because the camera is mounted forward of and below the aircraft center of gravity, removing it shifts the center of gravity aft and upward.
 
-Because static margin is defined as a fraction of {term}`mean aerodynamic chord`, we express $x_\text{cg}$ in chord fractions. With $\bar c$ = 0.224 m and leading edge at $x_\text{LEMAC}$ = 0.244 m,
+Because static margin is defined as a fraction of {term}`mean aerodynamic chord`, $x_\text{cg}$ is expressed in chord fractions. With $\bar c$ = 0.224 m and leading edge at $x_\text{LEMAC}$ = 0.244 m,
 
 :::{math}
 :label: eq-mp-xbar
@@ -194,7 +194,7 @@ Until physical hardware is weighed, every tabulated mass carries uncertainty. If
 
 The shift scales with both the mass error and the component's moment arm from the center of gravity; a component located directly at the center of gravity causes zero shift regardless of its mass error.
 
-To quantify sensitivity, we assign representative uncertainty bands by source: ±20% for estimates, ±10% for sized components, and ±3% for datasheet items. {numref}`fig-mp-sensitivity` ranks the resulting center-of-gravity shifts. The tailcone dominates because it is an estimated 160 g mass located at $x$ = 0.775 m, 0.465 m aft of the center of gravity. If it comes out 20% lighter than estimated (by 32 g),
+To quantify sensitivity, the example assigns representative uncertainty bands by source: ±20% for estimates, ±10% for sized components, and ±3% for datasheet items. {numref}`fig-mp-sensitivity` ranks the resulting center-of-gravity shifts. The tailcone dominates because it is an estimated 160 g mass located at $x$ = 0.775 m, 0.465 m aft of the center of gravity. If it comes out 20% lighter than estimated (by 32 g),
 
 :::{math}
 \begin{aligned}
@@ -238,7 +238,7 @@ Those sums treat every component as a point mass. Each component also has a mome
 I_{xx} = \sum_i \left[ I_{xx,i}^\text{own} + m_i\left(y_i^2 + z_i^2\right) \right]
 :::
 
-with analogous expressions for $I_{yy}$ and $I_{zz}$. We estimate each component's self-inertia by approximating it as a simple uniform solid matching its outer envelope: a slender rod of length $L$ about its midpoint has $m L^2/12$, and a rectangular prism of sides $a$ and $b$ about the perpendicular central axis has $m(a^2 + b^2)/12$. In this example, every component is modeled as a uniform box using its dimensions from the Chapter 7 avionics register or layout drawings.
+with analogous expressions for $I_{yy}$ and $I_{zz}$. Estimate each component's self-inertia by approximating it as a simple uniform solid matching its outer envelope: a slender rod of length $L$ about its midpoint has $m L^2/12$, and a rectangular prism of sides $a$ and $b$ about the perpendicular central axis has $m(a^2 + b^2)/12$. In this example, every component is modeled as a uniform box using its dimensions from the Chapter 7 avionics register or layout drawings.
 
 Omitting self-inertia is a common modeling error, and in roll the resulting error is severe. Point masses alone yield $I_{xx}$ = 0.0189 kg·m², whereas including self-inertia gives 0.1651 kg·m², meaning a point-mass model underpredicts roll inertia by a factor of
 
@@ -261,7 +261,7 @@ accounting by itself for $100 \times 0.1295/0.1651 = 78$% of the aircraft's tota
 I_\text{wing} = m \left(\frac{b}{2}\right)^2 \frac{1/3 - (1 - \lambda)/4}{1 - (1 - \lambda)/2}
 :::
 
-For our taper ratio $\lambda$ = 0.6, this yields 0.1133 kg·m², 12.5% below the uniform-rod estimate; retaining the uniform-rod model keeps our roll-inertia estimate slightly conservative. Across all components, self-inertia accounts for $100 \times 0.1463/0.1651 = 88.6$% of $I_{xx}$ ({numref}`fig-mp-split`). In pitch and yaw, long moment arms to the tailcone and tail surfaces make the point-mass contribution much larger.
+For the example's taper ratio $\lambda$ = 0.6, this yields 0.1133 kg·m², 12.5% below the uniform-rod estimate; retaining the uniform-rod model keeps the roll-inertia estimate slightly conservative. Across all components, self-inertia accounts for $100 \times 0.1463/0.1651 = 88.6$% of $I_{xx}$ ({numref}`fig-mp-split`). In pitch and yaw, long moment arms to the tailcone and tail surfaces make the point-mass contribution much larger.
 
 :::{figure} figures/p86-inertia-split.svg
 :label: fig-mp-split

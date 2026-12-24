@@ -3,9 +3,9 @@ title: "11.4 Accidents and the design review"
 short_title: 11.4 Accidents and design review
 ---
 
-Two questions are left after the comparison of [page 11.3](comparing-and-learning.md). If a flight ended in an accident, we need to know why, because a team that repairs the aircraft without knowing the cause can lose it in the same way again. With or without an accident, we also want to know which decisions of the design we would change today.
+Two questions are left after the comparison of [page 11.3](comparing-and-learning.md). If a flight ended in an accident, you need to know why, because a team that repairs the aircraft without knowing the cause can lose it in the same way again. With or without an accident, you also need to know which decisions of the design you would change today.
 
-On this page we investigate an accident from the evidence to the corrective action. Then we review the design of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) with what the flight showed, and carry one change through every discipline. **The accident, its evidence, and the design change are invented.** The log of the accident was made by a simulation, like the flight of [page 11.2](from-log-to-value.md).
+This page describes the investigation of an accident from the evidence to the corrective action. It then reviews the design of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) with what the flight showed, and carries one change through every discipline. **The accident, its evidence, and the design change are invented.** The log of the accident was made by a simulation, like the flight of [page 11.2](from-log-to-value.md).
 
 :::{note} Key takeaways
 - Look after the people first. Then collect photographs, written accounts, and records before anybody moves the aircraft or explains the event.
@@ -17,7 +17,7 @@ On this page we investigate an accident from the evidence to the corrective acti
 
 ## When a flight ends in an accident
 
-Some test aircraft are lost, and we expect this in the course. What the team learns depends on the first hour. People want to know what happened, somebody has a theory within a minute, and evidence is picked up and thrown in a box.
+Some test aircraft are lost, and this is expected in the course. What the team learns depends on the first hour. People want to know what happened, somebody has a theory within a minute, and evidence is picked up and thrown in a box.
 
 The method below follows the investigation rules of NASA (2020) in a form that fits a student team. Always look after the people first: make sure that nobody is hurt, that the battery is safe, and that the motor cannot start. Then stop and collect the evidence.
 
@@ -96,13 +96,13 @@ Before you test the cause you suspect, list the possible causes in five groups: 
 
 :::
 
-The log shows that the command and the motion separated. It cannot show why, because the servo output is recorded and the angle of the surface is not. So we ask what the aircraft would have done with a working elevator. The team flew the same stick movement in the simulator. Half a second after the stick reached its stop, the simulator shows a load factor of 1.6 and the log shows 0.7, so the elevator did not move.
+The log shows that the command and the motion separated. It cannot show why, because the servo output is recorded and the angle of the surface is not. So the question is what the aircraft would have done with a working elevator. The team flew the same stick movement in the simulator. Half a second after the stick reached its stop, the simulator shows a load factor of 1.6 and the log shows 0.7, so the elevator did not move.
 
 The inspection gives the reason. The clevis, the small fork that holds the pushrod on the control horn, was open and off the horn. Its pin was straight, and the hole in the horn was round, so the impact did not pull it off. The keeper, the ring that prevents the clevis from opening, was missing. It was found in the toolbox.
 
 ### The root cause
 
-The pushrod came off the horn. This is the direct cause, but the investigation does not end with it. If we stop here, the lesson is "attach the pushrod better," and the next team will forget it too. We keep asking what allowed it.
+The pushrod came off the horn. This is the direct cause, but the investigation does not end with it. If the team stops here, the lesson is "attach the pushrod better," and the next team will forget it too. Keep asking what allowed it.
 
 :::{prf:definition} Root cause and contributing factor
 :label: def-root-cause
@@ -156,7 +156,7 @@ Take three decisions from the design log, where you wrote what you expected at t
 :::{table} Three decisions of the example aircraft, looked at again after the flight.
 :label: tbl-ft-decisions
 
-| Decision | What we expected | What happened | Today |
+| Decision | What was expected | What happened | Today |
 | --- | --- | --- | --- |
 | Wheels of 70 mm diameter (page 5.2) | small drag, and a rolling friction of 0.08 | 0.118 on the grass of the field; 33.7 m to take off in calm air ([page 11.3](comparing-and-learning.md)) | larger wheels, see below |
 | Battery sized with a reserve for wind (page 6.2) | energy above the need of the survey | energy of three laps 15% above the as-built value, and still 54 ha in wind | the same battery |
@@ -190,7 +190,7 @@ Computed for the example aircraft on the grass and in the air of the test day. E
 - **Half of the added drag** removed, by sealing the gaps: 33.5 m and 78 ha.
 - **Wheels of 100 mm:** 31.8 m and 66 ha.
 
-None of them alone reaches 30 m on this field. We follow the wheels here, because they are a small part with consequences in almost every discipline. The team first tested the idea on the ground. A set of 100 mm wheels on the loaded aircraft needed a pull of 3.1 N in the same grass, so $\mu = 3.1 / 36.49 = 0.085$.
+None of them alone reaches 30 m on this field. The example follows the wheels here, because they are a small part with consequences in almost every discipline. The team first tested the idea on the ground. A set of 100 mm wheels on the loaded aircraft needed a pull of 3.1 N in the same grass, so $\mu = 3.1 / 36.49 = 0.085$.
 
 The three wheels add 36 g together and 2,160 mm² of frontal area. With the drag coefficient of 0.25 from page 5.2,
 
@@ -198,7 +198,7 @@ $$
 \Delta C_{D_0} = \frac{0.25 \times 0.00216}{0.314} = 0.0017
 $$
 
-If we enter only the wheels in the input file, the takeoff improves, but the landing gear no longer passes its criteria. The aircraft stands 15 mm higher, so the tail-down angle grows from 15.7° to 17.0°. The tip-back angle has to be 2° larger, 19.0°. It is 18.7° with the camera and 16.4° without it. The overturn angle grows to 63.2°, above its limit of 63°. **The change is complete only after the answers of the other disciplines are in it.**
+If only the wheels are entered in the input file, the takeoff improves, but the landing gear no longer passes its criteria. The aircraft stands 15 mm higher, so the tail-down angle grows from 15.7° to 17.0°. The tip-back angle has to be 2° larger, 19.0°. It is 18.7° with the camera and 16.4° without it. The overturn angle grows to 63.2°, above its limit of 63°. **The change is complete only after the answers of the other disciplines are in it.**
 
 **The first answer** is to move the main wheels aft. Without the camera, the tip-back angle is large enough only from station 0.419 m. With the wheels there, the nose of the loaded aircraft lifts at 14.7 m/s, and the liftoff speed is 14.5 m/s. No station satisfies both criteria, so this answer does not work.
 
@@ -242,7 +242,7 @@ Three habits help a team find such a problem earlier:
 
 Name the relation whose prediction came closest to the flight and the one that was farthest from it, and give the reason for the second.
 
-**Closest** is the time to 100 m, which follows from the rate of climb $(T - D)V/W$. For the aircraft as built the code gives 16.4 s, and we measured 16.4 s. Page 11.3 showed that part of this agreement is chance, because two differences cancel. The liftoff speed, which follows $\sqrt{W/\rho}$, agrees without a cancellation, with 14.4 m/s from the code and 14.6 m/s measured.
+**Closest** is the time to 100 m, which follows from the rate of climb $(T - D)V/W$. For the aircraft as built the code gives 16.4 s, and the measured value is 16.4 s. Page 11.3 showed that part of this agreement is chance, because two differences cancel. The liftoff speed, which follows $\sqrt{W/\rho}$, agrees without a cancellation, with 14.4 m/s from the code and 14.6 m/s measured.
 
 **Farthest** is the ground roll, with 30.3 m computed and 18.3 m measured. The relation is correct, but it was used for calm air and a nominal battery, and the aircraft took off in a headwind with a full pack. With the wind, the battery, the liftoff speed, and the friction of the test, the same equation gives 17.9 m. One input was wrong: the rolling friction of 0.08 came from a table, and the grass of the field had 0.118. A pull with a spring scale before the first flight would have shown it.
 

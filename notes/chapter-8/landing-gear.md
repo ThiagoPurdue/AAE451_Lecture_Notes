@@ -3,7 +3,7 @@ title: "8.3 Landing gear placement and sizing"
 short_title: 8.3 Landing gear
 ---
 
-We first establish wheel placement geometrically relative to the {term}`center of gravity`, because discovering a placement error later forces a layout change. Next, we size the gear legs for landing loads. Our [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) uses the {term}`tricycle gear <Tricycle landing gear>` shown on [page 5.2](../chapter-5/drag-buildup.md): a music-wire nose leg and two music-wire main legs fitted with 70 mm wheels. [Page 8.4](fuselage-and-margins.md) traces those landing loads into the fuselage structure.
+This page first establishes wheel placement geometrically relative to the {term}`center of gravity`, because discovering a placement error later forces a layout change. Next, it sizes the gear legs for landing loads. The [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) uses the {term}`tricycle gear <Tricycle landing gear>` shown on [page 5.2](../chapter-5/drag-buildup.md): a music-wire nose leg and two music-wire main legs fitted with 70 mm wheels. [Page 8.4](fuselage-and-margins.md) traces those landing loads into the fuselage structure.
 
 :::{note} Key takeaways
 - Establish wheel geometry relative to the center of gravity before sizing the legs for loads. Measure every placement angle in the ground frame at both loading extremes: tip-back is critical at the aft center of gravity, whereas nose-wheel load, takeoff rotation, and overturn are critical at the forward center of gravity.
@@ -38,7 +38,7 @@ Schematic comparison of landing gear layouts for the example aircraft: top, its 
 - **Tricycle.** Stable on the ground and steered by the nose wheel, landing at a flat attitude. On a soft field, however, the nose wheel can dig in.
 - **Tail-dragger.** Lighter, with greater propeller clearance and better suitability for rough ground. Because the center of gravity sits aft of the main wheels, any yaw perturbation during ground roll tends to diverge unless actively corrected, risking a ground loop.
 
-We work through the tricycle layout in full for the example aircraft; the [tail-dragger criteria](#lg-taildragger) follow at the end of the placement section.
+This section works through the tricycle layout in full for the example aircraft; the [tail-dragger criteria](#lg-taildragger) follow at the end of the placement section.
 
 ## The design variables
 
@@ -62,7 +62,7 @@ For the example aircraft, coordinates are measured with $x$ aft from the nose an
 
 ## The ground frame and the height of the center of gravity
 
-Measure every placement angle in the ground frame. If the nose and main legs place the fuselage at unequal heights above the ground, the aircraft rests at a static pitch attitude $\theta_g$; rotate the geometry into a horizontal ground frame before measuring placement angles. In our example, all three axles lie at the same elevation, so $\theta_g$ = 0. Under static weight, the main legs deflect 2.9 mm, pitching the aircraft 0.46° nose-up; we neglect this small static deflection. Center-of-gravity height above the ground appears in most placement criteria:
+Measure every placement angle in the ground frame. If the nose and main legs place the fuselage at unequal heights above the ground, the aircraft rests at a static pitch attitude $\theta_g$; rotate the geometry into a horizontal ground frame before measuring placement angles. In the example, all three axles lie at the same elevation, so $\theta_g$ = 0. Under static weight, the main legs deflect 2.9 mm, pitching the aircraft 0.46° nose-up; this small static deflection is neglected. Center-of-gravity height above the ground appears in most placement criteria:
 
 :::{math}
 :label: eq-lg-hcg
@@ -140,7 +140,7 @@ h_{cg}\tan 15^\circ &= 0.24224 \times \tan 15^\circ \\
 \end{aligned}
 :::
 
-putting them at $x_m = 0.31778 + 0.0649 = 0.383$ m with a wheelbase $b = x_m - x_n$ of 0.333 m. The nose wheel already carries $0.0649/0.333 = 0.195$ (19.5%) of the weight even before the tail-down constraint moves the main wheels farther aft. For the example aircraft, we adopt an allowable range of 8 to 30% and verify the upper bound with the takeoff rotation check below. The nose wheel carries $0.09017/0.350$ = 0.258 (25.8%) of the weight with the camera installed and 23.5% with the camera removed. In your report, state the range you adopt and justify it.
+putting them at $x_m = 0.31778 + 0.0649 = 0.383$ m with a wheelbase $b = x_m - x_n$ of 0.333 m. The nose wheel already carries $0.0649/0.333 = 0.195$ (19.5%) of the weight even before the tail-down constraint moves the main wheels farther aft. For the example aircraft, the adopted allowable range is 8 to 30%, and the takeoff rotation check below verifies the upper bound. The nose wheel carries $0.09017/0.350$ = 0.258 (25.8%) of the weight with the camera installed and 23.5% with the camera removed. In your report, state the range you adopt and justify it.
 
 ## The overturn angle
 
@@ -185,7 +185,7 @@ With the camera installed, the forward shift brings the center of gravity closer
 
 ## Takeoff rotation
 
-At rotation speed, full nose-up elevator must lift the nose wheel off the ground. [Page 5.3](../chapter-5/static-stability.md) screened takeoff rotation using a simplified allowance for ground moments; here we sum all pitching moments about the main-wheel contact ({numref}`fig-lg-rotation`).
+At rotation speed, full nose-up elevator must lift the nose wheel off the ground. [Page 5.3](../chapter-5/static-stability.md) screened takeoff rotation using a simplified allowance for ground moments; this section sums all pitching moments about the main-wheel contact ({numref}`fig-lg-rotation`).
 
 :::{prf:definition} Rotation speed
 :label: def-lg-rotation
@@ -222,7 +222,7 @@ M_{ac} &= q S \bar{c}\, C_{m_0} \\
 \end{aligned}
 :::
 
-The horizontal tail operates at a lift coefficient of −0.65 ([page 5.3](../chapter-5/static-stability.md)), producing a 5.056 N download over its 0.0691 m² area. Consistent with page 5.3, we evaluate tail force at free-stream dynamic pressure without the in-flight tail efficiency factor used on [page 8.2](wing-and-tail.md), noting that full-throttle {term}`propeller wash` actually increases dynamic pressure over the tail on the ground. At full throttle, thrust is 17.76 N along a thrust line 0.225 m above the ground. The main wheels carry a vertical reaction of $N = W - L_w - L_t$ = 22.6 N, giving a rolling friction force of 1.81 N for $\mu$ = 0.08 ([page 2.3](../chapter-2/design-point.md)). Subtracting 1.75 N of aerodynamic drag and 1.81 N of rolling friction leaves the net accelerating force $ma = 17.76 - 1.75 - 1.81 = 14.20$ N, for a combined drag and inertia force of 15.95 N ({numref}`tbl-lg-rotation`).
+The horizontal tail operates at a lift coefficient of −0.65 ([page 5.3](../chapter-5/static-stability.md)), producing a 5.056 N download over its 0.0691 m² area. Consistent with page 5.3, the tail force is evaluated at free-stream dynamic pressure without the in-flight tail efficiency factor used on [page 8.2](wing-and-tail.md), although full-throttle {term}`propeller wash` actually increases dynamic pressure over the tail on the ground. At full throttle, thrust is 17.76 N along a thrust line 0.225 m above the ground. The main wheels carry a vertical reaction of $N = W - L_w - L_t$ = 22.6 N, giving a rolling friction force of 1.81 N for $\mu$ = 0.08 ([page 2.3](../chapter-2/design-point.md)). Subtracting 1.75 N of aerodynamic drag and 1.81 N of rolling friction leaves the net accelerating force $ma = 17.76 - 1.75 - 1.81 = 14.20$ N, for a combined drag and inertia force of 15.95 N ({numref}`tbl-lg-rotation`).
 
 :::{table} Pitching moments about the main-wheel contact at rotation speed for the example aircraft (camera installed, nose-up positive).
 :label: tbl-lg-rotation
@@ -322,7 +322,7 @@ This energy-balance model assumes undamped linear-spring legs, a rigid airframe,
 
 A gear that adds only 3 g has to deflect $36.7/3 = 12$ mm, and one that adds 2 g has to deflect $36.7/2 = 18$ mm. The static deflection under the weight adds to this, and every millimeter of deflection reduces the clearance of the propeller and of the belly. A soft gear protects the wing mount, the battery tray, and the avionics, and needs longer legs. A stiff gear keeps the clearance and sends the load into the structure. The sink rate enters squared, so a gentler approach helps more than either.
 
-Certification standards for crewed airplanes set the design descent velocity (sink rate) at $4.4\,(W/S)^{1/4}$ ft/s (with $W/S$ in lb/ft²), bounded between 7 and 10 ft/s (2.1 to 3.0 m/s), with a minimum inertia {term}`load factor` of 2.67 (Federal Aviation Administration [FAA], 2016, § 23.473). A small uncrewed aircraft on grass lands more gently; our example uses an assumed design sink rate of 0.6 m/s. Whenever possible, determine your team's design sink rate from flight-test logs.
+Certification standards for crewed airplanes set the design descent velocity (sink rate) at $4.4\,(W/S)^{1/4}$ ft/s (with $W/S$ in lb/ft²), bounded between 7 and 10 ft/s (2.1 to 3.0 m/s), with a minimum inertia {term}`load factor` of 2.67 (Federal Aviation Administration [FAA], 2016, § 23.473). A small uncrewed aircraft on grass lands more gently; the example uses an assumed design sink rate of 0.6 m/s. Whenever possible, determine your team's design sink rate from flight-test logs.
 
 ### The stiffness of an inclined leg
 
@@ -376,7 +376,7 @@ F_n = R\,\frac{x_m - x_{cg}}{b}
 
 Spin-up drag acts simultaneously with the vertical load while each tire accelerates to landing speed: at least 25% of the vertical reaction, or $F_d$ = 17.99 N at each main axle here. Certification standards also specify a one-wheel landing case, applying a single main-wheel reaction to evaluate asymmetric airframe torsion (FAA, 2016, § 23.483).
 
-Here we conservatively take no credit for wing lift in computing the ground reaction. Part 23 permits assuming wing lift up to two-thirds of aircraft weight during touchdown (FAA, 2016, § 23.473), under which the same energy balance yields a ground reaction of 3.44 $W$ and an inertia load factor of 4.104. Conversely, if wing lift drops to zero completely, the gear must also absorb gravitational work over its deflection stroke, raising the ground reaction to 4.24 $W$, about 4% above $n_L W$.
+This calculation conservatively takes no credit for wing lift in computing the ground reaction. Part 23 permits assuming wing lift up to two-thirds of aircraft weight during touchdown (FAA, 2016, § 23.473), under which the same energy balance yields a ground reaction of 3.44 $W$ and an inertia load factor of 4.104. Conversely, if wing lift drops to zero completely, the gear must also absorb gravitational work over its deflection stroke, raising the ground reaction to 4.24 $W$, about 4% above $n_L W$.
 
 ## Sizing the main legs
 
@@ -390,7 +390,7 @@ M = \sqrt{(F_v a_y)^2 + (F_d\,\ell)^2} \\
 \end{gathered}
 :::
 
-We compare stress at {term}`ultimate load` (using {term}`factor of safety` $FS$) against material yield strength, since permanent yielding renders the leg unserviceable. Vertical deflection at {term}`limit load`, $\delta = F_v/k$, must also remain within a chosen fraction of leg height; for this example we cap deflection at 25%, or 40 mm.
+Compare stress at {term}`ultimate load` (using {term}`factor of safety` $FS$) against material yield strength, since permanent yielding renders the leg unserviceable. Vertical deflection at {term}`limit load`, $\delta = F_v/k$, must also remain within a chosen fraction of leg height; this example caps deflection at 25%, or 40 mm.
 
 For the 5 mm leg, $F_v a_y$ = 9.9357 N·m and $F_d \ell$ = 3.8025 N·m, so the resultant root moment, ultimate bending stress, and {term}`margin of safety` (M.S.) are
 
@@ -417,7 +417,7 @@ using $Z$ = 12.27 mm³ and a music-wire yield strength of 1,500 MPa. Under limit
 | 6 | 9,480 | 5.444 | 1,003 | 0.496 | 10.12 | 46.9 |
 :::
 
-Even though the 4 mm wire produces the lowest landing load factor, it still yields under ultimate load. We select the 5 mm wire as the lightest candidate that passes both stress and deflection checks; its listed mass covers the full 211.3 mm leg length.
+Even though the 4 mm wire produces the lowest landing load factor, it still yields under ultimate load. The 5 mm wire is selected as the lightest candidate that passes both stress and deflection checks; its listed mass covers the full 211.3 mm leg length.
 
 :::{figure} figures/p83-sink-rate.svg
 :label: fig-lg-sink
@@ -450,7 +450,7 @@ which gives a buckling margin of 15.1 against an ultimate compressive load of 1.
 
 ## Wheels and the attachment
 
-- **Wheels and tires.** Size tires for both static wheel load and runway surface; soft fields call for larger, wider tires to prevent sinkage (Currey, 1988). Account for wheel mass as well: our three wheels weigh an estimated 18 g each including collars, representing 30% of the 181 g total gear mass.
+- **Wheels and tires.** Size tires for both static wheel load and runway surface; soft fields call for larger, wider tires to prevent sinkage (Currey, 1988). Account for wheel mass as well: the example's three wheels weigh an estimated 18 g each including collars, representing 30% of the 181 g total gear mass.
 - **Attachment.** Every leg must transfer its loads into a mounting plate or block fastened to primary structure; screwing a leg directly into foam or a thin printed shell provides no reliable {term}`load path`. [Page 8.4](fuselage-and-margins.md) analyzes the example's main-gear mounting plates and tabulates all landing-gear margins.
 
 :::{admonition} Your RFP

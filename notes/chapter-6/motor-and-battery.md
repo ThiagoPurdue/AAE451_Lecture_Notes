@@ -42,7 +42,7 @@ $$
 \bar T = \frac{W_0\,V_\text{TO}^2}{2\,g\,S_\text{TO}} + \bar D + \mu\left(W_0 - \bar L\right)
 $$
 
-The first term provides linear acceleration, the second term $\bar D$ represents aerodynamic drag (here $D$ denotes drag rather than propeller diameter), and the third accounts for rolling friction on the weight still supported by the landing gear. We evaluate mean lift and drag at $V_\text{TO}/\sqrt 2$, where dynamic pressure is half its liftoff value.
+The first term provides linear acceleration, the second term $\bar D$ represents aerodynamic drag (here $D$ denotes drag rather than propeller diameter), and the third accounts for rolling friction on the weight still supported by the landing gear. Mean lift and drag are evaluated at $V_\text{TO}/\sqrt 2$, where dynamic pressure is half its liftoff value.
 
 For the example aircraft, liftoff speed is 1.2 times stall speed ($1.2 \times 12 = 14.4$ m/s), required ground roll is 30 m, and rolling friction coefficient is $\mu = 0.08$. The acceleration term is
 
@@ -90,7 +90,7 @@ These four components cannot be chosen independently: cell count sets voltage, v
 
 ## The motor as a circuit
 
-A spinning electric motor acts simultaneously as a generator, producing a {term}`back voltage` proportional to its angular velocity. To first order, we model the motor and speed controller together as this voltage source in series with an effective resistance, plus a constant no-load current representing friction and magnetic core losses (Drela, 2007; {numref}`fig-motor-circuit`).
+A spinning electric motor acts simultaneously as a generator, producing a {term}`back voltage` proportional to its angular velocity. To first order, the motor and speed controller together are modeled as this voltage source in series with an effective resistance, plus a constant no-load current representing friction and magnetic core losses (Drela, 2007; {numref}`fig-motor-circuit`).
 
 The speed controller delivers a fraction of pack voltage to the motor. Denoting this fraction as the {term}`throttle setting` $\delta_t$ (from 0 to 1), the applied voltage is $V_m = \delta_t\,V_B$ (subscripted $V_B$ and $V_m$ denote voltages, while bare $V$ denotes flight speed). The difference between applied voltage and back voltage drives motor winding current $I$ through the drive resistance. At partial throttle, battery current is lower than motor current: the speed controller draws $\delta_t\,I$ from the pack.
 
@@ -163,14 +163,14 @@ Four items on a motor datasheet warrant careful attention:
 
 - **Maximum power depends on cell count.** Always use the rating specified for your actual battery configuration.
 - **Published resistance covers the motor windings alone**, excluding the speed controller, wires, and connectors.
-- **No-load current is measured at a single test voltage.** In our first-order model, we treat it as constant.
+- **No-load current is measured at a single test voltage.** The first-order model treats it as constant.
 - **Published $K_v$ is measured unloaded.** When loaded bench data yield a different effective value, use the bench-fitted value for performance predictions.
 
 Cite the manufacturer's specification sheet for every constant you adopt.
 
 ## The bench table
 
-Many manufacturers publish static bench-test tables listing one motor at a fixed supply voltage across several propellers. {numref}`tbl-bench` provides a synthetic bench table for our example motor, including realistic experimental scatter. Voltage and current are measured at the speed-controller input, and static thrust is listed in grams-force (multiply by 9.81 / 1,000 to convert to newtons).
+Many manufacturers publish static bench-test tables listing one motor at a fixed supply voltage across several propellers. {numref}`tbl-bench` provides a synthetic bench table for the example motor, including realistic experimental scatter. Voltage and current are measured at the speed-controller input, and static thrust is listed in grams-force (multiply by 9.81 / 1,000 to convert to newtons).
 
 :::{table} Static bench data for the example motor at 14.8 V across five propellers.
 :label: tbl-bench
@@ -195,7 +195,7 @@ Three practical trends are apparent in this table:
 
 Each row of {numref}`tbl-bench` supplies a measured current-speed pair at a known input voltage, which must satisfy the first equation of [](#eq-motor) for a single pair of constants $K_t$ and $R$. Estimating two unknowns from multiple rows is a straightforward linear least-squares fit.
 
-We fit four of the five rows, holding out the 11 × 8.5 row (our chosen propeller) to validate the model independently. The least-squares fit yields
+The fit uses four of the five rows and holds out the 11 × 8.5 row (the chosen propeller) to validate the model independently. The least-squares fit yields
 
 $$
 K_t = 0.01291 \text{ N}{\cdot}\text{m/A} \qquad\qquad R = 0.0582\ \Omega
@@ -231,12 +231,12 @@ which is 4.3% higher than the measured 36.9 A. Because the motor's torque-speed 
 :alt: Plot of rotation speed, from 8,000 to 12,000 rpm with a break mark on the axis, against current from 0 to 60 A. Four filled points, each named by its propeller, at 18.7, 23.3, 23.6, and 47.4 A lie on a heavy straight line that falls from 10,950 rpm at zero current. An open circle at 36.9 A and 9,290 rpm, the 11 × 8.5 row left out of the fit, lies just below the line. A thin gray line from the specification sheet starts at 11,248 rpm, 300 rpm above the fitted line at zero current and 970 rpm above it at 60 A.
 :width: 85%
 
-Linear fit to four rows of the example bench table. The fitted line predicts the held-out 11 × 8.5 point within 0.7%, whereas the datasheet line overpredicts rotation speed across the entire current range. Note that the vertical axis begins at 8,000 rpm.
+Linear fit to four rows of the example bench table. The fitted line predicts the held-out 11 × 8.5 point within 0.7%, whereas the datasheet line overpredicts rotation speed across the entire current range. The vertical axis begins at 8,000 rpm.
 :::
 
 ## Where the electrical power goes
 
-With the motor constants established, we can break down power losses for any bench run. Taking the 11 × 5.5 row, where $\omega = 2\pi \times 9{,}930 / 60 = 1{,}039.9$ rad/s:
+With the motor constants established, you can break down power losses for any bench run. Taking the 11 × 5.5 row, where $\omega = 2\pi \times 9{,}930 / 60 = 1{,}039.9$ rad/s:
 
 - Electrical input power: $14.8 \times 23.6 = 349.3$ W
 - Resistive heat loss in the drive: $23.6^2 \times 0.0582 = 32.4$ W
@@ -261,7 +261,7 @@ C_T = \frac{18.25}{1.225 \times 165.5^2 \times 0.006094} = 0.0893
 C_P = \frac{302.1}{1.225 \times 165.5^3 \times 0.001703} = 0.0319
 $$
 
-Published static wind-tunnel values for this propeller are 0.0903 and 0.0323 (Brandt et al., n.d.), agreeing within 1.1% and 1.2%. Because our synthetic bench table was generated near the UIUC values, this close match mainly confirms our arithmetic; with real hardware, a discrepancy exceeding 10% indicates that either the motor bench data or the propeller database does not accurately represent your parts.
+Published static wind-tunnel values for this propeller are 0.0903 and 0.0323 (Brandt et al., n.d.), agreeing within 1.1% and 1.2%. Because the synthetic bench table was generated near the UIUC values, this close match mainly confirms the arithmetic; with real hardware, a discrepancy exceeding 10% indicates that either the motor bench data or the propeller database does not accurately represent your parts.
 
 ## The efficiency of the motor and speed controller
 
@@ -297,7 +297,7 @@ The battery pack must meet voltage, energy, and discharge-current requirements s
 
 **Energy.** Chapter 3 established a required stored energy of 45.96 Wh, or 3.11 Ah at 14.8 V. Selecting the next standard commercial capacity, 3.3 Ah, provides $14.8 \times 3.3 = 48.84$ Wh. At the 150 Wh/kg specific energy assumed in Chapter 3, pack mass is $48.84 / 150 = 0.326$ kg, slightly above the 0.306 kg budget allocation.
 
-**Current.** Pack {term}`discharge rate` is current divided by capacity (expressed in C, or h⁻¹). Our example pack carries a 30C continuous rating (30 per hour), allowing up to $30 \times 3.3 = 99$ A. The estimated peak current of 41.1 A corresponds to a comfortable $41.1 / 3.3 = 12.5$ per hour.
+**Current.** Pack {term}`discharge rate` is current divided by capacity (expressed in C, or h⁻¹). The example pack carries a 30C continuous rating (30 per hour), allowing up to $30 \times 3.3 = 99$ A. The estimated peak current of 41.1 A corresponds to a comfortable $41.1 / 3.3 = 12.5$ per hour.
 
 **Voltage under load.** The resistance of the battery and of the wires causes the terminal voltage to sag under current draw. With 0.028 Ω between the cells and speed controller, 41.1 A produces a voltage drop of $41.1 \times 0.028 = 1.15$ V. Consequently, a fully charged pack delivers $16.8 - 1.15 = 15.65$ V at the controller input, while a pack discharged to nominal open-circuit voltage delivers $14.8 - 1.15 = 13.65$ V.
 
@@ -317,7 +317,7 @@ As noted earlier, the motor, speed controller, and battery pack in this example 
 
 ## The speed controller
 
-Size the speed controller based on maximum continuous current, applying a safety margin above peak predicted motor current. Using a 1.2 margin on our initial 41.1 A estimate gives $1.2 \times 41.1 = 49.3$ A, leading us to select a 60 A controller. Many speed controllers also incorporate a regulator powering the receiver and servos; [Chapter 7](../chapter-7/power-and-wiring.md) sizes that auxiliary load.
+Size the speed controller based on maximum continuous current, applying a safety margin above peak predicted motor current. Using a 1.2 margin on the initial 41.1 A estimate gives $1.2 \times 41.1 = 49.3$ A, so the example uses a 60 A controller. Many speed controllers also incorporate a regulator powering the receiver and servos; [Chapter 7](../chapter-7/power-and-wiring.md) sizes that auxiliary load.
 
 ## The first check: the rotation speed of the propeller
 
@@ -333,7 +333,7 @@ $$
 760 \times 16.8 = 12{,}768 \text{ rpm}
 $$
 
-Our example motor clears the limit cleanly. Consider instead a higher-$K_v$ winding of the same motor at 820 rpm/V chosen for extra power: at nominal voltage it reaches $820 \times 14.8 = 12{,}136$ rpm (within the limit), but on a freshly charged pack it reaches $820 \times 16.8 = 13{,}776$ rpm, exceeding the limit ({numref}`fig-speed-check`).
+The example motor clears the limit cleanly. Consider instead a higher-$K_v$ winding of the same motor at 820 rpm/V chosen for extra power: at nominal voltage it reaches $820 \times 14.8 = 12{,}136$ rpm (within the limit), but on a freshly charged pack it reaches $820 \times 16.8 = 13{,}776$ rpm, exceeding the limit ({numref}`fig-speed-check`).
 
 Treat this no-load calculation as an initial screening check. Any motor that passes is structurally safe under all load conditions. A candidate that exceeds the limit unloaded need not be rejected immediately; instead, compute its loaded rpm on a full pack ([page 6.3](matching.md)) and compare that loaded value against the limit.
 

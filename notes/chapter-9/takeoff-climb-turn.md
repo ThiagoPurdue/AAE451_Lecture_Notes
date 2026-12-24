@@ -22,9 +22,9 @@ During the ground roll, the aircraft accelerates at full throttle from rest to l
 \frac{W}{g}\frac{dV}{dt} = T(V) - q\,S\left(C_{D_0} + k\,C_{L_G}^2\right) - \mu\left(W - q\,S\,C_{L_G}\right), \qquad \frac{dx}{dt} = V
 :::
 
-where $W/g$ is the aircraft mass, 3.591 kg, and $C_{L_G}$ is the lift coefficient while rolling on the wheels, the {term}`ground lift coefficient` from [page 2.2](../chapter-2/five-constraints.md). Drag is evaluated from the clean polar of [page 5.2](../chapter-5/drag-buildup.md) at $C_{L_G}$, and thrust comes from the full-throttle propulsion model at each airspeed along the roll. For dry, short grass we retain the rolling friction coefficient $\mu$ = 0.08 from [page 2.3](../chapter-2/design-point.md).
+where $W/g$ is the aircraft mass, 3.591 kg, and $C_{L_G}$ is the lift coefficient while rolling on the wheels, the {term}`ground lift coefficient` from [page 2.2](../chapter-2/five-constraints.md). Drag is evaluated from the clean polar of [page 5.2](../chapter-5/drag-buildup.md) at $C_{L_G}$, and thrust comes from the full-throttle propulsion model at each airspeed along the roll. For dry, short grass the calculation retains the rolling friction coefficient $\mu$ = 0.08 from [page 2.3](../chapter-2/design-point.md).
 
-Page 2.2 solved this equation in closed form by assuming constant thrust. Because thrust varies with airspeed here, we integrate numerically in time using a simple first-order marching scheme:
+Page 2.2 solved this equation in closed form by assuming constant thrust. Because thrust varies with airspeed here, the equation is integrated numerically in time using a simple first-order marching scheme:
 
 1. At the start of step $n$, evaluate thrust, drag, rolling friction, and acceleration $a_n$ at airspeed $V_n$.
 2. Hold $a_n$ constant over the interval $\Delta t$: $V_{n+1} = V_n + a_n\,\Delta t$ and $x_{n+1} = x_n + V_n\,\Delta t + \frac{1}{2}a_n\,\Delta t^2$, using the speed at the start of the step.
@@ -83,7 +83,7 @@ Integrating at the lower liftoff speed with the Chapter 2 ground lift coefficien
 
 ## The ground lift coefficient
 
-Page 2.3 assumed $C_{L_G}$ = 0.5; we can now determine it directly. Sitting on its landing gear, the fuselage is level ($\theta_g$ = 0 on [page 8.3](../chapter-8/landing-gear.md)), wing incidence is zero, and the elevator is neutral. The ground lift coefficient is simply $C_{L_0}$ from [page 5.4](../chapter-5/trim.md), the zero-angle-of-attack lift coefficient of the complete aircraft with neutral elevator: $C_{L_G}$ = 0.30.
+Page 2.3 assumed $C_{L_G}$ = 0.5; it can now be determined directly. Sitting on its landing gear, the fuselage is level ($\theta_g$ = 0 on [page 8.3](../chapter-8/landing-gear.md)), wing incidence is zero, and the elevator is neutral. The ground lift coefficient is $C_{L_0}$ from [page 5.4](../chapter-5/trim.md), the zero-angle-of-attack lift coefficient of the complete aircraft with neutral elevator: $C_{L_G}$ = 0.30.
 
 An optimal value exists because lift affects total resistance in two opposing ways: it increases induced drag while unloading the wheels to reduce rolling friction. Differentiating drag plus friction with respect to $C_{L_G}$ yields
 
@@ -135,7 +135,7 @@ Ground roll changes significantly when operating conditions alter thrust or lift
 The {term}`density altitude` of an airfield is the altitude in the standard atmosphere having the same air density as the airfield. High ambient temperature raises density altitude above field elevation; cold air lowers it.
 :::
 
-**Battery state.** A full pack (16.8 V open circuit, sagging across its 0.028 Ω internal resistance under load) produces higher thrust than the reference battery state, lifting off in 2.69 s and 18.88 m. A nominal pack (14.8 V open circuit) sags below the reference voltage, lengthening the roll to 3.52 s and 24.88 m. Following page 6.3, we evaluate compliance on a nominal pack as a conservative bound near the end of usable charge (page 9.1). At sea level, the nominal pack retains $30 - 24.88 = 5.12$ m of margin below the threshold.
+**Battery state.** A full pack (16.8 V open circuit, sagging across its 0.028 Ω internal resistance under load) produces higher thrust than the reference battery state, lifting off in 2.69 s and 18.88 m. A nominal pack (14.8 V open circuit) sags below the reference voltage, lengthening the roll to 3.52 s and 24.88 m. Following page 6.3, compliance is evaluated on a nominal pack as a conservative bound near the end of usable charge (page 9.1). At sea level, the nominal pack retains $30 - 24.88 = 5.12$ m of margin below the threshold.
 
 **Air density.** Consider operating from a field at 500 m elevation on a 35 °C afternoon. Using standard atmospheric pressure at field elevation (lapse rate 0.0065 K/m) and ambient temperature, with the standard-atmosphere exponent $\frac{9.81}{287.05 \times 0.0065} = 5.258$, gives
 
@@ -177,7 +177,7 @@ A tailwind works the other way: the wheels have to reach the liftoff airspeed pl
 
 :::
 
-A small wheel has to roll over the same grass and the same holes as a large one, so we expect a small aircraft at the upper end of these ranges or above it. Page 2.3 therefore took 0.08 for short grass. With 0.12, as after rain or in longer grass, the roll on a nominal pack grows from 24.88 m to 27.24 m. You can measure your own value before the first flight: pull the loaded aircraft slowly across the field with a spring scale and divide the force by the weight. [Page 9.5](sensitivity.md) combines the surface with the other conditions of a bad day.
+A small wheel has to roll over the same grass and the same holes as a large one, so a small aircraft should be at the upper end of these ranges or above it. Page 2.3 therefore took 0.08 for short grass. With 0.12, as after rain or in longer grass, the roll on a nominal pack grows from 24.88 m to 27.24 m. You can measure your own value before the first flight: pull the loaded aircraft slowly across the field with a spring scale and divide the force by the weight. [Page 9.5](sensitivity.md) combines the surface with the other conditions of a bad day.
 
 :::{table} Computed ground roll of the example aircraft across operating conditions, compared against the 30 m threshold.
 :label: tbl-tc-cases
@@ -219,7 +219,7 @@ Force balance parallel and perpendicular to the flight path in a steady climb gi
 T - D - W\sin\gamma = 0, \qquad L = W\cos\gamma, \qquad \text{RoC} = V\sin\gamma
 :::
 
-Because lift is reduced by $\cos\gamma$, induced drag in a climb is lower than in level flight. Chapter 2 and standard preliminary estimates adopt the small-angle approximation $\cos\gamma \approx 1$, evaluating drag from the level-flight polar to get $\text{RoC} \approx (T - D_\text{level})\,V/W$. Here we solve the exact equations by iterating on $\gamma$ and compare the two results.
+Because lift is reduced by $\cos\gamma$, induced drag in a climb is lower than in level flight. Chapter 2 and standard preliminary estimates adopt the small-angle approximation $\cos\gamma \approx 1$, evaluating drag from the level-flight polar to get $\text{RoC} \approx (T - D_\text{level})\,V/W$. This section solves the exact equations by iterating on $\gamma$ and compares the two results.
 
 Maximum rate of climb occurs at $V_y$ = 19.17 m/s, where full-throttle thrust is 15.588 N and drag (at $L = W\cos\gamma$) is 3.406 N, compared with 3.511 N in level flight at the same speed. The force balance along the flight path gives
 

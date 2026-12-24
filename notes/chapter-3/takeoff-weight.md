@@ -3,7 +3,7 @@ title: "3.3 The takeoff weight"
 short_title: 3.3 Takeoff weight
 ---
 
-With payload weight and both weight fractions established, we can solve for the takeoff weight of the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) and break it into its three weight groups. Combining takeoff weight with the Chapter 2 design point yields initial wing area and shaft power. Finally, we vary the assumptions one at a time to identify the strongest drivers of aircraft weight.
+With payload weight and both weight fractions established, this page solves for the takeoff weight of the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) and breaks it into its three weight groups. Combining takeoff weight with the Chapter 2 design point yields initial wing area and shaft power. Finally, the page varies the assumptions one at a time to identify the strongest drivers of aircraft weight.
 
 :::{note} Key takeaways
 - At the converged takeoff weight, the weight remaining after empty weight equals battery weight plus payload weight.
@@ -130,7 +130,7 @@ At flight-day temperature, the pack delivers $45.96 \times 0.95 = 43.66$ Wh, and
 
 The {term}`energy margin` is the ratio of stored battery energy to mission energy consumption. Here it equals $45.96 / 34.93 = 1.32$, coming entirely from the two capacity factors. State your energy margin and its source; if you add an explicit reserve for headwinds or a go-around, document that value separately.
 
-At 150 Wh/kg, the pack weighs $45.96 / 150 = 0.306$ kg (matching the budget), and at 14.8 V its capacity is $45.96 / 14.8 = 3.11$ Ah. Because commercial packs are sold in discrete capacities, the pack you purchase will be somewhat larger; rerun the sizing estimate with the actual pack weight. The battery must also deliver the current of the motor at full throttle, which we check below once the power is known.
+At 150 Wh/kg, the pack weighs $45.96 / 150 = 0.306$ kg (matching the budget), and at 14.8 V its capacity is $45.96 / 14.8 = 3.11$ Ah. Because commercial packs are sold in discrete capacities, the pack you purchase will be somewhat larger; rerun the sizing estimate with the actual pack weight. The battery must also deliver the current of the motor at full throttle, which is checked below once the power is known.
 
 ## The first size of the wing and of the motor
 
@@ -243,7 +243,7 @@ Empty weight fraction moves takeoff mass far more than any other parameter. A sh
 Takeoff mass versus empty weight fraction for the example survey aircraft at a battery weight fraction of 0.085. Because the curve steepens to the right, a step of 0.04 adds more mass than it removes. The filled dot marks the baseline estimate, and open circles mark the low and high bounds from page 3.1.
 :::
 
-At the upper empty weight fraction of 0.76, takeoff mass reaches 4.52 kg and misses the 4.0 kg requirement. We can solve directly for the critical fraction that hits the threshold: a mass of 4.0 kg equals $4.0 \times 9.81 = 39.24$ N, giving a payload share of $6.867 / 39.24 = 0.1750$ and a maximum allowable empty weight fraction of
+At the upper empty weight fraction of 0.76, takeoff mass reaches 4.52 kg and misses the 4.0 kg requirement. You can solve directly for the critical fraction that hits the threshold: a mass of 4.0 kg equals $4.0 \times 9.81 = 39.24$ N, giving a payload share of $6.867 / 39.24 = 0.1750$ and a maximum allowable empty weight fraction of
 
 $$
 1 - 0.08524 - 0.1750 = 0.740

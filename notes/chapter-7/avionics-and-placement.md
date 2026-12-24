@@ -14,7 +14,7 @@ short_title: 7.1 Avionics and placement
 
 ## The control chain
 
-We begin with signal flow across the avionics suite. On the ground, the pilot moves the transmitter sticks, sending commands over a radio link to the airborne {term}`receiver`, which relays them to the {term}`flight controller`. Using its internal inertial sensors together with two external sensors, a Global Positioning System (GPS) unit for position and ground speed and a {term}`pitot probe` feeding an airspeed sensor, the flight controller computes target control-surface deflections and throttle commands. Each {term}`servo` converts its command into surface deflection through a mechanical linkage, while the {term}`speed controller` modulates motor power ({numref}`fig-av-chain`).
+This page starts with signal flow across the avionics suite. On the ground, the pilot moves the transmitter sticks, sending commands over a radio link to the airborne {term}`receiver`, which relays them to the {term}`flight controller`. Using its internal inertial sensors together with two external sensors, a Global Positioning System (GPS) unit for position and ground speed and a {term}`pitot probe` feeding an airspeed sensor, the flight controller computes target control-surface deflections and throttle commands. Each {term}`servo` converts its command into surface deflection through a mechanical linkage, while the {term}`speed controller` modulates motor power ({numref}`fig-av-chain`).
 
 :::{figure} figures/p71-control-chain.svg
 :label: fig-av-chain
@@ -41,11 +41,11 @@ The course supplies six core items listed in the RFP:
 - GPS antenna
 - Digital airspeed sensor
 
-Throughout these notes, we refer to the GPS antenna as the GPS unit. Your team supplies the servos, speed controller, and pitot probe (if not included in the kit). Because the transmitter stays on the ground, it is omitted from the aircraft register.
+Throughout these notes, the GPS antenna is called the GPS unit. Your team supplies the servos, speed controller, and pitot probe (if not included in the kit). Because the transmitter stays on the ground, it is omitted from the aircraft register.
 
 Source every mass and dimension directly from the manufacturer's datasheet or product specification page, and record the URL. Values taken from third-party resellers, analogous parts, or memory are only preliminary estimates; even a few grams of error across multiple components can shift the center of gravity noticeably on a small aircraft. Once hardware arrives, weigh and measure every component and update the register.
 
-Datasheets list bare case dimensions, whereas layout planning requires installed envelopes. Account for connector plug lengths, cable bend radii, and servo mounting tabs; otherwise components will not fit where the layout places them. Our example adds a representative 15 mm connector allowance at each end of the flight controller and 8 mm at each end of the power module:
+Datasheets list bare case dimensions, whereas layout planning requires installed envelopes. Account for connector plug lengths, cable bend radii, and servo mounting tabs; otherwise components will not fit where the layout places them. The example adds a representative 15 mm connector allowance at each end of the flight controller and 8 mm at each end of the power module:
 
 :::{math}
 L_\text{flight controller} = 84.8 + 2 \times 15 = 114.8\ \text{mm}
@@ -55,7 +55,7 @@ L_\text{power module} = 25 + 2 \times 8 = 41\ \text{mm}
 
 Similarly, servo lengths include mounting tabs: 33 mm for the small servo (23 mm case) and 41 mm for the large servo (30 mm case).
 
-{numref}`tbl-av-register` presents the complete register for our [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft). Four entries use published Holybro specifications: the Pixhawk 6C flight controller, PM02 V3 power module, M9N GPS unit, and MS5525DSO airspeed sensor (Holybro, n.d.-a, n.d.-b, n.d.-c, n.d.-d). The receiver, speed controller, four servos, pitot probe, and all coordinates are representative values created for these notes. Always verify the exact revision of hardware you receive against its current datasheet.
+{numref}`tbl-av-register` presents the complete register for the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft). Four entries use published Holybro specifications: the Pixhawk 6C flight controller, PM02 V3 power module, M9N GPS unit, and MS5525DSO airspeed sensor (Holybro, n.d.-a, n.d.-b, n.d.-c, n.d.-d). The receiver, speed controller, four servos, pitot probe, and all coordinates are representative values created for these notes. Always verify the exact revision of hardware you receive against its current datasheet.
 
 :::{table} Avionics register for the example survey aircraft. Dimensions are length ($x$), width ($y$), and height ($z$); coordinates locate each component's box center in the reference datum below. Item numbers correspond to figure labels on this page.
 :label: tbl-av-register
@@ -88,7 +88,7 @@ Every placement check compares two locations, such as a sensor relative to a spa
 The {term}`reference datum` defines the origin and three coordinate axes used to measure every position in the aircraft. Established once, it is shared across the avionics layout, weight build-up, wiring schedule, and computer-aided design (CAD) model.
 :::
 
-For our example aircraft, $x$ is measured positive aft from the fuselage nose, $y$ positive toward the right wing from the plane of symmetry, and $z$ positive upward from the fuselage centerline (in top views with the nose pointing left, the right wing lies toward the top of the page). Each coordinate locates the geometric center of the component's bounding box. The fuselage is modeled as a 1.05 m cylinder, 120 mm in outer diameter with a 2 mm wall and rounded nose and tail, so centerline components have $y = 0$ and $z = 0$. The high wing sits atop the fuselage with its quarter-chord at $x$ = 0.300 m and wing root at $z$ = 0.055 m; 2° of dihedral raises wing-mounted components by $|y| \tan 2°$, explaining why the outboard aileron servos sit higher than the airspeed sensor in {numref}`tbl-av-register`.
+For the example aircraft, $x$ is measured positive aft from the fuselage nose, $y$ positive toward the right wing from the plane of symmetry, and $z$ positive upward from the fuselage centerline (in top views with the nose pointing left, the right wing lies toward the top of the page). Each coordinate locates the geometric center of the component's bounding box. The fuselage is modeled as a 1.05 m cylinder, 120 mm in outer diameter with a 2 mm wall and rounded nose and tail, so centerline components have $y = 0$ and $z = 0$. The high wing sits atop the fuselage with its quarter-chord at $x$ = 0.300 m and wing root at $z$ = 0.055 m; 2° of dihedral raises wing-mounted components by $|y| \tan 2°$, explaining why the outboard aileron servos sit higher than the airspeed sensor in {numref}`tbl-av-register`.
 
 Non-avionics items, namely the motor, battery, camera, wing spar, and wing mount, also occupy fuselage and wing volume ({numref}`tbl-av-boxes`) and must be included in all clearance checks.
 
@@ -216,7 +216,7 @@ s = \max\,(s_x,\; s_y,\; s_z)
 
 True Euclidean distance between two separated boxes is never less than $s$, making this check conservative.
 
-Consider the battery and camera in our example: both lie on the centerline with centers separated by 123 mm in $x$ and 30 mm in $z$. Using their bounding-box dimensions,
+Consider the battery and camera in the example: both lie on the centerline with centers separated by 123 mm in $x$ and 30 mm in $z$. Using their bounding-box dimensions,
 
 :::{math}
 \begin{aligned}
@@ -273,7 +273,7 @@ MS = \frac{P_\text{cap}}{P} - 1
 The {term}`margin of safety` $MS$ equals allowable mount capacity divided by factored applied load, minus one. A mount passes whenever $MS \ge 0$.
 :::
 
-Our example assumes $n$ = 6 and $FS$ = 1.5 as preliminary values until [Chapter 8](../chapter-8/loads-and-vn-diagram.md) establishes structural load factors. Allowable capacities should come from fastener datasheets or coupon pull tests; the capacities in {numref}`tbl-av-mounts` are representative values. Both the battery and flight controller rest on a plywood tray bonded to the fuselage wall.
+The example assumes $n$ = 6 and $FS$ = 1.5 as preliminary values until [Chapter 8](../chapter-8/loads-and-vn-diagram.md) establishes structural load factors. Allowable capacities should come from fastener datasheets or coupon pull tests; the capacities in {numref}`tbl-av-mounts` are representative values. Both the battery and flight controller rest on a plywood tray bonded to the fuselage wall.
 
 For the 0.326 kg battery, inertial load is $6 \times 0.326 \times 9.81 = 19.2$ N, giving a factored load of $1.5 \times 19.2 = 28.8$ N. A retention strap rated at 60 N provides $MS = 60/28.8 - 1 = 1.08$, whereas hook-and-loop tape alone (20 N capacity) would fail at $20/28.8 - 1 = -0.31$. Because the battery is the heaviest item in the table, positive strap retention is essential.
 

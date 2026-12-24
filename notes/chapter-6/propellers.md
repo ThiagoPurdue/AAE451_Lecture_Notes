@@ -3,12 +3,12 @@ title: "6.1 Propellers"
 short_title: 6.1 Propellers
 ---
 
-Chapters 2 and 3 required an assumed {term}`propeller efficiency` for every flight condition. Chapter 5 replaced our initial drag polar estimate with one built from aircraft geometry. Here we do the same for the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft)'s propulsion system: selecting a propeller, motor, battery, and {term}`speed controller`, then computing the thrust and efficiencies they actually deliver. This page develops the propeller model.
+Chapters 2 and 3 required an assumed {term}`propeller efficiency` for every flight condition. Chapter 5 replaced the initial drag polar estimate with one built from aircraft geometry. This chapter does the same for the [example survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft)'s propulsion system: selecting a propeller, motor, battery, and {term}`speed controller`, then computing the thrust and efficiencies they actually deliver. This page develops the propeller model.
 
 :::{note} Key takeaways
 - A propeller blade section behaves like a small rotating wing. Its angle of attack equals its pitch angle minus the angle of the air, which increases with flight speed.
 - Four dimensionless quantities characterize a propeller across sizes and speeds: advance ratio, thrust coefficient, power coefficient, and efficiency.
-- Thrust and power coefficients come from published wind-tunnel measurements, allowing us to compute thrust and shaft power at any flight speed and rotation speed.
+- Thrust and power coefficients come from published wind-tunnel measurements, which give thrust and shaft power at any flight speed and rotation speed.
 - At constant rotation speed, thrust decreases as airspeed increases, eventually dropping to zero at a speed governed by blade pitch.
 :::
 
@@ -26,7 +26,7 @@ Step 5 returns two distinct sets of efficiencies, each feeding a different earli
 Schematic. Step 5 returns updated component masses and two sets of computed efficiencies, which feed back into Step 1 for the next design iteration.
 :::
 
-Steps 1 to 4 are covered on [page 6.2](motor-and-battery.md) and Step 5 on [page 6.3](matching.md). Both depend on how a propeller converts shaft power into thrust, so we begin with blade aerodynamics.
+Steps 1 to 4 are covered on [page 6.2](motor-and-battery.md) and Step 5 on [page 6.3](matching.md). Both depend on how a propeller converts shaft power into thrust, so this page starts with blade aerodynamics.
 
 ## A propeller is a rotating wing
 
@@ -66,7 +66,7 @@ Section lift acts perpendicular to the relative wind, while section drag acts pa
 Schematic. Resolving section lift and drag gives thrust along the shaft axis and tangential resistance in the plane of rotation, which determines shaft torque.
 :::
 
-An angle of attack of 15.9° approaches stall for a thin airfoil, though the actual local angle is somewhat smaller. Because the propeller accelerates airflow through the disk, the resulting induced velocity increases the angle of the air and reduces the effective angle of attack. This effect is strongest at low flight speeds, where inner blade sections would otherwise stall. We omit induced velocity from the two schematics above because the wind-tunnel measurements used below already capture it.
+An angle of attack of 15.9° approaches stall for a thin airfoil, though the actual local angle is somewhat smaller. Because the propeller accelerates airflow through the disk, the resulting induced velocity increases the angle of the air and reduces the effective angle of attack. This effect is strongest at low flight speeds, where inner blade sections would otherwise stall. The two schematics above omit induced velocity because the wind-tunnel measurements used below already capture it.
 
 ## Pitch and twist
 
@@ -80,7 +80,7 @@ $$
 \frac{p}{D} = \pi\,\frac{r}{R_\text{tip}}\,\tan\beta
 $$
 
-where $R_\text{tip} = D/2$ is the tip radius and $D$ is the diameter. Commercial small propellers are designated by diameter and pitch in inches. Our example propeller is an 11 × 8.5 (the manufacturer appends the letter E to denote its thin electric series, which we omit here). Its diameter is $11 \times 0.0254 = 0.2794$ m, and its pitch-to-diameter ratio is $8.5 / 11 = 0.773$.
+where $R_\text{tip} = D/2$ is the tip radius and $D$ is the diameter. Commercial small propellers are designated by diameter and pitch in inches. The example propeller is an 11 × 8.5 (the manufacturer appends the letter E to denote its thin electric series, which is omitted here). Its diameter is $11 \times 0.0254 = 0.2794$ m, and its pitch-to-diameter ratio is $8.5 / 11 = 0.773$.
 
 {numref}`fig-blade-twist` compares this constant-pitch relation with measured blade geometry. At 75% radius, the measured pitch angle is 18.35°, giving $\pi \times 0.75 \times \tan {18.35}^\circ = 0.782$. The nominal pitch accurately describes the working outer portion of the blade, whereas the thick root sections near the hub depart from constant pitch for structural strength.
 
@@ -152,7 +152,7 @@ Smooth curves are fitted through the test data so that coefficients can be evalu
 - Do not extrapolate past the highest measured advance ratio (here $J$ = 0.87).
 - Select the wind-tunnel dataset closest to your operating rpm, because blade Reynolds number causes modest shifts in the coefficients.
 
-We cannot fully satisfy the third rule in our example. The 6,000 rpm runs are the fastest available in the database for this propeller, whereas our example aircraft spins it between 5,400 and 9,400 rpm. Above 6,000 rpm, our calculations extend beyond the tested rpm range. Lower-speed runs indicate the magnitude and sign of the Reynolds-number trend: static thrust coefficient rises from 0.0960 at 1,973 rpm to 0.1083 at 6,122 rpm (a 13% increase), and peak efficiency increases from 0.69 near 4,000 rpm to 0.71 near 5,000 rpm and 0.74 near 6,000 rpm. Following this trend, a propeller spinning faster than its test data produces slightly more thrust per watt of shaft power than the chart predicts, while one spinning slower produces less. At peak efficiency near 5,000 rpm, the propeller requires about 4% more shaft power for the same thrust power than near 6,000 rpm, which is relevant because the survey lines and turns in our example operate near 5,400 rpm. A static bench test at your actual operating rpm provides the best verification.
+The example cannot fully satisfy the third rule. The 6,000 rpm runs are the fastest available in the database for this propeller, whereas the example aircraft spins it between 5,400 and 9,400 rpm. Above 6,000 rpm, the calculations extend beyond the tested rpm range. Lower-speed runs indicate the magnitude and sign of the Reynolds-number trend: static thrust coefficient rises from 0.0960 at 1,973 rpm to 0.1083 at 6,122 rpm (a 13% increase), and peak efficiency increases from 0.69 near 4,000 rpm to 0.71 near 5,000 rpm and 0.74 near 6,000 rpm. Following this trend, a propeller spinning faster than its test data produces slightly more thrust per watt of shaft power than the chart predicts, while one spinning slower produces less. At peak efficiency near 5,000 rpm, the propeller requires about 4% more shaft power for the same thrust power than near 6,000 rpm, which is relevant because the survey lines and turns in the example operate near 5,400 rpm. A static bench test at your actual operating rpm provides the best verification.
 
 **Worked example.** Find the thrust and shaft power of the 11 × 8.5 propeller at 6,000 rpm and a flight speed of 15 m/s at sea level ($\rho = 1.225\ \text{kg/m}^3$).
 
@@ -196,7 +196,7 @@ Propeller efficiency vanishes at both ends of the operating range. At rest ($J =
 Efficiency of the APC 11 × 8.5 and 11 × 5.5 thin electric propellers near 6,000 rpm, computed from UIUC Propeller Database coefficients (Brandt et al., n.d.). Higher pitch shifts both peak efficiency and zero-thrust advance ratio upward.
 :::
 
-The two efficiency curves intersect near $J = 0.4$. Below that crossing, the low-pitch propeller is more efficient, which covers full-throttle ground roll (our example aircraft lifts off at $J$ = 0.33; see [page 6.3](matching.md)). Even during climb, however, reduced throttle and rpm place our aircraft above the crossing at $J$ = 0.49. Above $J = 0.4$, the higher-pitch propeller dominates, peaking at 0.74 at $J$ = 0.62 compared with 0.63 at $J$ = 0.44 for the 11 × 5.5. By $J$ = 0.63, where the 11 × 8.5 reaches peak efficiency, the 11 × 5.5 produces no thrust at all.
+The two efficiency curves intersect near $J = 0.4$. Below that crossing, the low-pitch propeller is more efficient, which covers full-throttle ground roll (the example aircraft lifts off at $J$ = 0.33; see [page 6.3](matching.md)). Even during climb, however, reduced throttle and rpm place the aircraft above the crossing at $J$ = 0.49. Above $J = 0.4$, the higher-pitch propeller dominates, peaking at 0.74 at $J$ = 0.62 compared with 0.63 at $J$ = 0.44 for the 11 × 5.5. By $J$ = 0.63, where the 11 × 8.5 reaches peak efficiency, the 11 × 5.5 produces no thrust at all.
 
 With a fixed-pitch propeller, selecting pitch always involves a trade-off between low-speed thrust and high-speed efficiency.
 
@@ -222,7 +222,7 @@ $$
 
 No aircraft turning this propeller at 9,000 rpm can exceed 37 m/s in level flight, regardless of how low its drag is.
 
-Note that these curves assume constant rpm. In practice, a motor slows down as propeller torque increases. [Page 6.2](motor-and-battery.md) models the motor and battery, and [page 6.3](matching.md) couples them to the propeller.
+These curves assume constant rpm. In practice, a motor slows down as propeller torque increases. [Page 6.2](motor-and-battery.md) models the motor and battery, and [page 6.3](matching.md) couples them to the propeller.
 
 ## Choosing the diameter and the pitch
 
@@ -246,7 +246,7 @@ To compare two propellers that receive the same power, eliminate $n$. The second
 T = C_T\,\rho^{1/3}\left(\frac{P\,D}{C_P}\right)^{2/3}
 :::
 
-For the same power and similar blades, static thrust grows with $D^{2/3}$. We can check the relation with the static point of [page 6.3](matching.md), where the shaft of the example propeller receives 449 W:
+For the same power and similar blades, static thrust grows with $D^{2/3}$. The relation can be checked with the static point of [page 6.3](matching.md), where the shaft of the example propeller receives 449 W:
 
 $$
 \frac{P\,D}{C_P} = \frac{449 \times 0.2794}{0.0564} = 2{,}224

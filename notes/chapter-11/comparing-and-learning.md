@@ -3,9 +3,9 @@ title: "11.3 Comparing and deciding"
 short_title: 11.3 Comparing and deciding
 ---
 
-We now have measured values, and most of them differ from the predictions. The team needs the cause of each difference. The ground roll of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) came out shorter than predicted, although the aircraft is heavier and the grass is longer. If we stop at "better than predicted," we miss that the takeoff requirement is at risk.
+The measured values are now available, and most of them differ from the predictions. The team needs the cause of each difference. The ground roll of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft) came out shorter than predicted, although the aircraft is heavier and the grass is longer. A team that stops at "better than predicted" misses that the takeoff requirement is at risk.
 
-On this page we separate each difference into its causes, correct the measurements to the conditions of the requirement, and decide the outcome of every row of the compliance matrix. The flight is the invented one of [page 11.2](from-log-to-value.md). The design review and the investigation of an accident follow on [page 11.4](accidents-and-design-review.md).
+This page separates each difference into its causes, corrects the measurements to the conditions of the requirement, and gives the outcome of every row of the compliance matrix. The flight is the invented one of [page 11.2](from-log-to-value.md). The design review and the investigation of an accident follow on [page 11.4](accidents-and-design-review.md).
 
 :::{note} Key takeaways
 - Put three values side by side: predicted, as built, and measured. Building explains the first difference. Analysis, conditions, and flying explain the second.
@@ -16,11 +16,11 @@ On this page we separate each difference into its causes, correct the measuremen
 
 ## Theory first
 
-Before we run the code with the measured mass and density, we estimate what should happen. The relations of Chapter 9 are enough, and the estimate shows whether to trust the output.
+Before you run the code with the measured mass and density, estimate what should happen. The relations of Chapter 9 are enough, and the estimate shows whether to trust the output.
 
-The mass went from 3.591 to 3.720 kg, a factor of 1.036. The density went from 1.225 to 1.155 kg/m³, a factor of 0.943. Now we look at what each quantity depends on.
+The mass went from 3.591 to 3.720 kg, a factor of 1.036. The density went from 1.225 to 1.155 kg/m³, a factor of 0.943. Now look at what each quantity depends on.
 
-**Stall speed.** From $W = \frac{1}{2}\rho V_s^2 S C_{L_\text{max}}$ we get $V_s \propto \sqrt{W/\rho}$.
+**Stall speed.** The relation $W = \frac{1}{2}\rho V_s^2 S C_{L_\text{max}}$ gives $V_s \propto \sqrt{W/\rho}$.
 
 **Ground roll.** The aircraft accelerates at about $g\,T/W$ to a speed whose square is proportional to $W/\rho$. With $s = V^2/(2a)$ and a thrust proportional to the density,
 
@@ -48,7 +48,7 @@ $$
 1.073 \times 1.125 = 1.21
 $$
 
-so we expect a ground roll about 21% longer. {numref}`tbl-ft-theory` gives the same estimate for the other quantities and compares it with the code.
+so the ground roll should be about 21% longer. {numref}`tbl-ft-theory` gives the same estimate for the other quantities and compares it with the code.
 
 :::{table} Changes from the predicted to the as-built example aircraft, estimated from the relations and computed with the full performance model.
 :label: tbl-ft-theory
@@ -64,7 +64,7 @@ so we expect a ground roll about 21% longer. {numref}`tbl-ft-theory` gives the s
 
 For the power, both changes are entered in the two drag terms at once. For the other rows, the two factors are multiplied. In the code, the stall speed goes from 11.44 to 11.99 m/s and the average rate of climb from 6.62 to 6.10 m/s.
 
-The first three estimates agree closely with the code. The climb does not, because we assumed that the thrust falls with the density, by 6%. In thinner air the propeller is easier to turn, so the motor runs faster and the thrust falls by only 4%.
+The first three estimates agree closely with the code. The climb does not, because the estimate assumed that the thrust falls with the density, by 6%. In thinner air the propeller is easier to turn, so the motor runs faster and the thrust falls by only 4%.
 
 The power changes little. At this speed thin air lowers the parasite drag and raises the induced drag by almost the same amount. If the flight shows a much higher power, the mass and the density are not the reason.
 
@@ -106,7 +106,7 @@ The elevator angle on a survey line was also predicted. The example log does not
 
 ## Where the difference comes from
 
-To separate the sources, we start from the as-built value and change one input at a time to what it was in the flight. Each step uses the ground roll integration of [page 9.2](../chapter-9/takeoff-climb-turn.md#the-ground-roll). {numref}`fig-ft-steps` shows the result for the ground roll.
+To separate the sources, start from the as-built value and change one input at a time to what it was in the flight. Each step uses the ground roll integration of [page 9.2](../chapter-9/takeoff-climb-turn.md#the-ground-roll). {numref}`fig-ft-steps` shows the result for the ground roll.
 
 :::{figure} figures/p113-roll-steps.svg
 :label: fig-ft-steps
@@ -128,7 +128,7 @@ The short ground roll came from the wind and the full battery. Without them, the
 
 The size of a step depends on the order in which you make the steps. A headwind takes more meters from a long roll than from a short one. Keep one order for the whole report, and state it.
 
-**A step needs evidence.** The wind came from an anemometer, the voltage from the log, and the liftoff speed from page 11.2. We have no evidence yet for the longer grass, and it could be used to explain almost any takeoff. So we measure its rolling friction.
+**A step needs evidence.** The wind came from an anemometer, the voltage from the log, and the liftoff speed from page 11.2. There is no evidence yet for the longer grass, and it could be used to explain almost any takeoff. So the team measures its rolling friction.
 
 ### The rolling friction from the landing
 
@@ -145,11 +145,11 @@ $$
 \mu = \frac{3.720 \times 1.17 - 0.35}{36.49 - 2.51} = 0.118
 $$
 
-Page 2.3 assumed 0.08 for dry, short grass. For a second check, pull the aircraft slowly across the grass with a spring scale. The team read 4.3 N, and $4.3 / 36.49 = 0.118$. The two methods agree, so we accept this number.
+Page 2.3 assumed 0.08 for dry, short grass. For a second check, pull the aircraft slowly across the grass with a spring scale. The team read 4.3 N, and $4.3 / 36.49 = 0.118$. The two methods agree, so the team accepts this number.
 
 ### The energy of three laps
 
-The measured energy is $9.71 - 8.43 = 1.28$ Wh above the as-built value. We take the same steps.
+The measured energy is $9.71 - 8.43 = 1.28$ Wh above the as-built value. The same steps apply.
 
 - **Building:** +0.17 Wh, from 8.26 to 8.43 Wh. This is the aircraft as built.
 - **Speed flown:** the laps were flown at 15.61 m/s and not at 16 m/s, because the sensor read high. The effect is −0.01 Wh, to 8.42 Wh.
@@ -162,7 +162,7 @@ $$
 \frac{750}{11.53} = 65.0\ \text{s}, \qquad \frac{750}{19.65} = 38.2\ \text{s}
 $$
 
-against the wind and with it. Together they take 103.2 s, and in calm air the two lines take $2 \times 750 / 15.61 = 96.1$ s. That is 7% more time at the same power. The same effect explains the longer lap time: with the wind and the speed flown, the model needs 361 s for three laps, which is what we measured.
+against the wind and with it. Together they take 103.2 s, and in calm air the two lines take $2 \times 750 / 15.61 = 96.1$ s. That is 7% more time at the same power. The same effect explains the longer lap time: with the wind and the speed flown, the model needs 361 s for three laps, which is the measured value.
 
 **The rest is drag, or efficiency.** At 15.61 m/s the model needs 88.0 W, and the measurement is 95.6 W, which is 9% more. The avionics take 7.2 W of both. If the propulsion works as efficiently as in the model, the drag grows in proportion to the rest of the power. The model has 3.15 N, so
 
@@ -178,7 +178,7 @@ $$
 
 The zero-lift drag coefficient rises from 0.0369 to $0.0369 + 0.0068 = 0.0437$, or 18%. Page 5.2 allowed 5% of the component drag for gaps, antennas, and other small items, and gives 5 to 10% as the usual range. The flight shows more, so the team inspects the aircraft for open gaps at the control surfaces, tape that has lifted, and the edge of the camera window.
 
-We have not proved that it is drag. A propeller that is less efficient than its published data would give the same power. A test that separates the two is a glide with the motor stopped, because the propeller power is then out of the balance (page 9.4). Until it is flown, we write "drag or propeller efficiency, drag more likely."
+The flight has not proved that it is drag. A propeller that is less efficient than its published data would give the same power. A test that separates the two is a glide with the motor stopped, because the propeller power is then out of the balance (page 9.4). Until it is flown, the team writes "drag or propeller efficiency, drag more likely."
 
 ### The three largest differences
 
@@ -199,7 +199,7 @@ For each of the three largest differences, Assignment A11 asks for the cause, th
 
 ## Correcting to the same conditions
 
-The requirement is 30 m. We measured 18.3 m, but in a headwind and with a full battery. To compare the two, we bring the measurement to the conditions of the requirement. The method is a ratio of two model results:
+The requirement is 30 m. The measured value is 18.3 m, but in a headwind and with a full battery. To compare the two, bring the measurement to the conditions of the requirement. The method is a ratio of two model results:
 
 :::{math}
 :label: eq-ft-correct
@@ -249,7 +249,7 @@ Computed from the invented takeoffs. The measured values depend on the wind of t
 
 The measured values run from 15.2 to 27.8 m, a spread of 12.6 m, with a mean of 20.5 m. After the correction they run from 32.7 to 34.5 m, a spread of 1.8 m, with a mean of 33.7 m. The smaller spread is the best sign that the correction is right. If it had stayed as large as before, something other than the wind would be changing between the takeoffs.
 
-The first takeoff corrects to 34.0 m. The mean of the five is the better value, so we continue with it. With the model results from above, the mean becomes $33.7 \times 29.5 / 33.3 = 29.9$ m at sea level on the grass of the field, and $33.7 \times 27.0 / 33.3 = 27.3$ m at sea level on short, dry grass.
+The first takeoff corrects to 34.0 m. The mean of the five is the better value, so the correction uses it. With the model results from above, the mean becomes $33.7 \times 29.5 / 33.3 = 29.9$ m at sea level on the grass of the field, and $33.7 \times 27.0 / 33.3 = 27.3$ m at sea level on short, dry grass.
 
 :::{warning}
 Report the measured value and the corrected value together, with the conditions of each. A corrected value alone cannot be checked, and a measured value alone cannot be compared with the requirement.
@@ -278,11 +278,11 @@ Page 9.4 used three outcomes: Verified, Failed, and Open. The design log of the 
 
 Three rows need a comment.
 
-**The stall speed is no longer verified.** Page 9.4 closed this row by analysis, because even the lowest plausible maximum lift coefficient gave 11.87 m/s. The aircraft is now heavier, and the same coefficient gives 12.1 m/s. The analysis no longer covers the whole range, so the row is open again until the stall test. This is why we weigh the aircraft before the first flight (page 11.1).
+**The stall speed is no longer verified.** Page 9.4 closed this row by analysis, because even the lowest plausible maximum lift coefficient gave 11.87 m/s. The aircraft is now heavier, and the same coefficient gives 12.1 m/s. The analysis no longer covers the whole range, so the row is open again until the stall test. This is why you weigh the aircraft before the first flight (page 11.1).
 
-**The takeoff cannot be closed by measuring.** The measurements agree with each other, but the requirement is incomplete. Page 9.4 found that it does not state the elevation and the temperature, and now we see that it does not state the grass either. The team goes back to the customer with 27.3, 29.9, and 33.7 m and asks which of these fields is the farm track.
+**The takeoff cannot be closed by measuring.** The measurements agree with each other, but the requirement is incomplete. Page 9.4 found that it does not state the elevation and the temperature, and the flight shows that it does not state the grass either. The team goes back to the customer with 27.3, 29.9, and 33.7 m and asks which of these fields is the farm track.
 
-**The area no longer reaches its target in wind.** We count whole survey lines of 6 ha, as on page 9.4. With the predicted drag the as-built aircraft would photograph 84 ha. With the drag measured in flight it is 12 lines or 72 ha, still above the target in calm air. In wind, 9 lines or 54 ha are above the threshold and below the target.
+**The area no longer reaches its target in wind.** The area is counted in whole survey lines of 6 ha, as on page 9.4. With the predicted drag the as-built aircraft would photograph 84 ha. With the drag measured in flight it is 12 lines or 72 ha, still above the target in calm air. In wind, 9 lines or 54 ha are above the threshold and below the target.
 
 **Requirements nobody measured** stay open, and each row names the test that would close it. In the example these are a stall approach at survey height, a glide with the motor stopped, a survey mission, and a mission in a stronger wind. An open row with a planned test is a good result, but do not mark a row "met" without evidence.
 

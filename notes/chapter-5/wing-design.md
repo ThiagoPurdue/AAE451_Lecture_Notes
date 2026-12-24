@@ -10,7 +10,7 @@ Chapters 2 and 3 established a design wing loading and takeoff weight, which tog
 - At a fixed wing area, the mass of the spar grows with the aspect ratio to the power 1.5, because the span grows while the wing gets thinner.
 - Airfoil data apply to a 2D section at a specific Reynolds number. Compute your wing's Reynolds number before consulting published polars.
 - Greater airfoil camber increases lift at the cost of a stronger nose-down pitching moment that the horizontal tail must balance.
-- A finite wing has a lower lift-curve slope than its 2D airfoil section. We use lifting-line theory for high-aspect-ratio wings and Helmbold's relation for low-aspect-ratio surfaces.
+- A finite wing has a lower lift-curve slope than its 2D airfoil section. Use lifting-line theory for high-aspect-ratio wings and Helmbold's relation for low-aspect-ratio surfaces.
 :::
 
 ## What the team chooses
@@ -156,7 +156,7 @@ An ideal airfoil would combine high maximum lift, low drag, and a small pitching
 
 {numref}`tbl-airfoils` summarizes eight airfoils commonly used on small aircraft, computed with XFOIL at a Reynolds number of 200,000 and published on Airfoil Tools (Drela, 1989; Airfoil Tools, n.d.).
 
-:::{table} Section coefficients of eight airfoils at a Reynolds number of 200,000, predicted by XFOIL (Ncrit = 9). The values are read from the polars of Airfoil Tools. Lift and moment at zero angle of attack. The moment is about the quarter-chord point, which we take as the aerodynamic center. The slope is per radian.
+:::{table} Section coefficients of eight airfoils at a Reynolds number of 200,000, predicted by XFOIL (Ncrit = 9). The values are read from the polars of Airfoil Tools. Lift and moment at zero angle of attack. The moment is about the quarter-chord point, which is taken as the aerodynamic center. The slope is per radian.
 :label: tbl-airfoils
 
 | Airfoil | Lift at zero angle, $C_{l_0}$ | Moment, $C_{m_0}$ | Slope, $C_{l_\alpha}$ | Maximum lift, $C_{l_\text{max}}$ | Stall angle (deg) | Maximum $L/D$ | Minimum drag, $C_{d_\text{min}}$ |
@@ -210,7 +210,7 @@ Work in this order: take the section value at the Reynolds number of the stall, 
 
 ### A weighted matrix for the example
 
-Because airfoil selection trades multiple competing criteria, the {term}`weighted decision matrix` from [page 4.3](../chapter-4/selecting-a-concept.md) applies directly. For the survey aircraft we select three criteria tied to mission requirements:
+Because airfoil selection trades multiple competing criteria, the {term}`weighted decision matrix` from [page 4.3](../chapter-4/selecting-a-concept.md) applies directly. The survey aircraft example uses three criteria tied to mission requirements:
 
 - maximum lift coefficient, weight 0.40, because stall speed governs wing area;
 - pitching moment closer to zero, weight 0.30, because tail size and trim drag grow with nose-down camber moment;
@@ -236,7 +236,7 @@ Each column is normalized from 0 (worst candidate) to 1 (best candidate) and mul
 
 :::
 
-SD7062 ranks first, leading NACA 2412 by 0.02. Because a margin that narrow is inconclusive, we check both against the Chapter 2 assumption of $C_{L_\text{max}} = 1.4$, which requires a section maximum lift coefficient of at least $1.4 / 0.9 = 1.56$:
+SD7062 ranks first, leading NACA 2412 by 0.02. Because a margin that narrow is inconclusive, both are checked against the Chapter 2 assumption of $C_{L_\text{max}} = 1.4$, which requires a section maximum lift coefficient of at least $1.4 / 0.9 = 1.56$:
 
 - SD7062: $0.9 \times 1.59 = 1.43$, meeting the assumed value.
 - NACA 2412: $0.9 \times 1.33 = 1.20$, falling short; using this airfoil would require a larger wing to meet the stall speed requirement and a revised constraint diagram.
@@ -266,7 +266,7 @@ $$
 C_{L_\alpha}^{W} = \frac{C_{l_\alpha}}{1 + \dfrac{C_{l_\alpha}}{\pi\, e\, \text{AR}}}
 $$
 
-Here $e$ is the span efficiency factor for lift (written $1/(1+\tau)$ in Anderson), which stays close to 1 for tapered wings. In the example below we use the Oswald efficiency from page 5.2; if you adopt a lower complete-aircraft Oswald efficiency on page 5.2, keep this lift-slope span efficiency near 1.
+Here $e$ is the span efficiency factor for lift (written $1/(1+\tau)$ in Anderson), which stays close to 1 for tapered wings. The example below uses the Oswald efficiency from page 5.2; if you adopt a lower complete-aircraft Oswald efficiency on page 5.2, keep this lift-slope span efficiency near 1.
 
 For any aspect ratio, including low-aspect-ratio tail surfaces, Helmbold's equation applies:
 
@@ -274,7 +274,7 @@ $$
 C_{L_\alpha} = \frac{\pi\, \text{AR}}{1 + \sqrt{1 + \left(\dfrac{\pi\, \text{AR}}{C_{l_\alpha}}\right)^{2}}}
 $$
 
-{numref}`fig-lift-slope` compares both equations for a thin-airfoil section slope of $2\pi = 6.28$ per radian. They agree closely at high aspect ratio, whereas lifting-line theory overpredicts the slope at low aspect ratio, even exceeding the slender-wing limit $\pi\,\text{AR}/2$ below $\text{AR} = 2$. We use lifting-line theory for the main wing and Helmbold's equation for both tail surfaces.
+{numref}`fig-lift-slope` compares both equations for a thin-airfoil section slope of $2\pi = 6.28$ per radian. They agree closely at high aspect ratio, whereas lifting-line theory overpredicts the slope at low aspect ratio, even exceeding the slender-wing limit $\pi\,\text{AR}/2$ below $\text{AR} = 2$. This chapter uses lifting-line theory for the main wing and Helmbold's equation for both tail surfaces.
 
 :::{figure} figures/p51-lift-slope.svg
 :label: fig-lift-slope
@@ -304,7 +304,7 @@ A lower lift-curve slope brings an important benefit: a low-aspect-ratio surface
 
 ### What the span costs the spar
 
-A higher aspect ratio makes the wing longer and thinner at the same time, and both make the spar heavier. We can find how much without knowing any detail of the structure.
+A higher aspect ratio makes the wing longer and thinner at the same time, and both make the spar heavier. You can find how much without knowing any detail of the structure.
 
 The bending moment at the root is a force times an arm. Each half of the wing carries half of the lift, $n W/2$, where $n$ is the {term}`load factor`. With an elliptical distribution, that force acts at 0.42 of the half-span $b/2$ from the root. The exact number does not matter here. The arm is a fixed share of the span, so
 
@@ -312,7 +312,7 @@ $$
 M \propto n\,W\,b
 $$
 
-The spar resists the moment with two caps, one at the top and one at the bottom of the airfoil, a distance $h$ apart. Each cap carries the force $M/h$. If $\sigma$ is the highest stress we accept in the material, the area of the caps is
+The spar resists the moment with two caps, one at the top and one at the bottom of the airfoil, a distance $h$ apart. Each cap carries the force $M/h$. If $\sigma$ is the highest stress allowed in the material, the area of the caps is
 
 $$
 A \propto \frac{M}{\sigma\,h}

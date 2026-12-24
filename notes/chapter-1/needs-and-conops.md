@@ -15,7 +15,7 @@ Before sizing an aircraft, the team must understand who will use it, what missio
 (example-aircraft)=
 ## The example aircraft and its RFP
 
-To illustrate each step without giving away answers for your course RFP, these notes follow one invented aircraft from its RFP to its flight test. A farming cooperative wants aerial imagery of its fields during the growing season so its agronomist can detect crop stress before it spreads. It asks for a small uncrewed aircraft system that a single operator can transport to a field, fly, and retrieve. We call the result the example aircraft, or the survey aircraft. The customer and every number in this section are invented for these notes and differ from your course RFP.
+To illustrate each step without giving away answers for your course RFP, these notes follow one invented aircraft from its RFP to its flight test. A farming cooperative wants aerial imagery of its fields during the growing season so its agronomist can detect crop stress before it spreads. It asks for a small uncrewed aircraft system that a single operator can transport to a field, fly, and retrieve. The result is called the example aircraft, or the survey aircraft. The customer and every number in this section are invented for these notes and differ from your course RFP.
 
 **Mission.** The aircraft takes off from a farm track of dry, short grass, climbs to 100 m above the field, and flies 1,500 m to the field. It photographs the field on 10 parallel lines of 750 m spaced 80 m apart, 60 ha in all, then flies back and lands on the same track. The payload is the cooperative's camera and its mount, 0.70 kg.
 
@@ -71,7 +71,7 @@ A team that listens only to the paying customer risks overlooking operational ne
 
 ## Needs
 
-Once stakeholders are identified, we document what each one wants to accomplish. These stakeholder needs form the starting point to which every downstream requirement and design choice traces ({numref}`fig-needs-chain`).
+Once stakeholders are identified, document what each one wants to accomplish. These stakeholder needs form the starting point to which every downstream requirement and design choice traces ({numref}`fig-needs-chain`).
 
 :::{prf:definition} Need
 :label: def-need

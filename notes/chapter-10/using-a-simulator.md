@@ -282,9 +282,9 @@ The last row is there because not every comment is about a derivative.
 
 ## Two changes, checked in all disciplines
 
-Suppose the pilot of the example says two things after flying without the camera: "The nose is nervous without the camera" and "I have to hold the wings level all the time." We try two changes, one for each comment: move the battery 15 mm forward, which is all the room there is behind the firewall, and raise the dihedral from 2° to 4°.
+Suppose the pilot of the example says two things after flying without the camera: "The nose is nervous without the camera" and "I have to hold the wings level all the time." The example team tries two changes, one for each comment: move the battery 15 mm forward, which is all the room there is behind the firewall, and raise the dihedral from 2° to 4°.
 
-First we predict the effect. The battery has a mass of 326 g, so without the camera the center of gravity moves forward by
+First the team predicts the effect. The battery has a mass of 326 g, so without the camera the center of gravity moves forward by
 
 $$
 \Delta x_\text{cg} = \frac{0.326 \times 15}{2.891} = 1.7\ \text{mm}

@@ -3,7 +3,7 @@ title: "8.1 The load path and the V-n diagram"
 short_title: 8.1 Loads and the V-n diagram
 ---
 
-Chapters 5 through 7 established the geometry, propulsion system, and internal component layout of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft). Before flight testing, we must verify that the airframe can withstand flight and landing loads without failing or deflecting excessively. This page defines those loads by tracing each load from its point of application to where it reacts into the structure, then constructing the {term}`V-n diagram` of {term}`equivalent airspeeds <Equivalent airspeed>` and {term}`load factors <Load factor>` that the structure must sustain. [Page 8.2](wing-and-tail.md) uses this diagram to size the wing and tail {term}`spars <Spar>`.
+Chapters 5 through 7 established the geometry, propulsion system, and internal component layout of the [example aircraft](../chapter-1/needs-and-conops.md#example-aircraft). Before flight testing, a team must verify that the airframe can withstand flight and landing loads without failing or deflecting excessively. This page defines those loads by tracing each load from its point of application to where it reacts into the structure, then constructing the {term}`V-n diagram` of {term}`equivalent airspeeds <Equivalent airspeed>` and {term}`load factors <Load factor>` that the structure must sustain. [Page 8.2](wing-and-tail.md) uses this diagram to size the wing and tail {term}`spars <Spar>`.
 
 :::{note} Key takeaways
 - Structural design addresses three questions in sequence: what loads act on the aircraft, which structural members and joints carry them, and whether each member is strong and stiff enough.
@@ -54,7 +54,7 @@ Two practical design rules follow directly from tracing load paths:
 
 ## The structure at this stage
 
-At preliminary design, we idealize the primary airframe into simple structural members amenable to hand analysis ({numref}`fig-ld-structure`):
+At preliminary design, the primary airframe is idealized into simple structural members amenable to hand analysis ({numref}`fig-ld-structure`):
 
 - a single main wing spar (round carbon tube along the quarter-chord line);
 - a single spar in each tail surface;
@@ -118,7 +118,7 @@ Because pitot-static airspeed sensors measure dynamic pressure, they read close 
 The **V-n diagram** plots load factor $n$ versus equivalent airspeed $V_E$, enclosing every combination the structure must withstand at limit load. The enclosed region is the **flight envelope** (or maneuver envelope), bounded by positive and negative stall lines, limit load factors, and dive speed.
 :::
 
-We construct the diagram following small-airplane certification standards (Federal Aviation Administration [FAA], 2016a; Raymer, 2018), adapted for small uncrewed aircraft. The construction proceeds in five steps ({numref}`fig-ld-steps` shows steps 1 through 4 and {numref}`fig-ld-vn` shows the completed diagram) using the inputs in {numref}`tbl-ld-inputs`.
+The diagram follows small-airplane certification standards (Federal Aviation Administration [FAA], 2016a; Raymer, 2018), adapted for small uncrewed aircraft. The construction proceeds in five steps ({numref}`fig-ld-steps` shows steps 1 through 4 and {numref}`fig-ld-vn` shows the completed diagram) using the inputs in {numref}`tbl-ld-inputs`.
 
 :::{table} V-n diagram inputs for the example aircraft (inverted maximum lift coefficient and operational gust speeds are illustrative assumptions).
 :label: tbl-ld-inputs
@@ -176,7 +176,7 @@ Normal-category certification rules (FAA, 2016a, § 23.337(a)(1)) set a minimum 
 n^+ = 2.1 + \frac{24{,}000}{W + 10{,}000}
 :::
 
-with design takeoff weight $W$ in pounds, capped at 3.8, while transport-category rules enforce a minimum floor of 2.5 (FAA, 2016b, § 25.337(b)). In this course, we use this relation with the 3.8 cap and 2.5 floor. For the example aircraft, $W = 35.26/4.448 = 7.927$ lb, giving
+with design takeoff weight $W$ in pounds, capped at 3.8, while transport-category rules enforce a minimum floor of 2.5 (FAA, 2016b, § 25.337(b)). In this course, use this relation with the 3.8 cap and 2.5 floor. For the example aircraft, $W = 35.26/4.448 = 7.927$ lb, giving
 
 :::{math}
 n^+ = 2.1 + \frac{24{,}000}{7.927 + 10{,}000} = 4.498
@@ -240,7 +240,7 @@ where $\mu$ is aircraft mass ratio, $U$ and $V_E$ are equivalent airspeeds, $C_{
 \mu = \frac{2 \times 112.3}{1.225 \times 0.224 \times 4.78 \times 9.81} = 17.46, \qquad K_g = \frac{0.88 \times 17.46}{5.3 + 17.46} = 0.675
 :::
 
-Note that the regulation uses mean geometric chord ($S/b$ = 0.2196 m) rather than mean aerodynamic chord (slightly longer on a tapered wing). Using $S/b$ gives $K_g = 0.678$, making the example gust increments about 0.5% lower (slightly unconservative).
+The regulation uses mean geometric chord ($S/b$ = 0.2196 m) rather than mean aerodynamic chord (slightly longer on a tapered wing). Using $S/b$ gives $K_g = 0.678$, making the example gust increments about 0.5% lower (slightly unconservative).
 
 Because $W/S$ sits in the denominator of [](#eq-ld-gust), low wing loading amplifies gust load factors.
 

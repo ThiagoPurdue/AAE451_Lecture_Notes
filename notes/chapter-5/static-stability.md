@@ -20,7 +20,7 @@ The horizontal tail performs three primary functions:
 - **Trim:** balances aerodynamic pitching moments so the aircraft holds the lift coefficient required for a given airspeed ([page 5.4](trim.md)).
 - **Control:** changes angle of attack and airspeed through {term}`elevator` deflection ([page 5.4](trim.md)).
 
-[Page 4.2](../chapter-4/configuration-options.md) compared competing empennage layouts. Here we analyze a conventional horizontal tail mounted at the aft end of the fuselage, characterized by five design parameters ({numref}`tbl-tail-parameters`).
+[Page 4.2](../chapter-4/configuration-options.md) compared competing empennage layouts. This page analyzes a conventional horizontal tail mounted at the aft end of the fuselage, characterized by five design parameters ({numref}`tbl-tail-parameters`).
 
 :::{table} Horizontal tail design parameters and baseline values for the sample survey aircraft.
 :label: tbl-tail-parameters
@@ -83,7 +83,7 @@ Three features of {numref}`fig-moment-contributions` are worth noting:
 
 ## Moments about the center of gravity
 
-To evaluate stability quantitatively, we sum pitching moments about the center of gravity. {numref}`fig-moment-arms` defines the forces and moment arms: wing lift $L^{W}$ and section moment $M_\text{ac}^{W}$ act at the wing aerodynamic center, while tail lift $L^{T}$ acts at the tail aerodynamic center a distance $l_t$ aft of the wing aerodynamic center.
+To evaluate stability quantitatively, the derivation sums pitching moments about the center of gravity. {numref}`fig-moment-arms` defines the forces and moment arms: wing lift $L^{W}$ and section moment $M_\text{ac}^{W}$ act at the wing aerodynamic center, while tail lift $L^{T}$ acts at the tail aerodynamic center a distance $l_t$ aft of the wing aerodynamic center.
 
 :::{figure} figures/p53-moment-arms.svg
 :label: fig-moment-arms
@@ -141,7 +141,7 @@ $$
 C_{L_\alpha}^{W} = \frac{6.29}{1 + 6.29/(\pi \times 0.973 \times 6.5)} = 4.78
 $$
 
-For the low-aspect-ratio horizontal tail, we apply Helmbold's equation with a thin symmetric section slope of $2\pi$ per radian. With $\pi\,\text{AR}_t/C_{l_\alpha} = 4/2 = 2$,
+For the low-aspect-ratio horizontal tail, Helmbold's equation applies, with a thin symmetric section slope of $2\pi$ per radian. With $\pi\,\text{AR}_t/C_{l_\alpha} = 4/2 = 2$,
 
 $$
 C_{L_\alpha}^{T} = \frac{\pi \times 4}{1 + \sqrt{1 + 2^{2}}} = 3.88
@@ -159,7 +159,7 @@ The horizontal tail operates in the wake of the lifting wing, which deflects the
 Wing downwash schematic (angles exaggerated for visibility). Wing lift deflects the wake downward by $\varepsilon$, reducing the tail's effective angle of attack relative to the wing (shown with zero tail incidence, so both chord lines are parallel).
 :::
 
-For an elliptically loaded wing, lifting-line theory gives a downwash angle of $C_L^{W}/(\pi\,\text{AR})$ at the wing and twice that value far downstream. Because a real tail lies between those limits, we write
+For an elliptically loaded wing, lifting-line theory gives a downwash angle of $C_L^{W}/(\pi\,\text{AR})$ at the wing and twice that value far downstream. Because a real tail lies between those limits, the downwash angle is written as
 
 :::{math}
 :label: eq-downwash
@@ -169,7 +169,7 @@ For an elliptically loaded wing, lifting-line theory gives a downwash angle of $
 \qquad\text{with}\qquad 1 \le \kappa \le 2
 :::
 
-Throughout this chapter we adopt $\kappa = 2$, which maximizes downwash and gives a conservative lower bound on static stability:
+This chapter uses $\kappa = 2$ throughout, which maximizes downwash and gives a conservative lower bound on static stability:
 
 $$
 \frac{d\varepsilon}{d\alpha} = \frac{2 \times 4.78}{\pi \times 6.5} = 0.468
@@ -362,7 +362,7 @@ Substituting $\bar x_n = \bar x_\text{cg} + \text{SM}$ and $V_H = (S_t/S)(l_t/\b
 \frac{S_t}{S} = \frac{C_{L_\alpha}^{W}\,(\bar x_\text{cg} - \bar x_\text{ac} + \text{SM})}{C_{L_\alpha}^{T}\left(1 - \dfrac{d\varepsilon}{d\alpha}\right)\left(\dfrac{l_t}{\bar c} - \bar x_\text{cg} + \bar x_\text{ac} - \text{SM}\right)}
 :::
 
-This curve gives the tail area needed to achieve static margin SM at a given $\bar x_\text{cg}$. Shifting the center of gravity aft demands a larger tail; equivalently, for a fixed tail size, this curve defines the aft CG limit. We plot it at the minimum allowable static margin of the target band.
+This curve gives the tail area needed to achieve static margin SM at a given $\bar x_\text{cg}$. Shifting the center of gravity aft demands a larger tail; equivalently, for a fixed tail size, this curve defines the aft CG limit. Plot it at the minimum allowable static margin of the target band.
 
 ### Stall recovery
 

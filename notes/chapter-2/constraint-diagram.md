@@ -3,7 +3,7 @@ title: "2.1 The constraint diagram"
 short_title: 2.1 Constraint diagram
 ---
 
-Chapter 1 established a set of aircraft requirements, several of which specify flight performance such as takeoff distance and cruise speed. Our next task is to determine the wing area and motor power combinations that satisfy all performance requirements simultaneously, before aircraft weight is known. This page introduces the graphical tool used for that step: the {term}`constraint diagram`.
+Chapter 1 established a set of aircraft requirements, several of which specify flight performance such as takeoff distance and cruise speed. The next task is to determine the wing area and motor power combinations that satisfy all performance requirements simultaneously, before aircraft weight is known. This page introduces the graphical tool used for that step: the {term}`constraint diagram`.
 
 :::{note} Key takeaways
 - Two design ratios characterize the aircraft at this stage: wing loading $W/S$ and power loading $W/P$, where $P$ is motor shaft power.
@@ -14,7 +14,7 @@ Chapter 1 established a set of aircraft requirements, several of which specify f
 
 ## Two ratios in place of three numbers
 
-Initial sizing involves three primary unknowns: takeoff weight $W$, wing area $S$, and shaft power $P$. We cannot solve for all three independently because aircraft weight depends on wing and motor size, while wing and motor sizing in turn depends on weight.
+Initial sizing involves three primary unknowns: takeoff weight $W$, wing area $S$, and shaft power $P$. The three cannot be solved independently because aircraft weight depends on wing and motor size, while wing and motor sizing in turn depends on weight.
 
 Fortunately, the performance equations do not require these three quantities separately. Consider the {term}`stall speed` $V_s$. In steady level flight, lift equals weight, so at the {term}`maximum lift coefficient` $C_{L_\text{max}}$,
 
@@ -36,7 +36,7 @@ The {term}`wing loading` $W/S$ is the aircraft weight divided by wing reference 
 The {term}`power loading` $W/P$ is the aircraft weight divided by full-throttle motor shaft power, in N/W.
 :::
 
-We work with these two ratios first and defer the weight estimate to Chapter 3. Here $W$ denotes takeoff weight. Because an electric aircraft burns no fuel, its weight remains constant from takeoff to landing, so a single weight $W$ applies to every performance requirement.
+This chapter uses these two ratios first and leaves the weight estimate to Chapter 3. Here $W$ denotes takeoff weight. Because an electric aircraft burns no fuel, its weight remains constant from takeoff to landing, so a single weight $W$ applies to every performance requirement.
 
 :::{warning} State the units
 Label the units on both axes. These notes use N/m² for $W/S$ and N/W for $W/P$. Older textbooks often give power loading in pounds per horsepower, where 1 hp equals 745.7 W.
@@ -68,7 +68,7 @@ Propeller efficiency varies with airspeed. It is zero when the aircraft is stati
 
 A limit on electrical power is distinct from a limit on shaft power $P$. To convert between the two, divide shaft power by the combined efficiency of the motor and speed controller.
 
-Because a small UAS operates within a few hundred meters of the ground, we use a single air density across all constraints, corresponding to the flying site.
+Because a small UAS operates within a few hundred meters of the ground, all constraints use a single air density, corresponding to the flying site.
 
 ## What the axes mean
 
@@ -82,7 +82,7 @@ Every constraint diagram in these notes uses the same axes: wing loading $W/S$ o
 Schematic of constraint diagram axes. Because weight appears in the numerator of both ratios, moving up and to the right yields a smaller wing and a smaller motor for a given weight.
 :::
 
-Smaller wings and smaller motors are lighter and less expensive, so we look for a design point as far up and to the right as the constraints permit.
+Smaller wings and smaller motors are lighter and less expensive, so look for a design point as far up and to the right as the constraints permit.
 
 :::{warning} Check which ratio a book plots
 Many textbooks plot power-to-weight ratio $P/W$, or thrust-to-weight ratio $T/W$ for jet aircraft. On those plots, a smaller motor lies toward the bottom and the feasible region lies above the constraint curves. Always check the axis labels before comparing a published diagram with your own.
@@ -98,7 +98,7 @@ $$
 
 The function $f$ depends on the flight condition specified by the requirement and comes from its force balance. The next page derives $f$ for five standard constraints.
 
-When plotted on the constraint diagram, this relation forms a curve separating designs that exceed the requirement from those that fail it. By convention, we mark the infeasible side with hash marks drawn along the curve.
+When plotted on the constraint diagram, this relation forms a curve separating designs that exceed the requirement from those that fail it. By convention, the infeasible side is marked with hash marks drawn along the curve.
 
 Constraints take three basic forms:
 

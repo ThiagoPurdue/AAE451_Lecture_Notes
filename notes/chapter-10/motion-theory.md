@@ -3,7 +3,7 @@ title: "10.3 The theory of the motion"
 short_title: 10.3 Theory of the motion
 ---
 
-The derivatives of [page 10.2](estimating-derivatives.md) act like springs, dampers, and commands. On this page we connect them to the mass and the inertia of the aircraft and find out how it moves: how fast the nose returns after a gust, how long a phugoid takes, and how quickly a roll builds up. We do this with short formulas.
+The derivatives of [page 10.2](estimating-derivatives.md) act like springs, dampers, and commands. This page connects them to the mass and the inertia of the aircraft and shows how it moves: how fast the nose returns after a gust, how long a phugoid takes, and how quickly a roll builds up. Short formulas are enough for this.
 
 Do this before you fly the simulator. A simulator always gives you a motion. If you computed the frequency and the damping first, you can tell whether the motion is right.
 
@@ -63,16 +63,16 @@ Write down the same five numbers for your aircraft. When you put your model in a
 
 ## Small motions about the trim
 
-The full equations need a computer. Close to the trimmed flight they become much simpler. We keep the first power of each small change and drop every product of two small changes. This is called {term}`linearization`. The longitudinal and the lateral-directional motions then separate, as on page 10.1.
+The full equations need a computer. Close to the trimmed flight they become much simpler. Keep the first power of each small change and drop every product of two small changes. This is called {term}`linearization`. The longitudinal and the lateral-directional motions then separate, as on page 10.1.
 
-We also divide each force derivative by the mass and each moment derivative by the inertia. The result is called a dimensional derivative. For example,
+Also divide each force derivative by the mass and each moment derivative by the inertia. The result is called a dimensional derivative. For example,
 
 :::{math}
 :label: eq-mt-dimensional
 M_\alpha = \frac{\bar q S \bar c}{I_{yy}}\,C_{M_\alpha} \qquad\qquad M_q = \frac{\bar q S \bar c^{\,2}}{2V\,I_{yy}}\,C_{M_q} \qquad\qquad L_p = \frac{\bar q S\, b^2}{2V\,I_{xx}}\,C_{l_p}
 :::
 
-$M_\alpha$ is the angular acceleration in pitch, in rad/s², for one radian of angle of attack. The factor $\bar c/(2V)$ or $b/(2V)$ in the rate derivatives comes from the definition of $\hat q$ and $\hat p$. For our example $\bar q S = 352.8 \times 0.314 = 110.8$ N.
+$M_\alpha$ is the angular acceleration in pitch, in rad/s², for one radian of angle of attack. The factor $\bar c/(2V)$ or $b/(2V)$ in the rate derivatives comes from the definition of $\hat q$ and $\hat p$. For the example $\bar q S = 352.8 \times 0.314 = 110.8$ N.
 
 ## Pitching at constant speed: a mass, a spring, and a damper
 
@@ -215,7 +215,7 @@ $$
 T = \frac{\sqrt{2} \times \pi \times 24}{9.81} = 10.9\ \text{s}
 $$
 
-for any aircraft of any size and weight. For small aircraft this period is too short. Their pitch damping is large compared with their pitch stiffness, so the nose does not follow the curved path freely and the angle of attack does change a little. A correction puts the ratio of the two frequencies we already have into the formula:
+for any aircraft of any size and weight. For small aircraft this period is too short. Their pitch damping is large compared with their pitch stiffness, so the nose does not follow the curved path freely and the angle of attack does change a little. A correction puts the ratio of the two frequencies already found into the formula:
 
 :::{math}
 :label: eq-mt-phugoid
@@ -239,7 +239,7 @@ $$
 2\,\zeta\,\omega_n = \frac{1}{m}\left(\frac{2D}{V} - \frac{\partial T}{\partial V}\right)
 :::
 
-At 24 m/s and a fixed throttle the thrust of our propeller falls by 0.606 N for each m/s with the camera and by 0.597 N without it. Read this slope from your own operating points, at a speed 1 m/s below and 1 m/s above cruise with the same throttle. Then
+At 24 m/s and a fixed throttle the thrust of the example propeller falls by 0.606 N for each m/s with the camera and by 0.597 N without it. Read this slope from your own operating points, at a speed 1 m/s below and 1 m/s above cruise with the same throttle. Then
 
 $$
 2\,\zeta\,\omega_n = \frac{1}{3.591}\left(\frac{2 \times 4.69}{24} + 0.606\right) = 0.278\ \text{s}^{-1}
@@ -249,7 +249,7 @@ $$
 \zeta = \frac{0.278}{2 \times 0.494} = 0.28
 $$
 
-and the period is 13.2 s. Without the camera the sum is 0.336 s⁻¹, so $\zeta = 0.336/(2 \times 0.460) = 0.37$ and the period is 14.7 s. The propeller does more than half of the damping. The textbook formula $\zeta = C_D/(\sqrt{2}\,C_L)$ counts only the drag of an aircraft with constant thrust and gives 0.09 for the first loading, so it would predict a phugoid that lasts three times longer than ours.
+and the period is 13.2 s. Without the camera the sum is 0.336 s⁻¹, so $\zeta = 0.336/(2 \times 0.460) = 0.37$ and the period is 14.7 s. The propeller does more than half of the damping. The textbook formula $\zeta = C_D/(\sqrt{2}\,C_L)$ counts only the drag of an aircraft with constant thrust and gives 0.09 for the first loading, so it would predict a phugoid that lasts three times longer than the example's.
 
 ## The roll
 
@@ -282,7 +282,7 @@ and $\tau = 1/16.2 = 0.062$ s. Without it, $I_{xx}$ = 0.1642 kg·m², $-L_p$ = 1
 The {term}`Dutch roll` is an oscillation in yaw, sideslip, and roll at the same time. The nose swings from side to side while the wings rock.
 :::
 
-If we look only at the yaw, it is again a mass on a spring with a damper. The spring is the {term}`yaw stiffness` and the mass is $I_{zz}$. The damper is the yaw damping of the fin, plus the side force, which bends the flight path as the lift did in pitch:
+The yaw alone is again a mass on a spring with a damper. The spring is the {term}`yaw stiffness` and the mass is $I_{zz}$. The damper is the yaw damping of the fin, plus the side force, which bends the flight path as the lift did in pitch:
 
 :::{math}
 :label: eq-mt-dutch
@@ -315,7 +315,7 @@ $$
 
 The period is 0.99 s. Without the camera $I_{zz}$ = 0.2988 kg·m² and the three numbers are 41.0, 1.78, and 0.78, which give 6.51 rad/s, a damping ratio of 0.20, and again 0.99 s.
 
-This formula leaves out the roll. The frequency comes out within 6% of the complete linear model. The damping ratio comes out too high, because the rolling motion takes damping away from the Dutch roll. For our example the full model gives 0.15 in place of 0.19. When you use the formula, say that it overestimates the damping.
+This formula leaves out the roll. The frequency comes out within 6% of the complete linear model. The damping ratio comes out too high, because the rolling motion takes damping away from the Dutch roll. For the example the full model gives 0.15 in place of 0.19. When you use the formula, say that it overestimates the damping.
 
 ## The stability of the spiral
 
@@ -332,7 +332,7 @@ Two effects compete. In a bank the aircraft slips toward the low wing, and the d
 C_{l_\beta}\,C_{n_r} > C_{n_\beta}\,C_{l_r}
 :::
 
-With the camera on board the left side is $0.104 \times 0.1125 = 0.0117$ and the right side $0.0774 \times 0.119 = 0.0092$. The spiral is stable. Without the camera the two sides are $0.102 \times 0.1125 = 0.0115$ and $0.0774 \times 0.103 = 0.0080$, so the spiral is stable as well. The two sides are close, and the result depends on derivatives we do not trust much. With the wing term of $C_{l_\beta}$ alone, the left side would be only $0.058 \times 0.1125 = 0.0065$, and the test would give an unstable spiral. Report the result as "near neutral" and check it in flight.
+With the camera on board the left side is $0.104 \times 0.1125 = 0.0117$ and the right side $0.0774 \times 0.119 = 0.0092$. The spiral is stable. Without the camera the two sides are $0.102 \times 0.1125 = 0.0115$ and $0.0774 \times 0.103 = 0.0080$, so the spiral is stable as well. The two sides are close, and the result depends on derivatives that cannot be trusted much. With the wing term of $C_{l_\beta}$ alone, the left side would be only $0.058 \times 0.1125 = 0.0065$, and the test would give an unstable spiral. Report the result as "near neutral" and check it in flight.
 
 ## All the modes together
 

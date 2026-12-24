@@ -3,7 +3,7 @@ title: "5.2 The drag build-up and the clean polar"
 short_title: 5.2 Drag build-up
 ---
 
-The constraint diagram and weight estimate both relied on an assumed {term}`drag polar`, using preliminary values for {term}`zero-lift drag coefficient` and Oswald efficiency before the aircraft geometry existed. With the wing from [page 5.1](wing-design.md) and an initial fuselage layout, we can now compute both quantities from the actual shape. This page builds up parasite drag component by component and constructs the resulting clean drag polar.
+The constraint diagram and weight estimate both relied on an assumed {term}`drag polar`, using preliminary values for {term}`zero-lift drag coefficient` and Oswald efficiency before the aircraft geometry existed. With the wing from [page 5.1](wing-design.md) and an initial fuselage layout, both quantities can now be computed from the actual shape. This page builds up parasite drag component by component and constructs the resulting clean drag polar.
 
 :::{note} Key takeaways
 - Zero-lift drag is summed component by component as flat-plate skin friction times form factor, interference factor, and wetted area, normalized by wing area.
@@ -54,7 +54,7 @@ $$
 
 Each component uses its own characteristic length $l$: mean aerodynamic chord for lifting surfaces and overall length for the fuselage. Consequently, each component has a distinct Reynolds number and skin friction coefficient.
 
-A boundary layer begins laminar with low shear stress and transitions to turbulent flow some distance aft of the leading edge. On a smooth plate, transition occurs near a Reynolds number of 500,000, but surface roughness, propeller slipstream, and structural vibration trigger transition earlier. Because exact transition locations are uncertain on a built-up small aircraft, we assume fully turbulent flow everywhere, giving a conservative drag estimate.
+A boundary layer begins laminar with low shear stress and transitions to turbulent flow some distance aft of the leading edge. On a smooth plate, transition occurs near a Reynolds number of 500,000, but surface roughness, propeller slipstream, and structural vibration trigger transition earlier. Because exact transition locations are uncertain on a built-up small aircraft, the buildup assumes fully turbulent flow everywhere, giving a conservative drag estimate.
 
 :::{figure} figures/p52-skin-friction.svg
 :label: fig-skin-friction
@@ -78,7 +78,7 @@ $$
 \text{FF} = 1 + \frac{0.6}{(x/c)_m}\,\frac{t}{c} + 100\left(\frac{t}{c}\right)^{4}
 $$
 
-Thicker sections incur greater pressure drag, with the final term rising as the fourth power of thickness ratio. Raymer's full expression includes an additional Mach-and-sweep factor that we set to 1 for an unswept low-speed wing, which is slightly conservative.
+Thicker sections incur greater pressure drag, with the final term rising as the fourth power of thickness ratio. Raymer's full expression includes an additional Mach-and-sweep factor that is set to 1 for an unswept low-speed wing, which is slightly conservative.
 
 **Fuselage.** Before the fuselage is lofted in CAD, approximate it as a body of revolution with length $l_f$, maximum diameter $d_f$, and fineness ratio $f = l_f / d_f$. Wetted area (Torenbeek, 1982) and form factor (Raymer, 2018, Chapter 12) are then
 
@@ -120,7 +120,7 @@ The component formulas omit hinge and hatch gaps, antennas, servo horns, pushrod
 
 ## The landing gear
 
-Wheels and struts are bluff bodies dominated by pressure drag, so flat-plate friction formulas do not apply. Instead, we use empirical drag areas normalized by frontal area ({numref}`tbl-gear-drag`). Summing the drag areas and dividing by wing area yields the landing gear drag coefficient:
+Wheels and struts are bluff bodies dominated by pressure drag, so flat-plate friction formulas do not apply. Instead, the buildup uses empirical drag areas normalized by frontal area ({numref}`tbl-gear-drag`). Summing the drag areas and dividing by wing area yields the landing gear drag coefficient:
 
 $$
 C_{D,\text{gear}} = \frac{1}{S}\sum_j \left(\frac{D/q}{A_\text{front}}\right)_{\!j} A_{\text{front},j}
@@ -159,7 +159,7 @@ Circular-strut drag depends strongly on Reynolds number. A 5 mm wire strut at 24
 
 ## The example
 
-We now assemble the parasite drag buildup for the [sample survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) at its 24 m/s cruise speed. From [page 5.1](wing-design.md), the wing has an area of 0.314 m², root chord 0.274 m, mean aerodynamic chord 0.224 m, and thickness ratio 0.14. The fuselage is 1.05 m long with a 0.12 m diameter. Horizontal and vertical tail areas (sized on pages 5.3 and 5.5) are 0.0691 m² and 0.0571 m², each with a thickness ratio of 0.09.
+This section assembles the parasite drag buildup for the [sample survey aircraft](../chapter-1/needs-and-conops.md#example-aircraft) at its 24 m/s cruise speed. From [page 5.1](wing-design.md), the wing has an area of 0.314 m², root chord 0.274 m, mean aerodynamic chord 0.224 m, and thickness ratio 0.14. The fuselage is 1.05 m long with a 0.12 m diameter. Horizontal and vertical tail areas (sized on pages 5.3 and 5.5) are 0.0691 m² and 0.0571 m², each with a thickness ratio of 0.09.
 
 **Wing.** At cruise, the Reynolds number based on mean aerodynamic chord is 368,000 ([page 5.1](wing-design.md)):
 
@@ -315,7 +315,7 @@ Clean drag polar of the sample survey aircraft. The shallowest ray from the orig
 
 ## Back to the earlier chapters
 
-We can now audit the drag polar assumed in Chapters 2 and 3 against our geometry-based buildup ({numref}`tbl-polar-compare`).
+The drag polar assumed in Chapters 2 and 3 can now be audited against the geometry-based buildup ({numref}`tbl-polar-compare`).
 
 :::{table} The drag polar of the invented survey aircraft: assumed in Chapter 2, and built up on this page.
 :label: tbl-polar-compare

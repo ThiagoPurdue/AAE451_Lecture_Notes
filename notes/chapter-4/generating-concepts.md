@@ -14,7 +14,7 @@ The requirements define what the aircraft must do, not what it looks like. This 
 
 ## What a concept is
 
-Early in conceptual design, before detailed drawings or sizing calculations exist, we work with preliminary aircraft concepts.
+Early in conceptual design, before detailed drawings or sizing calculations exist, the team works with preliminary aircraft concepts.
 
 :::{prf:definition} Concept
 :label: def-concept
@@ -24,7 +24,7 @@ A {term}`concept` is an overall arrangement of the aircraft, specifying its gene
 
 The layout of those primary components defines the {term}`configuration`. It influences every calculation that follows, including drag, empty weight, and center-of-gravity location, as well as how the aircraft is manufactured and transported to the field.
 
-## Why we want many concepts
+## Why many concepts are needed
 
 Three realities shape concept generation:
 
